@@ -14,7 +14,7 @@ def load_profile(path):
         raise ValueError('unrecognized nano target profile or source identity')
     if p['feature_defines'] != dict([('ENABLE_' + n, '1') for n in FEATURES] + [('NDEBUG', '1')]):
         raise ValueError('full-editor/UTF-8/NLS feature selection changed; review required')
-    if set(p['feature_undefines']) != {'DEBUG', 'NANO_TINY', 'HAVE_LIBMAGIC', 'HAVE_MAGIC_H', 'HAVE_LIBZ'}:
+    if set(p['feature_undefines']) != {'DEBUG', 'NANO_TINY', 'HAVE_LIBMAGIC', 'HAVE_MAGIC_H', 'HAVE_LIBZ', 'HAVE_FCHOWN', 'HAVE_FCHMOD'}:
         raise ValueError('disabled feature selection changed; review required')
     if p['predefines'] != {'HAVE_CONFIG_H': '1', 'ANKA_NANO_CONFIGURATION_AUDIT': '1'}:
         raise ValueError('explicit configuration audit predefines required')
@@ -25,7 +25,7 @@ def load_profile(path):
                'HAVE_DIRENT_H': 'userspace/include/dirent.h',
                'HAVE_ERRNO_H':'userspace/include/errno.h','HAVE_STDDEF_H':'userspace/include/stddef.h',
                'HAVE_LIMITS_H':'userspace/include/limits.h',
-               'HAVE_SYS_TYPES_H':'userspace/include/sys/types.h','HAVE_CTYPE_H':'userspace/include/ctype.h','HAVE_LOCALE_H':'userspace/include/locale.h','HAVE_LANGINFO_H':'userspace/include/langinfo.h','HAVE_WCHAR_H':'userspace/include/wchar.h','HAVE_WCTYPE_H':'userspace/include/wctype.h'}
+               'HAVE_SYS_STAT_H':'userspace/include/sys/stat.h','HAVE_SYS_TYPES_H':'userspace/include/sys/types.h','HAVE_CTYPE_H':'userspace/include/ctype.h','HAVE_LOCALE_H':'userspace/include/locale.h','HAVE_LANGINFO_H':'userspace/include/langinfo.h','HAVE_WCHAR_H':'userspace/include/wchar.h','HAVE_WCTYPE_H':'userspace/include/wctype.h'}
     if p['available_header_defines'] != allowed:
         raise ValueError('available headers changed; inspect the new implementation first')
     for file in allowed.values():

@@ -49,6 +49,12 @@ impl Service {
         self.adapter_work=self.adapter_work.checked_sub(1).ok_or(Error::Capacity)?;Ok(())
     }
     pub(super) fn resolve_path(&mut self,i:usize,path:&[u8])->Result<ResolvedPath,Error> {
+        self.resolve_path_inner(i,path,false)?.ok_or(Error::Conflict)
+    }
+    pub(super) fn resolve_metadata_path(&mut self,i:usize,path:&[u8])->Result<Option<ResolvedPath>,Error>{
+        self.resolve_path_inner(i,path,true)
+    }
+    fn resolve_path_inner(&mut self,i:usize,path:&[u8],metadata:bool)->Result<Option<ResolvedPath>,Error>{
         self.adapter_spend()?;
         if path.len()<2 || path.len()>self.binding.adapters.path_bytes || path.last()!=Some(&0)
             || path[..path.len()-1].contains(&0){return Err(Error::InvalidRequest)}
@@ -63,7 +69,8 @@ impl Service {
             if saved.revision!=revision || saved.chain.len()>limit+1{return Err(Error::Conflict)}
             chain.extend(saved.chain.iter().cloned());
         }
-        for component in bytes.split(|&c|c==b'/').filter(|s|!s.is_empty()) {
+        let mut components=bytes.split(|&c|c==b'/').filter(|s|!s.is_empty()).peekable();
+        while let Some(component)=components.next() {
             self.adapter_spend()?;
             let parent=chain.last().ok_or(Error::Authority)?;
             self.binding.store.check_directory(parent,self.actor,dr::LOOKUP,&mut self.binding.evidence)?;
@@ -71,6 +78,15 @@ impl Service {
             if component==b"." {continue}
             if component==b".." {if chain.len()>1{chain.pop();}continue}
             if chain.len()>limit{return Err(Error::Capacity)}
+            if metadata && (components.peek().is_none() ||
+                self.binding.store.lookup(parent,component,self.actor,&mut self.binding.evidence)?.is_none()){
+                // Only a currently authorized STAT lookup can report missing,
+                // including an absent intermediate component.
+                if self.binding.store.stat(parent,component,self.actor,&mut self.binding.evidence)?.is_none(){
+                    if self.binding.store.revision()?!=revision{return Err(Error::Conflict)}
+                    return Ok(None)
+                }
+            }
             let child=self.binding.store.descend(parent,component,self.binding.rights,self.actor,&mut self.binding.evidence)?;
             if self.binding.store.revision()?!=revision{return Err(Error::Conflict)}
             chain.push(Arc::new(child));
@@ -80,6 +96,6 @@ impl Service {
             self.binding.store.check_directory(last,self.actor,dr::LOOKUP,&mut self.binding.evidence)?;
         }
         if self.binding.store.revision()?!=revision{return Err(Error::Conflict)}
-        Ok(ResolvedPath{chain,revision})
+        Ok(Some(ResolvedPath{chain,revision}))
     }
 }

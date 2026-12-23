@@ -111,6 +111,17 @@ impl Store {
     pub(crate) fn profile(&self)->Profile {self.state.profile}
     pub(crate) fn next_request(&self)->Result<u64,Error> {self.live()?;self.state.high.checked_add(1).ok_or(Error::Exhausted)}
     pub(crate) fn head_revision(&self)->Result<u64,Error> {self.live()?;Ok(self.version(self.state.head)?.revision)}
+    /// FM150: immutable committed head or exact readable pinned version.
+    /// No implicit read/open/seek grant, cursor movement or version refresh.
+    pub(crate) fn metadata_head(&self)->Result<(u64,u64,u64),Error>{
+        self.live()?;let v=self.version(self.state.head)?;
+        if v.phase!=1{return Err(Error::CorruptRecord)}
+        Ok((v.revision,v.id,v.length))
+    }
+    pub(crate) fn metadata_handle(&self,h:&Handle,a:Actor)->Result<((u64,u64,u64),super::metadata::HandleToken),Error>{
+        let o=self.access(h,a,READ)?;let v=self.version(o.version)?;
+        Ok(((v.revision,v.id,v.length),super::metadata::HandleToken{session:h.session,slot:h.slot,epoch:h.epoch}))
+    }
     /// TC145 queries the authenticated pinned handle, never an ambient descriptor.
     pub(crate) fn stream_info(&self,h:&Handle,a:Actor,field:u64,e:&mut impl Evidence)->Result<u64,Error> {
         let o=self.access(h,a,0)?;let v=self.version(o.version)?;

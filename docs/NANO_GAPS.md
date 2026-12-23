@@ -1,5 +1,10 @@
 # Nano 9.3: concrete Anka gaps
 
+**FM150 accepted (2026-12-22):** [developer laptop acceptance](FILE_METADATA_ACCEPTANCE.md) confirms 315 positive / 315 hostile formal witnesses, seven runner checks, six focused runtime checks, the exact complete-byte compiler fixed point (770,520-byte AOM / 500,208-byte linked image; both protected guest paths exit 42, 666.36 s), and the full ordinary Rust regression (**2,589 passed, zero failed, 51 ignored; 2,921.19 s**). [Runtime](FILE_METADATA_RUNTIME.md) supplies native scoped metadata, pinned version, guarded save and selected user-space sys/stat.h without changing existing file/AOM admission contracts. Production trusted timestamp provisioning and the nano port remain separate. [Current pinned audit](FILE_METADATA_DEPENDENCY_AUDIT.md): all 16 nano units now stop at curses.h (definitions.h:71); next isolated compiler/library task is stdcountof.h in GNU regex (regex_internal.h:31).
+
+**Post-session pinned dependency audit (2026-12-22):** [fresh measurement](POST_SESSION_DEPENDENCY_AUDIT.md) advances all 16 nano units from signal.h to sys/stat.h at src/definitions.h:66. Regex still stops at stdcountof.h; gettext portability and libiconv USE_MBSTATE_T configuration remain unresolved. No resource refusals. This is the measured baseline for FM150; checked array count remains an independent regex task.
+
+
 **Integrated TC146/NE147/SA148/SM149 acceptance (2026-12-22):** [developer laptop evidence](SIGNAL_TERMINAL_ACCEPTANCE.md) confirms nine terminal tests, the protected C terminal callback (exit 42), all 15 SM149 and 14 NE147 focused tests, both storage preflights, exact compiler fixed point (770,520-byte AOM / 500,208-byte linked image; both guest paths exit 42), and the uniform ordinary Rust regression: **2,583 passed, zero failed, 50 ignored (3,039.10s)**. The trusted reference terminal remains distinct from physical terminal/curses and guest-built nano. Next: rerun the pinned dependency audit.
 
 
@@ -159,7 +164,7 @@ are Stage-3 / ABI-2. A refusal alone does not establish a protection conflict.
 
 | Gap | Concrete evidence | Required work / acceptance | Kleis |
 |---|---|---|---|
-| G01 — Target headers and configuration | The TC146 native audit passes `stdckdint.h` and reaches `stdcountof.h` in regex, `signal.h` in all 16 nano units, and unresolved generated `iconv.h` (`USE_MBSTATE_T`) in libiconv. TC142 already supplies character/locale/multibyte interfaces. | Implement the actual missing interfaces; resolve generated configuration against accepted target providers. Preserve unknown facts until justified. | TH141/TC142 contracts are accepted; TC145 stdio contracts and runtime acceptance pass. NE147 contracts and focused wait-first runtime tests pass; the isolated TC145 regression failure passed its corrected-profile rerun. SA148 defines a cooperative user-space signal adapter; runtime and port integration remain open. [Current audit](CHECKED_INTEGER_DEPENDENCY_AUDIT.md). |
+| G01 — Target headers and configuration | The post-FM150 native audit reaches `stdcountof.h` in regex, `curses.h` in all 16 nano units, `varargs.h` under incomplete gettext portability selection, and unresolved generated `iconv.h` in libiconv. TC142 supplies character/locale/multibyte interfaces. | Implement actual missing interfaces; resolve truthful generated configuration against accepted target providers. Preserve unknown facts until justified. | TH141/TC142, TC145/TC146, NE147/SA148/SM149 and the selected FM150 runtime are accepted; production clock binding and the actual nano port remain open. [Current audit](FILE_METADATA_DEPENDENCY_AUDIT.md). |
 | G02 — Types, qualifiers and declaration forms | `definitions.h:280` uses `typedef enum {...} name`; `:472` uses inline `typedef struct`. The TC137 paired probes now accept these forms, qualifiers, integer types and multiple declarators. TC139 now compiles/links the nested-array and anonymous public-record cases natively. | Preserve accepted widths, ranks, promotions, conversions, qualifiers and enum constant expressions. Complete the remaining declarators and real target typedefs. No textual erasure of `const`/`volatile` or signed-int stand-in for `size_t`. | TC137 implemented and accepted; TC139 array/declarator and public-record compatibility lowering has native, focused Rust and dedicated guest acceptance. The final P107 continuation closes the reported regression. |
 | G03 — Remaining expressions and control flow | TC138 control flow and update expressions are accepted. Current reduced dependency probes still refuse cleanup `goto`, compound literals and wide character literals. | Use active dependency sources to order the remaining forms; preserve evaluation order, lifetime, checked arithmetic and control-transfer rules. | TC138 is accepted; extend contracts for new semantics. [Current paired ledger](NANO_DEPENDENCY_AUDIT_RESULTS.md). |
 | G04 — Integer literal correctness | Additional grammar controls: TC137 now evaluates `0644` as 420, rejects invalid `09`, and accepts `42U`. Hex `0x2a` works. These controls are **not claimed as direct octal/suffix uses in the 16 editor units**. | Preserve accepted token bases, invalid digits, suffix/type selection and boundary values. PP136's `#if` evaluator is separate from the C lexer. | TC137 formal, native and dedicated guest acceptance passed; reported regressions closed. |
@@ -216,21 +221,21 @@ source rewriting or silent clamping is authorized by a larger selected limit.
 
 ## Work order and proof boundary
 
-1. Reuse the accepted TC134–TC145 compiler, Unicode/locale, typed calls and
-   protected file/directory/stdio foundations. Current source evidence is in
-   [the TC146 dependency checkpoint](CHECKED_INTEGER_DEPENDENCY_AUDIT.md).
-2. Record the remaining TC146 ordinary regression acceptance. Address the first active dependency blockers: array-count support
-   (`stdcountof.h`) for regex, truthful generated gettext/libiconv configuration,
-   and a separate signal adapter after [native NE147](NATIVE_EVENTS.md)
-   architecture refinement. Formalize new behavior before
-   implementation; do not substitute declarations for missing providers.
-3. Resolve the required declaration, aggregate-call and pointer-operation gaps
+1. Reuse the accepted TC134–TC146 compiler, Unicode/locale, typed calls and
+   protected file/directory/stdio foundations, NE147/SA148/SM149 and FM150.
+   Current measured source evidence is in the [post-FM150 audit](FILE_METADATA_DEPENDENCY_AUDIT.md).
+2. Address checked array-count support (`stdcountof.h`) for regex next, then
+   re-audit the pinned sources and resolve truthful generated gettext/libiconv
+   configuration. Formalize new behavior before implementation; do not
+   substitute declarations for missing providers.
+3. Resolve required declaration, aggregate-call and pointer-operation gaps
    from active source cases. Add failure-preserving realloc and pointer-aware
    sorting under explicit contracts. Do not repeat completed globals/call work.
-4. Complete native events, the user-space signal adapter and terminal/curses integration, actual AnkaCC dependency
-   builds and interactive durability acceptance. Measure resources as each first
-   blocker moves; retain distinct truncation, atomic append and replacement-rename
-   backend work.
+4. Complete the actual curses/terminal integration, production clock-record
+   binding and exact-version save integration in nano, real AnkaCC dependency
+   builds and interactive durability acceptance. Measure resources as each
+   first blocker moves; retain distinct truncation, atomic append and
+   replacement-rename backend work.
 
 The original configuration/source audit and this acceptance update introduce no
 new Anka semantics. TC137's seven theory pairs cover its implemented contracts;

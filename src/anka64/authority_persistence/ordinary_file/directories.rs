@@ -81,6 +81,11 @@ pub(crate) struct Scope<'a>{pub namespace:Namespace,pub actor:Actor,pub session:
 pub(crate) trait Evidence{
     fn authorize(&mut self,_scope:Scope<'_>)->Verdict{Verdict::Unknown}
     fn file(&mut self,_scope:fs129::Scope<'_>)->Verdict{Verdict::Unknown}
+    /// Stable globally unique realm assigned by trusted provisioning to this
+    /// namespace; never a host device or a guest supplied value. Default off.
+    fn metadata_realm(&mut self,_namespace:Namespace)->Option<u64>{None}
+    fn metadata_authorize(&mut self,_request:super::metadata::Request)->Verdict{Verdict::Unknown}
+    fn metadata_time(&mut self,_request:super::metadata::Request,_field:super::metadata::Field)->Option<super::metadata::TimeEvidence>{None}
 }
 struct FileEvidence<'a,E:Evidence>(&'a mut E);
 impl<E:Evidence> fs129::Evidence for FileEvidence<'_,E>{fn authorize(&mut self,s:fs129::Scope<'_>)->Verdict{self.0.file(s)}}
@@ -290,6 +295,58 @@ impl Store{
         let n=self.state.node(c.id)?;if n.phase!=1{return Err(Error::Authority)}
         self.auth(a,Action::Delegate,c.id,Some(n.entry),c.rights,0,e)
     }
+    fn metadata_identity(&self,id:u64,identity:super::FileIdentity)->Result<(),Error>{
+        let n=self.state.namespace;
+        if identity.anchor!=n.anchor || identity.installation!=n.installation || identity.object!=id || identity.generation!=1{return Err(Error::CorruptRecord)}
+        Ok(())
+    }
+    /// Native FM150 observation at one serialized, settled DR/FS cut.
+    pub(crate) fn metadata_scope(&mut self,c:&Capability,a:Actor,e:&mut impl Evidence)->Result<super::metadata::Observation,Error>{
+        use super::metadata as fm;
+        self.live()?;self.owned(c,a)?;
+        if c.rights&(LOOKUP|STAT)!=(LOOKUP|STAT){return Err(Error::Authority)}
+        self.spend()?;
+        let cut=self.state.revision;
+        let node=if c.id==1{None}else{
+            let n=self.state.node(c.id)?;
+            if n.phase!=1{return Err(Error::Authority)}Some(n.entry)
+        };
+        let kind=node.map_or(Kind::Directory,|n|n.kind);
+        // Directory self (including a delegated root/cwd or final dot)
+        // uses that directory carrier, not an invented parent lookup.
+        let (parent,selected)=if kind==Kind::Directory{(c.id,None)}else{(node.map_or(c.id,|n|n.parent),node)};
+        self.auth(a,Action::Stat,parent,selected,LOOKUP|STAT,0,e)?;
+        let (revision,version,extent)=match kind{
+            Kind::Directory=>(cut,cut,None),
+            Kind::File=>{
+                let f=&self.files[self.file_index(c.id)?].1;
+                self.metadata_identity(c.id,f.identity())?;
+                let (r,v,n)=f.metadata_head()?;(r,v,Some(n))
+            }
+        };
+        let realm=e.metadata_realm(self.state.namespace).filter(|r|*r!=0).ok_or(Error::Authority)?;
+        let key=fm::Key{kind:if kind==Kind::File{fm::Kind::File}else{fm::Kind::Directory},
+            anchor:self.state.namespace.anchor,installation:self.state.namespace.installation,realm,object:c.id,generation:1};
+        let view=fm::View{key,revision,version,extent,cut};
+        let out=fm::observe(e,fm::Request{namespace:self.state.namespace,actor:a,session:self.state.session,view,handle:None})?;
+        self.auth(a,Action::Stat,parent,selected,LOOKUP|STAT,0,e)?;
+        if self.revision()?!=cut{return Err(Error::Conflict)}
+        fm::recheck(e,out.request)?;
+        Ok(out)
+    }
+    pub(crate) fn metadata_handle(&mut self,h:&FileHandle,a:Actor,e:&mut impl Evidence)->Result<super::metadata::Observation,Error>{
+        use super::metadata as fm;
+        self.live()?;self.spend()?;
+        let cut=self.state.revision;
+        let f=&self.files[self.file_index(h.id)?].1;
+        self.metadata_identity(h.id,f.identity())?;
+        let ((revision,version,length),token)=f.metadata_handle(&h.inner,a)?;
+        let realm=e.metadata_realm(self.state.namespace).filter(|r|*r!=0).ok_or(Error::Authority)?;
+        let key=fm::Key{kind:fm::Kind::File,anchor:self.state.namespace.anchor,installation:self.state.namespace.installation,
+            realm,object:h.id,generation:1};
+        let view=fm::View{key,revision,version,extent:Some(length),cut};
+        fm::observe(e,fm::Request{namespace:self.state.namespace,actor:a,session:self.state.session,view,handle:Some(token)})
+    }
     pub(crate) fn file_outcome(&mut self,id:u64,request:u64,a:Actor,e:&mut impl Evidence)->Result<super::Outcome,Error>{let i=self.file_index(id)?;self.files[i].1.outcome(request,a,&mut FileEvidence(e))}
     pub(crate) fn file_next_request(&self,h:&FileHandle)->Result<u64,Error>{self.files[self.file_index(h.id)?].1.next_request()}
     pub(crate) fn file_unsubmitted(&self,h:&FileHandle,request:u64)->bool{self.file_index(h.id).is_ok_and(|i|self.files[i].1.unsubmitted(request))}
@@ -297,6 +354,14 @@ impl Store{
     pub(crate) fn write_file(&mut self,h:&FileHandle,a:Actor,bytes:&[u8],e:&mut impl Evidence)->Result<super::Outcome,Error>{
         let i=self.file_index(h.id)?;let f=&mut self.files[i].1;let request=f.next_request()?;let expected=f.head_revision()?;
         f.write(&h.inner,a,request,expected,bytes,&mut FileEvidence(e))
+    }
+    /// Checked-save refinement: expected view must match the exact pinned
+    /// version; FS129 then checks that version against the current head and
+    /// authorizes the write in the same serialized transaction.
+    pub(crate) fn write_file_expected(&mut self,h:&FileHandle,a:Actor,expected:super::metadata::View,bytes:&[u8],e:&mut impl Evidence)->Result<super::Outcome,Error>{
+        let current=self.metadata_handle(h,a,e)?.view;
+        if !expected.same_version(current){return Err(Error::Conflict)}
+        self.write_file(h,a,bytes,e)
     }
     pub(crate) fn stream_info(&self,h:&FileHandle,a:Actor,field:u64,e:&mut impl Evidence)->Result<u64,Error>{
         self.files[self.file_index(h.id)?].1.stream_info(&h.inner,a,field,&mut FileEvidence(e))

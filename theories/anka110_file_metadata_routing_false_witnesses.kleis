@@ -1,0 +1,87 @@
+// FM150 routing; generated, formal only.
+import "anka110_file_metadata_routing_core.kleis"
+import "anka110_file_metadata_fixtures.kleis"
+
+example "FALSE-FM150 routing 001: stat via TC139 resolved parent" {
+    assert(¬(fm_routed_path(d_one(),d_cap(),d_actor(),d_value(),d_literal_11(),fm_path_fs(),of_u(8),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid),of_no(),of_yes(),of_yes())=FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(2),of_u(1)),of_u(1),of_u(1),FMBytes(of_u(10))))))
+}
+
+example "FALSE-FM150 routing 002: lstat same verified native path admitted" {
+    assert(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMLstatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid))))
+}
+
+example "FALSE-FM150 routing 003: relative path authorized cwd" {
+    assert(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_no(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid))))
+}
+
+example "FALSE-FM150 routing 004: unknown operation rejects resolver grant" {
+    assert(¬(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMUnsupportedPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid)))))
+}
+
+example "FALSE-FM150 routing 005: stale walk rejects resolver grant" {
+    assert(¬(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(1),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid)))))
+}
+
+example "FALSE-FM150 routing 006: wrong parent rejects resolver grant" {
+    assert(¬(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(9),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid)))))
+}
+
+example "FALSE-FM150 routing 007: wrong root rejects resolver grant" {
+    assert(¬(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMStatPath,NAWalk(of_u(2),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid)))))
+}
+
+example "FALSE-FM150 routing 008: failed walk rejects resolver grant" {
+    assert(¬(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NADenied),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid)))))
+}
+
+example "FALSE-FM150 routing 009: unprovisioned root rejects resolver grant" {
+    assert(¬(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_no(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid)))))
+}
+
+example "FALSE-FM150 routing 010: ambient host path rejects resolver grant" {
+    assert(¬(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_yes(),of_yes(),A109Valid)))))
+}
+
+example "FALSE-FM150 routing 011: relative path missing cwd rejects resolver grant" {
+    assert(¬(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_no(),of_yes(),of_no(),of_yes(),of_no(),of_yes(),A109Valid)))))
+}
+
+example "FALSE-FM150 routing 012: relative path wrong root rejects resolver grant" {
+    assert(¬(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_no(),of_yes(),of_yes(),of_no(),of_no(),of_yes(),A109Valid)))))
+}
+
+example "FALSE-FM150 routing 013: symlink unsupported rejects resolver grant" {
+    assert(¬(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_no(),A109Valid)))))
+}
+
+example "FALSE-FM150 routing 014: unknown resolver evidence rejects resolver grant" {
+    assert(¬(¬(fm_route_ok(d_one(),d_cap(),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Unknown)))))
+}
+
+example "FALSE-FM150 routing 015: trailing separator rejects regular file" {
+    assert(¬(fm_route_result(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(2),of_u(1)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 routing 016: trailing separator accepts real directory" {
+    assert(¬(fm_route_result(FMObserved(FMView(FMKey(FMDirectory,of_u(1),of_u(2),of_u(8),of_u(3),of_u(1)),of_u(3),of_u(3),FMNoExtent)),of_yes())=FMObserved(FMView(FMKey(FMDirectory,of_u(1),of_u(2),of_u(8),of_u(3),of_u(1)),of_u(3),of_u(3),FMNoExtent))))
+}
+
+example "FALSE-FM150 routing 017: delegated root itself may be observed" {
+    assert(¬(fm_self_directory(d_one(),d_cap(),d_actor(),d_value(),of_u(8),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid),of_yes(),of_yes())=FMObserved(FMView(FMKey(FMDirectory,of_u(1),of_u(2),of_u(8),of_u(1),of_u(1)),of_u(2),of_u(2),FMNoExtent))))
+}
+
+example "FALSE-FM150 routing 018: root itself still requires STAT" {
+    assert(¬(fm_self_directory(d_one(),d_lookup_only(),d_actor(),d_value(),of_u(8),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 routing 019: root itself requires current resolver" {
+    assert(¬(fm_self_directory(d_one(),d_cap(),d_actor(),d_value(),of_u(8),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(1),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 routing 020: forged root query rejected" {
+    assert(¬(fm_self_directory(d_one(),d_cap(),d_actor(),d_value(),of_u(8),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid),of_no(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 routing 021: unsettled root query rejected" {
+    assert(¬(fm_self_directory(d_one(),d_cap(),d_actor(),d_value(),of_u(8),FMRoute(FMStatPath,NAWalk(of_u(1),of_u(1),of_u(0),of_u(2),of_u(1),NAOK),of_u(1),of_yes(),of_yes(),of_yes(),of_yes(),of_no(),of_yes(),A109Valid),of_yes(),of_no())=FMRefused))
+}

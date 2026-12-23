@@ -1,0 +1,11 @@
+test_changed_scope_or_unverified_header_is_rejected (__main__.TargetChecks.test_changed_scope_or_unverified_header_is_rejected) ... ok
+test_diagnostic_config_requires_explicit_opt_in (__main__.TargetChecks.test_diagnostic_config_requires_explicit_opt_in) ... ok
+test_feature_intent_and_absent_headers_have_distinct_truth (__main__.TargetChecks.test_feature_intent_and_absent_headers_have_distinct_truth) ... ok
+test_header_lookup_is_bound_to_requester_and_delimiter (__main__.TargetChecks.test_header_lookup_is_bound_to_requester_and_delimiter) ... ok
+test_profile_header_is_deterministic_and_newline_terminated (__main__.TargetChecks.test_profile_header_is_deterministic_and_newline_terminated) ... ok
+test_unknown_config_slots_stay_unresolved (__main__.TargetChecks.test_unknown_config_slots_stay_unresolved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.677s
+
+OK

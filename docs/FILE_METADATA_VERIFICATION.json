@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "checkpoint": "FM150",
+  "date": "2026-12-22",
+  "status": "formal_work_environment_pass_laptop_confirmation_pending",
+  "base_main": "3aebc72e9a5003da0626dcbf43fe14af2d939141",
+  "verified_selected_main_git_blobs": [
+    {
+      "path": "scripts/check-anka109-gates.py",
+      "sha": "a5ea486f85ccb9a3aa758376a836f209d61760e7",
+      "error": false
+    },
+    {
+      "path": "theories/anka110_ordinary_files_core.kleis",
+      "sha": "af40e724f3a8753375a8e68cc916b60365ffbd6a",
+      "error": false
+    },
+    {
+      "path": "theories/anka110_file_snapshots_core.kleis",
+      "sha": "ca7c3f26fed14809c6ebf4634c17bc18a07e6f02",
+      "error": false
+    },
+    {
+      "path": "theories/anka110_guest_files_core.kleis",
+      "sha": "ee8cfbe780c0ede02834001faa2fa01154951221",
+      "error": false
+    },
+    {
+      "path": "theories/anka110_directories_core.kleis",
+      "sha": "bfec2a551eebe9bf693db8e287b8de5812975bef",
+      "error": false
+    },
+    {
+      "path": "theories/anka110_artifact_storage.kleis",
+      "sha": "8015b5a8f90a636937da5371a871f3349898bb60",
+      "error": false
+    },
+    {
+      "path": "theories/anka110_stored_launch.kleis",
+      "sha": "4849406bc7e39f5cfe030cf0d38787769b3c4850",
+      "error": false
+    },
+    {
+      "path": "theories/anka110_compiler_storage_binding.kleis",
+      "sha": "f380b98cceddc332b3d6e6fa19c8096f3283af89",
+      "error": false
+    },
+    {
+      "path": "src/anka64/authority_persistence/ordinary_file/snapshots.rs",
+      "sha": "b17585e36b210b46d9105a0100f46040a534c96c",
+      "error": false
+    },
+    {
+      "path": "src/anka64/os/compiler_retry/publication.rs",
+      "sha": "933760ad5523c4002916dfa9b42073570e28f1e2",
+      "error": false
+    },
+    {
+      "path": "src/anka64/aom.rs",
+      "sha": "3683dd507bc1fe87d7c8e0c04f3756f45173cea5",
+      "error": false
+    },
+    {
+      "path": "third_party/dependencies.lock.json",
+      "sha": "351aedc864e575b07e7f84d8d72d4f56b630c7e2",
+      "error": false
+    }
+  ],
+  "solver": {
+    "version": "kleis 1.0.0",
+    "preexisting_binary_sha256": "f3080a3660050573f6379b9814b6fb0140c0cc60953b195b379e2d61611ced53",
+    "stdlib_prelude_sha256": "86014730d7bf2cc048632208d21c20aec6390f2c7ceaa8230cb2291976158432",
+    "stdlib_root_used": "/workspace/scratch/cc6a75c83f36/kleis-root"
+  },
+  "runner": {
+    "laptop_command": "bash scripts/check-anka110-file-metadata.sh",
+    "selector": "--only-file-metadata",
+    "timeout_seconds_per_file": 900,
+    "configurable_options": [
+      "KLEIS_BIN",
+      "KLEIS_ROOT",
+      "KLEIS_TIMEOUT_SECS"
+    ],
+    "remote_execution": "Existing check-anka109-gates.py strict main invoked independently for each FM150 family, with FILE_METADATA_PAIRS restricted to that exact pair; generator and seven Python tests separately executed. Full wrapper to be run on laptop.",
+    "remote_max_concurrent_families": 4,
+    "initial_observation_diagnostic_timeout_seconds": 180,
+    "final_observation_hostile_independent_raw_check": {
+      "disproofs": 30,
+      "exit": 1
+    }
+  },
+  "families": [
+    {
+      "family": "identity",
+      "positive": 40,
+      "explicit_hostile_disproofs": 40,
+      "strict_gate_exit": 0,
+      "family_wall_seconds": 1.95
+    },
+    {
+      "family": "observation",
+      "positive": 30,
+      "explicit_hostile_disproofs": 30,
+      "strict_gate_exit": 0,
+      "family_wall_seconds": 209.12
+    },
+    {
+      "family": "handles",
+      "positive": 17,
+      "explicit_hostile_disproofs": 17,
+      "strict_gate_exit": 0,
+      "family_wall_seconds": 82.72
+    },
+    {
+      "family": "routing",
+      "positive": 21,
+      "explicit_hostile_disproofs": 21,
+      "strict_gate_exit": 0,
+      "family_wall_seconds": 119.34
+    },
+    {
+      "family": "artifact",
+      "positive": 88,
+      "explicit_hostile_disproofs": 88,
+      "strict_gate_exit": 0,
+      "family_wall_seconds": 66.07
+    },
+    {
+      "family": "time",
+      "positive": 24,
+      "explicit_hostile_disproofs": 24,
+      "strict_gate_exit": 0,
+      "family_wall_seconds": 3.75
+    },
+    {
+      "family": "compatibility",
+      "positive": 54,
+      "explicit_hostile_disproofs": 54,
+      "strict_gate_exit": 0,
+      "family_wall_seconds": 10.4
+    },
+    {
+      "family": "resources",
+      "positive": 41,
+      "explicit_hostile_disproofs": 41,
+      "strict_gate_exit": 0,
+      "family_wall_seconds": 17.81
+    }
+  ],
+  "total_positive": 315,
+  "total_hostile_explicitly_disproved": 315,
+  "python_runner_tests_passed": 7,
+  "new_axioms_or_assumptions": false,
+  "predecessor_repository_imports_unchanged": 50,
+  "preexisting_kleis_files_unchanged": 745,
+  "unchanged_runtime_trees": [
+    "src",
+    "userspace",
+    "config",
+    "third_party"
+  ],
+  "pinned_source_review": {
+    "nano_archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+    "nano_src_files_c_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd",
+    "prior_audit_retained": true,
+    "rerun_dependency_audit": false
+  },
+  "not_run": [
+    "Rust compilation",
+    "Rust tests",
+    "native C compile",
+    "guest tests",
+    "compiler fixed point rerun",
+    "full predecessor sweeps",
+    "new pinned dependency audit"
+  ],
+  "exact_formal_source_sha256": {
+    "scripts/check-anka109-gates.py": "575f4464c149dfa6fe039b891106804ace11b7074ee918535964a91c748b1dc4",
+    "scripts/check-anka110-file-metadata.sh": "8eb884887a613d7c20cabc9a91dcff3bc2107fd5ab35269863a59982ae631566",
+    "scripts/generate-anka110-file-metadata.py": "7dd274d4454a6ee1dcf76af722c1ba30f269329f1d98f8ce98507e5ce6eda9c4",
+    "scripts/test_anka110_file_metadata.py": "d963e93840abc910b20421bf92103d4e3b8118b772b38f4d1de07d2f0e8cd77b",
+    "theories/anka110_file_metadata_artifact.kleis": "625ace9a0a4f98862d6d152689d6393d15f408a264cfe3c1ecbfb325b12e50c1",
+    "theories/anka110_file_metadata_artifact_core.kleis": "f42241b2aea25ce13147d99e61cad36d7e2b2ca5a0cf3c6caaebdabf3dc75d59",
+    "theories/anka110_file_metadata_artifact_false_witnesses.kleis": "be5d13d56399f5f97b52aa7272a8fae530499e3db3ae8f174fc5e36fc441edf5",
+    "theories/anka110_file_metadata_compatibility.kleis": "098429b1147f9dee8219631980a9435a6b18cbc117fb67951c40f2c6330e3fb5",
+    "theories/anka110_file_metadata_compatibility_core.kleis": "1149d5a8a2425d05e6e37f01bfb575229741cc77e0775272cf2e58e4354b8885",
+    "theories/anka110_file_metadata_compatibility_false_witnesses.kleis": "9c77ac83120973b1595d1637a4171158935c466bee05705490f67219a5e18f6b",
+    "theories/anka110_file_metadata_fixtures.kleis": "33187ccbe60f75c3efb190eb7335a17e26f9e203fec0c2028654d7d6f15842a4",
+    "theories/anka110_file_metadata_handles.kleis": "b9ecc9c1ec91f7905532fba03eea115a98bbf8529a77a97743a55f8bffeb42a6",
+    "theories/anka110_file_metadata_handles_core.kleis": "ef8d28664eabe7ce8c5fe2e6d46593e1971a3f98305d9b666d1f865c30b17bd4",
+    "theories/anka110_file_metadata_handles_false_witnesses.kleis": "919e89395d4657e40bfa7d56375c0d332a1041da761cbfd2726e9fdd78810b02",
+    "theories/anka110_file_metadata_identity.kleis": "8b851f63274be25ba11d542d7bf10f85cb3e6da4fd755e432f827dfbd43131a5",
+    "theories/anka110_file_metadata_identity_core.kleis": "c43fefdeb9f74d99313d4d9c8d4b651a4ab0a35d9f9231faf2aa2d52c21dc2e0",
+    "theories/anka110_file_metadata_identity_false_witnesses.kleis": "46d23858f557834cfb93019e0f81d51b99b50ad59427c8995b5d4a3c9981da40",
+    "theories/anka110_file_metadata_observation.kleis": "c5733eaeb9dda6300041130b81596edbc35912fb1a4838330191c92fef583817",
+    "theories/anka110_file_metadata_observation_core.kleis": "6bc23075df7988734645b1ccef06350d7ac843663dd7d4640f26568297712238",
+    "theories/anka110_file_metadata_observation_false_witnesses.kleis": "d8d9e2faf92edf1b61e3d6eb441f84213b190e7dec5f108a61ba3e4bd732dec2",
+    "theories/anka110_file_metadata_resources.kleis": "0223ac1c6fe2a06606fe04424e27a8dc5a218b5537cc5a48bd73cf16c601a115",
+    "theories/anka110_file_metadata_resources_core.kleis": "43a22c8c04eb3d8a66dc59ae395b6499920ef522732e863215937c46a5c3d393",
+    "theories/anka110_file_metadata_resources_false_witnesses.kleis": "cc3c98ac2c843e6fb33b33b507e0eb5c1d02455bc249dbbe390c65deb6156bc5",
+    "theories/anka110_file_metadata_routing.kleis": "c7276f29067f9beeec1acb357528982eb3f37aea33406a9f79cb920ceb711d50",
+    "theories/anka110_file_metadata_routing_core.kleis": "8a0fc5acff4e6d323b49553508e498ca9e5aa36a95be51f88cb0192b054b0bab",
+    "theories/anka110_file_metadata_routing_false_witnesses.kleis": "0a205829689b2e1aaa4861e55d3d8e56bb4991134f02d696076e62511ee2f5a7",
+    "theories/anka110_file_metadata_time.kleis": "c7d1176141c87aa9a34a72478d536f02d2a20528714964f22dd43b7eeceb2d68",
+    "theories/anka110_file_metadata_time_core.kleis": "3e83602fc2cc029a86b082f18b8a77d6a086e7187d1d5c08127e0f3765ecee3f",
+    "theories/anka110_file_metadata_time_false_witnesses.kleis": "70198fe427e48842d3d5ade96fe743accc80db3fc60cb2739000011f1b33e90e"
+  },
+  "log_sha256": "41d9de528079833af8f183b2af79834df7d05d79d2ee6d9067d98ee7749f8672",
+  "predecessor_pins_sha256": "64dcc1c1e3d3d2c8d73177afa275581816183f98517931b09ceb6e58898f2a73"
+}

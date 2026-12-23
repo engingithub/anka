@@ -1,5 +1,7 @@
 # Anka guest headers
 
+`metadata.h` adds FM150 native exact-view observations and guarded-save expectations over delegated file/directory carriers; see [FM150 runtime](../../../docs/FILE_METADATA_RUNTIME.md).
+
 These headers describe native and internal guest interfaces. Authorization
 is enforced by the protected runtime; including a declaration does not grant
 a capability.

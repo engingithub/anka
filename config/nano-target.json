@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "nano-9.3-full-editor-utf8-anka-audit",
-  "anka_revision": "TC145 implementation; guest runtime acceptance pending",
+  "anka_revision": "FM150 selected file metadata header; runtime laptop acceptance pending",
   "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
   "configuration_status": "diagnostic partial configuration; production configure remains blocked",
   "configure_arguments": [
@@ -38,7 +38,9 @@
     "NANO_TINY",
     "HAVE_LIBMAGIC",
     "HAVE_MAGIC_H",
-    "HAVE_LIBZ"
+    "HAVE_LIBZ",
+    "HAVE_FCHOWN",
+    "HAVE_FCHMOD"
   ],
   "identity_defines": {
     "PACKAGE": "\"nano\"",
@@ -65,7 +67,8 @@
     "HAVE_WCHAR_H": "userspace/include/wchar.h",
     "HAVE_WCTYPE_H": "userspace/include/wctype.h",
     "HAVE_STDIO_H": "userspace/include/stdio.h",
-    "HAVE_STDARG_H": "userspace/include/stdarg.h"
+    "HAVE_STDARG_H": "userspace/include/stdarg.h",
+    "HAVE_SYS_STAT_H": "userspace/include/sys/stat.h"
   },
   "absent_header_macros": [
     "HAVE_SYS_PARAM_H",
@@ -97,12 +100,13 @@
       "wint_t": "int",
       "wchar_t_bytes": 8,
       "wint_t_bytes": 8,
-      "mbstate_t_bytes": 64
+      "mbstate_t_bytes": 64,
+      "time_t": "long"
     },
     "unresolved": [
-      "sig_atomic_t/time_t",
       "function pointer representation",
-      "floating-point types"
+      "floating-point types",
+      "general time.h clock API"
     ],
     "rule": "Record existing widths without declaring LP64, copying host typedefs, or emitting invented SIZEOF/BITSIZEOF macros. Resolve missing types in Kleis before implementation."
   },

@@ -1,0 +1,39 @@
+// FM150: exact native metadata for two distinct artifact lanes.
+import "anka110_file_metadata_identity_core.kleis"
+import "anka110_compiler_storage_binding.kleis"
+import "anka110_file_metadata_compatibility_core.kleis"
+// AS110 size is the actual stored representation length, not code/image length.
+// The selection revision is not an immutable artifact's content version.
+define fm_stored_view(m : SL110Artifact,realm : BitVec64) =
+    FMView(FMKey(if sa_role(m)=bvconst(1,8) then FMStoredModule else FMStoredImage,sa_anchor(m),sa_installation(m),realm,sa_artifact(m),sa_generation(m)),sa_generation(m),sa_generation(m),FMBytes(sa_size(m)))
+define fm_stored(s : AS110State,a : AS110Access,m : SL110Artifact,realm : BitVec64,verified : A109Verdict,settled : Bool) =
+    fm_observe(fm_stored_view(m,realm),settled ∧ ast_phase(s)=of_u(3) ∧ as110_auth(s,a,of_u(3)) ∧
+      ast_selected(s)=ast_artifact(s) ∧ ast_selected_gen(s)=ast_generation(s) ∧ verified=A109Valid ∧ as110_bound(s,m) ∧
+      (sa_role(m)=bvconst(1,8) ∨ sa_role(m)=bvconst(2,8)) ∧ of_nz(sa_profile(m)) ∧ of_nz(sa_size(m)) ∧
+      of_nz(sa_image(m)) ∧ of_nz(sa_metadata(m)) ∧ of_nz(sa_provenance(m)) ∧ bvule(sa_size(m),ast_charge(s)))
+// Abstract exact receipt identities for the actual immutable compiler publication.
+// Ordered dependency/inputs and admission identity refer to validated exact
+// retained records, not guest-supplied hashes. Producer/custodian are distinct.
+data FMPublisher = FMPublisher(owner : BitVec64,incarnation : BitVec64)
+data FMReceipt = FMReceipt(view : FMView,producer : FMPublisher,custodian : FMPublisher,content : BitVec64,inputs : BitVec64,admission : BitVec64,policy : BitVec64,charge : BitVec64)
+define fm_pub_ok(p : FMPublisher) = match p { FMPublisher(owner,incarnation) => of_nz(owner) ∧ of_nz(incarnation) }
+define fm_receipt_view(r : FMReceipt) = match r { FMReceipt(view,producer,custodian,content,inputs,admission,policy,charge) => view }
+define fm_receipt_ok(r : FMReceipt) = match r { FMReceipt(view,producer,custodian,content,inputs,admission,policy,charge) =>
+    fm_view_ok(view) ∧ (fm_kind(fm_key(view))=FMModule ∨ fm_kind(fm_key(view))=FMImage) ∧
+    fm_version(view)=fm_generation(fm_key(view)) ∧ fm_pub_ok(producer) ∧ fm_pub_ok(custodian) ∧ of_nz(content) ∧ of_nz(inputs) ∧ of_nz(admission) ∧ of_nz(policy) ∧
+    (match fm_extent(view) { FMBytes(length) => of_nz(length) ∧ bvule(length,charge) | FMNoExtent => of_no() }) }
+define fm_publication(r : FMReceipt,actual : FMReceipt,authority : A109Verdict,current : A109Verdict,read_only : Bool,retained : Bool,settled : Bool) =
+    fm_observe(fm_receipt_view(r),fm_receipt_ok(r) ∧ r=actual ∧ authority=A109Valid ∧ current=A109Valid ∧ read_only ∧ retained ∧ settled)
+// Reading/copying bytes is not admission. The original receipt remains exact;
+// only a newly admitted publication (outside FM150) can create a new receipt.
+define fm_copy_bytes(r : FMReceipt,target : OFFile,realm : BitVec64,permitted : Bool,exact_bytes : Bool,committed : Bool) =
+    fm_observe(fm_of_view(target,realm),fm_receipt_ok(r) ∧ of_regular(target) ∧ permitted ∧ exact_bytes ∧ committed ∧ fm_extent(fm_of_view(target,realm))=fm_extent(fm_receipt_view(r)))
+
+// The rejected adapter operations preserve the complete native records, not
+// merely the publicly observed projection.
+define fm_compat_receipt(r : FMReceipt,op : FMCompatOp,argument : BitVec64,writable : Bool) = r
+define fm_compat_stored(s : AS110State,op : FMCompatOp,argument : BitVec64,writable : Bool) = s
+// Export remains CS110 admission; an observation or a file-mode hint is not
+// any of the required evidence. In particular role 1 (module) isn't role 2.
+define fm_link_export(role : BitVec64,live : A109Verdict,read_only : Bool,heap_exact : Bool,layout : Bool,mapped : A109Verdict,retained : A109Verdict,ordered : Bool,charged : Bool,borrowed : Bool) =
+    cs110_admit(live,role,read_only,heap_exact,layout,mapped,retained,ordered,charged,borrowed)

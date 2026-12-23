@@ -1,5 +1,10 @@
 # Anka64 milestone: upstream nano 9.3
 
+**FM150 accepted (2026-12-22):** [developer laptop acceptance](FILE_METADATA_ACCEPTANCE.md) confirms 315 positive / 315 hostile formal witnesses, seven runner checks, six focused runtime checks, the exact complete-byte compiler fixed point (770,520-byte AOM / 500,208-byte linked image; both protected guest paths exit 42, 666.36 s), and the full ordinary Rust regression (**2,589 passed, zero failed, 51 ignored; 2,921.19 s**). [Runtime](FILE_METADATA_RUNTIME.md) supplies native scoped metadata, pinned version, guarded save and selected user-space sys/stat.h without changing existing file/AOM admission contracts. Production trusted timestamp provisioning and the nano port remain separate. [Current pinned audit](FILE_METADATA_DEPENDENCY_AUDIT.md): all 16 nano units now stop at curses.h (definitions.h:71); next isolated compiler/library task is stdcountof.h in GNU regex (regex_internal.h:31).
+
+**Post-session pinned dependency audit (2026-12-22):** [fresh measurement](POST_SESSION_DEPENDENCY_AUDIT.md) advances all 16 nano units from signal.h to sys/stat.h at src/definitions.h:66. Regex still stops at stdcountof.h; gettext portability and libiconv USE_MBSTATE_T configuration remain unresolved. No resource refusals. This is the measured baseline for FM150; checked array count remains an independent regex task.
+
+
 **Integrated TC146/NE147/SA148/SM149 acceptance (2026-12-22):** [developer laptop evidence](SIGNAL_TERMINAL_ACCEPTANCE.md) confirms nine terminal tests, the protected C terminal callback (exit 42), all 15 SM149 and 14 NE147 focused tests, both storage preflights, exact compiler fixed point (770,520-byte AOM / 500,208-byte linked image; both guest paths exit 42), and the uniform ordinary Rust regression: **2,583 passed, zero failed, 50 ignored (3,039.10s)**. The trusted reference terminal remains distinct from physical terminal/curses and guest-built nano. Next: rerun the pinned dependency audit.
 
 
@@ -79,13 +84,14 @@ ported Unicode units with both native AnkaCC profiles. Regex now reaches
 configuration remains incomplete. Gettext, libiconv, regex and nano have not
 become complete guest-built libraries/programs.
 
-TC145 stdio/formatting now has complete functional acceptance. TC146 checked
-integer guest acceptance is complete; record the outstanding ordinary regression.
-Advance array-count support (`stdcountof.h`), [NE147 native event refinement](NATIVE_EVENTS.md),
-a separate user-space signal adapter, generated configuration and the remaining
-source-derived C/pointer/aggregate-call blockers using the current audit above
-and existing protected services. Preserve
-UTF-8/NLS intent and the distinct truncation, append and replacement-rename
+TC145 stdio/formatting and TC146 checked integer are accepted. The
+integrated NE147/SA148/SM149 runtime/terminal and FM150 native metadata
+acceptance have passed, including their separate protected guest witnesses
+and the full ordinary regression. Advance checked array-count support
+(`stdcountof.h`) next, followed by a fresh pinned audit. Generated configuration,
+remaining source-derived C/pointer/aggregate-call blockers, truthful production
+clock evidence and actual curses/nano integration remain open. Preserve
+UTF-8/NLS intent and distinct truncation, append and replacement-rename
 backends. Additional compiler-port, RTL, post-quantum and general
 peephole/register-allocation implementation stay deferred behind nano.
 
@@ -278,10 +284,10 @@ The configured baseline, PP136 and the delivered TC137 scope have acceptance
 evidence. TC138 control flow, TC139 arrays/adapters and now
 [TC140 globals/static storage](STATIC_STORAGE_ACCEPTANCE.md) have dedicated guest
 acceptance. Continue the pinned target dependency/header inventory and measured
-remaining C/runtime gaps. The [TC146 dependency checkpoint](CHECKED_INTEGER_DEPENDENCY_AUDIT.md)
-reaches `stdcountof.h` in regex and `signal.h` in all sixteen nano units. Generated
-package configuration and complete dependency links remain open; stdio acceptance
-is not a claim that those upstream translation units or nano now build.
+remaining C/runtime gaps. The [post-FM150 dependency checkpoint](FILE_METADATA_DEPENDENCY_AUDIT.md)
+reaches `stdcountof.h` in regex and `curses.h` in all sixteen nano units. Generated
+package configuration and complete dependency links remain open; metadata
+acceptance is not a claim that those upstream translation units or nano now build.
 
 ## Build manifest and blocker ledger
 

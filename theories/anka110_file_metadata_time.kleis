@@ -1,0 +1,98 @@
+// FM150 time; generated, formal only.
+import "anka110_file_metadata_time_core.kleis"
+
+example "FM150 time 001: trusted bound committed modification time" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes())=FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)))
+}
+
+example "FM150 time 002: Unix epoch is a genuine known time not missing sentinel" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(0),of_u(0),of_u(7),of_u(19)),A109Valid),of_yes())=FMWall(of_u(0),of_u(0),of_u(7),of_u(19)))
+}
+
+example "FM150 time 003: max selected signed seconds and nanos boundary" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(9223372036854775807),of_u(999999999),of_u(7),of_u(19)),A109Valid),of_yes())=FMWall(of_u(9223372036854775807),of_u(999999999),of_u(7),of_u(19)))
+}
+
+example "FM150 time 004: unknown clock" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMNoTime,A109Valid),of_yes())=FMNoTime)
+}
+
+example "FM150 time 005: invalid nsec" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(1000000000),of_u(7),of_u(19)),A109Valid),of_yes())=FMNoTime)
+}
+
+example "FM150 time 006: overflow sec" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(9223372036854775808),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes())=FMNoTime)
+}
+
+example "FM150 time 007: zero clock source" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(0),of_u(19)),A109Valid),of_yes())=FMNoTime)
+}
+
+example "FM150 time 008: zero sample identity" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(0)),A109Valid),of_yes())=FMNoTime)
+}
+
+example "FM150 time 009: wrong field" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes())=FMNoTime)
+}
+
+example "FM150 time 010: stale version" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(2),of_u(2),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes())=FMNoTime)
+}
+
+example "FM150 time 011: other incarnation" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(7)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes())=FMNoTime)
+}
+
+example "FM150 time 012: wrong scope" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(7),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes())=FMNoTime)
+}
+
+example "FM150 time 013: unknown evidence" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Unknown),of_yes())=FMNoTime)
+}
+
+example "FM150 time 014: revoked evidence" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Invalid),of_yes())=FMNoTime)
+}
+
+example "FM150 time 015: unsettled cut" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),of_no())=FMNoTime)
+}
+
+example "FM150 time 016: invalid view" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(0),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes())=FMNoTime)
+}
+
+example "FM150 time 017: known access time independent of modification" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes())=FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)))
+}
+
+example "FM150 time 018: fractional order" {
+    assert(fm_time_before(FMWall(of_u(1700000000),of_u(1),of_u(7),of_u(19)),FMWall(of_u(1700000000),of_u(2),of_u(7),of_u(19))))
+}
+
+example "FM150 time 019: seconds dominate fractional order" {
+    assert(fm_time_before(FMWall(of_u(1),of_u(999999999),of_u(7),of_u(19)),FMWall(of_u(2),of_u(0),of_u(7),of_u(19))))
+}
+
+example "FM150 time 020: same wall time not strictly earlier" {
+    assert(¬(fm_time_before(FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)))))
+}
+
+example "FM150 time 021: unknown time not compared to Unix epoch" {
+    assert(¬(fm_time_before(FMNoTime,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)))))
+}
+
+example "FM150 time 022: clock rollback does not order by revision" {
+    assert(¬(fm_time_before(FMWall(of_u(9),of_u(123),of_u(7),of_u(19)),FMWall(of_u(8),of_u(123),of_u(7),of_u(19)))))
+}
+
+example "FM150 time 023: equal wall time can belong to distinct committed versions" {
+    assert(fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes())=fm_time(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(2),of_u(2),FMBytes(of_u(10))),FMModified,FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(2),of_u(2),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes()))
+}
+
+example "FM150 time 024: same timestamp edit still conflicts" {
+    assert(¬(fm_save(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(2),of_u(2),FMBytes(of_u(10))),of_yes(),of_yes())))
+}

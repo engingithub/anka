@@ -1,0 +1,10 @@
+FM150 native: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_file_metadata_compiler.py
+test_header_layout_and_actual_library_both_paths (__main__.MetadataCompiler.test_header_layout_and_actual_library_both_paths) ... ok
+test_host_projection_known_unknown_range_and_denial (__main__.MetadataCompiler.test_host_projection_known_unknown_range_and_denial) ... ok
+test_separate_modules_mixed_paths (__main__.MetadataCompiler.test_separate_modules_mixed_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.998s
+
+OK
+Selected FM150 runtime checks passed: --native /workspace/scratch/566de8098de9/fm150-runtime/target/file-metadata-acceptance/result-native.json

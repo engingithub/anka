@@ -1,0 +1,24 @@
+test_cross_module_errno_accessor_shares_exactly_one_static_cell (__main__.HeaderCompilers.test_cross_module_errno_accessor_shares_exactly_one_static_cell) ... ok
+test_exact_guest_acceptance_modules_compile_and_link_in_both_profiles (__main__.HeaderCompilers.test_exact_guest_acceptance_modules_compile_and_link_in_both_profiles) ... ok
+test_header_order_and_missing_pointer_integer_contract (__main__.HeaderCompilers.test_header_order_and_missing_pointer_integer_contract) ... ok
+test_real_headers_canonical_aliases_and_errno_lvalue_in_both_compilers (__main__.HeaderCompilers.test_real_headers_canonical_aliases_and_errno_lvalue_in_both_compilers) ... ok
+test_type_identity_is_rank_sensitive_not_just_width (__main__.HeaderCompilers.test_type_identity_is_rank_sensitive_not_just_width) ... ok
+test_all_invalid_directive_shapes_have_no_output (__main__.LineControl.test_all_invalid_directive_shapes_have_no_output) ... ok
+test_builtins_cannot_be_redefined_or_undefined (__main__.LineControl.test_builtins_cannot_be_redefined_or_undefined) ... ok
+test_each_selected_limit_and_exact_boundary (__main__.LineControl.test_each_selected_limit_and_exact_boundary) ... ok
+test_empty_unicode_and_escaped_names_are_exact_bytes (__main__.LineControl.test_empty_unicode_and_escaped_names_are_exact_bytes) ... ok
+test_failure_diagnostic_keeps_physical_and_presumed_identity (__main__.LineControl.test_failure_diagnostic_keeps_physical_and_presumed_identity) ... ok
+test_inactive_line_does_not_expand_or_apply (__main__.LineControl.test_inactive_line_does_not_expand_or_apply) ... ok
+test_include_restores_parent_and_label_never_grants_header_authority (__main__.LineControl.test_include_restores_parent_and_label_never_grants_header_authority) ... ok
+test_invalid_profiles_refuse_before_native_memory (__main__.LineControl.test_invalid_profiles_refuse_before_native_memory) ... ok
+test_large_label_has_no_hidden_four_kib_ceiling (__main__.LineControl.test_large_label_has_no_hidden_four_kib_ceiling) ... ok
+test_macro_operands_and_builtin_invocation_location (__main__.LineControl.test_macro_operands_and_builtin_invocation_location) ... ok
+test_map_covers_exact_output_and_keeps_original_member_offset (__main__.LineControl.test_map_covers_exact_output_and_keeps_original_member_offset) ... ok
+test_next_line_decimal_maximum_and_number_only_retains_name (__main__.LineControl.test_next_line_decimal_maximum_and_number_only_retains_name) ... ok
+test_physical_newlines_survive_splicing_comments_and_crlf (__main__.LineControl.test_physical_newlines_survive_splicing_comments_and_crlf) ... ok
+test_repeated_include_has_fresh_logical_state (__main__.LineControl.test_repeated_include_has_fresh_logical_state) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 7.406s
+
+OK

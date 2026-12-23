@@ -73,16 +73,22 @@ fixed point. See [integrated acceptance](docs/SIGNAL_TERMINAL_ACCEPTANCE.md)
 for the uniform regression and separate guest evidence. The kernel remains
 protocol-independent and does not implement POSIX signal semantics.
 
-Next: rerun the pinned dependency audit and finish actual source-derived gaps.
-The last TC146 audit reached `stdcountof.h` in GNU
-regex, unresolved gettext portability configuration and libiconv's generated
-`iconv.h`. Its nano results predate the local SA148 adapter. The complete
-dependency builds, curses/terminal integration and interactive nano acceptance
-remain open.
+[FM150 native metadata](docs/FILE_METADATA_RUNTIME.md) reuses ordinary-file,
+directory and immutable artifact contracts. Its
+[laptop acceptance](docs/FILE_METADATA_ACCEPTANCE.md) is complete:
+315 positive and 315 hostile formal witnesses, six focused runtime tests,
+exact compiler fixed point (770,520-byte AOM / 500,208-byte image), both
+protected guest paths exit 42, and 2,589 ordinary Rust tests passed
+(0 failed, 51 ignored). Production clock provisioning remains separate.
+The [post-FM150 pinned dependency audit](docs/FILE_METADATA_DEPENDENCY_AUDIT.md)
+now reaches curses.h in all 16 nano translation units; GNU regex still reaches
+stdcountof.h. Checked array counting, generated gettext/libiconv configuration,
+complete dependency builds, curses/terminal integration and interactive nano
+acceptance remain on the docket.
 
 - [Nano milestone roadmap](docs/NANO_MILESTONE_ROADMAP.md)
 - [Measured nano gaps](docs/NANO_GAPS.md)
-- [Pinned dependency audit](docs/CHECKED_INTEGER_DEPENDENCY_AUDIT.md)
+- [Pinned dependency audit](docs/FILE_METADATA_DEPENDENCY_AUDIT.md)
 - [Native events](docs/NATIVE_EVENTS_RUNTIME.md),
   [signal adapter](docs/SIGNAL_ADAPTER_RUNTIME.md) and
   [session authority](docs/SESSION_AUTHORITY_RUNTIME.md)

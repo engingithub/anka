@@ -115,7 +115,7 @@ def reviewed_profile():
     if p['abi']!=abi:raise ValueError('unreviewed target ABI')
     expected={'HAVE_STDIO_H':'userspace/include/stdio.h','HAVE_STDARG_H':'userspace/include/stdarg.h',
               'HAVE_ERRNO_H':'userspace/include/errno.h','HAVE_LIMITS_H':'userspace/include/limits.h',
-              'HAVE_STDDEF_H':'userspace/include/stddef.h','HAVE_SYS_TYPES_H':'userspace/include/sys/types.h','HAVE_CTYPE_H':'userspace/include/ctype.h','HAVE_LOCALE_H':'userspace/include/locale.h','HAVE_LANGINFO_H':'userspace/include/langinfo.h','HAVE_WCHAR_H':'userspace/include/wchar.h','HAVE_WCTYPE_H':'userspace/include/wctype.h'}
+              'HAVE_STDDEF_H':'userspace/include/stddef.h','HAVE_SYS_STAT_H':'userspace/include/sys/stat.h','HAVE_SYS_TYPES_H':'userspace/include/sys/types.h','HAVE_CTYPE_H':'userspace/include/ctype.h','HAVE_LOCALE_H':'userspace/include/locale.h','HAVE_LANGINFO_H':'userspace/include/langinfo.h','HAVE_WCHAR_H':'userspace/include/wchar.h','HAVE_WCTYPE_H':'userspace/include/wctype.h'}
     widths={'SIZEOF_INT':'8','SIZEOF_LONG':'8','SIZEOF_VOID_P':'16','SIZEOF_WCHAR_T':'8','SIZEOF_WINT_T':'8'}
     if set(s['name'] for s in p['slots'])!=set(expected)|set(widths)|{'_GL_GNUC_PREREQ'}:raise ValueError('unreviewed target facts')
     for s in p['slots']:
@@ -143,7 +143,7 @@ def generate(*,selected=None,compiler_images=None,bindings=(),mode='diagnostic')
     lock=json.loads((ROOT/'third_party/dependencies.lock.json').read_text())
     providers={s['provider'] for s in profile['slots']}
     providers.update(('userspace/lib/stdio.c','userspace/lib/format.c','userspace/include/inttypes.h','config/stdio.conf',
-                      'userspace/lib/errno.c','userspace/system/compiler/ankacc2_stage3.c','userspace/system/compiler/ankacc2_abi2.c',
+                      'userspace/lib/errno.c','userspace/lib/stat.c','userspace/include/anka/metadata.h','userspace/system/compiler/ankacc2_stage3.c','userspace/system/compiler/ankacc2_abi2.c',
                       'scripts/anka_target_headers.py','config/nano-target.json','config/preprocessing.conf','userspace/lib/unicode/profile.json','config/locale.conf'))
     identities={n:sha((ROOT/n).read_bytes()) for n in sorted(providers)}
     edges=[list(e) for e in bindings]

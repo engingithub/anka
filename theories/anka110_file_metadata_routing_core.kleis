@@ -1,0 +1,21 @@
+// FM150: user-space resolved paths, no ambient or symlink semantics.
+import "anka110_file_metadata_observation_core.kleis"
+import "anka110_nano_paths_core.kleis"
+// TC139 path resolver evidence. It names the same root and parent as the
+// current protected directory carrier and the same serialized namespace cut.
+// No ambient path, stale cwd, symlink traversal or unsupported file kind.
+data FMPathOp = FMStatPath | FMLstatPath | FMUnsupportedPath
+data FMRoute = FMRoute(operation : FMPathOp,walk : NAWalk,root : BitVec64,absolute : Bool,root_valid : Bool,cwd_valid : Bool,same_root : Bool,ambient : Bool,symlink_free : Bool,verified : A109Verdict)
+define fm_route_ok(d : DRState,e : GFEntry,r : FMRoute) = match r { FMRoute(operation,walk,root,absolute,root_valid,cwd_valid,same_root,ambient,symlink_free,verified) =>
+    (operation=FMStatPath ∨ operation=FMLstatPath) ∧ symlink_free ∧ verified=A109Valid ∧
+    na_start(absolute,root_valid,cwd_valid,same_root,ambient) ∧ naw_status(walk)=NAOK ∧ of_nz(root) ∧ naw_root(walk)=root ∧
+    naw_current(walk)=of_f_id(ge_file(e)) ∧ naw_revision(walk)=ds_revision(d) }
+define fm_route_result(r : FMResult,trailing : Bool) =
+    match r { FMObserved(m) => if na_trailing_separator(fm_kind(fm_key(m))=FMDirectory,trailing) then r else FMRefused | FMMissing => FMMissing | FMRefused => FMRefused }
+define fm_routed_path(d : DRState,e : GFEntry,a : FSActor,v : GFValue,name : DRName,s : FSState,realm : BitVec64,r : FMRoute,trailing : Bool,authentic : Bool,settled : Bool) =
+    if fm_route_ok(d,e,r) then fm_route_result(fm_path(d,e,a,v,name,s,realm,ds_revision(d),authentic,settled),trailing) else FMRefused
+// Root, cwd and final "." resolve to the directory carrier itself, not to an
+// invented child name. Same DR132 STAT authorization required.
+define fm_self_directory(d : DRState,e : GFEntry,a : FSActor,v : GFValue,realm : BitVec64,r : FMRoute,authentic : Bool,settled : Bool) =
+    fm_observe(FMView(fm_of_key(ge_file(e),realm),ds_revision(d),ds_revision(d),FMNoExtent),
+      settled ∧ fm_route_ok(d,e,r) ∧ dr_access(d,e,a,v,of_u(5),authentic))

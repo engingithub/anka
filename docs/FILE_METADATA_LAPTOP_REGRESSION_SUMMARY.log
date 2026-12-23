@@ -1,0 +1,8 @@
+Developer-provided terminal excerpt (2026-12-22; full regression.log and
+result-full-regression.json are on the laptop and were not transferred).
+
+test result: ok. 2589 passed; 0 failed; 51 ignored; 0 measured; 0 filtered out; finished in 2921.19s
+
+[host watchdog] exit=0 elapsed=2921.449s log=/Users/enginatik/git/cee/anka/target/file-metadata-acceptance/regression.log
+
+Selected FM150 runtime checks passed: --full-regression /Users/enginatik/git/cee/anka/target/file-metadata-acceptance/result-full-regression.json

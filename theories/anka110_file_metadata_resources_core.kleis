@@ -1,0 +1,31 @@
+// FM150: bounded observations, result staging and ID-map storage. Shared
+// caller/service meters; operator-selected limits, not fixed fixture ceilings.
+import "anka110_file_metadata_compatibility_core.kleis"
+data FMBudget = FMBudget(owner : BitVec64,global : BitVec64,entries : BitVec64,result : BitVec64)
+data FMUsage = FMUsage(owner : BitVec64,global : BitVec64,entries : BitVec64,work : BitVec64)
+data FMReservation = FMReservation(id : BitVec64,bytes : BitVec64,entry : Bool)
+data FMLane = FMIdle(usage : FMUsage) | FMReserved(usage : FMUsage,reservation : FMReservation)
+define fm_room(p : FMBudget,u : FMUsage,r : FMReservation) =
+    match p { FMBudget(owner,global,entries,result) => match u { FMUsage(used,total,count,work) => match r { FMReservation(id,bytes,entry) =>
+     of_nz(owner) ∧ bvule(owner,global) ∧ of_nz(entries) ∧ of_nz(result) ∧ of_nz(work) ∧
+     of_nz(id) ∧ of_nz(bytes) ∧ bvule(bytes,result) ∧ bvule(used,total) ∧
+     sp_fit(used,owner,bytes) ∧ sp_fit(total,global,bytes) ∧ bvule(count,entries) ∧ (¬entry ∨ bvult(count,entries)) } } }
+define fm_charge_reservation(u : FMUsage,r : FMReservation) = match u { FMUsage(used,total,count,work) => match r { FMReservation(id,bytes,entry) => FMUsage(bvadd(used,bytes),bvadd(total,bytes),if entry then bvadd(count,of_u(1)) else count,bvsub(work,of_u(1))) } }
+define fm_reserve(l : FMLane,p : FMBudget,r : FMReservation,admitted : Bool,fresh : Bool) = match l {
+    FMIdle(u) => if admitted ∧ fresh ∧ fm_room(p,u,r) then FMReserved(fm_charge_reservation(u,r),r) else l |
+    FMReserved(u,held) => l }
+define fm_refund(u : FMUsage,r : FMReservation) = match u { FMUsage(used,total,count,work) => match r { FMReservation(id,bytes,entry) => if bvule(bytes,used) ∧ bvule(used,total) ∧ (¬entry ∨ of_nz(count)) then FMIdle(FMUsage(bvsub(used,bytes),bvsub(total,bytes),if entry then bvsub(count,of_u(1)) else count,work)) else FMReserved(u,r) } }
+define fm_release(l : FMLane,r : FMReservation,quiescent : Bool,deleted : Bool,verified : A109Verdict) = match l {
+    FMIdle(u) => l | FMReserved(u,held) => if r=held ∧ quiescent ∧ deleted ∧ verified=A109Valid then fm_refund(u,held) else l }
+// Success is the only output-producing event; exact span and current authority
+// must be checked before copying any byte. Retained map entries are not scratch
+// output reservations. Failure leaves caller output untouched.
+data FMOutput = FMUnchanged | FMWritten(stat : FMStat)
+data FMCompletion = FMCompletion(reservation : FMReservation,result : FMStatResult,required : BitVec64)
+define fm_deliver(l : FMLane,r : FMReservation,c : FMCompletion,b : OFBuffer,encoded : BitVec64,custody : Bool,current : A109Verdict) =
+    match c { FMCompletion(bound,s,required) =>
+    match l { FMIdle(u) => FMUnchanged | FMReserved(u,held) =>
+      match held { FMReservation(id,bytes,entry) =>
+        if held=r ∧ bound=r ∧ ¬entry ∧ of_nz(encoded) ∧ encoded=required ∧ bvule(encoded,bytes) ∧ current=A109Valid ∧ of_buffer(b,encoded,of_u(2),custody)
+        then match s { FMStatOK(stat) => FMWritten(stat) | FMStatMissing => FMUnchanged | FMStatDenied => FMUnchanged | FMStatUnavailable => FMUnchanged }
+        else FMUnchanged } } }

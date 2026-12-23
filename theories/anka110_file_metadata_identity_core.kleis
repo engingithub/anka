@@ -1,0 +1,27 @@
+// FM150: observation projection over OF128, not a new file store or capability.
+// realm is a trusted, stable service namespace (not a path or boot identifier).
+// Kinds separate ordinary, directory, heap publication and durable envelope identities.
+import "anka110_ordinary_files_core.kleis"
+data FMKind = FMOrdinary | FMDirectory | FMModule | FMImage | FMStoredModule | FMStoredImage
+data FMKey = FMKey(kind : FMKind,anchor : BitVec64,installation : BitVec64,realm : BitVec64,object : BitVec64,generation : BitVec64)
+define fm_kind(k : FMKey) = match k { FMKey(kind,anchor,installation,realm,object,generation) => kind }
+define fm_generation(k : FMKey) = match k { FMKey(kind,anchor,installation,realm,object,generation) => generation }
+define fm_key_ok(k : FMKey) = match k { FMKey(kind,anchor,installation,realm,object,generation) => of_nz(anchor) ∧ of_nz(installation) ∧ of_nz(realm) ∧ of_nz(object) ∧ of_nz(generation) }
+define fm_of_key(f : OFFile,realm : BitVec64) = FMKey(if of_f_kind(f)=of_u(1) then FMDirectory else FMOrdinary,of_f_anchor(f),of_f_installation(f),realm,of_f_id(f),of_f_generation(f))
+data FMExtent = FMBytes(length : BitVec64) | FMNoExtent
+// Revision is the committed file/directory revision; immutable publications use
+// generation/epoch of their own lane, NOT the mutable selection revision.
+data FMView = FMView(key : FMKey,revision : BitVec64,version : BitVec64,extent : FMExtent)
+define fm_key(m : FMView) = match m { FMView(key,revision,version,extent) => key }
+define fm_revision(m : FMView) = match m { FMView(key,revision,version,extent) => revision }
+define fm_version(m : FMView) = match m { FMView(key,revision,version,extent) => version }
+define fm_extent(m : FMView) = match m { FMView(key,revision,version,extent) => extent }
+define fm_view_ok(m : FMView) = fm_key_ok(fm_key(m)) ∧ of_nz(fm_revision(m)) ∧ of_nz(fm_version(m)) ∧
+    (match fm_extent(m) { FMNoExtent => fm_kind(fm_key(m))=FMDirectory | FMBytes(length) => fm_kind(fm_key(m))≠FMDirectory })
+define fm_of_view(f : OFFile,realm : BitVec64) = FMView(fm_of_key(f,realm),of_f_revision(f),of_f_content(f),FMBytes(of_f_length(f)))
+data FMResult = FMObserved(view : FMView) | FMMissing | FMRefused
+define fm_observe(m : FMView,admitted : Bool) = if admitted ∧ fm_view_ok(m) then FMObserved(m) else FMRefused
+// Only a fresh expected-state check in the existing mutation transaction can
+// admit a save. Neither equality of time nor equality of byte length is enough.
+define fm_save(expected : FMView,current : FMView,authorized : Bool,atomic : Bool) =
+    authorized ∧ atomic ∧ fm_view_ok(expected) ∧ fm_view_ok(current) ∧ fm_kind(fm_key(current))=FMOrdinary ∧ expected=current

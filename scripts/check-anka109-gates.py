@@ -71,6 +71,7 @@ STRING_SEMANTICS_PAIRS = ('anka110_strings_literals', 'anka110_strings_lowering'
                           'anka110_strings_returns', 'anka110_strings_calls')
 CHECKED_INTEGER_PAIRS = tuple('anka110_checked_integer_' + f for f in ('types', 'add', 'subtract', 'multiply', 'effects'))
 NATIVE_EVENT_PAIRS = tuple('anka110_native_event_' + f for f in ('authority', 'resources', 'mailbox', 'control', 'delivery', 'cancellation', 'session'))
+FILE_METADATA_PAIRS = tuple('anka110_file_metadata_' + f for f in ('identity', 'observation', 'handles', 'routing', 'artifact', 'time', 'compatibility', 'resources'))
 SESSION_AUTHORITY_PAIRS = tuple('anka110_session_authority_' + f for f in ('identity', 'membership', 'authority', 'attachment', 'receipts', 'lifecycle', 'operations', 'resources', 'ne147'))
 SIGNAL_ADAPTER_PAIRS = tuple('anka110_signal_adapter_' + f for f in ('surface', 'routing', 'dispatch', 'interrupt', 'boundary'))
 STDIO_FORMATTING_PAIRS = tuple('anka110_' + family for family in (
@@ -147,6 +148,7 @@ def main():
     selection.add_argument('--only-cpu-division', action='store_true', help='TC133 checked CPU DIV/REM instruction refinement; formal only')
     selection.add_argument('--only-string-foundations', action='store_true', help='TC134 C byte-literal layout and authenticated bounded lifetime; formal only')
     selection.add_argument('--only-string-semantics', action='store_true', help='TC134 literal decoder/lowering and byte-string library semantics; formal only')
+    selection.add_argument('--only-file-metadata', action='store_true', help='FM150 native file metadata and artifact compatibility; formal only')
     selection.add_argument('--only-session-authority', action='store_true', help='SM149 protocol-independent session authority and NE147 refinement; formal only')
     selection.add_argument('--only-signal-adapter', action='store_true', help='SA148 user-space cooperative signal adapter; formal only')
     selection.add_argument('--only-native-events', action='store_true', help='NE147 native events and process control; formal only')
@@ -231,6 +233,7 @@ def main():
              SETUP_ENROLLMENT_PAIRS if args.only_setup_enrollment else
              COMPILER_TRACE_PAIRS if args.only_compiler_trace else
              CPU_DIVISION_PAIRS if args.only_cpu_division else
+             FILE_METADATA_PAIRS if args.only_file_metadata else
              SESSION_AUTHORITY_PAIRS if args.only_session_authority else
              SIGNAL_ADAPTER_PAIRS if args.only_signal_adapter else
              NATIVE_EVENT_PAIRS if args.only_native_events else
@@ -272,7 +275,7 @@ def main():
              BOOT_IDENTITY_PAIRS if args.only_boot_identity else
              PROVIDER_CHECKPOINT_PAIRS if args.only_provider_checkpoint else
              SETUP_HANDOFF_PAIRS if args.only_setup_handoff else
-             T1_PAIRS + T2_PAIRS + BACKEND_PAIRS + PROTOCOL_PAIRS + EVIDENCE_PAIRS + PROVIDER_PAIRS + GUARDED_PAIRS + BINDER_PAIRS + VERIFIER_PAIRS + STORAGE_VERIFIER_PAIRS + SOCKET_CAPACITY_PAIRS + INTERACTIVE_CONSOLE_PAIRS + OUTBOUND_SELECT_PAIRS + STORED_LAUNCH_PAIRS + ARTIFACT_STORAGE_PAIRS + COMPILER_STORAGE_BINDING_PAIRS + ARTIFACT_TRANSFER_PAIRS + ARTIFACT_TRANSPORT_PAIRS + GUEST_ARTIFACT_PAIRS + STORED_RETRIEVAL_PAIRS + ARTIFACT_READ_PAIRS + GUEST_DOWNLOAD_PAIRS + STORED_RESTART_PAIRS + SCALAR_READ_PAIRS + KEYCLOAK_ADAPTER_PAIRS + SERIALIZED_AUTHORITY_PAIRS + KEYCLOAK_CONTROL_PAIRS + LOCAL_GRANTS_PAIRS + BOOT_READINESS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS + BOOT_IDENTITY_PAIRS + RUNTIME_MIGRATION_PAIRS + HOSTED_BOOT_PAIRS + COMPILER_FOUNDATION_PAIRS + COMPILER_COMMENT_PAIRS + BOOTSTRAP_TABLE_PAIRS + SHORT_CIRCUIT_PAIRS + COMPILER_TRACE_PAIRS + SUBSCRIPT_PAIRS + MAIN_ENTRY_PAIRS + UNARY_MINUS_PAIRS + STORAGE_PROFILE_PAIRS + COMPARISON_PAIRS + ORDINARY_FILE_PAIRS + FILE_SNAPSHOT_PAIRS + GUEST_FILE_PAIRS + FILE_TOOL_PAIRS + DIRECTORY_PAIRS + DIVISION_REMAINDER_PAIRS + CPU_DIVISION_PAIRS + STRING_FOUNDATION_PAIRS + STRING_SEMANTICS_PAIRS + STRUCTURE_PAIRS + PREPROCESSING_PAIRS + TYPE_INTEGER_PAIRS + CONTROL_FLOW_PAIRS + NANO_ADAPTER_PAIRS + STATIC_STORAGE_PAIRS + PRODUCER_REUSE_PAIRS + TARGET_HEADER_PAIRS + CHECKED_ADDRESSING_PAIRS + UNIONS_LOCALE_PAIRS + COMPACT_EMISSION_PAIRS + CALL_PAIRS + STDIO_FORMATTING_PAIRS + CHECKED_INTEGER_PAIRS + NATIVE_EVENT_PAIRS + SIGNAL_ADAPTER_PAIRS + SESSION_AUTHORITY_PAIRS)
+             T1_PAIRS + T2_PAIRS + BACKEND_PAIRS + PROTOCOL_PAIRS + EVIDENCE_PAIRS + PROVIDER_PAIRS + GUARDED_PAIRS + BINDER_PAIRS + VERIFIER_PAIRS + STORAGE_VERIFIER_PAIRS + SOCKET_CAPACITY_PAIRS + INTERACTIVE_CONSOLE_PAIRS + OUTBOUND_SELECT_PAIRS + STORED_LAUNCH_PAIRS + ARTIFACT_STORAGE_PAIRS + COMPILER_STORAGE_BINDING_PAIRS + ARTIFACT_TRANSFER_PAIRS + ARTIFACT_TRANSPORT_PAIRS + GUEST_ARTIFACT_PAIRS + STORED_RETRIEVAL_PAIRS + ARTIFACT_READ_PAIRS + GUEST_DOWNLOAD_PAIRS + STORED_RESTART_PAIRS + SCALAR_READ_PAIRS + KEYCLOAK_ADAPTER_PAIRS + SERIALIZED_AUTHORITY_PAIRS + KEYCLOAK_CONTROL_PAIRS + LOCAL_GRANTS_PAIRS + BOOT_READINESS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS + BOOT_IDENTITY_PAIRS + RUNTIME_MIGRATION_PAIRS + HOSTED_BOOT_PAIRS + COMPILER_FOUNDATION_PAIRS + COMPILER_COMMENT_PAIRS + BOOTSTRAP_TABLE_PAIRS + SHORT_CIRCUIT_PAIRS + COMPILER_TRACE_PAIRS + SUBSCRIPT_PAIRS + MAIN_ENTRY_PAIRS + UNARY_MINUS_PAIRS + STORAGE_PROFILE_PAIRS + COMPARISON_PAIRS + ORDINARY_FILE_PAIRS + FILE_SNAPSHOT_PAIRS + GUEST_FILE_PAIRS + FILE_TOOL_PAIRS + DIRECTORY_PAIRS + DIVISION_REMAINDER_PAIRS + CPU_DIVISION_PAIRS + STRING_FOUNDATION_PAIRS + STRING_SEMANTICS_PAIRS + STRUCTURE_PAIRS + PREPROCESSING_PAIRS + TYPE_INTEGER_PAIRS + CONTROL_FLOW_PAIRS + NANO_ADAPTER_PAIRS + STATIC_STORAGE_PAIRS + PRODUCER_REUSE_PAIRS + TARGET_HEADER_PAIRS + CHECKED_ADDRESSING_PAIRS + UNIONS_LOCALE_PAIRS + COMPACT_EMISSION_PAIRS + CALL_PAIRS + STDIO_FORMATTING_PAIRS + CHECKED_INTEGER_PAIRS + NATIVE_EVENT_PAIRS + SIGNAL_ADAPTER_PAIRS + SESSION_AUTHORITY_PAIRS + FILE_METADATA_PAIRS)
     for stem in pairs:
         for hostile in (False, True):
             path = root / 'theories' / (stem + ('_false_witnesses' if hostile else '') + '.kleis')
@@ -281,10 +284,12 @@ def main():
                 names = re.findall(r'^example\s+"([^"]+)"', source, re.MULTILINE)
                 if not names or len(names) != len(set(names)):
                     raise ValueError('missing or duplicate witness names')
+                if stem in FILE_METADATA_PAIRS:
+                    print(f'FM150: checking {path.name} ({len(names)} witnesses)', flush=True)
                 result = subprocess.run([executable, 'test', str(path)], cwd=cwd, env=env,
                                         capture_output=True, text=True,
                                         timeout=args.timeout if args.timeout is not None else
-                                        (1800 if stem in LOCAL_GRANTS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS else 900 if stem in FILE_SNAPSHOT_PAIRS + GUEST_FILE_PAIRS + FILE_TOOL_PAIRS + DIRECTORY_PAIRS else 240 if stem in ORDINARY_FILE_PAIRS else 120))
+                                        (1800 if stem in LOCAL_GRANTS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS else 900 if stem in FILE_SNAPSHOT_PAIRS + GUEST_FILE_PAIRS + FILE_TOOL_PAIRS + DIRECTORY_PAIRS + FILE_METADATA_PAIRS else 240 if stem in ORDINARY_FILE_PAIRS else 120))
             except (OSError, ValueError, subprocess.TimeoutExpired) as error:
                 print(f'FAIL: {path.name}: {error}', file=sys.stderr)
                 all_ok = False

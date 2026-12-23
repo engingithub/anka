@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "base_main": "3aebc72e9a5003da0626dcbf43fe14af2d939141",
+  "base_note": "Accepted source archive + previously delivered FM150 formal overlay; no local git metadata.",
+  "laptop_formal_report": {
+    "positive": 315,
+    "hostile_disproved": 315,
+    "python_passed": 7,
+    "source": "user-supplied laptop transcript"
+  },
+  "remote": {
+    "native_compiler_and_projection_tests_passed": 3,
+    "target_header_tests_passed": 19,
+    "nano_target_tests_passed": 6,
+    "formal_python_tests_passed": 7,
+    "pinned_audit_completed": true,
+    "rust_compiled": false,
+    "rust_tests_run": false
+  },
+  "exact_predecessor_pins": 50,
+  "unchanged_trees": {
+    "theories": {
+      "count": 770,
+      "identical": true
+    },
+    "userspace/system/compiler": {
+      "count": 7,
+      "identical": true
+    },
+    "src/anka64/os/compiler_retry/publication": {
+      "count": 22,
+      "identical": true
+    },
+    "src/anka64/authority_persistence/artifact": {
+      "count": 14,
+      "identical": true
+    }
+  },
+  "compiler_fixed_point": {
+    "preceding_accepted_aom_bytes": 770520,
+    "preceding_accepted_image_bytes": 500208,
+    "compiler_sources_byte_identical": true,
+    "rerun": false
+  },
+  "guest_acceptance": "pending developer laptop",
+  "clock_binding": "exact scoped trusted evidence adapter; production wall-time capture/persistent records not supplied",
+  "pinned_audit": {
+    "source_stable": true,
+    "nano_first_blocker": "src/definitions.h:71 #include <curses.h>",
+    "regex_first_blocker": "lib/regex_internal.h:31 #include <stdcountof.h>",
+    "sha256": "9ed8d96d22d5b94a64f2d340453309bcd88bcf1a4294c972514f8b01a6d2d645"
+  },
+  "overlay_sha256": {
+    "README.md": "3ffa9f61698f79964652159b364d4ce754547045c228e6f36c427f5c69ce3647",
+    "config/file-metadata-acceptance.json": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c",
+    "config/nano-target.json": "8109910f78d4c7e2738fda00e6cb7d60458cdd00c4aa7121e3ae14f8a7d92c12",
+    "config/target-headers.json": "a03baa8e1a694222070d71519960c5e50d74fcc45170c02b5a17fc641400ab16",
+    "config/templates/anka-target.h.in": "8ff66d55cdb3fdee35682736eb882890bdd2aceb602fb9304ea608fe5bf177bc",
+    "docs/ACCEPTANCE.md": "6b094bbcb3d9ee197d44762b855c28bf2602ce7ecc9717834d13c2177c924a4a",
+    "docs/FILE_METADATA.md": "c1ba3f88589dd688c8f065fe470c6e886fdd96b89b95bb261254dd41afacece2",
+    "docs/FILE_METADATA_DEPENDENCY_AUDIT.json": "9ed8d96d22d5b94a64f2d340453309bcd88bcf1a4294c972514f8b01a6d2d645",
+    "docs/FILE_METADATA_DEPENDENCY_AUDIT.md": "e4d4b99e1e7b8c54b131d267444a9f43ba4fb9d97086091cf3f33fa6a2c4820e",
+    "docs/FILE_METADATA_DEPENDENCY_AUDIT_DETAILS.md": "89219133919ca73cdfe271762a33f1ce9251ddec62ec0e0913dc91db72d230b3",
+    "docs/FILE_METADATA_NANO_TARGET_TESTS.log": "243ab0c1797fe01da47dbdd3a166ecb6667eab0d977a427f2cc3df195e6597f5",
+    "docs/FILE_METADATA_RUNTIME.md": "b555efbfe05424f813d674c1a2f5d63c6ff37cf0ccba2aacbe48a9b39ab06e6f",
+    "docs/FILE_METADATA_RUNTIME_FORMAL_PYTHON.log": "59f0e6872604250879f38eb6512108b1c291dfa21d9ecb78d710fa91d9c864cb",
+    "docs/FILE_METADATA_RUNTIME_NATIVE.log": "8a19cbfe87992026f61f190708c6fd1675906d199b5591d7e4b4a5140ec6b8f3",
+    "docs/FILE_METADATA_RUNTIME_NATIVE_VERIFICATION.json": "4b9c4f9c13e74c699cccb6f6576967570e7a825fcd0df42b6d8df820e9a7f60d",
+    "docs/FILE_METADATA_TARGET_HEADER_TESTS.log": "0fa1dafeacc50a6740ce897d305f2ba12bcd3b7e195e415fd85e018eb8f5a6de",
+    "docs/NANO_GAPS.md": "a147b31b069ee78a7394667c44dbb3c36deee522bb666f70f80d968f162885cd",
+    "docs/NANO_MILESTONE_ROADMAP.md": "dd58e5480b68cac6cec20d76bf7b8e450ce5135ca90c6a4904c39cffffbce9be",
+    "scripts/anka_file_metadata_runtime.py": "67494251016323aa9e7c8d7df3fbbd23e7d813d94ace8111d6622f0e4ca08e9f",
+    "scripts/anka_nano_target.py": "c637c67002baada5ceba45cf47a97f5e1c3d2c8f16639d7979285864a41f167e",
+    "scripts/anka_target_headers.py": "e0883e2ca46fd72fa6effa4a65db4e717d1eafdaa65dbb1ae4e67df7733d98d1",
+    "scripts/check-anka110-file-metadata-runtime.sh": "7d33b3fd7b761f482032d7e4962e6f815c9fdc6faa75264b705aee437dcd3672",
+    "scripts/file-metadata-native-witness.c": "080e2e067c2c4ededaec4a17baff150ece5232e34511a729155c2ac277816604",
+    "scripts/test_anka110_file_metadata_compiler.py": "ac74b46a499c049b183448a20b22beb529451d63267bc3a141062688bfd415c5",
+    "src/anka64/authority_persistence/ordinary_file.rs": "1a27b145a635b488bcb050368023d9881fff1aaa75efe52743ddc9617c961a5e",
+    "src/anka64/authority_persistence/ordinary_file/directories.rs": "17cafa929a80de8b3ebd07a23d8cd073a5293a038b764e20d9790a6781446624",
+    "src/anka64/authority_persistence/ordinary_file/metadata.rs": "75ddbb88b12e11a39f9d77762be8610fbfee258140758a301205d1763a1e68c3",
+    "src/anka64/authority_persistence/ordinary_file/snapshots.rs": "f1a37d0af3f55771a3a9ccf144322bf4e5b91e22e24951494a88f0953aa9fa80",
+    "src/anka64/os/guest_directories.rs": "b14ea62ef36a995178eb87aef6901390cced62ed0692210a51697e663b5e42e0",
+    "src/anka64/os/guest_directories/adapters.rs": "1be8142a4362ef851f38089505e6b6ba0f7258e447344d639a4967eae4833a1f",
+    "src/anka64/os/guest_directories/tests.rs": "d4df1c592e13ee3f39546e1b664cbb88499db7313d074a5c2fa4c8216d68974a",
+    "src/anka64/userspace_rebuild.rs": "52a476ed558fec2a457ab8359ad9cc2cd0c74d0c222f878dedf36e1adcd47905",
+    "src/anka64/userspace_rebuild/file_metadata_tests.rs": "224691cfa823008e3f4adc7d385fa77e96f5dbbdae79a07d895965df49e4f903",
+    "userspace/bin/README.md": "5565d38f1433dc7f6aebd8dd3d25b8a847e37c7c85d1d95988e51f4492e61d1e",
+    "userspace/bin/file_metadata_probe.c": "37468042c94f8e0e06c89f37e5e0b796b5e74c6a7ec9fab47616f3df0d1cfbb0",
+    "userspace/include/anka/README.md": "ca46d835acab01bd2bda72af0331ad9e44c9e21dd69d8bf746ce8ece3b7659e2",
+    "userspace/include/anka/metadata.h": "c513ac10a3754477ffd038e7a3f7b05b97fd6aba04dc73cffef170189410929f",
+    "userspace/include/errno.h": "aae139dc31ee9c05c928596d432b29088e857d3467d85b4ca4277ad3c652088d",
+    "userspace/include/sys/stat.h": "de3e5149c16e3ec4278945eb0db813e8eb023820dcb3f28212f3610aa269aeb7",
+    "userspace/lib/README.md": "030382d8cf0cf27b3fde4a941ce236e7d2541a6081b026f76dfe2bf8ab43fefb",
+    "userspace/lib/stat.c": "7952504efdb1162643f2da17f2d5276391937da6d616b914dc7b037ac07d6f72"
+  }
+}

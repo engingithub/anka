@@ -1,0 +1,138 @@
+FM150 final work environment: prebuilt Kleis 1.0.0, no Rust build/test.
+Independent family runs via existing strict check-anka109-gates.py runner; selector narrowed to each family, timeout 900 seconds; max 4 simultaneous families.
+Earlier 180-second observation diagnostic timed out, superseded by shared predecessor projections, literal fixtures, observation/handle/routing grouping.
+
+-- Python deterministic generator and fail-closed runner regression --
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.FileMetadata.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.FileMetadata.test_generated_positive_hostile_pairs) ... identity: 40 positive / 40 hostile
+observation: 30 positive / 30 hostile
+handles: 17 positive / 17 hostile
+routing: 21 positive / 21 hostile
+artifact: 88 positive / 88 hostile
+time: 24 positive / 24 hostile
+compatibility: 54 positive / 54 hostile
+resources: 41 positive / 41 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.FileMetadata.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.FileMetadata.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.FileMetadata.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.FileMetadata.test_selector_exclusive_exact_and_default) ... ok
+test_timeout_configurable_and_runner_selection (__main__.FileMetadata.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.004s
+
+OK
+
+-- identity --
+FM150: checking anka110_file_metadata_identity.kleis (40 witnesses)
+PASS: anka110_file_metadata_identity.kleis: 40 positive witnesses
+FM150: checking anka110_file_metadata_identity_false_witnesses.kleis (40 witnesses)
+PASS: anka110_file_metadata_identity_false_witnesses.kleis: 40/40 explicitly disproved
+
+-- observation --
+FM150: checking anka110_file_metadata_observation.kleis (30 witnesses)
+PASS: anka110_file_metadata_observation.kleis: 30 positive witnesses
+FM150: checking anka110_file_metadata_observation_false_witnesses.kleis (30 witnesses)
+PASS: anka110_file_metadata_observation_false_witnesses.kleis: 30/30 explicitly disproved
+
+-- handles --
+FM150: checking anka110_file_metadata_handles.kleis (17 witnesses)
+PASS: anka110_file_metadata_handles.kleis: 17 positive witnesses
+FM150: checking anka110_file_metadata_handles_false_witnesses.kleis (17 witnesses)
+PASS: anka110_file_metadata_handles_false_witnesses.kleis: 17/17 explicitly disproved
+
+-- routing --
+FM150: checking anka110_file_metadata_routing.kleis (21 witnesses)
+PASS: anka110_file_metadata_routing.kleis: 21 positive witnesses
+FM150: checking anka110_file_metadata_routing_false_witnesses.kleis (21 witnesses)
+PASS: anka110_file_metadata_routing_false_witnesses.kleis: 21/21 explicitly disproved
+
+-- artifact --
+FM150: checking anka110_file_metadata_artifact.kleis (88 witnesses)
+PASS: anka110_file_metadata_artifact.kleis: 88 positive witnesses
+FM150: checking anka110_file_metadata_artifact_false_witnesses.kleis (88 witnesses)
+PASS: anka110_file_metadata_artifact_false_witnesses.kleis: 88/88 explicitly disproved
+
+-- time --
+FM150: checking anka110_file_metadata_time.kleis (24 witnesses)
+PASS: anka110_file_metadata_time.kleis: 24 positive witnesses
+FM150: checking anka110_file_metadata_time_false_witnesses.kleis (24 witnesses)
+PASS: anka110_file_metadata_time_false_witnesses.kleis: 24/24 explicitly disproved
+
+-- compatibility --
+FM150: checking anka110_file_metadata_compatibility.kleis (54 witnesses)
+PASS: anka110_file_metadata_compatibility.kleis: 54 positive witnesses
+FM150: checking anka110_file_metadata_compatibility_false_witnesses.kleis (54 witnesses)
+PASS: anka110_file_metadata_compatibility_false_witnesses.kleis: 54/54 explicitly disproved
+
+-- resources --
+FM150: checking anka110_file_metadata_resources.kleis (41 witnesses)
+PASS: anka110_file_metadata_resources.kleis: 41 positive witnesses
+FM150: checking anka110_file_metadata_resources_false_witnesses.kleis (41 witnesses)
+PASS: anka110_file_metadata_resources_false_witnesses.kleis: 41/41 explicitly disproved
+
+-- Independent raw observation hostile cross-check --
+❌ FALSE-FM150 observation 001: existing FS composition validates
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 002: DR stat returns exact committed FS length and revision
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 003: DR missing distinct from denied
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 004: directory reports no byte extent
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 005: lookup without STAT refused end to end
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 006: wrong actor actual DR132 STAT refuses
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 007: foreign value actual DR132 STAT refuses
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 008: forged selector actual DR132 STAT refuses
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 009: invalid name actual DR132 STAT refuses
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 010: missing name without authority actual DR132 STAT refuses
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 011: unsettled projection refused
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 012: zero realm projection refused
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 013: DR denial projection refused
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 014: stale directory revision refused
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 015: different actual backing file refused
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 016: path result rejects inconsistent backing anchor
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 017: path result rejects inconsistent backing inst
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 018: path result rejects inconsistent backing obj
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 019: path result rejects inconsistent backing gen
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 020: path result rejects inconsistent backing policy
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 021: path result rejects inconsistent backing rev
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 022: path result rejects inconsistent backing length
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 023: path result rejects inconsistent backing linked
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 024: path result rejects inconsistent backing kind
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 025: path result rejects inconsistent backing ver
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 026: mkdir delegates existing DR132 mutation admission
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 027: mkdir without create authority
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 028: mkdir stale revision
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 029: mkdir unauthenticated
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-FM150 observation 030: ordinary creation is not mkdir
+   Assertion disproved by Z3. Counterexample: 
+
+❌ 0/30 examples passed (30 failed)
+KLEIS_EXIT:1

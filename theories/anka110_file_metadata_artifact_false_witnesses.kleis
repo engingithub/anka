@@ -1,0 +1,354 @@
+// FM150 artifact; generated, formal only.
+import "anka110_file_metadata_artifact_core.kleis"
+
+example "FALSE-FM150 artifact 001: AS110 read-authorized exact selected stored envelope" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMObserved(FMView(FMKey(FMStoredImage,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(6),of_u(6),FMBytes(of_u(10176))))))
+}
+
+example "FALSE-FM150 artifact 002: different reader independent of original uploader" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(99),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMObserved(FMView(FMKey(FMStoredImage,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(6),of_u(6),FMBytes(of_u(10176))))))
+}
+
+example "FALSE-FM150 artifact 003: selection revision not immutable artifact version" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(99),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMObserved(FMView(FMKey(FMStoredImage,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(6),of_u(6),FMBytes(of_u(10176))))))
+}
+
+example "FALSE-FM150 artifact 004: role 1 abstract store metadata distinct from role 2" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(1,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(1,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMObserved(FMView(FMKey(FMStoredModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(6),of_u(6),FMBytes(of_u(10176))))))
+}
+
+example "FALSE-FM150 artifact 005: manifest mismatch anchor" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(999),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 006: manifest mismatch inst" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(999),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 007: manifest mismatch obj" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(999),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 008: manifest mismatch gen" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(999),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 009: manifest mismatch role" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(1,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 010: manifest mismatch profile" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(999),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 011: manifest mismatch size" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(999),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 012: manifest mismatch image" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(999),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 013: manifest mismatch meta" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(999),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 014: manifest mismatch deps" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(999),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 015: manifest mismatch prov" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(999)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 016: artifact state phase 1" {
+    assert(¬(fm_stored(AS110State(of_u(1),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 017: artifact state phase 2" {
+    assert(¬(fm_stored(AS110State(of_u(2),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 018: artifact state phase 0" {
+    assert(¬(fm_stored(AS110State(of_u(0),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 019: artifact state selected 9" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(9),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 020: artifact state selected_gen 9" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(9),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 021: artifact state charge 10175" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(10175),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 022: artifact state boot 10" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(10),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 023: artifact read scope anchor 8" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(8),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 024: artifact read scope inst 8" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(8),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 025: artifact read scope owner 0" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(0),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 026: artifact read scope inc 0" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(0),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 027: artifact read scope boot 8" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(8),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 028: artifact read scope op 2" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(2),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 029: artifact read scope obj 8" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(8),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 030: artifact read scope gen 8" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(8),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 031: artifact read scope verdict A109Invalid" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Invalid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 032: artifact read scope verdict A109Unknown" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Unknown),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 033: artifact verification unknown" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Unknown,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 034: artifact verification revoked" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Invalid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 035: artifact unsettled cut" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(8),A109Valid,of_no())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 036: artifact zero realm" {
+    assert(¬(fm_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),AS110Access(of_u(1),of_u(2),of_u(31),of_u(4),of_u(9),of_u(3),of_u(5),of_u(6),A109Valid),SL110Artifact(of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),of_u(0),A109Valid,of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 037: producer and custodian need not be same" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMObserved(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))))))
+}
+
+example "FALSE-FM150 artifact 038: exact receipt mismatch m" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(7)),of_u(7),of_u(7),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 039: exact receipt mismatch producer" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(32),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 040: exact receipt mismatch custodian" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(32),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 041: exact receipt mismatch content" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(99),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 042: exact receipt mismatch inputs" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(99),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 043: exact receipt mismatch admission" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(99),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 044: exact receipt mismatch policy" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(99),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 045: exact receipt mismatch charge" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(19)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 046: authority unknown" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Unknown,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 047: receipt stale" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Invalid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 048: mutable storage" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_no(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 049: custody missing" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_no(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 050: unsettled" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_no())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 051: invalid receipt charge" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(9)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(9)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 052: invalid receipt content" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(0),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(0),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 053: invalid receipt inputs" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(0),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(0),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 054: invalid receipt admission" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(0),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(0),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 055: invalid receipt policy" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(0),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(0),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 056: invalid receipt m" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 057: invalid receipt producer" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(0),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(0),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 058: invalid receipt custodian" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(0)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(0)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 059: immutable receipt generation and version must agree" {
+    assert(¬(fm_publication(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(7),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(7),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 060: copy exact module bytes is still an ordinary file" {
+    assert(¬(fm_copy_bytes(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),of_u(8),of_yes(),of_yes(),of_yes())=FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))))))
+}
+
+example "FALSE-FM150 artifact 061: different extent" {
+    assert(¬(fm_copy_bytes(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(11),of_u(1),of_u(9),of_yes()),of_u(8),of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 062: no copy authority" {
+    assert(¬(fm_copy_bytes(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),of_u(8),of_no(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 063: bytes not exact" {
+    assert(¬(fm_copy_bytes(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),of_u(8),of_yes(),of_no(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 064: not committed" {
+    assert(¬(fm_copy_bytes(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),of_u(8),of_yes(),of_yes(),of_no())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 065: directory target" {
+    assert(¬(fm_copy_bytes(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),OFFile(of_u(1),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),of_u(8),of_yes(),of_yes(),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 artifact 066: existing CS110 independent linked export admissible" {
+    assert(¬(fm_link_export(of_u(2),A109Valid,of_yes(),of_yes(),of_yes(),A109Valid,A109Valid,of_yes(),of_yes(),of_yes())))
+}
+
+example "FALSE-FM150 artifact 067: CS110 still rejects module not linked image" {
+    assert(¬(¬(fm_link_export(of_u(1),A109Valid,of_yes(),of_yes(),of_yes(),A109Valid,A109Valid,of_yes(),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 artifact 068: CS110 still rejects no current receipt" {
+    assert(¬(¬(fm_link_export(of_u(2),A109Invalid,of_yes(),of_yes(),of_yes(),A109Valid,A109Valid,of_yes(),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 artifact 069: CS110 still rejects not read only" {
+    assert(¬(¬(fm_link_export(of_u(2),A109Valid,of_no(),of_yes(),of_yes(),A109Valid,A109Valid,of_yes(),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 artifact 070: CS110 still rejects different bytes" {
+    assert(¬(¬(fm_link_export(of_u(2),A109Valid,of_yes(),of_no(),of_yes(),A109Valid,A109Valid,of_yes(),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 artifact 071: CS110 still rejects bad geometry" {
+    assert(¬(¬(fm_link_export(of_u(2),A109Valid,of_yes(),of_yes(),of_no(),A109Valid,A109Valid,of_yes(),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 artifact 072: CS110 still rejects unknown mapping" {
+    assert(¬(¬(fm_link_export(of_u(2),A109Valid,of_yes(),of_yes(),of_yes(),A109Unknown,A109Valid,of_yes(),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 artifact 073: CS110 still rejects unretained dependencies" {
+    assert(¬(¬(fm_link_export(of_u(2),A109Valid,of_yes(),of_yes(),of_yes(),A109Valid,A109Invalid,of_yes(),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 artifact 074: CS110 still rejects dependency order changed" {
+    assert(¬(¬(fm_link_export(of_u(2),A109Valid,of_yes(),of_yes(),of_yes(),A109Valid,A109Valid,of_no(),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 artifact 075: CS110 still rejects uncharged" {
+    assert(¬(¬(fm_link_export(of_u(2),A109Valid,of_yes(),of_yes(),of_yes(),A109Valid,A109Valid,of_yes(),of_no(),of_yes()))))
+}
+
+example "FALSE-FM150 artifact 076: CS110 still rejects not borrowed exact receipt" {
+    assert(¬(¬(fm_link_export(of_u(2),A109Valid,of_yes(),of_yes(),of_yes(),A109Valid,A109Valid,of_yes(),of_yes(),of_no()))))
+}
+
+example "FALSE-FM150 artifact 077: immutable receipt unaffected by FMChmod" {
+    assert(¬(fm_compat_receipt(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMChmod,of_u(18446744073709551615),of_yes())=FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20))))
+}
+
+example "FALSE-FM150 artifact 078: all stored metadata and charge unaffected by FMChmod" {
+    assert(¬(as110_same(fm_compat_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),FMChmod,of_u(18446744073709551615),of_yes()),AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)))))
+}
+
+example "FALSE-FM150 artifact 079: immutable receipt unaffected by FMFchmod" {
+    assert(¬(fm_compat_receipt(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMFchmod,of_u(18446744073709551615),of_yes())=FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20))))
+}
+
+example "FALSE-FM150 artifact 080: all stored metadata and charge unaffected by FMFchmod" {
+    assert(¬(as110_same(fm_compat_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),FMFchmod,of_u(18446744073709551615),of_yes()),AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)))))
+}
+
+example "FALSE-FM150 artifact 081: immutable receipt unaffected by FMFchown" {
+    assert(¬(fm_compat_receipt(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMFchown,of_u(18446744073709551615),of_yes())=FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20))))
+}
+
+example "FALSE-FM150 artifact 082: all stored metadata and charge unaffected by FMFchown" {
+    assert(¬(as110_same(fm_compat_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),FMFchown,of_u(18446744073709551615),of_yes()),AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)))))
+}
+
+example "FALSE-FM150 artifact 083: immutable receipt unaffected by FMFutimens" {
+    assert(¬(fm_compat_receipt(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMFutimens,of_u(18446744073709551615),of_yes())=FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20))))
+}
+
+example "FALSE-FM150 artifact 084: all stored metadata and charge unaffected by FMFutimens" {
+    assert(¬(as110_same(fm_compat_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),FMFutimens,of_u(18446744073709551615),of_yes()),AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)))))
+}
+
+example "FALSE-FM150 artifact 085: immutable receipt unaffected by FMTransferCustody" {
+    assert(¬(fm_compat_receipt(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMTransferCustody,of_u(18446744073709551615),of_yes())=FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20))))
+}
+
+example "FALSE-FM150 artifact 086: all stored metadata and charge unaffected by FMTransferCustody" {
+    assert(¬(as110_same(fm_compat_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),FMTransferCustody,of_u(18446744073709551615),of_yes()),AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)))))
+}
+
+example "FALSE-FM150 artifact 087: immutable receipt unaffected by FMMakeExecutable" {
+    assert(¬(fm_compat_receipt(FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20)),FMMakeExecutable,of_u(18446744073709551615),of_yes())=FMReceipt(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(7),of_u(6),FMBytes(of_u(10))),FMPublisher(of_u(30),of_u(4)),FMPublisher(of_u(31),of_u(5)),of_u(21),of_u(22),of_u(23),of_u(24),of_u(20))))
+}
+
+example "FALSE-FM150 artifact 088: all stored metadata and charge unaffected by FMMakeExecutable" {
+    assert(¬(as110_same(fm_compat_stored(AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)),FMMakeExecutable,of_u(18446744073709551615),of_yes()),AS110State(of_u(3),of_u(9),of_u(30),of_u(4),of_u(10176),of_u(11000),of_u(10),of_u(0),of_u(0),of_u(0),of_u(9),of_u(9),of_u(20000),of_u(77),of_u(7),of_u(5),of_u(6),of_u(8),of_u(6),of_u(1),of_u(2),of_u(5),of_u(6),bvconst(2,8),of_u(4),of_u(10176),of_u(101),of_u(102),of_u(103),of_u(104)))))
+}

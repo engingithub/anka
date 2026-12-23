@@ -84,6 +84,14 @@
       "value": "1"
     },
     {
+      "name": "HAVE_SYS_STAT_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/sys/stat.h",
+      "value": "1"
+    },
+    {
       "name": "HAVE_SYS_TYPES_H",
       "kind": "header",
       "state": "present",

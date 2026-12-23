@@ -1,0 +1,12 @@
+// FM150: pinned handle metadata; existing FS129 access and scoped metadata grant.
+import "anka110_file_metadata_observation_core.kleis"
+// For a handle, query the exact retained version; never silently retarget it to
+// the current head. First profile requires a live readable handle and current
+// independent metadata permission tied to that exact view.
+data FMHandleGrant = FMHandleGrant(view : FMView,actor : FSActor,token : FSToken,verdict : A109Verdict)
+define fm_handle_grant(g : FMHandleGrant,m : FMView,a : FSActor,t : FSToken) =
+    match g { FMHandleGrant(view,actor,token,verdict) => view=m ∧ actor=a ∧ token=t ∧ verdict=A109Valid }
+define fm_handle(s : FSState,a : FSActor,t : FSToken,realm : BitVec64,grant : FMHandleGrant,authentic : Bool,settled : Bool) =
+    fm_observe(fm_fs_view(s,sf_h_version(sf_h(s,sf_t_slot(t))),realm),
+      settled ∧ fm_version_unique(s) ∧ sf_version_valid(s,sf_v(s,sf_h_version(sf_h(s,sf_t_slot(t))))) ∧ sf_access(s,a,t,of_u(1),authentic) ∧
+      fm_handle_grant(grant,fm_fs_view(s,sf_h_version(sf_h(s,sf_t_slot(t))),realm),a,t))

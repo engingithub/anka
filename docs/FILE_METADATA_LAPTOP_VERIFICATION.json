@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "date": "2026-12-22",
+  "status": "accepted_on_developer_laptop",
+  "base_main": "3aebc72e9a5003da0626dcbf43fe14af2d939141",
+  "runtime_overlay_sha256": "f3ab2001217dcf3d5ea77f2454e284e5459e6227167e41bbcc58bbbd7e09a50e",
+  "post_guest_laptop_archive": {
+    "name": "Archive(20261222-233152).zip",
+    "sha256": "b15cbcb20a954faff8394769269e85cbb55bc8201c37fcaa668787e2833e7923",
+    "source_hashes_matched": 1885,
+    "missing": 0,
+    "mismatched": 0,
+    "reference": "docs/FILE_METADATA_RUNTIME_NATIVE_VERIFICATION.json"
+  },
+  "formal": {
+    "positive": 315,
+    "hostile_disproved": 315,
+    "python_runner_passed": 7,
+    "evidence": "developer-provided formal transcript (earlier turn)"
+  },
+  "focused": {
+    "selected": [
+      "anka64::os::guest_directories::tests::fm150_path_missing_denial_and_unknown_time",
+      "anka64::os::guest_directories::tests::fm150_pinned_exact_version_guarded_save_and_type",
+      "anka64::os::guest_directories::tests::fm150_rejects_short_or_typed_output_and_write_only_handle",
+      "anka64::os::guest_directories::tests::fm150_resource_work_exhaustion_has_no_disclosure",
+      "anka64::os::guest_directories::tests::fm150_clock_binding_exact_field_and_view",
+      "anka64::userspace_rebuild::file_metadata_tests::fm150_storage_preflight"
+    ],
+    "passed": 6,
+    "failed": 0,
+    "evidence": "docs/FILE_METADATA_LAPTOP_FOCUSED_GUEST.log"
+  },
+  "guest": {
+    "selected": "anka64::userspace_rebuild::file_metadata_tests::fm150_guest_fixed_point_and_both_compilers",
+    "passed": 1,
+    "failed": 0,
+    "exact_complete_byte_fixed_point": true,
+    "aom_bytes": 770520,
+    "image_bytes": 500208,
+    "stage3_exit": 42,
+    "abi2_exit": 42,
+    "duration_seconds": 666.36,
+    "transient_storage_bytes_at_completion": 0,
+    "evidence": "docs/FILE_METADATA_LAPTOP_FOCUSED_GUEST.log"
+  },
+  "full_regression": {
+    "passed": 2589,
+    "failed": 0,
+    "ignored": 51,
+    "measured": 0,
+    "filtered_out": 0,
+    "duration_seconds": 2921.19,
+    "watchdog_exit": 0,
+    "watchdog_elapsed_seconds": 2921.449,
+    "evidence": "docs/FILE_METADATA_LAPTOP_REGRESSION_SUMMARY.log",
+    "evidence_kind": "user-provided terminal excerpt (complete regression log and runner JSON not transferred)"
+  },
+  "evidence_sha256": {
+    "docs/FILE_METADATA_LAPTOP_FOCUSED_GUEST.log": "a1524a10e28cdb99649c55048f1d2f3b5047d9962cbbfc3bd12acaa05c3743b8",
+    "docs/FILE_METADATA_LAPTOP_REGRESSION_SUMMARY.log": "66150f84874e32ba5d2997372f28683c9d81af43b77356ed381f971038888cd5",
+    "docs/FILE_METADATA_RUNTIME_NATIVE_VERIFICATION.json": "4b9c4f9c13e74c699cccb6f6576967570e7a825fcd0df42b6d8df820e9a7f60d",
+    "docs/FILE_METADATA_RUNTIME_VERIFICATION.json": "179e8bf88d096283dd55bfd68dca9b277a7a2348c9b99dfc4aadb524b49a7c02"
+  },
+  "work_environment": {
+    "rust_compilation": false,
+    "rust_tests": false,
+    "scope": "documentation-only closure; exact archive/source hash and transcript validation only"
+  },
+  "production_clock_provisioning": "open",
+  "pinned_audit": "unchanged; stdcountof.h in regex and curses.h in nano",
+  "merge": "not performed"
+}

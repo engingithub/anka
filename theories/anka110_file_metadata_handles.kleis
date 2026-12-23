@@ -1,0 +1,71 @@
+// FM150 handles; generated, formal only.
+import "anka110_file_metadata_handles_core.kleis"
+import "anka110_file_metadata_fixtures.kleis"
+
+example "FM150 handles 001: FS129 published fixture keeps current head" {
+    assert(fm_fs_head(sf_published_fixture()))
+}
+
+example "FM150 handles 002: current head is new revision" {
+    assert(fm_fs_view(sf_published_fixture(),of_u(2),of_u(8))=FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(2),of_u(2),FMBytes(of_u(10))))
+}
+
+example "FM150 handles 003: retained reader observes old revision even when length matches" {
+    assert(fm_handle(sf_published_fixture(),fm_reader(),fm_reader_token(),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),fm_reader(),fm_reader_token(),A109Valid),of_yes(),of_yes())=FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))))
+}
+
+example "FM150 handles 004: older retained version is not latest" {
+    assert(¬(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))=FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(2),of_u(2),FMBytes(of_u(10)))))
+}
+
+example "FM150 handles 005: original reader before edit" {
+    assert(fm_handle(sf_reader_a(),fm_reader(),fm_reader_token(),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),fm_reader(),fm_reader_token(),A109Valid),of_yes(),of_yes())=FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))))
+}
+
+example "FM150 handles 006: metadata grant names head not pin" {
+    assert(fm_handle(sf_published_fixture(),fm_reader(),fm_reader_token(),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(2),of_u(2),FMBytes(of_u(10))),fm_reader(),fm_reader_token(),A109Valid),of_yes(),of_yes())=FMRefused)
+}
+
+example "FM150 handles 007: revoked grant" {
+    assert(fm_handle(sf_published_fixture(),fm_reader(),fm_reader_token(),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),fm_reader(),fm_reader_token(),A109Invalid),of_yes(),of_yes())=FMRefused)
+}
+
+example "FM150 handles 008: unknown grant" {
+    assert(fm_handle(sf_published_fixture(),fm_reader(),fm_reader_token(),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),fm_reader(),fm_reader_token(),A109Unknown),of_yes(),of_yes())=FMRefused)
+}
+
+example "FM150 handles 009: foreign realm" {
+    assert(fm_handle(sf_published_fixture(),fm_reader(),fm_reader_token(),of_u(9),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),fm_reader(),fm_reader_token(),A109Valid),of_yes(),of_yes())=FMRefused)
+}
+
+example "FM150 handles 010: stale epoch" {
+    assert(fm_handle(sf_published_fixture(),fm_reader(),FSToken(of_u(0),of_u(2),of_u(12)),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),fm_reader(),fm_reader_token(),A109Valid),of_yes(),of_yes())=FMRefused)
+}
+
+example "FM150 handles 011: stale session" {
+    assert(fm_handle(sf_published_fixture(),fm_reader(),FSToken(of_u(0),of_u(1),of_u(13)),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),fm_reader(),fm_reader_token(),A109Valid),of_yes(),of_yes())=FMRefused)
+}
+
+example "FM150 handles 012: forged handle" {
+    assert(fm_handle(sf_published_fixture(),fm_reader(),fm_reader_token(),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),fm_reader(),fm_reader_token(),A109Valid),of_no(),of_yes())=FMRefused)
+}
+
+example "FM150 handles 013: unsettled observation" {
+    assert(fm_handle(sf_published_fixture(),fm_reader(),fm_reader_token(),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),fm_reader(),fm_reader_token(),A109Valid),of_yes(),of_no())=FMRefused)
+}
+
+example "FM150 handles 014: closed handle" {
+    assert(fm_handle(sf_initial(),fm_reader(),fm_reader_token(),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),fm_reader(),fm_reader_token(),A109Valid),of_yes(),of_yes())=FMRefused)
+}
+
+example "FM150 handles 015: reclaimed version" {
+    assert(fm_handle(sf_refunded_fixture(),fm_reader(),fm_reader_token(),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),fm_reader(),fm_reader_token(),A109Valid),of_yes(),of_yes())=FMRefused)
+}
+
+example "FM150 handles 016: new actor grant mismatch" {
+    assert(fm_handle(sf_published_fixture(),fm_reader(),fm_reader_token(),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),d_actor(),fm_reader_token(),A109Valid),of_yes(),of_yes())=FMRefused)
+}
+
+example "FM150 handles 017: new token grant mismatch" {
+    assert(fm_handle(sf_published_fixture(),fm_reader(),fm_reader_token(),of_u(8),FMHandleGrant(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),fm_reader(),FSToken(of_u(1),of_u(1),of_u(12)),A109Valid),of_yes(),of_yes())=FMRefused)
+}

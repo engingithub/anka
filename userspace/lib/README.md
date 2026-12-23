@@ -1,5 +1,7 @@
 # Anka target libraries
 
+`stat.c` projects FM150 exact native metadata with provisioned clock evidence, implements scoped stat/lstat and mkdir, and refuses unsupported mode mutation; see [FM150 runtime](../../docs/FILE_METADATA_RUNTIME.md).
+
 AnkaCC targets C23 under development with documented protection-related
 restrictions. Libraries implement selected standard and compatibility
 interfaces against Anka64's native protected facilities, not against host libc.

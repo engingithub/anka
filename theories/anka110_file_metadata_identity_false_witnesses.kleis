@@ -1,0 +1,162 @@
+// FM150 identity; generated, formal only.
+import "anka110_file_metadata_identity_core.kleis"
+
+example "FALSE-FM150 identity 001: OF128 projection retains all selected fields" {
+    assert(¬(fm_of_view(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),of_u(8))=FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))))
+}
+
+example "FALSE-FM150 identity 002: empty ordinary source is valid" {
+    assert(¬(fm_view_ok(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(0))))))
+}
+
+example "FALSE-FM150 identity 003: name change is not object change" {
+    assert(¬(fm_of_key(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(77),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),of_u(8))=FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6))))
+}
+
+example "FALSE-FM150 identity 004: parent rename is not object change" {
+    assert(¬(fm_of_key(OFFile(of_u(0),of_u(1),of_u(2),of_u(99),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),of_u(8))=FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6))))
+}
+
+example "FALSE-FM150 identity 005: zero key anchor" {
+    assert(¬(¬(fm_key_ok(FMKey(FMOrdinary,of_u(0),of_u(2),of_u(8),of_u(5),of_u(6))))))
+}
+
+example "FALSE-FM150 identity 006: different key anchor" {
+    assert(¬(¬(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6))=FMKey(FMOrdinary,of_u(99),of_u(2),of_u(8),of_u(5),of_u(6)))))
+}
+
+example "FALSE-FM150 identity 007: zero key inst" {
+    assert(¬(¬(fm_key_ok(FMKey(FMOrdinary,of_u(1),of_u(0),of_u(8),of_u(5),of_u(6))))))
+}
+
+example "FALSE-FM150 identity 008: different key inst" {
+    assert(¬(¬(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6))=FMKey(FMOrdinary,of_u(1),of_u(99),of_u(8),of_u(5),of_u(6)))))
+}
+
+example "FALSE-FM150 identity 009: zero key realm" {
+    assert(¬(¬(fm_key_ok(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(0),of_u(5),of_u(6))))))
+}
+
+example "FALSE-FM150 identity 010: different key realm" {
+    assert(¬(¬(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6))=FMKey(FMOrdinary,of_u(1),of_u(2),of_u(99),of_u(5),of_u(6)))))
+}
+
+example "FALSE-FM150 identity 011: zero key obj" {
+    assert(¬(¬(fm_key_ok(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(0),of_u(6))))))
+}
+
+example "FALSE-FM150 identity 012: different key obj" {
+    assert(¬(¬(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6))=FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(99),of_u(6)))))
+}
+
+example "FALSE-FM150 identity 013: zero key gen" {
+    assert(¬(¬(fm_key_ok(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(0))))))
+}
+
+example "FALSE-FM150 identity 014: different key gen" {
+    assert(¬(¬(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6))=FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(99)))))
+}
+
+example "FALSE-FM150 identity 015: different kind cannot alias ordinary FMDirectory" {
+    assert(¬(¬(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6))=FMKey(FMDirectory,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)))))
+}
+
+example "FALSE-FM150 identity 016: different kind cannot alias ordinary FMModule" {
+    assert(¬(¬(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6))=FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)))))
+}
+
+example "FALSE-FM150 identity 017: different kind cannot alias ordinary FMImage" {
+    assert(¬(¬(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6))=FMKey(FMImage,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)))))
+}
+
+example "FALSE-FM150 identity 018: different kind cannot alias ordinary FMStoredModule" {
+    assert(¬(¬(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6))=FMKey(FMStoredModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)))))
+}
+
+example "FALSE-FM150 identity 019: different kind cannot alias ordinary FMStoredImage" {
+    assert(¬(¬(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6))=FMKey(FMStoredImage,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)))))
+}
+
+example "FALSE-FM150 identity 020: zero revision" {
+    assert(¬(¬(fm_view_ok(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(0),of_u(1),FMBytes(of_u(10)))))))
+}
+
+example "FALSE-FM150 identity 021: zero content version" {
+    assert(¬(¬(fm_view_ok(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(0),FMBytes(of_u(10)))))))
+}
+
+example "FALSE-FM150 identity 022: file requires byte extent" {
+    assert(¬(¬(fm_view_ok(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMNoExtent)))))
+}
+
+example "FALSE-FM150 identity 023: directory explicitly has no byte extent" {
+    assert(¬(fm_view_ok(FMView(FMKey(FMDirectory,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMNoExtent))))
+}
+
+example "FALSE-FM150 identity 024: directory not a byte stream" {
+    assert(¬(¬(fm_view_ok(FMView(FMKey(FMDirectory,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))))))
+}
+
+example "FALSE-FM150 identity 025: matching expected version can commit" {
+    assert(¬(fm_save(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),of_yes(),of_yes())))
+}
+
+example "FALSE-FM150 identity 026: save conflict replacement" {
+    assert(¬(¬(fm_save(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(7)),of_u(1),of_u(1),FMBytes(of_u(10))),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 identity 027: save conflict same size edit" {
+    assert(¬(¬(fm_save(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(2),of_u(2),FMBytes(of_u(10))),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 identity 028: save conflict changed version" {
+    assert(¬(¬(fm_save(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(2),FMBytes(of_u(10))),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 identity 029: save conflict changed size" {
+    assert(¬(¬(fm_save(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(11))),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 identity 030: save conflict foreign realm" {
+    assert(¬(¬(fm_save(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(9),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 identity 031: save conflict different object" {
+    assert(¬(¬(fm_save(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(6),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 identity 032: save conflict directory" {
+    assert(¬(¬(fm_save(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMDirectory,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMNoExtent),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 identity 033: save conflict artifact" {
+    assert(¬(¬(fm_save(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 identity 034: save needs native write evidence" {
+    assert(¬(¬(fm_save(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),of_no(),of_yes()))))
+}
+
+example "FALSE-FM150 identity 035: save requires serialized commit check" {
+    assert(¬(¬(fm_save(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),of_yes(),of_no()))))
+}
+
+example "FALSE-FM150 identity 036: even equal artifact observations cannot admit write" {
+    assert(¬(¬(fm_save(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),of_yes(),of_yes()))))
+}
+
+example "FALSE-FM150 identity 037: no disclosure on admission denial" {
+    assert(¬(fm_observe(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),of_no())=FMRefused))
+}
+
+example "FALSE-FM150 identity 038: invalid view never disclosed" {
+    assert(¬(fm_observe(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(0),of_u(1),FMBytes(of_u(10))),of_yes())=FMRefused))
+}
+
+example "FALSE-FM150 identity 039: law observation cannot substitute any view" {
+    assert(¬(∀(x : FMView). ((fm_observe(x,of_yes())=FMObserved(x)) ∨ (fm_observe(x,of_yes())=FMRefused))))
+}
+
+example "FALSE-FM150 identity 040: law save implies exact same version and identity" {
+    assert(¬(∀(x : FMView). (∀(y : FMView). (fm_save(x,y,of_yes(),of_yes()) → x=y))))
+}

@@ -1,0 +1,28 @@
+// FM150: compose the existing DR132 STAT query and FS129 committed views.
+import "anka110_file_metadata_identity_core.kleis"
+import "anka110_directories_core.kleis"
+define fm_fs_view(s : FSState,id : BitVec64,realm : BitVec64) =
+    FMView(fm_of_key(sf_s_file(s),realm),sf_v_revision(sf_v(s,id)),id,FMBytes(sf_v_length(sf_v(s,id))))
+// Reuse the metadata-relevant FS129 invariants. The existing service remains
+// responsible for the complete FSState invariant (including unrelated flights).
+define fm_version_unique(s : FSState) =
+    sf_v_phase(sf_s_v0(s))=of_u(0) ∨ sf_v_phase(sf_s_v1(s))=of_u(0) ∨ sf_v_id(sf_s_v0(s))≠sf_v_id(sf_s_v1(s))
+define fm_fs_head(s : FSState) =
+    sf_ready(s) ∧ fm_version_unique(s) ∧ sf_version_valid(s,sf_v(s,of_f_content(sf_s_file(s)))) ∧ sf_public(s,of_f_content(sf_s_file(s))) ∧
+    sf_v_revision(sf_v(s,of_f_content(sf_s_file(s))))=of_f_revision(sf_s_file(s)) ∧
+    sf_v_length(sf_v(s,of_f_content(sf_s_file(s))))=of_f_length(sf_s_file(s))
+define fm_path_found(d : DRState,n : DRNode,s : FSState,realm : BitVec64,settled : Bool) =
+    if do_kind(n)=DRDirectory then fm_observe(FMView(FMKey(FMDirectory,of_f_anchor(ds_root(d)),of_f_installation(ds_root(d)),realm,do_id(n),do_generation(n)),ds_revision(d),ds_revision(d),FMNoExtent),settled ∧ do_linked(n))
+    else fm_observe(fm_fs_view(s,of_f_content(sf_s_file(s)),realm),settled ∧ do_linked(n) ∧ dr_file_identity(d,n,sf_s_file(s)) ∧ fm_fs_head(s))
+// At a single serialized cut, the resolved directory selection and file head must
+// both remain current. No metadata supplied by the guest is trusted.
+define fm_path_result(d : DRState,result : DRResult,s : FSState,realm : BitVec64,settled : Bool) =
+    if ¬settled ∨ ¬of_nz(realm) then FMRefused else match result {
+         DRFound(n) => fm_path_found(d,n,s,realm,settled) | DRMissing => FMMissing | DRDenied => FMRefused }
+define fm_path(d : DRState,e : GFEntry,a : FSActor,v : GFValue,name : DRName,s : FSState,realm : BitVec64,expected : BitVec64,authentic : Bool,settled : Bool) =
+    if expected≠ds_revision(d) ∨ ¬settled ∨ ¬of_nz(realm) then FMRefused
+    else let found = dr_lookup(d,e,a,v,name,of_u(5),authentic) in fm_path_result(d,found,s,realm,settled)
+// mkdir remains DR132; this predicate never constructs a directory on its own.
+define fm_mkdir(d : DRState,e : GFEntry,a : FSActor,v : GFValue,q : DRRequest,authentic : Bool) =
+    dq_op(q)=DRMkdir ∧ dr_can_mutate(d,e,e,a,a,v,v,q,authentic)
+

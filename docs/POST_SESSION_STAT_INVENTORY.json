@@ -1,0 +1,1274 @@
+{
+  "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+  "scope": "Lexical inventory of pinned nano src/*.c and src/*.h, comments and literals masked; conservative across conditional branches, not configured feature acceptance",
+  "summary": {
+    "functions": {
+      "chmod": 2,
+      "fchmod": 1,
+      "fchown": 1,
+      "futimens": 1,
+      "geteuid": 4,
+      "lstat": 1,
+      "mkdir": 3,
+      "stat": 31
+    },
+    "fields": {
+      "st_atim": 1,
+      "st_dev": 2,
+      "st_gid": 1,
+      "st_ino": 8,
+      "st_mode": 28,
+      "st_mtim": 5,
+      "st_mtime": 5,
+      "st_size": 5,
+      "st_uid": 1
+    },
+    "mode_symbols": {
+      "S_IRGRP": 1,
+      "S_IROTH": 1,
+      "S_IRUSR": 5,
+      "S_IRWXU": 3,
+      "S_ISBLK": 2,
+      "S_ISCHR": 2,
+      "S_ISDIR": 15,
+      "S_ISFIFO": 6,
+      "S_ISLNK": 1,
+      "S_IWGRP": 2,
+      "S_IWOTH": 2,
+      "S_IWUSR": 6
+    },
+    "types": {
+      "mode_t": 1,
+      "off_t": 1,
+      "struct stat": 26,
+      "uid_t": 1
+    }
+  },
+  "occurrences": [
+    {
+      "member": "src/browser.c",
+      "line": 181,
+      "kind": "functions",
+      "symbol": "lstat",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 182,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 615,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 684,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 687,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 181,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 182,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 187,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 195,
+      "kind": "fields",
+      "symbol": "st_size",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 201,
+      "kind": "fields",
+      "symbol": "st_size",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 203,
+      "kind": "fields",
+      "symbol": "st_size",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 206,
+      "kind": "fields",
+      "symbol": "st_size",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 622,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 684,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 687,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 181,
+      "kind": "mode_symbols",
+      "symbol": "S_ISLNK",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 182,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 187,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 622,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 684,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 687,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 160,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 195,
+      "kind": "types",
+      "symbol": "off_t",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 597,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/browser.c",
+      "line": 680,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "member": "src/color.c",
+      "line": 188,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a"
+    },
+    {
+      "member": "src/color.c",
+      "line": 212,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a"
+    },
+    {
+      "member": "src/color.c",
+      "line": 184,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a"
+    },
+    {
+      "member": "src/definitions.h",
+      "line": 570,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb"
+    },
+    {
+      "member": "src/files.c",
+      "line": 152,
+      "kind": "functions",
+      "symbol": "geteuid",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 249,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 253,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 335,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 360,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 407,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 425,
+      "kind": "functions",
+      "symbol": "geteuid",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 842,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 845,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 913,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1389,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1620,
+      "kind": "functions",
+      "symbol": "fchown",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1630,
+      "kind": "functions",
+      "symbol": "fchmod",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1662,
+      "kind": "functions",
+      "symbol": "futimens",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1747,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2173,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2339,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2340,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2365,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 366,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 408,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 413,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 413,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 419,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 425,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 858,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1389,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1620,
+      "kind": "fields",
+      "symbol": "st_uid",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1621,
+      "kind": "fields",
+      "symbol": "st_gid",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1630,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1660,
+      "kind": "fields",
+      "symbol": "st_atim",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1661,
+      "kind": "fields",
+      "symbol": "st_mtim",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1750,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1759,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1789,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1902,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2227,
+      "kind": "fields",
+      "symbol": "st_mtime",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2227,
+      "kind": "fields",
+      "symbol": "st_mtime",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2228,
+      "kind": "fields",
+      "symbol": "st_dev",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2228,
+      "kind": "fields",
+      "symbol": "st_dev",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2229,
+      "kind": "fields",
+      "symbol": "st_ino",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2229,
+      "kind": "fields",
+      "symbol": "st_ino",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2339,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2340,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2365,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 34,
+      "kind": "mode_symbols",
+      "symbol": "S_IRUSR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 34,
+      "kind": "mode_symbols",
+      "symbol": "S_IWUSR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 34,
+      "kind": "mode_symbols",
+      "symbol": "S_IRGRP",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 34,
+      "kind": "mode_symbols",
+      "symbol": "S_IWGRP",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 34,
+      "kind": "mode_symbols",
+      "symbol": "S_IROTH",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 34,
+      "kind": "mode_symbols",
+      "symbol": "S_IWOTH",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 366,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 408,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 413,
+      "kind": "mode_symbols",
+      "symbol": "S_ISCHR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 413,
+      "kind": "mode_symbols",
+      "symbol": "S_ISBLK",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 419,
+      "kind": "mode_symbols",
+      "symbol": "S_ISFIFO",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 425,
+      "kind": "mode_symbols",
+      "symbol": "S_IWUSR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 425,
+      "kind": "mode_symbols",
+      "symbol": "S_IWGRP",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 425,
+      "kind": "mode_symbols",
+      "symbol": "S_IWOTH",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 858,
+      "kind": "mode_symbols",
+      "symbol": "S_ISFIFO",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1389,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1608,
+      "kind": "mode_symbols",
+      "symbol": "S_IRUSR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1608,
+      "kind": "mode_symbols",
+      "symbol": "S_IWUSR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1750,
+      "kind": "mode_symbols",
+      "symbol": "S_ISFIFO",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1759,
+      "kind": "mode_symbols",
+      "symbol": "S_ISFIFO",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1789,
+      "kind": "mode_symbols",
+      "symbol": "S_ISFIFO",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1796,
+      "kind": "mode_symbols",
+      "symbol": "S_IRUSR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1796,
+      "kind": "mode_symbols",
+      "symbol": "S_IWUSR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1902,
+      "kind": "mode_symbols",
+      "symbol": "S_ISFIFO",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2339,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2340,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2365,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 152,
+      "kind": "types",
+      "symbol": "uid_t",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 242,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 330,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 333,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 347,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 389,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 837,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 911,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1356,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1554,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1721,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 1796,
+      "kind": "types",
+      "symbol": "mode_t",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2169,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2336,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/files.c",
+      "line": 2362,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "member": "src/history.c",
+      "line": 211,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 228,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 231,
+      "kind": "functions",
+      "symbol": "mkdir",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 234,
+      "kind": "functions",
+      "symbol": "mkdir",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 237,
+      "kind": "functions",
+      "symbol": "mkdir",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 337,
+      "kind": "functions",
+      "symbol": "chmod",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 457,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 475,
+      "kind": "functions",
+      "symbol": "chmod",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 506,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 516,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 211,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 244,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 458,
+      "kind": "fields",
+      "symbol": "st_mtime",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 507,
+      "kind": "fields",
+      "symbol": "st_mtime",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 516,
+      "kind": "fields",
+      "symbol": "st_mtime",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 211,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 231,
+      "kind": "mode_symbols",
+      "symbol": "S_IRWXU",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 234,
+      "kind": "mode_symbols",
+      "symbol": "S_IRWXU",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 237,
+      "kind": "mode_symbols",
+      "symbol": "S_IRWXU",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 244,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 337,
+      "kind": "mode_symbols",
+      "symbol": "S_IRUSR",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 337,
+      "kind": "mode_symbols",
+      "symbol": "S_IWUSR",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 475,
+      "kind": "mode_symbols",
+      "symbol": "S_IRUSR",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 475,
+      "kind": "mode_symbols",
+      "symbol": "S_IWUSR",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 204,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 410,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 465,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/history.c",
+      "line": 514,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "member": "src/nano.c",
+      "line": 2577,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783"
+    },
+    {
+      "member": "src/nano.c",
+      "line": 2584,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783"
+    },
+    {
+      "member": "src/nano.c",
+      "line": 2569,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783"
+    },
+    {
+      "member": "src/rcfile.c",
+      "line": 890,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18"
+    },
+    {
+      "member": "src/rcfile.c",
+      "line": 890,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18"
+    },
+    {
+      "member": "src/rcfile.c",
+      "line": 891,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18"
+    },
+    {
+      "member": "src/rcfile.c",
+      "line": 891,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18"
+    },
+    {
+      "member": "src/rcfile.c",
+      "line": 892,
+      "kind": "fields",
+      "symbol": "st_mode",
+      "source_sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18"
+    },
+    {
+      "member": "src/rcfile.c",
+      "line": 890,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18"
+    },
+    {
+      "member": "src/rcfile.c",
+      "line": 891,
+      "kind": "mode_symbols",
+      "symbol": "S_ISCHR",
+      "source_sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18"
+    },
+    {
+      "member": "src/rcfile.c",
+      "line": 891,
+      "kind": "mode_symbols",
+      "symbol": "S_ISBLK",
+      "source_sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18"
+    },
+    {
+      "member": "src/rcfile.c",
+      "line": 892,
+      "kind": "mode_symbols",
+      "symbol": "S_ISDIR",
+      "source_sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18"
+    },
+    {
+      "member": "src/rcfile.c",
+      "line": 883,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2127,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2192,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2818,
+      "kind": "functions",
+      "symbol": "stat",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2128,
+      "kind": "fields",
+      "symbol": "st_size",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2138,
+      "kind": "fields",
+      "symbol": "st_mtim",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2139,
+      "kind": "fields",
+      "symbol": "st_mtim",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2193,
+      "kind": "fields",
+      "symbol": "st_mtim",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2194,
+      "kind": "fields",
+      "symbol": "st_mtim",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2820,
+      "kind": "fields",
+      "symbol": "st_ino",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2820,
+      "kind": "fields",
+      "symbol": "st_ino",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2826,
+      "kind": "fields",
+      "symbol": "st_ino",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2826,
+      "kind": "fields",
+      "symbol": "st_ino",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2830,
+      "kind": "fields",
+      "symbol": "st_ino",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2830,
+      "kind": "fields",
+      "symbol": "st_ino",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2117,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/text.c",
+      "line": 2816,
+      "kind": "types",
+      "symbol": "struct stat",
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "member": "src/utils.c",
+      "line": 40,
+      "kind": "functions",
+      "symbol": "geteuid",
+      "source_sha256": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55"
+    },
+    {
+      "member": "src/utils.c",
+      "line": 41,
+      "kind": "functions",
+      "symbol": "geteuid",
+      "source_sha256": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55"
+    }
+  ]
+}

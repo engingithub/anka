@@ -1,0 +1,218 @@
+// FM150 compatibility; generated, formal only.
+import "anka110_file_metadata_compatibility_core.kleis"
+
+example "FALSE-FM150 compatibility 001: regular file read/write hints and exact size" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123))))))
+}
+
+example "FALSE-FM150 compatibility 002: internal wall source/sample not exported" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(9),of_u(999)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123))))))
+}
+
+example "FALSE-FM150 compatibility 003: empty file projects zero length" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(0)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(0)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(0))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(0))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatOK(FMStat(of_u(33152),of_u(0),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123))))))
+}
+
+example "FALSE-FM150 compatibility 004: directory classification with no byte extent convention" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMDirectory,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMNoExtent)),FMNameId(fm_key(FMView(FMKey(FMDirectory,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMNoExtent)),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMDirectory,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMNoExtent),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMDirectory,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMNoExtent),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatOK(FMStat(of_u(16768),of_u(0),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123))))))
+}
+
+example "FALSE-FM150 compatibility 005: maximum off_t exactly representable" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(9223372036854775807)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(9223372036854775807)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(9223372036854775807))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(9223372036854775807))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatOK(FMStat(of_u(33152),of_u(9223372036854775807),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123))))))
+}
+
+example "FALSE-FM150 compatibility 006: overflow off_t" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(9223372036854775808)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(9223372036854775808)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(9223372036854775808))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(9223372036854775808))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 007: zero inode" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(0)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 008: zero device" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(0),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 009: wrong mapping" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(99)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 010: unverified mapping" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_no(),of_yes())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 011: setuid bit" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(2048),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 012: execute bit" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(64),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 013: special mode bit" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(4096),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 014: foreign mode mask" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(18446744073709551615),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 015: unsettled" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_no())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 016: artifact not automatically namespace regular" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMModule,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 017: stored artifact not ordinary file" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMStoredImage,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMStoredImage,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMStoredImage,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMStoredImage,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 018: no mtime" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMNoTime,A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatUnavailable))
+}
+
+example "FALSE-FM150 compatibility 019: no atime" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMNoTime,A109Valid),of_yes(),of_yes())=FMStatUnavailable))
+}
+
+example "FALSE-FM150 compatibility 020: mtime stale" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(2),of_u(2),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatUnavailable))
+}
+
+example "FALSE-FM150 compatibility 021: atime unknown" {
+    assert(¬(fm_stat(FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Unknown),of_yes(),of_yes())=FMStatUnavailable))
+}
+
+example "FALSE-FM150 compatibility 022: no such file" {
+    assert(¬(fm_stat(FMMissing,FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatMissing))
+}
+
+example "FALSE-FM150 compatibility 023: unauthorized is not absent" {
+    assert(¬(fm_stat(FMRefused,FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_yes())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 024: stale absence not disclosed" {
+    assert(¬(fm_stat(FMMissing,FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),of_u(384),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMModified,FMWall(of_u(1700000000),of_u(123),of_u(7),of_u(19)),A109Valid),FMTimeEvidence(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMAccessed,FMWall(of_u(1700000001),of_u(123),of_u(7),of_u(19)),A109Valid),of_yes(),of_no())=FMStatDenied))
+}
+
+example "FALSE-FM150 compatibility 025: same object across edit same device and inode" {
+    assert(¬(fm_id_pair(FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(2),of_u(2),FMBytes(of_u(10)))),of_u(12),of_u(34)))))
+}
+
+example "FALSE-FM150 compatibility 026: same object cannot change inode" {
+    assert(¬(¬(fm_id_pair(FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(35))))))
+}
+
+example "FALSE-FM150 compatibility 027: generation replacement cannot reuse identity" {
+    assert(¬(¬(fm_id_pair(FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(7)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34))))))
+}
+
+example "FALSE-FM150 compatibility 028: generation replacement gets new identity" {
+    assert(¬(fm_id_pair(FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(7)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(35)))))
+}
+
+example "FALSE-FM150 compatibility 029: foreign realm cannot share exported pair" {
+    assert(¬(¬(fm_id_pair(FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(9),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34))))))
+}
+
+example "FALSE-FM150 compatibility 030: same inode in different mapped device is distinct" {
+    assert(¬(fm_id_pair(FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(12),of_u(34)),FMNameId(fm_key(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(9),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))),of_u(13),of_u(34)))))
+}
+
+example "FALSE-FM150 compatibility 031: FMChmod with writable=of_yes() unsupported" {
+    assert(¬(fm_compat_decide(FMChmod,of_u(18446744073709551615),of_yes())=FMUnsupported))
+}
+
+example "FALSE-FM150 compatibility 032: FMChmod with writable=of_no() unsupported" {
+    assert(¬(fm_compat_decide(FMChmod,of_u(18446744073709551615),of_no())=FMUnsupported))
+}
+
+example "FALSE-FM150 compatibility 033: ordinary file metadata unchanged FMChmod" {
+    assert(¬(fm_compat_file(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),FMChmod,of_u(18446744073709551615),of_yes())=OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes())))
+}
+
+example "FALSE-FM150 compatibility 034: view unchanged FMChmod" {
+    assert(¬(fm_compat_state(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMChmod,of_u(18446744073709551615),of_yes())=FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))))
+}
+
+example "FALSE-FM150 compatibility 035: FMFchmod with writable=of_yes() unsupported" {
+    assert(¬(fm_compat_decide(FMFchmod,of_u(18446744073709551615),of_yes())=FMUnsupported))
+}
+
+example "FALSE-FM150 compatibility 036: FMFchmod with writable=of_no() unsupported" {
+    assert(¬(fm_compat_decide(FMFchmod,of_u(18446744073709551615),of_no())=FMUnsupported))
+}
+
+example "FALSE-FM150 compatibility 037: ordinary file metadata unchanged FMFchmod" {
+    assert(¬(fm_compat_file(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),FMFchmod,of_u(18446744073709551615),of_yes())=OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes())))
+}
+
+example "FALSE-FM150 compatibility 038: view unchanged FMFchmod" {
+    assert(¬(fm_compat_state(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMFchmod,of_u(18446744073709551615),of_yes())=FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))))
+}
+
+example "FALSE-FM150 compatibility 039: FMFchown with writable=of_yes() unsupported" {
+    assert(¬(fm_compat_decide(FMFchown,of_u(18446744073709551615),of_yes())=FMUnsupported))
+}
+
+example "FALSE-FM150 compatibility 040: FMFchown with writable=of_no() unsupported" {
+    assert(¬(fm_compat_decide(FMFchown,of_u(18446744073709551615),of_no())=FMUnsupported))
+}
+
+example "FALSE-FM150 compatibility 041: ordinary file metadata unchanged FMFchown" {
+    assert(¬(fm_compat_file(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),FMFchown,of_u(18446744073709551615),of_yes())=OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes())))
+}
+
+example "FALSE-FM150 compatibility 042: view unchanged FMFchown" {
+    assert(¬(fm_compat_state(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMFchown,of_u(18446744073709551615),of_yes())=FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))))
+}
+
+example "FALSE-FM150 compatibility 043: FMFutimens with writable=of_yes() unsupported" {
+    assert(¬(fm_compat_decide(FMFutimens,of_u(18446744073709551615),of_yes())=FMUnsupported))
+}
+
+example "FALSE-FM150 compatibility 044: FMFutimens with writable=of_no() unsupported" {
+    assert(¬(fm_compat_decide(FMFutimens,of_u(18446744073709551615),of_no())=FMUnsupported))
+}
+
+example "FALSE-FM150 compatibility 045: ordinary file metadata unchanged FMFutimens" {
+    assert(¬(fm_compat_file(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),FMFutimens,of_u(18446744073709551615),of_yes())=OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes())))
+}
+
+example "FALSE-FM150 compatibility 046: view unchanged FMFutimens" {
+    assert(¬(fm_compat_state(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMFutimens,of_u(18446744073709551615),of_yes())=FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))))
+}
+
+example "FALSE-FM150 compatibility 047: FMTransferCustody with writable=of_yes() unsupported" {
+    assert(¬(fm_compat_decide(FMTransferCustody,of_u(18446744073709551615),of_yes())=FMUnsupported))
+}
+
+example "FALSE-FM150 compatibility 048: FMTransferCustody with writable=of_no() unsupported" {
+    assert(¬(fm_compat_decide(FMTransferCustody,of_u(18446744073709551615),of_no())=FMUnsupported))
+}
+
+example "FALSE-FM150 compatibility 049: ordinary file metadata unchanged FMTransferCustody" {
+    assert(¬(fm_compat_file(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),FMTransferCustody,of_u(18446744073709551615),of_yes())=OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes())))
+}
+
+example "FALSE-FM150 compatibility 050: view unchanged FMTransferCustody" {
+    assert(¬(fm_compat_state(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMTransferCustody,of_u(18446744073709551615),of_yes())=FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))))
+}
+
+example "FALSE-FM150 compatibility 051: FMMakeExecutable with writable=of_yes() unsupported" {
+    assert(¬(fm_compat_decide(FMMakeExecutable,of_u(18446744073709551615),of_yes())=FMUnsupported))
+}
+
+example "FALSE-FM150 compatibility 052: FMMakeExecutable with writable=of_no() unsupported" {
+    assert(¬(fm_compat_decide(FMMakeExecutable,of_u(18446744073709551615),of_no())=FMUnsupported))
+}
+
+example "FALSE-FM150 compatibility 053: ordinary file metadata unchanged FMMakeExecutable" {
+    assert(¬(fm_compat_file(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),FMMakeExecutable,of_u(18446744073709551615),of_yes())=OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes())))
+}
+
+example "FALSE-FM150 compatibility 054: view unchanged FMMakeExecutable" {
+    assert(¬(fm_compat_state(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10))),FMMakeExecutable,of_u(18446744073709551615),of_yes())=FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(5),of_u(6)),of_u(1),of_u(1),FMBytes(of_u(10)))))
+}

@@ -1,0 +1,43 @@
+// FM150: ONLY user-space projection; no Unix credential or mode-bit authority.
+import "anka110_file_metadata_time_core.kleis"
+data FMNameId = FMNameId(key : FMKey,dev : BitVec64,ino : BitVec64)
+define fm_id_key(i : FMNameId) = match i { FMNameId(key,dev,ino) => key }
+define fm_dev(i : FMNameId) = match i { FMNameId(key,dev,ino) => dev }
+define fm_ino(i : FMNameId) = match i { FMNameId(key,dev,ino) => ino }
+define fm_id_ok(i : FMNameId) = fm_key_ok(fm_id_key(i)) ∧ of_nz(fm_dev(i)) ∧ of_nz(fm_ino(i))
+// Pairwise invariant of a charged, session-view-local registry. No truncated
+// hashes, recycled identities, alias-dependent IDs, or caller-supplied IDs.
+define fm_id_pair(a : FMNameId,b : FMNameId) =
+    fm_id_ok(a) ∧ fm_id_ok(b) ∧ ((fm_id_key(a)=fm_id_key(b))=(fm_dev(a)=fm_dev(b) ∧ fm_ino(a)=fm_ino(b)))
+define fm_stat_kind(m : FMView) = fm_kind(fm_key(m))=FMOrdinary ∨ fm_kind(fm_key(m))=FMDirectory
+// Directory size zero denotes this adapter's no-byte-extent convention.
+// For a regular file, off_t is signed long; checked before narrowing.
+define fm_size_ok(m : FMView) = match fm_extent(m) { FMNoExtent => fm_kind(fm_key(m))=FMDirectory | FMBytes(length) => bvule(length,of_u(9223372036854775807)) }
+define fm_size(m : FMView) = match fm_extent(m) { FMNoExtent => of_u(0) | FMBytes(length) => length }
+// Descriptive policy bits, not permissions. No set-id, special-file or exec
+// bits. Only read/write hints for the view; even these never authorize an IO.
+define fm_mode(m : FMView,hints : BitVec64) = bvor(if fm_kind(fm_key(m))=FMDirectory then of_u(16384) else of_u(32768),hints)
+// Only normalized values, never native metadata/clock authority, cross ABI.
+data FMTimePair = FMTimePair(seconds : BitVec64,nanos : BitVec64)
+define fm_user_time(c : FMClock) = FMTimePair(fm_time_seconds(c),fm_time_nanos(c))
+data FMStat = FMStat(mode : BitVec64,size : BitVec64,dev : BitVec64,ino : BitVec64,mtime : FMTimePair,atime : FMTimePair)
+data FMStatResult = FMStatOK(stat : FMStat) | FMStatMissing | FMStatDenied | FMStatUnavailable
+// No uid/gid returned by this native model; bindings that require real UID/GID
+// semantics are not selected. Optional exported fields need a separate truthful
+// projection; don't populate them from producer/custodian IDs.
+define fm_stat(r : FMResult,id : FMNameId,hints : BitVec64,mtime : FMTimeEvidence,atime : FMTimeEvidence,mapped : Bool,settled : Bool) =
+    if ¬settled then FMStatDenied else match r {
+      FMMissing => FMStatMissing | FMRefused => FMStatDenied |
+      FMObserved(m) => if ¬(settled ∧ mapped ∧ fm_id_ok(id) ∧ fm_id_key(id)=fm_key(m) ∧ fm_view_ok(m) ∧ fm_stat_kind(m) ∧ of_subset(hints,of_u(438)) ∧ fm_size_ok(m)) then FMStatDenied
+      else if fm_time(m,FMModified,mtime,settled)=FMNoTime ∨ fm_time(m,FMAccessed,atime,settled)=FMNoTime then FMStatUnavailable
+      else FMStatOK(FMStat(fm_mode(m,hints),fm_size(m),fm_dev(id),fm_ino(id),fm_user_time(fm_time(m,FMModified,mtime,settled)),fm_user_time(fm_time(m,FMAccessed,atime,settled)))) }
+// First profile supports no metadata mutation. The reply is explicitly failure,
+// and caller receives no new authority. Existing DR132 mkdir is separate.
+data FMCompatOp = FMChmod | FMFchmod | FMFchown | FMFutimens | FMTransferCustody | FMMakeExecutable
+data FMCompatDecision = FMUnsupported
+// Identity/state preserved for every input, including hostile mode/UID args.
+define fm_compat_decide(op : FMCompatOp,argument : BitVec64,writable : Bool) = FMUnsupported
+define fm_compat_state(m : FMView,op : FMCompatOp,argument : BitVec64,writable : Bool) = m
+
+// No compatibility mutation of OF128 file metadata, either.
+define fm_compat_file(f : OFFile,op : FMCompatOp,argument : BitVec64,writable : Bool) = f

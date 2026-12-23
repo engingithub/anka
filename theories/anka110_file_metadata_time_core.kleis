@@ -1,0 +1,18 @@
+// FM150: wall-clock evidence is separate from identity/version/ordering.
+// First compatibility policy exposes nonnegative Unix seconds only, as signed
+// 64-bit time_t; unknown is a distinct constructor, never a fabricated epoch.
+import "anka110_file_metadata_identity_core.kleis"
+data FMClock = FMNoTime | FMWall(seconds : BitVec64,nanos : BitVec64,source : BitVec64,sample : BitVec64)
+data FMTimeRole = FMModified | FMAccessed
+data FMTimeEvidence = FMTimeEvidence(view : FMView,role : FMTimeRole,clock : FMClock,verified : A109Verdict)
+define fm_clock_ok(c : FMClock) = match c { FMNoTime => of_no() | FMWall(seconds,nanos,source,sample) =>
+    bvule(seconds,of_u(9223372036854775807)) ∧ bvult(nanos,of_u(1000000000)) ∧ of_nz(source) ∧ of_nz(sample) }
+define fm_time(m : FMView,role : FMTimeRole,e : FMTimeEvidence,settled : Bool) =
+    match e { FMTimeEvidence(view,field,clock,verified) => if fm_view_ok(m) ∧ view=m ∧ role=field ∧ verified=A109Valid ∧ settled ∧ fm_clock_ok(clock) then clock else FMNoTime }
+define fm_time_seconds(c : FMClock) = match c { FMNoTime => of_u(0) | FMWall(seconds,nanos,source,sample) => seconds }
+define fm_time_nanos(c : FMClock) = match c { FMNoTime => of_u(0) | FMWall(seconds,nanos,source,sample) => nanos }
+// These comparisons are defined only for known validated clocks. Native version
+// checks do not rely on monotonic wall time or unique clock samples per version.
+define fm_time_before(a : FMClock,b : FMClock) =
+    fm_clock_ok(a) ∧ fm_clock_ok(b) ∧ (bvult(fm_time_seconds(a),fm_time_seconds(b)) ∨
+       (fm_time_seconds(a)=fm_time_seconds(b) ∧ bvult(fm_time_nanos(a),fm_time_nanos(b))))

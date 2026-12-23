@@ -1,5 +1,7 @@
 # Guest programs and probes
 
+`file_metadata_probe.c` is the FM150 laptop guest witness for projected metadata, pinned versions and guarded saves (both compiler paths accepted, exit 42; [FM150 acceptance](../../docs/FILE_METADATA_ACCEPTANCE.md)).
+
 These sources exercise Anka64 guest execution, native services, and the
 AnkaCC C23 compiler under development. Source presence does not establish
 that a program is installed in a particular guest.

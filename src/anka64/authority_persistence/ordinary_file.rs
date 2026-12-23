@@ -9,6 +9,7 @@ use std::{fs::{self, DirBuilder, File, OpenOptions}, io::{Read, Seek, SeekFrom, 
 use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 pub(crate) mod snapshots;
 pub(crate) mod directories;
+pub(crate) mod metadata;
 mod codec;
 mod backend;
 #[cfg(test)] mod tests;

@@ -1,0 +1,166 @@
+// FM150 resources; generated, formal only.
+import "anka110_file_metadata_resources_core.kleis"
+
+example "FM150 resources 001: exact configurable owner and global bound" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(200),of_u(300),of_u(3),of_u(64)),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_yes())=FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())))
+}
+
+example "FM150 resources 002: larger explicit profile selected" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(1000),of_u(2000),of_u(20),of_u(256)),FMReservation(of_u(1),of_u(128),of_no()),of_yes(),of_yes())=FMReserved(FMUsage(of_u(264),of_u(364),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(128),of_no())))
+}
+
+example "FM150 resources 003: exact map slot reserved and charged" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(200),of_u(300),of_u(3),of_u(64)),FMReservation(of_u(1),of_u(64),of_yes()),of_yes(),of_yes())=FMReserved(FMUsage(of_u(200),of_u(300),of_u(3),of_u(4)),FMReservation(of_u(1),of_u(64),of_yes())))
+}
+
+example "FM150 resources 004: owner cap no charge" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(199),of_u(300),of_u(3),of_u(64)),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_yes())=FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))))
+}
+
+example "FM150 resources 005: global cap no charge" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(200),of_u(299),of_u(3),of_u(64)),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_yes())=FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))))
+}
+
+example "FM150 resources 006: result cap no charge" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(200),of_u(300),of_u(3),of_u(63)),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_yes())=FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))))
+}
+
+example "FM150 resources 007: map full no charge" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(200),of_u(300),of_u(2),of_u(64)),FMReservation(of_u(1),of_u(64),of_yes()),of_yes(),of_yes())=FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))))
+}
+
+example "FM150 resources 008: zero work no charge" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(0))),FMBudget(of_u(200),of_u(300),of_u(3),of_u(64)),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_yes())=FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(0))))
+}
+
+example "FM150 resources 009: zero reservation no charge" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(200),of_u(300),of_u(3),of_u(64)),FMReservation(of_u(1),of_u(0),of_no()),of_yes(),of_yes())=FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))))
+}
+
+example "FM150 resources 010: zero request ID no charge" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(200),of_u(300),of_u(3),of_u(64)),FMReservation(of_u(0),of_u(64),of_no()),of_yes(),of_yes())=FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))))
+}
+
+example "FM150 resources 011: overflow addition no charge" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(18446744073709551615),of_u(18446744073709551615),of_u(3),of_u(18446744073709551615)),FMReservation(of_u(1),of_u(18446744073709551615),of_no()),of_yes(),of_yes())=FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))))
+}
+
+example "FM150 resources 012: over-accounted usage no charge" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(250),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(200),of_u(300),of_u(3),of_u(64)),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_yes())=FMIdle(FMUsage(of_u(250),of_u(236),of_u(2),of_u(5))))
+}
+
+example "FM150 resources 013: denied no charge" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(200),of_u(300),of_u(3),of_u(64)),FMReservation(of_u(1),of_u(64),of_no()),of_no(),of_yes())=FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))))
+}
+
+example "FM150 resources 014: replayed reservation ID no charge" {
+    assert(fm_reserve(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMBudget(of_u(200),of_u(300),of_u(3),of_u(64)),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_no())=FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))))
+}
+
+example "FM150 resources 015: in flight reserve not repeated" {
+    assert(fm_reserve(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMBudget(of_u(200),of_u(300),of_u(3),of_u(64)),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_yes())=FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())))
+}
+
+example "FM150 resources 016: exact confirmed retirement refunds charge not spent work" {
+    assert(fm_release(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_yes(),A109Valid)=FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(4))))
+}
+
+example "FM150 resources 017: duplicate release has no effect" {
+    assert(fm_release(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(4))),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_yes(),A109Valid)=FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(4))))
+}
+
+example "FM150 resources 018: wrong reservation no refund" {
+    assert(fm_release(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(2),of_u(64),of_no()),of_yes(),of_yes(),A109Valid)=FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())))
+}
+
+example "FM150 resources 019: wrong bytes no refund" {
+    assert(fm_release(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(63),of_no()),of_yes(),of_yes(),A109Valid)=FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())))
+}
+
+example "FM150 resources 020: in flight no refund" {
+    assert(fm_release(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),of_no(),of_yes(),A109Valid)=FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())))
+}
+
+example "FM150 resources 021: not deleted no refund" {
+    assert(fm_release(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_no(),A109Valid)=FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())))
+}
+
+example "FM150 resources 022: unknown provider no refund" {
+    assert(fm_release(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_yes(),A109Unknown)=FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())))
+}
+
+example "FM150 resources 023: revoked provider no refund" {
+    assert(fm_release(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),of_yes(),of_yes(),A109Invalid)=FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())))
+}
+
+example "FM150 resources 024: valid output span exact complete result" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(64),of_yes(),A109Valid)=FMWritten(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))))
+}
+
+example "FM150 resources 025: no reservation leaves output unchanged" {
+    assert(fm_deliver(FMIdle(FMUsage(of_u(136),of_u(236),of_u(2),of_u(5))),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(64),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 026: wrong reservation leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(2),of_u(64),of_no()),FMCompletion(FMReservation(of_u(2),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(64),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 027: wrong completion receipt leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(2),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(64),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 028: short encoded result leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(63),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 029: overlong result leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(65)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(65),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 030: zero result leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(0)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 031: short buffer leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(63),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(63),of_yes()),of_u(64),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 032: read-only buffer leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(1)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(64),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 033: pointer cell region leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_no()),of_u(64),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 034: stale allocation leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(2),of_u(64),of_yes()),of_u(64),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 035: missing custody leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(64),of_no(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 036: unknown authority at disclosure leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(64),of_yes(),A109Unknown)=FMUnchanged)
+}
+
+example "FM150 resources 037: revoked authority at disclosure leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(64),of_yes(),A109Invalid)=FMUnchanged)
+}
+
+example "FM150 resources 038: missing leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatMissing,of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(64),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 039: denied leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatDenied,of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(64),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 040: unavailable leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(2),of_u(4)),FMReservation(of_u(1),of_u(64),of_no())),FMReservation(of_u(1),of_u(64),of_no()),FMCompletion(FMReservation(of_u(1),of_u(64),of_no()),FMStatUnavailable,of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(64),of_yes(),A109Valid)=FMUnchanged)
+}
+
+example "FM150 resources 041: map charge not output scratch leaves output unchanged" {
+    assert(fm_deliver(FMReserved(FMUsage(of_u(200),of_u(300),of_u(3),of_u(4)),FMReservation(of_u(1),of_u(64),of_yes())),FMReservation(of_u(1),of_u(64),of_yes()),FMCompletion(FMReservation(of_u(1),of_u(64),of_yes()),FMStatOK(FMStat(of_u(33152),of_u(10),of_u(12),of_u(34),FMTimePair(of_u(1700000000),of_u(123)),FMTimePair(of_u(1700000001),of_u(123)))),of_u(64)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(64),of_yes(),A109Valid)=FMUnchanged)
+}

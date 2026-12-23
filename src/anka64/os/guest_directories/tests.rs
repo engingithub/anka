@@ -134,3 +134,131 @@ impl dr::Evidence for DenyDisclosure{
 }
 
 mod adapters;
+
+// FM150 fixture supplies explicitly synthetic, exact-scope evidence. It is
+// never used by the native runtime outside tests or interpreted as host time.
+struct MetadataPolicy{realm:u64,allowed:Arc<AtomicBool>,known:bool}
+impl dr::Evidence for MetadataPolicy{
+    fn authorize(&mut self,s:dr::Scope<'_>)->Verdict{Lab.authorize(s)}
+    fn file(&mut self,s:ordinary_file::snapshots::Scope<'_>)->Verdict{Lab.file(s)}
+    fn metadata_realm(&mut self,n:ordinary_file::Namespace)->Option<u64>{(n==namespace()).then_some(self.realm)}
+    fn metadata_authorize(&mut self,r:fm::Request)->Verdict{
+        if self.allowed.load(Ordering::SeqCst) && r.namespace==namespace() && r.view.key.realm==self.realm &&
+            r.session!=0 && r.actor.execution!=0 && r.view.key.generation==1 && r.view.revision!=0 && r.view.version!=0{
+            Verdict::Valid
+        }else{Verdict::Invalid}
+    }
+    fn metadata_time(&mut self,r:fm::Request,field:fm::Field)->Option<fm::TimeEvidence>{
+        if self.known && self.metadata_authorize(r)==Verdict::Valid{
+            Some(fm::TimeEvidence{request:r,field,time:fm::WallTime{seconds:0,nanoseconds:42,source:1,sample:1},verdict:Verdict::Valid})
+        }else{None}
+    }
+}
+fn metadata_machine(known:bool)->(Kernel,ProcessKey,Temp,Arc<AtomicBool>){
+    let(mut k,key,temp,allowed)=machine();
+    k.guest_directories.as_mut().unwrap().binding.evidence=EvidenceBox(Box::new(MetadataPolicy{realm:123,allowed:allowed.clone(),known}));
+    (k,key,temp,allowed)
+}
+fn meta_bytes(k:&mut Kernel,key:ProcessKey,b:ScopedPointer)->[u8;fm::BYTES]{
+    let c=&k.processes[key.slot].core;let mut out=[0;fm::BYTES];
+    k.fabric.read_heap_bytes(c.heap_owner().unwrap(),c.agent,b,&mut out).unwrap();out
+}
+fn meta_word(bytes:&[u8],n:usize)->u64{u64::from_le_bytes(bytes[n*8..n*8+8].try_into().unwrap())}
+fn create_file(k:&mut Kernel,key:ProcessKey,root:ScopedPointer,b:ScopedPointer)->ScopedPointer{
+    seed(k,key,b,b"f");
+    assert_eq!(call(k,key,27,19,Some(root),None,0),0);
+    assert_eq!(call(k,key,27,12,Some(root),Some(b),1),0);
+    assert_eq!(call(k,key,27,10,Some(root),Some(b),1),0);
+    reference(k,key,10,Some(root)).unwrap()
+}
+#[test] fn fm150_path_missing_denial_and_unknown_time(){
+    let(mut k,key,_t,allowed)=metadata_machine(false);
+    let root=reference(&mut k,key,0,None).unwrap();let b=allocate(&mut k,key,256);
+    seed(&mut k,key,b,b"/\0");
+    assert_eq!(call(&mut k,key,27,24,Some(root),Some(b),2),fm::BYTES as u64);
+    let r=meta_bytes(&mut k,key,b);
+    assert_eq!((meta_word(&r,0),meta_word(&r,3),meta_word(&r,4),meta_word(&r,8)),(1,123,1,0));
+    assert_eq!((meta_word(&r,11),meta_word(&r,14)),(0,0));
+    let mut sentinel=[0x5a;fm::BYTES];sentinel[..3].copy_from_slice(b"/x\0");seed(&mut k,key,b,&sentinel);
+    assert_eq!(call(&mut k,key,27,24,Some(root),Some(b),3),0);
+    assert_eq!(k.guest_directories.as_ref().unwrap().reply.eof,1);
+    assert_eq!(meta_bytes(&mut k,key,b),sentinel);
+    allowed.store(false,Ordering::SeqCst);sentinel[..2].copy_from_slice(b"/\0");seed(&mut k,key,b,&sentinel);
+    assert_eq!(call(&mut k,key,27,24,Some(root),Some(b),2),u64::MAX);
+    assert_eq!(k.guest_directories.as_ref().unwrap().reply.eof,0);
+    assert_eq!(meta_bytes(&mut k,key,b),sentinel);
+}
+#[test] fn fm150_pinned_exact_version_guarded_save_and_type(){
+    let(mut k,key,_t,_)=metadata_machine(true);
+    let root=reference(&mut k,key,0,None).unwrap();let b=allocate(&mut k,key,256);
+    let scope=create_file(&mut k,key,root,b);
+    let first=reference(&mut k,key,2,Some(scope)).unwrap();let second=reference(&mut k,key,2,Some(scope)).unwrap();
+    seed(&mut k,key,b,b"/f\0");
+    assert_eq!(call(&mut k,key,27,24,Some(root),Some(b),3),fm::BYTES as u64);
+    let expected=meta_bytes(&mut k,key,b);
+    assert_eq!((meta_word(&expected,0),meta_word(&expected,8),meta_word(&expected,9)),(0,1,0));
+    assert_eq!((meta_word(&expected,11),meta_word(&expected,12),meta_word(&expected,13)),(1,0,42));
+    assert_eq!(call(&mut k,key,27,26,Some(first),Some(b),fm::BYTES as u64),0);
+    // AOM-looking ordinary bytes remain ordinary; neither the write nor
+    // observing metadata enters the published-artifact namespace.
+    seed(&mut k,key,b,b"AOM6");
+    assert_eq!(call(&mut k,key,27,5,Some(first),Some(b),4),4);
+    assert_eq!(call(&mut k,key,27,25,Some(second),Some(b),fm::BYTES as u64),fm::BYTES as u64);
+    let pinned=meta_bytes(&mut k,key,b);assert_eq!(meta_word(&pinned,7),meta_word(&expected,7));assert_eq!(meta_word(&pinned,9),0);
+    seed(&mut k,key,b,b"/f\0");assert_eq!(call(&mut k,key,27,24,Some(root),Some(b),3),fm::BYTES as u64);
+    let head=meta_bytes(&mut k,key,b);
+    assert_eq!(meta_word(&head,4),meta_word(&expected,4));assert_ne!(meta_word(&head,7),meta_word(&expected,7));assert_eq!(meta_word(&head,9),4);
+    // Both an old pinned writer and a refreshed writer presented with the
+    // old expectation refuse. A failed guard stays armed, no fallback.
+    for h in [first,second]{
+        seed(&mut k,key,b,&expected);assert_eq!(call(&mut k,key,27,26,Some(h),Some(b),fm::BYTES as u64),0);
+        seed(&mut k,key,b,b"x");assert_eq!(call(&mut k,key,27,5,Some(h),Some(b),1),u64::MAX);
+        assert_eq!(call(&mut k,key,27,5,Some(h),Some(b),1),u64::MAX);
+    }
+    seed(&mut k,key,b,b"/f\0");assert_eq!(call(&mut k,key,27,24,Some(root),Some(b),3),fm::BYTES as u64);
+    assert_eq!(meta_bytes(&mut k,key,b),head);
+}
+#[test] fn fm150_rejects_short_or_typed_output_and_write_only_handle(){
+    let(mut k,key,_t,_)=metadata_machine(true);
+    let root=reference(&mut k,key,0,None).unwrap();
+    let small=allocate(&mut k,key,8);seed(&mut k,key,small,b"/\0");
+    assert_eq!(call(&mut k,key,27,24,Some(root),Some(small),2),u64::MAX);
+    let b=allocate(&mut k,key,256);let scope=create_file(&mut k,key,root,b);
+    k.guest_directories.as_mut().unwrap().binding.file_rights=ordinary_file::WRITE;
+    let h=reference(&mut k,key,2,Some(scope)).unwrap();
+    assert_eq!(call(&mut k,key,27,25,Some(h),Some(b),fm::BYTES as u64),u64::MAX);
+    let owner=k.processes[key.slot].core.heap_owner().unwrap();let agent=k.processes[key.slot].core.agent;
+    k.fabric.store_heap_pointer_cell(owner,agent,b,Some(root)).unwrap();
+    assert_eq!(call(&mut k,key,27,24,Some(root),Some(b),2),u64::MAX);
+    assert_eq!(k.fabric.load_heap_pointer_cell(owner,agent,b).unwrap(),Some(root));
+}
+#[test] fn fm150_resource_work_exhaustion_has_no_disclosure(){
+    let(mut k,key,_t,_)=metadata_machine(true);
+    let root=reference(&mut k,key,0,None).unwrap();let b=allocate(&mut k,key,256);
+    let mut sentinel=[9;fm::BYTES];sentinel[..2].copy_from_slice(b"/\0");seed(&mut k,key,b,&sentinel);
+    k.guest_directories.as_mut().unwrap().adapter_work=0;
+    assert_eq!(call(&mut k,key,27,24,Some(root),Some(b),2),u64::MAX);
+    assert_eq!(k.guest_directories.as_ref().unwrap().reply.status,5);
+    assert_eq!(meta_bytes(&mut k,key,b),sentinel);
+}
+#[test] fn fm150_clock_binding_exact_field_and_view(){
+    struct WrongClock;
+    impl dr::Evidence for WrongClock{
+        fn authorize(&mut self,s:dr::Scope<'_>)->Verdict{Lab.authorize(s)}
+        fn file(&mut self,s:ordinary_file::snapshots::Scope<'_>)->Verdict{Lab.file(s)}
+        fn metadata_realm(&mut self,n:ordinary_file::Namespace)->Option<u64>{(n==namespace()).then_some(123)}
+        fn metadata_authorize(&mut self,_:fm::Request)->Verdict{Verdict::Valid}
+        fn metadata_time(&mut self,mut r:fm::Request,field:fm::Field)->Option<fm::TimeEvidence>{
+            // Trust boundary receives real evidence, but not for this exact
+            // operation. One has the wrong field, one a different version.
+            if field==fm::Field::Modification{r.view.version=r.view.version.checked_add(1)?;}
+            Some(fm::TimeEvidence{request:r,field:fm::Field::Modification,
+                time:fm::WallTime{seconds:12,nanoseconds:10,source:1,sample:2},verdict:Verdict::Valid})
+        }
+    }
+    let(mut k,key,_t,_)=machine();k.guest_directories.as_mut().unwrap().binding.evidence=EvidenceBox(Box::new(WrongClock));
+    let root=reference(&mut k,key,0,None).unwrap();let b=allocate(&mut k,key,256);
+    seed(&mut k,key,b,b"/\0");
+    assert_eq!(call(&mut k,key,27,24,Some(root),Some(b),2),fm::BYTES as u64);
+    let r=meta_bytes(&mut k,key,b);assert_eq!((meta_word(&r,11),meta_word(&r,14)),(0,0));
+}

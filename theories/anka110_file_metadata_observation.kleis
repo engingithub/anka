@@ -1,0 +1,123 @@
+// FM150 observation; generated, formal only.
+import "anka110_file_metadata_observation_core.kleis"
+import "anka110_file_metadata_fixtures.kleis"
+
+example "FM150 observation 001: existing FS composition validates" {
+    assert(sf_invariant(fm_path_fs()))
+}
+
+example "FM150 observation 002: DR stat returns exact committed FS length and revision" {
+    assert(fm_path(d_one(),d_cap(),d_actor(),d_value(),d_literal_11(),fm_path_fs(),of_u(8),of_u(2),of_yes(),of_yes())=FMObserved(FMView(FMKey(FMOrdinary,of_u(1),of_u(2),of_u(8),of_u(2),of_u(1)),of_u(1),of_u(1),FMBytes(of_u(10)))))
+}
+
+example "FM150 observation 003: DR missing distinct from denied" {
+    assert(fm_path(d_one(),d_cap(),d_actor(),d_value(),d_literal_41(),fm_path_fs(),of_u(8),of_u(2),of_yes(),of_yes())=FMMissing)
+}
+
+example "FM150 observation 004: directory reports no byte extent" {
+    assert(fm_path(d_two(),d_cap(),d_actor(),d_value(),d_literal_12(),fm_path_fs(),of_u(8),of_u(3),of_yes(),of_yes())=FMObserved(FMView(FMKey(FMDirectory,of_u(1),of_u(2),of_u(8),of_u(3),of_u(1)),of_u(3),of_u(3),FMNoExtent)))
+}
+
+example "FM150 observation 005: lookup without STAT refused end to end" {
+    assert(fm_path(d_one(),d_lookup_only(),d_actor(),d_value(),d_literal_11(),fm_path_fs(),of_u(8),of_u(2),of_yes(),of_yes())=FMRefused)
+}
+
+example "FM150 observation 006: wrong actor actual DR132 STAT refuses" {
+    assert(dr_lookup(d_one(),d_cap(),d_bad_actor_27(),d_value(),d_literal_11(),of_u(5),of_yes())=DRDenied)
+}
+
+example "FM150 observation 007: foreign value actual DR132 STAT refuses" {
+    assert(dr_lookup(d_one(),d_cap(),d_actor(),d_child_value(),d_literal_11(),of_u(5),of_yes())=DRDenied)
+}
+
+example "FM150 observation 008: forged selector actual DR132 STAT refuses" {
+    assert(dr_lookup(d_one(),d_cap(),d_actor(),d_value(),d_literal_11(),of_u(5),of_no())=DRDenied)
+}
+
+example "FM150 observation 009: invalid name actual DR132 STAT refuses" {
+    assert(dr_lookup(d_one(),d_cap(),d_actor(),d_value(),d_literal_17(),of_u(5),of_yes())=DRDenied)
+}
+
+example "FM150 observation 010: missing name without authority actual DR132 STAT refuses" {
+    assert(dr_lookup(d_one(),d_cap(),d_actor(),d_value(),d_literal_41(),of_u(5),of_no())=DRDenied)
+}
+
+example "FM150 observation 011: unsettled projection refused" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),fm_path_fs(),of_u(8),of_no())=FMRefused)
+}
+
+example "FM150 observation 012: zero realm projection refused" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),fm_path_fs(),of_u(0),of_yes())=FMRefused)
+}
+
+example "FM150 observation 013: DR denial projection refused" {
+    assert(fm_path_result(d_one(),DRDenied,fm_path_fs(),of_u(8),of_yes())=FMRefused)
+}
+
+example "FM150 observation 014: stale directory revision refused" {
+    assert(fm_path(d_one(),d_cap(),d_actor(),d_value(),d_literal_11(),fm_path_fs(),of_u(8),of_u(1),of_yes(),of_yes())=FMRefused)
+}
+
+example "FM150 observation 015: different actual backing file refused" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),sf_initial(),of_u(8),of_yes())=FMRefused)
+}
+
+example "FM150 observation 016: path result rejects inconsistent backing anchor" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),fm_bad_anchor(),of_u(8),of_yes())=FMRefused)
+}
+
+example "FM150 observation 017: path result rejects inconsistent backing inst" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),fm_bad_inst(),of_u(8),of_yes())=FMRefused)
+}
+
+example "FM150 observation 018: path result rejects inconsistent backing obj" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),fm_bad_obj(),of_u(8),of_yes())=FMRefused)
+}
+
+example "FM150 observation 019: path result rejects inconsistent backing gen" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),fm_bad_gen(),of_u(8),of_yes())=FMRefused)
+}
+
+example "FM150 observation 020: path result rejects inconsistent backing policy" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),fm_bad_policy(),of_u(8),of_yes())=FMRefused)
+}
+
+example "FM150 observation 021: path result rejects inconsistent backing rev" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),fm_bad_rev(),of_u(8),of_yes())=FMRefused)
+}
+
+example "FM150 observation 022: path result rejects inconsistent backing length" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),fm_bad_length(),of_u(8),of_yes())=FMRefused)
+}
+
+example "FM150 observation 023: path result rejects inconsistent backing linked" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),fm_bad_linked(),of_u(8),of_yes())=FMRefused)
+}
+
+example "FM150 observation 024: path result rejects inconsistent backing kind" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),fm_bad_kind(),of_u(8),of_yes())=FMRefused)
+}
+
+example "FM150 observation 025: path result rejects inconsistent backing ver" {
+    assert(fm_path_result(d_one(),DRFound(d_literal_43()),fm_bad_ver(),of_u(8),of_yes())=FMRefused)
+}
+
+example "FM150 observation 026: mkdir delegates existing DR132 mutation admission" {
+    assert(fm_mkdir(d_one(),d_cap(),d_actor(),d_value(),d_literal_59(),of_yes()))
+}
+
+example "FM150 observation 027: mkdir without create authority" {
+    assert(¬(fm_mkdir(d_one(),d_lookup_only(),d_actor(),d_value(),d_literal_59(),of_yes())))
+}
+
+example "FM150 observation 028: mkdir stale revision" {
+    assert(¬(fm_mkdir(d_two(),d_cap(),d_actor(),d_value(),d_literal_59(),of_yes())))
+}
+
+example "FM150 observation 029: mkdir unauthenticated" {
+    assert(¬(fm_mkdir(d_one(),d_cap(),d_actor(),d_value(),d_literal_59(),of_no())))
+}
+
+example "FM150 observation 030: ordinary creation is not mkdir" {
+    assert(¬(fm_mkdir(d_one(),d_cap(),d_actor(),d_value(),DRRequest(DRCreateFile,of_u(1),of_u(1),d_literal_12(),of_u(2),of_u(2)),of_yes())))
+}

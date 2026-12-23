@@ -1,0 +1,64 @@
+{
+  "repository": "engingithub/anka",
+  "main_commit": "3aebc72e9a5003da0626dcbf43fe14af2d939141",
+  "source_baseline": "accepted overlay on Archive(20261222-212921).zip; selected merged blobs verified against GitHub",
+  "verified_main_blobs": [
+    {
+      "path": "scripts/audit-anka110-regex.py",
+      "sha": "cfe56aa90751f218107c62f4f15b7a037e6b2838",
+      "error": false,
+      "matched": true
+    },
+    {
+      "path": "scripts/anka_regex_audit.py",
+      "sha": "4366f4534cf3b89f0239712c9b6fa0bfca9789ba",
+      "error": false,
+      "matched": true
+    },
+    {
+      "path": "third_party/dependencies.lock.json",
+      "sha": "351aedc864e575b07e7f84d8d72d4f56b630c7e2",
+      "error": false,
+      "matched": true
+    },
+    {
+      "path": "userspace/system/compiler/ankacc2_stage3.c",
+      "sha": "fe2f698d164bbb4130004886f600c013b39f60de",
+      "error": false,
+      "matched": true
+    },
+    {
+      "path": "userspace/system/compiler/ankacc2_abi2.c",
+      "sha": "d605eabf7d1ab92fe87af3395353fd88c1f038e3",
+      "error": false,
+      "matched": true
+    },
+    {
+      "path": "userspace/include/signal.h",
+      "sha": "146b721f6bf9e143dbb117902ec861c5ab29d561",
+      "error": false,
+      "matched": true
+    },
+    {
+      "path": "userspace/include/stdckdint.h",
+      "sha": "cc641f4a5dce144c31051c9fac23b0d1fa99937f",
+      "error": false,
+      "matched": true
+    },
+    {
+      "path": "config/target-headers.json",
+      "sha": "e8bf718415c446453e03329e9e3051e515bc13bf",
+      "error": false,
+      "matched": true
+    },
+    {
+      "path": "docs/SIGNAL_TERMINAL_ACCEPTANCE.md",
+      "sha": "928d8cd0d40534ae2e401e59cd37a14ab451dbba",
+      "error": false,
+      "matched": true
+    }
+  ],
+  "raw_results_sha256": "5ce6dcea026b50e1c23295ac1783f8bfac11f802ff3e109d3d6f418a6ac37651",
+  "command": "python3 scripts/audit-anka110-regex.py --archives-dir <verified pinned cache> --output target/regex-audit/post-sa148-sm149",
+  "rust_compile_or_tests": false
+}

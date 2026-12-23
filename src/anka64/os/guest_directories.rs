@@ -4,12 +4,15 @@ use super::*;
 use std::sync::Arc;
 mod adapters;
 use adapters::{AdapterProfile,ResolvedPath};
-use crate::anka64::authority_persistence::{Error,Verdict,ordinary_file::{self,directories as dr}};
+use crate::anka64::authority_persistence::{Error,Verdict,ordinary_file::{self,directories as dr,metadata as fm}};
 use crate::anka64::scoped_pointers::{ScopedPointer,heap::{AllocationOwner,HostStorageReservation,HeapError}};
 struct EvidenceBox(Box<dyn dr::Evidence>);
 impl dr::Evidence for EvidenceBox{
     fn authorize(&mut self,s:dr::Scope<'_>)->Verdict{self.0.authorize(s)}
     fn file(&mut self,s:ordinary_file::snapshots::Scope<'_>)->Verdict{self.0.file(s)}
+    fn metadata_realm(&mut self,n:ordinary_file::Namespace)->Option<u64>{self.0.metadata_realm(n)}
+    fn metadata_authorize(&mut self,r:fm::Request)->Verdict{self.0.metadata_authorize(r)}
+    fn metadata_time(&mut self,r:fm::Request,f:fm::Field)->Option<fm::TimeEvidence>{self.0.metadata_time(r,f)}
 }
 pub(crate) struct Binding{store:dr::Store,rights:u64,file_rights:u64,evidence:EvidenceBox,supplied:Vec<dr::Name>,adapters:AdapterProfile}
 impl Binding{
@@ -26,8 +29,8 @@ impl Reply{
     fn field(self,n:u64)->Option<u64>{Some(match n{0=>self.status,1=>self.effect,2=>self.count,3=>self.eof,4=>self.revision,5=>self.request,_=>return None})}
 }
 enum Resource{Scope(Arc<dr::Capability>),File(dr::FileHandle)}
-struct Slot{pointer:ScopedPointer,resource:Resource,cursor:Option<dr::Cursor>,path:Option<ResolvedPath>,stream:bool}
-impl Slot{fn new(pointer:ScopedPointer,resource:Resource)->Self{Self{pointer,resource,cursor:None,path:None,stream:false}}}
+struct Slot{pointer:ScopedPointer,resource:Resource,cursor:Option<dr::Cursor>,path:Option<ResolvedPath>,stream:bool,save:Option<fm::View>}
+impl Slot{fn new(pointer:ScopedPointer,resource:Resource)->Self{Self{pointer,resource,cursor:None,path:None,stream:false,save:None}}}
 pub(super) struct Service{
     owner:AllocationOwner,actor:dr::Actor,binding:Binding,slots:Vec<Slot>,root:ScopedPointer,
     buffer:Vec<u8>,storage:HostStorageReservation,reply:Reply,
@@ -48,7 +51,10 @@ impl Kernel{
         let mut root=binding.store.root(binding.rights,actor,&mut binding.evidence).map_err(|_|HeapError::Owner)?;
         for name in &binding.supplied{root=binding.store.descend(&root,name.bytes(),binding.rights,actor,&mut binding.evidence).map_err(|_|HeapError::Owner)?;}
         let profile=binding.store.profile();let window=profile.file.window.max(dr::ENTRY_BYTES).max(dr::NAME_MAX*2+1).max(binding.adapters.path_bytes);
-        let charge=(window as u64).checked_mul(2).and_then(|n|n.checked_add((profile.capabilities as u64).checked_mul(512)?))
+        // Retained exact-save expectations are charged before slot admission;
+        // the selected DR capability and existing owner/global ceilings apply.
+        let slot_bytes=512u64.checked_add(std::mem::size_of::<Option<fm::View>>() as u64).ok_or(HeapError::Size)?;
+        let charge=(window as u64).checked_mul(2).and_then(|n|n.checked_add((profile.capabilities as u64).checked_mul(slot_bytes)?))
             .and_then(|n|n.checked_add(std::mem::size_of::<Service>() as u64+8192))
             .and_then(|n|n.checked_add(binding.adapters.storage_bytes().ok()?)).ok_or(HeapError::Size)?;
         let account=match self.fabric.scoped_pointers.heap_account(owner){Some(a)=>a,None=>self.compiler_heap_account(key)?};
@@ -116,7 +122,7 @@ impl Kernel{
                 cursor=Some(s.binding.store.scan(&c,s.actor,&mut s.binding.evidence)?);Arc::new(c)
             };
             let pointer=self.fabric.scoped_pointers.issue_opaque(s.owner).map_err(|_|Error::Capacity)?;
-            s.slots.push(Slot{pointer,resource:Resource::Scope(cap),cursor,path,stream:w[1]==12});return Ok(Some(pointer))
+            s.slots.push(Slot{pointer,resource:Resource::Scope(cap),cursor,path,stream:w[1]==12,save:None});return Ok(Some(pointer))
         }
         let pointer=self.fabric.scoped_pointers.issue_opaque(s.owner).map_err(|_|Error::Capacity)?;
         let resource=(||->Result<Resource,Error>{
@@ -175,6 +181,48 @@ impl Kernel{
             let result=s.resolve_path(i,&buffer[..count]);s.buffer=buffer;
             let resolved=result?;s.reply.revision=resolved.revision;s.staged_path=Some((p,resolved));return Ok(())
         }
+        // FM150 native observation, not a POSIX stat syscall. For a path,
+        // the same plain-byte buffer carries NUL-terminated input and exact
+        // output. Preflight both spans before traversal or disclosure.
+        if matches!(w[1],24|25){
+            if s.uncertain.is_some() || s.file_uncertain.is_some(){return Err(Error::CommitUncertain)}
+            if w[1]==24 {s.cap(i)?;if count<2 || count>s.binding.adapters.path_bytes{return Err(Error::InvalidRequest)}}
+            if w[1]==25 && count!=fm::BYTES{return Err(Error::InvalidRequest)}
+            self.directory_buffer(idx,s,w,k,fm::BYTES,true,false)?;
+            s.adapter_spend()?;
+            let out=if w[1]==24{
+                self.directory_buffer(idx,s,w,k,count,false,true)?;
+                let buffer=std::mem::take(&mut s.buffer);
+                let resolved=s.resolve_metadata_path(i,&buffer[..count]);s.buffer=buffer;
+                let Some(resolved)=resolved? else{s.reply.eof=1;return Ok(())};
+                for c in &resolved.chain{s.adapter_spend()?;s.binding.store.check_scope(c,s.actor,&mut s.binding.evidence)?;}
+                let c=resolved.chain.last().ok_or(Error::Authority)?;
+                let out=s.binding.store.metadata_scope(c,s.actor,&mut s.binding.evidence)?;
+                if s.binding.store.revision()?!=resolved.revision || out.view.cut!=resolved.revision{return Err(Error::Conflict)}
+                // Current traversal authority remains a disclosure precondition.
+                for c in &resolved.chain{s.adapter_spend()?;s.binding.store.check_scope(c,s.actor,&mut s.binding.evidence)?;}
+                out
+            }else{
+                let Resource::File(h)=&s.slots[i].resource else{return Err(Error::Authority)};
+                s.binding.store.metadata_handle(h,s.actor,&mut s.binding.evidence)?
+            };
+            fm::recheck(&mut s.binding.evidence,out.request)?;
+            s.buffer[..fm::BYTES].copy_from_slice(&out.encode());
+            self.directory_buffer(idx,s,w,k,fm::BYTES,true,true)?;
+            s.reply=Reply{count:fm::BYTES as u64,revision:out.view.revision,..Reply::empty()};
+            return Ok(())
+        }
+        if w[1]==26 {
+            // Arm a single guarded write on this authenticated handle. A
+            // previous expectation is retained if replacement is refused.
+            if !matches!(&s.slots[i].resource,Resource::File(_)){return Err(Error::Authority)}
+            if s.uncertain.is_some() || s.file_uncertain.is_some(){return Err(Error::CommitUncertain)}
+            if count!=fm::BYTES{return Err(Error::InvalidRequest)}
+            s.adapter_spend()?;
+            self.directory_buffer(idx,s,w,k,count,false,true)?;
+            s.slots[i].save=Some(fm::View::expected(&s.buffer[..count])?);
+            return Ok(())
+        }
         if matches!(w[1],4|5){
             let Resource::File(h)=&s.slots[i].resource else{return Err(Error::Authority)};
             let read=w[1]==4;
@@ -188,8 +236,15 @@ impl Kernel{
                 self.directory_buffer(idx,s,w,k,n,true,true)?;s.reply=Reply{count:n as u64,eof:u64::from(out.eof),revision,..Reply::empty()};
             }else{
                 let request=s.binding.store.file_next_request(h)?;
-                match s.binding.store.write_file(h,s.actor,&s.buffer[..n],&mut s.binding.evidence){
-                    Ok(out)=>s.reply=Reply{effect:1,count:out.bytes,revision:out.revision,request,..Reply::empty()},
+                // Keep an armed expectation on refusal; a subsequent write
+                // cannot silently degrade to an unchecked write. Success
+                // consumes it; a fresh expectation is required for a new save.
+                let save=s.slots[i].save;
+                let result=if let Some(expected)=save{
+                    s.binding.store.write_file_expected(h,s.actor,expected,&s.buffer[..n],&mut s.binding.evidence)
+                }else{s.binding.store.write_file(h,s.actor,&s.buffer[..n],&mut s.binding.evidence)};
+                match result{
+                    Ok(out)=>{s.slots[i].save=None;s.reply=Reply{effect:1,count:out.bytes,revision:out.revision,request,..Reply::empty()};},
                     Err(e)=>{if !s.binding.store.file_unsubmitted(h,request){s.file_uncertain=Some((h.id(),request));s.reply=Reply{status:7,effect:2,request,..Reply::empty()};}return Err(e)}
                 }
             }return Ok(())

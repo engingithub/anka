@@ -504,3 +504,4 @@ mod unions_locale_tests;
 #[cfg(test)] mod stdio_tests;
 #[cfg(test)] mod checked_integer_tests;
 #[cfg(test)] mod signal_adapter_tests;
+#[cfg(test)] mod file_metadata_tests;

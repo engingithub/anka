@@ -7,6 +7,12 @@
 #define EINVAL 4
 #define ENOMEM 5
 #define E2BIG 6
+#define ENOENT 7
+#define EACCES 8
+#define ENOTSUP 9
+#define EIO 10
+#define EAGAIN 11
+#define EOVERFLOW 12
 int *__anka_errno_location(void);
 #define errno (*__anka_errno_location())
 #endif
