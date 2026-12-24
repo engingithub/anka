@@ -1,0 +1,142 @@
+// BA155 routing; generated, formal only.
+import "anka110_byte_access_routing_core.kleis"
+
+example "FALSE-BA155 routing 001: mode 0 argument 0" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(0),st_u(0),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 002: mode 0 argument 1" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(0),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 003: mode 0 argument 8" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(0),st_u(8),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 004: mode 1 argument 0" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(1),st_u(0),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 005: mode 1 argument 1" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(1),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 006: mode 1 argument 8" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(1),st_u(8),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 007: mode 2 argument 0" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(2),st_u(0),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 008: mode 2 argument 1" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BADirectRead))
+}
+
+example "FALSE-BA155 routing 009: mode 2 argument 2" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(2),st_u(2),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 010: mode 2 argument 18446744073709551615" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(2),st_u(18446744073709551615),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 011: mode 3 argument 0" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(3),st_u(0),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BADirectWrite))
+}
+
+example "FALSE-BA155 routing 012: mode 3 argument 1" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(3),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BADirectWrite))
+}
+
+example "FALSE-BA155 routing 013: mode 3 argument 127" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(3),st_u(127),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BADirectWrite))
+}
+
+example "FALSE-BA155 routing 014: mode 3 argument 128" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BADirectWrite))
+}
+
+example "FALSE-BA155 routing 015: mode 3 argument 255" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(3),st_u(255),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BADirectWrite))
+}
+
+example "FALSE-BA155 routing 016: mode 3 argument 256" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(3),st_u(256),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 017: mode 3 argument 18446744073709551615" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(3),st_u(18446744073709551615),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 018: mode 4 argument 1" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(4),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 019: mode 4 argument 16" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(4),st_u(16),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 020: mode 5 argument 1" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(5),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 021: mode 18446744073709551615 argument 1" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(18446744073709551615),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 022: not authorized binding BAOrdinary" {
+    assert(¬(ba_route(BARequest(BAOrdinary,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 023: not authorized binding BABytePair" {
+    assert(¬(ba_route(BARequest(BABytePair,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 024: not authorized binding BACursor" {
+    assert(¬(ba_route(BARequest(BACursor,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 025: not authorized canonical st_no()" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(2),st_u(1),st_no(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 026: not authorized constant st_no()" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_no(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 027: not authorized once st_no()" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_no(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 028: not authorized scalar st_no()" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_no()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 029: no trusted proof" {
+    assert(¬(ba_route(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAUnproved,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))=BALegacy))
+}
+
+example "FALSE-BA155 routing 030: width BALegacy" {
+    assert(¬(ba_width(BALegacy)=st_u(0)))
+}
+
+example "FALSE-BA155 routing 031: traps BALegacy" {
+    assert(¬(ba_traps(BALegacy)=st_u(1)))
+}
+
+example "FALSE-BA155 routing 032: width BADirectRead" {
+    assert(¬(ba_width(BADirectRead)=st_u(1)))
+}
+
+example "FALSE-BA155 routing 033: traps BADirectRead" {
+    assert(¬(ba_traps(BADirectRead)=st_u(0)))
+}
+
+example "FALSE-BA155 routing 034: width BADirectWrite" {
+    assert(¬(ba_width(BADirectWrite)=st_u(1)))
+}
+
+example "FALSE-BA155 routing 035: traps BADirectWrite" {
+    assert(¬(ba_traps(BADirectWrite)=st_u(0)))
+}

@@ -1,0 +1,34 @@
+// TC153 initial revision-0 GNU MO geometry. TC152 four-octet wire decoding;
+// the complete parser, metadata/plural evaluator and catalog index are future work.
+import "anka110_integer_header_portability_core.kleis"
+import "anka110_nls_binding_core.kleis"
+data NIOrder = NILittle | NIBig | NIBadOrder
+define ni_magic(w : IHWire,extent : BitVec64,readable : Bool) : NIOrder =
+ if ih_decode32(w,IHLittle,cf_u(0),extent,readable)=IHInteger(TDUInt,cf_u(2500072158))
+ then NILittle else if ih_decode32(w,IHBig,cf_u(0),extent,readable)=IHInteger(TDUInt,cf_u(2500072158))
+ then NIBig else NIBadOrder
+define ni_u32(v : BitVec64) : Bool = bvule(v,ih_u32_max())
+// Offsets/counts are decoded unsigned 32-bit values stored in actual wider
+// canonical scalars. Range by division before multiply; zero count legal,
+// empty table consumes no bytes. No wrap in offset+length.
+define ni_table(count : BitVec64,offset : BitVec64,stride : BitVec64,extent : BitVec64) : Bool =
+ ni_u32(count) ∧ ni_u32(offset) ∧ stride≠cf_u(0) ∧ bvule(offset,extent) ∧
+ bvule(count,bvudiv(bvsub(extent,offset),stride))
+data NIMo = NIMo(order : NIOrder,revision : BitVec64,extent : BitVec64,
+ count : BitVec64,original : BitVec64,translated : BitVec64,hash_count : BitVec64,hash_offset : BitVec64)
+define ni_mo_ready(h : NIMo,decoded : Bool,readable : Bool) : Bool = match h {
+ NIMo(o,r,e,n,a,b,hc,ho) =>
+ decoded ∧ readable ∧ o≠NIBadOrder ∧ r=cf_u(0) ∧ bvule(cf_u(28),e) ∧
+ ni_table(n,a,cf_u(8),e) ∧ ni_table(n,b,cf_u(8),e) ∧ ni_u32(hc) ∧ ni_u32(ho) ∧
+ (hc=cf_u(0) ∨ ni_table(hc,ho,cf_u(4),e))
+}
+// Descriptor length excludes terminating NUL. Bound the terminator as well.
+// Interior NULs may occur in plural/metadata records; not every descriptor
+// is one C string. Independently verify actual bytes and exact snapshot.
+define ni_string_desc(length : BitVec64,offset : BitVec64,extent : BitVec64,terminal_nul : Bool,readable : Bool) : Bool =
+ ni_u32(length) ∧ ni_u32(offset) ∧ terminal_nul ∧ readable ∧
+ cf_span(offset,bvadd(length,cf_u(1)),extent)
+// Hash indices are 0 (empty) or one-based known message numbers.
+// Optional hash table is not a source of unchecked addresses.
+define ni_hash_index(index : BitVec64,count : BitVec64) : Bool =
+ ni_u32(index) ∧ ni_u32(count) ∧ bvule(index,count)

@@ -1,0 +1,44 @@
+// TC153: per-execution domain binding and exact retained catalog identity.
+// All snapshots/receipts are validator observations, not caller grants.
+import "anka110_file_metadata_identity_core.kleis"
+import "anka110_compiler_foundations_core.kleis"
+data NIContext = NIContext(owner : BitVec(256),execution : BitVec64,locale : BitVec(256),locale_generation : BitVec64)
+define ni_context_ready(c : NIContext) : Bool = match c {
+ NIContext(o,e,l,g) => o≠cf_id(0) ∧ e≠cf_u(0) ∧ l≠cf_id(0) ∧ g≠cf_u(0)
+}
+data NIBinding = NIBinding(context : NIContext,domain : BitVec(256),directory : FMView,generation : BitVec64)
+define ni_binding_ready(b : NIBinding) : Bool = match b {
+ NIBinding(c,d,v,g) => ni_context_ready(c) ∧ d≠cf_id(0) ∧ g≠cf_u(0) ∧
+ fm_view_ok(v) ∧ fm_kind(fm_key(v))=FMDirectory
+}
+define ni_binding_current(candidate : NIBinding,selected : NIBinding,context : NIContext,admitted : Bool) : Bool =
+ ni_binding_ready(candidate) ∧ candidate=selected ∧ admitted ∧
+ (match candidate { NIBinding(c,d,v,g) => c=context })
+// A mutating binding operation must validate the caller's exact selected state,
+// copy inputs into owned storage and obtain the checked directory authority.
+// New generation is strictly the next nonwrapping one; refusal preserves prior.
+define ni_change_binding(before : NIBinding,expected : NIBinding,next : NIBinding,
+ context : NIContext,authorized : Bool,directory_granted : Bool,copied : Bool,reserved : Bool,atomic : Bool) : NIBinding =
+ if ni_binding_current(before,expected,context,authorized) ∧ ni_binding_ready(next) ∧ directory_granted ∧ copied ∧ reserved ∧ atomic ∧
+ (match before { NIBinding(c,d,v,g) => match next { NIBinding(nc,nd,nv,ng) =>
+ c=nc ∧ d=nd ∧ g≠cf_max() ∧ ng=bvadd(g,cf_u(1)) } })
+ then next else before
+// Query and default-domain reset are not filesystem grants. Mutating default
+// selection is an owned, checked operation; null query returns old selection.
+define ni_domain_change(old : BitVec(256),requested : BitVec(256),default_domain : BitVec(256),
+ query : Bool,reset : Bool,copied : Bool,authorized : Bool,reserved : Bool) : BitVec(256) =
+ if query then old else if authorized ∧ copied ∧ reserved ∧
+ (if reset then default_domain≠cf_id(0) else requested≠cf_id(0))
+ then (if reset then default_domain else requested) else old
+data NICatalog = NICatalog(binding : NIBinding,file : FMView)
+define ni_catalog_current(candidate : NICatalog,selected : NICatalog,binding : NIBinding,context : NIContext,
+ authorized : Bool,descendant : Bool,pinned : Bool,readable : Bool) : Bool =
+ candidate=selected ∧ descendant ∧ pinned ∧ readable ∧
+ (match candidate { NICatalog(b,v) => ni_binding_current(b,binding,context,authorized) ∧
+ fm_view_ok(v) ∧ fm_kind(fm_key(v))=FMOrdinary })
+
+// Initial selected encoding is UTF-8; query is nonmutating. Unsupported
+// codesets are refused, never represented as successful UTF-8 selection.
+data NICodesetChoice = NIQueryCodeset | NIUtf8 | NIOtherCodeset
+define ni_codeset_ready(choice : NICodesetChoice,authorized : Bool,copied : Bool,reserved : Bool) : Bool =
+ authorized ∧ (choice=NIQueryCodeset ∨ (choice=NIUtf8 ∧ copied ∧ reserved))

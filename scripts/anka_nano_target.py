@@ -18,7 +18,7 @@ def load_profile(path):
         raise ValueError('disabled feature selection changed; review required')
     if p['predefines'] != {'HAVE_CONFIG_H': '1', 'ANKA_NANO_CONFIGURATION_AUDIT': '1'}:
         raise ValueError('explicit configuration audit predefines required')
-    allowed = {'HAVE_STDINT_H':'userspace/include/stdint.h','HAVE_STDIO_H':'userspace/include/stdio.h','HAVE_STDARG_H':'userspace/include/stdarg.h',
+    allowed = {'HAVE_LIBINTL_H':'userspace/include/libintl.h','HAVE_STDINT_H':'userspace/include/stdint.h','HAVE_STDIO_H':'userspace/include/stdio.h','HAVE_STDARG_H':'userspace/include/stdarg.h',
                'HAVE_STDLIB_H': 'userspace/include/stdlib.h',
                'HAVE_STRING_H': 'userspace/include/string.h',
                'HAVE_STRINGS_H': 'userspace/include/strings.h',
@@ -42,6 +42,8 @@ def load_profile(path):
             raise ValueError('invalid absent-header macro')
     from anka_integer_header import verify
     verify(ROOT)
+    from anka_nls_header import verify as verify_nls
+    verify_nls(ROOT)
     return p
 
 
@@ -74,6 +76,9 @@ def bundle(source, profile):
     members['revision.h'] = b''
     for file in profile['available_header_defines'].values():
         members['@anka/' + Path(file).relative_to('userspace/include').as_posix()] = (ROOT / file).read_bytes()
+    # LC_MESSAGES comes from the reviewed locale provider, including its
+    # protected locale type definitions. This is a source member, not a HAVE fact.
+    members['@anka/anka/locale_types.h'] = (ROOT/'userspace/include/anka/locale_types.h').read_bytes()
     bindings = []
     for requester, data in {root: source.read_bytes(), **members}.items():
         for opening, name in re.findall(rb'^\s*#\s*include\s*([<"])([^>"\r\n]+)[>"]', data, re.M):

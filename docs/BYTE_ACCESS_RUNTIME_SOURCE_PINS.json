@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "formal_manifest_sha256": "cb13dabac3d6464d11cd36fa07a036b55d8611669cbe168282f3a425f6be34c8",
+  "refinements": {
+    "src/anka64/core.rs": {
+      "formal_sha256": "61b5f116f34b72de996f1a05d35ab873476c784d490b7dd7061a0628678f05f4",
+      "runtime_sha256": "6c7d02796870301f1582401671867c82792067db8658a03d0250474118e7e960"
+    },
+    "src/anka64/core/strings.rs": {
+      "formal_sha256": "d0a9c029467aa14edc77e2d1f190104a3d3df73cff88bf9fe05a99d476eccae7",
+      "runtime_sha256": "6f96a922debbd2937228dc7820802ed487708bd16dc76741c40b26067b6c454e"
+    },
+    "userspace/system/compiler/ankacc2_abi2.c": {
+      "formal_sha256": "419c4539335fccc140dd161a7b7e710901501361f0349c4e8f33e646cc435da1",
+      "runtime_sha256": "f91a998e21f79ca8c8ff80606245ad5cbf8440cf2b33747d5e195f2b7613aeb2"
+    },
+    "userspace/system/compiler/ankacc2_stage3.c": {
+      "formal_sha256": "ac7a3898c6915f68913050c199aea720b7b1dc4fb3af3835959a65e4d4446e34",
+      "runtime_sha256": "b7686277be954ea378f844ca4bd52fc480ff2ced662a72f74de591bc7313e654"
+    }
+  },
+  "new_runtime_sources_sha256": {
+    "src/anka64/calls.rs": "e0e2c9b21eb71f0c5eb55a258a9ee4aeee82cd74905650d2026252b108ff6a12",
+    "userspace/system/compiler/ankald.c": "8c9d3a19aa390af1f56ca8a06b870294b4068698aa13000263effe298b23b36c"
+  }
+}

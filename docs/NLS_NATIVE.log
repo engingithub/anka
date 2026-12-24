@@ -1,0 +1,102 @@
+=== test_anka110_nls ===
+test_archive_pin_refused_before_scan (__main__.NLS.test_archive_pin_refused_before_scan) ... ok
+test_catalog_geometry_oracle (__main__.NLS.test_catalog_geometry_oracle) ... ok
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.NLS.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.NLS.test_generated_positive_hostile_pairs) ... surface: 38 positive / 38 hostile
+configuration: 36 positive / 36 hostile
+binding: 36 positive / 36 hostile
+catalog: 48 positive / 48 hostile
+lookup: 49 positive / 49 hostile
+resources: 20 positive / 20 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.NLS.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.NLS.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.NLS.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.NLS.test_selector_exclusive_exact_and_default) ... ok
+test_source_inventory_lexical_controls (__main__.NLS.test_source_inventory_lexical_controls) ... ok
+test_timeout_configurable_and_runner_selection (__main__.NLS.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.487s
+
+OK
+
+=== test_anka110_nls_compiler ===
+test_authorized_edges_and_selected_work_limit (__main__.NLSCompiler.test_authorized_edges_and_selected_work_limit) ... ok
+test_header_guards_routes_and_target_locale (__main__.NLSCompiler.test_header_guards_routes_and_target_locale) ... ok
+test_impact_runner_modes (__main__.NLSCompiler.test_impact_runner_modes) ... ok
+test_nano_bundle_binds_header_and_transitive_locale (__main__.NLSCompiler.test_nano_bundle_binds_header_and_transitive_locale) ... ok
+test_real_separate_modules_and_missing_provider (__main__.NLSCompiler.test_real_separate_modules_and_missing_provider) ... ok
+test_truthful_generation_and_changed_provider_refusal (__main__.NLSCompiler.test_truthful_generation_and_changed_provider_refusal) ... ok
+test_wrong_declarations_and_calls_fail_both_paths (__main__.NLSCompiler.test_wrong_declarations_and_calls_fail_both_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.891s
+
+OK
+
+=== test_anka110_target_configuration ===
+test_cli_failure_preserves_previous_candidate_and_success_is_complete (__main__.Generation.test_cli_failure_preserves_previous_candidate_and_success_is_complete) ... ok
+test_determinism_and_all_identity_dimensions (__main__.Generation.test_determinism_and_all_identity_dimensions) ... ok
+test_generation_limits_exact_then_one_short_and_larger (__main__.Generation.test_generation_limits_exact_then_one_short_and_larger) ... ok
+test_nondefault_policy_and_invalid_environment (__main__.Generation.test_nondefault_policy_and_invalid_environment) ... ok
+test_sorted_schema_no_duplicates_no_injected_directives (__main__.Generation.test_sorted_schema_no_duplicates_no_injected_directives) ... ok
+test_target_facts_do_not_advertise_gcc_or_nls_runtime (__main__.Generation.test_target_facts_do_not_advertise_gcc_or_nls_runtime) ... ok
+test_unknown_absent_present_and_macro_styles_are_distinct (__main__.Generation.test_unknown_absent_present_and_macro_styles_are_distinct) ... ok
+test_unresolved_real_template_cannot_be_published_as_header (__main__.Generation.test_unresolved_real_template_cannot_be_published_as_header) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.853s
+
+OK
+
+=== test_anka110_nano_target ===
+test_changed_scope_or_unverified_header_is_rejected (__main__.TargetChecks.test_changed_scope_or_unverified_header_is_rejected) ... ok
+test_diagnostic_config_requires_explicit_opt_in (__main__.TargetChecks.test_diagnostic_config_requires_explicit_opt_in) ... ok
+test_feature_intent_and_absent_headers_have_distinct_truth (__main__.TargetChecks.test_feature_intent_and_absent_headers_have_distinct_truth) ... ok
+test_header_lookup_is_bound_to_requester_and_delimiter (__main__.TargetChecks.test_header_lookup_is_bound_to_requester_and_delimiter) ... ok
+test_profile_header_is_deterministic_and_newline_terminated (__main__.TargetChecks.test_profile_header_is_deterministic_and_newline_terminated) ... ok
+test_unknown_config_slots_stay_unresolved (__main__.TargetChecks.test_unknown_config_slots_stay_unresolved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.600s
+
+OK
+
+=== test_anka110_regex_audit ===
+test_archive_identity_and_resource_refusals_precede_use (__main__.AuditChecks.test_archive_identity_and_resource_refusals_precede_use) ... ok
+test_comments_and_uninstantiated_templates_do_not_supply_headers (__main__.AuditChecks.test_comments_and_uninstantiated_templates_do_not_supply_headers) ... ok
+test_configuration_preserves_nls_without_inventing_host_types (__main__.AuditChecks.test_configuration_preserves_nls_without_inventing_host_types) ... ok
+test_invalid_and_nondefault_diagnostic_policies (__main__.AuditChecks.test_invalid_and_nondefault_diagnostic_policies) ... ok
+test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback (__main__.AuditChecks.test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback) ... ok
+test_no_network_without_fetch_and_no_bad_download_publication (__main__.AuditChecks.test_no_network_without_fetch_and_no_bad_download_publication) ... ok
+test_recipe_and_existing_nano_pin_match (__main__.AuditChecks.test_recipe_and_existing_nano_pin_match) ... ok
+test_unicode_port_requires_exact_sources_generator_and_revision (__main__.AuditChecks.test_unicode_port_requires_exact_sources_generator_and_revision) ... ok
+test_unsafe_tar_member_is_never_extracted (__main__.AuditChecks.test_unsafe_tar_member_is_never_extracted) ... ok
+test_call_policy_reaches_both_actual_compilers (__main__.NativeTransportChecks.test_call_policy_reaches_both_actual_compilers) ... ok
+test_controls_and_known_gaps_reach_both_real_compilers (__main__.NativeTransportChecks.test_controls_and_known_gaps_reach_both_real_compilers) ... ok
+test_macro_diagnostic_uses_physical_token_origin (__main__.NativeTransportChecks.test_macro_diagnostic_uses_physical_token_origin) ... ok
+test_missing_header_is_reported_by_real_pp136_before_compilation (__main__.NativeTransportChecks.test_missing_header_is_reported_by_real_pp136_before_compilation) ... ok
+test_native_geometry_refuses_before_writing_outside_transport (__main__.NativeTransportChecks.test_native_geometry_refuses_before_writing_outside_transport) ... ok
+test_nondefault_native_backing_is_honored_and_geometry_refuses_early (__main__.NativeTransportChecks.test_nondefault_native_backing_is_honored_and_geometry_refuses_early) ... ok
+test_output_capacity_request_is_not_a_language_failure (__main__.NativeTransportChecks.test_output_capacity_request_is_not_a_language_failure) ... ok
+test_source_beyond_old_20k_fixture_and_selected_refusal (__main__.NativeTransportChecks.test_source_beyond_old_20k_fixture_and_selected_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 10.214s
+
+OK
+
+=== test_anka110_integer_header_compiler ===
+test_all_aliases_and_limits (__main__.IntegerHeaderCompiler.test_all_aliases_and_limits) ... ok
+test_all_constant_forms_and_ranks (__main__.IntegerHeaderCompiler.test_all_constant_forms_and_ranks) ... ok
+test_argument_prescan_and_if (__main__.IntegerHeaderCompiler.test_argument_prescan_and_if) ... ok
+test_config_receipt_and_bounded_refusal (__main__.IntegerHeaderCompiler.test_config_receipt_and_bounded_refusal) ... ok
+test_hostile_tokens_no_output (__main__.IntegerHeaderCompiler.test_hostile_tokens_no_output) ... ok
+test_optional_names_and_pointer_protection (__main__.IntegerHeaderCompiler.test_optional_names_and_pointer_protection) ... ok
+test_real_probe_and_link (__main__.IntegerHeaderCompiler.test_real_probe_and_link) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 7.940s
+
+OK

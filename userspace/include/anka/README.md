@@ -20,7 +20,7 @@ a capability.
 
 The parent [include directory](..) provides selected C23 and compatibility
 interfaces: `ctype.h`, `dirent.h`, `errno.h`, `inttypes.h`, `langinfo.h`,
-`limits.h`, `locale.h`, `signal.h`, `stdarg.h`, `stdckdint.h`,
+`libintl.h`, `limits.h`, `locale.h`, `signal.h`, `stdarg.h`, `stdckdint.h`,
 `stddef.h`, `stdint.h`, `stdio.h`, `stdlib.h`, `string.h`, `strings.h`,
 `sys/types.h`, `wchar.h` and `wctype.h`.
 
@@ -31,6 +31,8 @@ signature. Checked integer macros use typed compiler support; ordinary
 function calls alone would not enforce all their destination-type requirements.
 TC152 `stdint.h` exports exact 8/16/64, least/fast and maximum-width types;
 exact 32-bit and pointer-integer aliases are intentionally absent.
+TC153 `libintl.h` declares nine selected protected gettext routes, not a
+translation runtime; see [interface checkpoint](../../../docs/NLS_RUNTIME.md).
 See the [C23 convergence policy](../../../docs/C_COMPILER_CONVERGENCE.md),
 [checked integer contract](../../../docs/CHECKED_INTEGER.md) and
 [library guide](../../lib/README.md).

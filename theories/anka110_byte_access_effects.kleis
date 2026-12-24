@@ -1,0 +1,190 @@
+// BA155 effects; generated, formal only.
+import "anka110_byte_access_effects_core.kleis"
+
+example "BA155 effects 001: unsigned read 0" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BARead(st_u(0)))
+}
+
+example "BA155 effects 002: unsigned read 1" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1))=BARead(st_u(1)))
+}
+
+example "BA155 effects 003: unsigned read 127" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(127))=BARead(st_u(127)))
+}
+
+example "BA155 effects 004: unsigned read 128" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(128))=BARead(st_u(128)))
+}
+
+example "BA155 effects 005: unsigned read 255" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(255))=BARead(st_u(255)))
+}
+
+example "BA155 effects 006: unsigned read 256" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(256))=BARead(st_u(0)))
+}
+
+example "BA155 effects 007: unsigned read 511" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(511))=BARead(st_u(255)))
+}
+
+example "BA155 effects 008: unsigned read 18446744073709551615" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615))=BARead(st_u(255)))
+}
+
+example "BA155 effects 009: write 0" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(3),st_u(0),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BAWritten(st_u(0),st_u(0)))
+}
+
+example "BA155 effects 010: write 1" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(3),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BAWritten(st_u(1),st_u(0)))
+}
+
+example "BA155 effects 011: write 127" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(3),st_u(127),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BAWritten(st_u(127),st_u(0)))
+}
+
+example "BA155 effects 012: write 128" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BAWritten(st_u(128),st_u(0)))
+}
+
+example "BA155 effects 013: write 255" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(3),st_u(255),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BAWritten(st_u(255),st_u(0)))
+}
+
+example "BA155 effects 014: write 256" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(3),st_u(256),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 015: write 18446744073709551615" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(3),st_u(18446744073709551615),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 016: wrapper mask before raw mode3" {
+    assert(ba_fast(BARequest(BAByteCheck,st_u(3),st_u(255),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2))=BAWritten(st_u(255),st_u(0)))
+}
+
+example "BA155 effects 017: tagged fault BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes())" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 018: tagged fault BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes())" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 019: expired fault BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes())" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 020: expired fault BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes())" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 021: foreign fault BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes())" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(9),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 022: foreign fault BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes())" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(9),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 023: union inactive fault BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes())" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 024: union inactive fault BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes())" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 025: fabric refused fault BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes())" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 026: fabric refused fault BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes())" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 027: unproved read uses legacy" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAUnproved,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(255))=BARead(st_u(255)))
+}
+
+example "BA155 effects 028: unproved write uses legacy" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(3),st_u(128),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAUnproved,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BAWritten(st_u(128),st_u(0)))
+}
+
+example "BA155 effects 029: invalid proof epoch uses checked legacy" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(99),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(128))=BARead(st_u(128)))
+}
+
+example "BA155 effects 030: invalid proof does not rescue denied access" {
+    assert(ba_dispatch(BARequest(BAByteCheck,st_u(2),st_u(1),st_yes(),st_yes(),st_yes(),st_yes()),BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(9),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0))=BARefused)
+}
+
+example "BA155 effects 031: write changes exact byte" {
+    assert(ba_effect(BAWritten(st_u(128),st_u(0)),st_u(2),st_u(2),st_u(7),st_u(128),st_u(8),st_u(8),st_yes(),st_yes()))
+}
+
+example "BA155 effects 032: neighbor unchanged" {
+    assert(ba_effect(BAWritten(st_u(128),st_u(0)),st_u(2),st_u(3),st_u(7),st_u(7),st_u(8),st_u(8),st_yes(),st_yes()))
+}
+
+example "BA155 effects 033: neighbor cannot change" {
+    assert(¬(ba_effect(BAWritten(st_u(128),st_u(0)),st_u(2),st_u(3),st_u(7),st_u(128),st_u(8),st_u(8),st_yes(),st_yes())))
+}
+
+example "BA155 effects 034: write cannot clear kind tags" {
+    assert(¬(ba_effect(BAWritten(st_u(128),st_u(0)),st_u(2),st_u(2),st_u(7),st_u(128),st_u(8),st_u(0),st_yes(),st_yes())))
+}
+
+example "BA155 effects 035: read cannot add kind tags" {
+    assert(¬(ba_effect(BARead(st_u(7)),st_u(2),st_u(2),st_u(7),st_u(7),st_u(8),st_u(9),st_yes(),st_yes())))
+}
+
+example "BA155 effects 036: read has no memory effect" {
+    assert(ba_effect(BARead(st_u(255)),st_u(2),st_u(2),st_u(7),st_u(7),st_u(8),st_u(8),st_yes(),st_yes()))
+}
+
+example "BA155 effects 037: read cannot write" {
+    assert(¬(ba_effect(BARead(st_u(255)),st_u(2),st_u(2),st_u(7),st_u(255),st_u(8),st_u(8),st_yes(),st_yes())))
+}
+
+example "BA155 effects 038: fault has no commit or result" {
+    assert(ba_effect(BARefused,st_u(2),st_u(2),st_u(7),st_u(7),st_u(8),st_u(8),st_no(),st_no()))
+}
+
+example "BA155 effects 039: fault cannot publish scalar" {
+    assert(¬(ba_effect(BARefused,st_u(2),st_u(2),st_u(7),st_u(7),st_u(8),st_u(8),st_no(),st_yes())))
+}
+
+example "BA155 effects 040: fault cannot commit" {
+    assert(¬(ba_effect(BARefused,st_u(2),st_u(2),st_u(7),st_u(7),st_u(8),st_u(8),st_yes(),st_no())))
+}
+
+example "BA155 effects 041: fault cannot mutate byte" {
+    assert(¬(ba_effect(BARefused,st_u(2),st_u(2),st_u(7),st_u(0),st_u(8),st_u(8),st_no(),st_no())))
+}
+
+example "BA155 effects 042: fault cannot mutate tags" {
+    assert(¬(ba_effect(BARefused,st_u(2),st_u(2),st_u(7),st_u(7),st_u(8),st_u(0),st_no(),st_no())))
+}
+
+example "BA155 effects 043: union write matches legacy effect" {
+    assert(ba_union_effect(BAWritten(st_u(128),st_u(0)),st_u(1),st_u(2),st_u(2)))
+}
+
+example "BA155 effects 044: union write may not omit required commit" {
+    assert(¬(ba_union_effect(BAWritten(st_u(128),st_u(0)),st_u(1),st_u(2),st_u(1))))
+}
+
+example "BA155 effects 045: union refusal unchanged" {
+    assert(ba_union_effect(BARefused,st_u(1),st_u(2),st_u(1)))
+}
+
+example "BA155 effects 046: union read cannot activate another member" {
+    assert(¬(ba_union_effect(BARead(st_u(1)),st_u(1),st_u(2),st_u(2))))
+}
+
+example "BA155 effects 047: universal direct outcome equivalence" {
+    assert(∀ r : BARequest . ∀ p : BAProof . ∀ x : BAAccess . ∀ old : BitVec64 . ba_refines(r,p,x,old))
+}

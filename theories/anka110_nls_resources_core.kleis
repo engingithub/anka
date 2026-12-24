@@ -1,0 +1,25 @@
+// TC153 selected operator budgets for a transaction, no hardcoded capacities.
+// Work charged first; failed staging/publication restores exact pre-state
+// reservations except charged work. Retained bytes/entries are not transient.
+import "anka110_nano_common_core.kleis"
+import "anka110_compiler_foundations_core.kleis"
+data NIBudget = NIBudget(work : BitVec64,transient : BitVec64,retained : BitVec64,entries : BitVec64)
+data NIUsage = NIUsage(work : BitVec64,transient : BitVec64,retained : BitVec64,entries : BitVec64,failed : Bool)
+data NIRequest = NIRequest(work : BitVec64,transient : BitVec64,retained : BitVec64,entries : BitVec64)
+define ni_work(u : NIUsage) : BitVec64 = match u { NIUsage(w,t,r,e,f) => w }
+define ni_failed(u : NIUsage) : Bool = match u { NIUsage(w,t,r,e,f) => f }
+define ni_reserve(u : NIUsage,b : NIBudget,q : NIRequest) : NIUsage =
+ match u { NIUsage(w,t,r,e,f) => match b { NIBudget(wb,tb,rb,eb) =>
+ match q { NIRequest(wq,tq,rq,eq) =>
+ let workok=¬f ∧ wq≠cf_u(0) ∧ na_room(w,wq,wb) in
+ let accepted=workok ∧ na_room(t,tq,tb) ∧ na_room(r,rq,rb) ∧ na_room(e,eq,eb) in
+ NIUsage(if workok then bvadd(w,wq) else w,
+ if accepted then bvadd(t,tq) else t,if accepted then bvadd(r,rq) else r,
+ if accepted then bvadd(e,eq) else e,¬accepted)
+ } } }
+define ni_finish(before : NIUsage,b : NIBudget,consumer : NIBudget,q : NIRequest,
+ validated : Bool,authorized : Bool) : NIUsage =
+ let reserved=ni_reserve(before,b,q) in
+ let accepted=¬ni_failed(reserved) ∧ b=consumer ∧ validated ∧ authorized in
+ match before { NIUsage(w,t,r,e,f) => match reserved { NIUsage(rw,rt,rr,re,rf) =>
+ NIUsage(rw,t,if accepted then rr else r,if accepted then re else e,¬accepted) } }

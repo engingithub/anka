@@ -1551,13 +1551,14 @@ return qfemit(cx,j,t2|(t3<<32));
 }
 int qstring(int **cx,int j){
 int a=0;int b=0;int c=0;int d=0;int at=0;
+int nk=0;int nv=0;int mk=0;int mv=0;int pc=0;int bad=0;int done=0;
 q14(cx);if(*qptr(cx,49184)!=5){q3(cx,4);return 0;}q14(cx);
 at=q47(cx,1);a=qfptr(cx,at,0);
-if(*qptr(cx,49184)!=10){q3(cx,12);return 0;}q14(cx);at=q47(cx,1);
+if(*qptr(cx,49184)!=10){q3(cx,12);return 0;}q14(cx);at=q47(cx,1);nk=*qptr(cx,49552);nv=*qptr(cx,49560);
 if(((j==54)|(j==100)|(j==101))|(j==98)){b=qfptr(cx,at,0);}else{
 if((qtint(cx,at)==0)){q3(cx,9);return 0;}b=q60(cx,1,1);q61(cx,4|(b<<8),1);}
 if(j!=55){
-if(*qptr(cx,49184)!=10){q3(cx,12);return 0;}q14(cx);at=q47(cx,1);
+if(*qptr(cx,49184)!=10){q3(cx,12);return 0;}q14(cx);at=q47(cx,1);mk=*qptr(cx,49552);mv=*qptr(cx,49560);
 if((qtint(cx,at)==0)){q3(cx,9);return 0;}c=q60(cx,1,1);q61(cx,4|(c<<8),1);
 }
 if((j==54)|(j==100)|(j==101)){
@@ -1568,6 +1569,23 @@ if(*qptr(cx,49184)!=6){q3(cx,12);return 0;}q14(cx);
 q62(cx,2|(a<<8),65539);
 if((j==54)|(j==100)|(j==101)){q62(cx,4|(b<<8),65539);q62(cx,1|(c<<8),1);q62(cx,6|(d<<8),1);}
 else{if(j==98){q62(cx,4|(b<<8),65539);q62(cx,1|(c<<8),1);}else{q62(cx,1|(b<<8),1);if((j==53)|(j==99)){q62(cx,4|(c<<8),1);}}}
+if((j==53)&(mk==1)&(*qptr(cx,49424)==0)){
+if((mv==2)&(nk==1)&(nv==1)){
+pc=*qptr(cx,49224);q35(cx,q33(42,4,2,0));
+*qptr(cx,69864)=0;*qptr(cx,69872)=0-1;qcallsite(cx,pc,1,0);if(*qptr(cx,49176)!=0){return 0;}*qptr(cx,*qptr(cx,69848)+48)=2;
+return 1;
+}
+if((mv==3)&((nk==0)|((0<=nv)&(nv<=255)))){
+if(nk==0){q35(cx,q32(21,0,1,255));bad=qcfbranch(cx,9);}
+pc=*qptr(cx,49224);q35(cx,q33(43,1,2,0));
+*qptr(cx,69864)=0;*qptr(cx,69872)=0-1;qcallsite(cx,pc,1,0);if(*qptr(cx,49176)!=0){return 0;}*qptr(cx,*qptr(cx,69848)+48)=3;
+q37(cx,0);
+if(nk==0){
+done=qcfbranch(cx,15);qcfpatch(cx,bad,*qptr(cx,49224));
+q35(cx,q32(22,0,0,30));q35(cx,(57<<26));q35(cx,q33(10,4,0,0));qcfpatch(cx,done,*qptr(cx,49224));
+}
+return 1;
+}}
 if((j==100)|(j==101)){q35(cx,q32(22,0,0,36+(j==101)));}else{if(j==98){q35(cx,q32(22,0,0,34));}else{if(j==99){q37(cx,0);q35(cx,q33(10,5,4,0));q62(cx,4|(c<<8),1);q35(cx,q32(22,0,0,35));}else{q35(cx,q32(22,0,0,j-23));}}}q35(cx,(57<<26));
 if((j==55)|(j==98)|(j==100)){q35(cx,q33(38,4,0,0));if((j==98)|(j==100)){return 65539;}return 65538;}
 q35(cx,q33(10,4,0,0));return 1;

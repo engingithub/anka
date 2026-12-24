@@ -1,0 +1,83 @@
+{
+  "task": "BA155",
+  "date": "2026-12-23",
+  "selection": "--guest-only",
+  "evidence_kind": "developer-supplied laptop console transcript, not an independently collected runner JSON",
+  "laptop_guest_log_sha256": "62cfef15b214a27a8886b35dfb51fd31b942586ed19a7f7c4505f6a2b0dea10a",
+  "source_archive_sha256": "96fd1151c7342aaa9c342bca4010fc05f5f381f8b2b92cf959697295623ac6b5",
+  "source_archive_matches_native_source_pins": 2003,
+  "build_passed": true,
+  "focused_tests_passed": 7,
+  "guest_fixed_point_passed": true,
+  "compiler_aom_bytes": 780504,
+  "compiler_linked_image_bytes": 509056,
+  "complete_byte_equality_assertions_passed": true,
+  "stage3_results": [
+    {
+      "case": "positive scan/copy and single evaluation",
+      "result": "Exited(42)",
+      "retained": 1,
+      "selected_trace_records": 16384,
+      "transactions": 7177
+    },
+    {
+      "case": "complete TC134 witness",
+      "result": "Exited(0)",
+      "retained": 1,
+      "selected_trace_records": 16384,
+      "transactions": 1757172
+    },
+    {
+      "case": "protected pointer cell read",
+      "result": "ProtectionFault",
+      "retained": 1,
+      "selected_trace_records": 16384,
+      "transactions": 57
+    },
+    {
+      "case": "protected pointer cell write",
+      "result": "ProtectionFault",
+      "retained": 1,
+      "selected_trace_records": 16384,
+      "transactions": 57
+    },
+    {
+      "case": "literal write",
+      "result": "ProtectionFault",
+      "retained": 1,
+      "selected_trace_records": 16384,
+      "transactions": 59
+    },
+    {
+      "case": "one past",
+      "result": "ProtectionFault",
+      "retained": 1,
+      "selected_trace_records": 16384,
+      "transactions": 85
+    },
+    {
+      "case": "stale heap",
+      "result": "ProtectionFault",
+      "retained": 1,
+      "selected_trace_records": 16384,
+      "transactions": 54
+    },
+    {
+      "case": "invalid runtime byte",
+      "result": "ProtectionFault",
+      "retained": 1,
+      "selected_trace_records": 16384,
+      "transactions": 104
+    }
+  ],
+  "abi2_cases_passed": 8,
+  "abi2_transient_storage_checkpoints_zero": true,
+  "tc134_stage3_application_seconds": 1.718,
+  "tc134_abi2_application_seconds": 1.688,
+  "guest_test_seconds": 954.01,
+  "host_watchdog_exit": 0,
+  "selected_checks_passed": true,
+  "full_regression_passed": null,
+  "performance_benchmark_passed": null,
+  "remote_rust_compile_or_test": false
+}

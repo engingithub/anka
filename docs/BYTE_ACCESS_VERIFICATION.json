@@ -1,0 +1,98 @@
+{
+  "BA155": {
+    "families": {
+      "anka110_byte_access_authority": 56,
+      "anka110_byte_access_copy": 39,
+      "anka110_byte_access_effects": 47,
+      "anka110_byte_access_resources": 33,
+      "anka110_byte_access_routing": 35,
+      "anka110_byte_access_scan": 33
+    },
+    "hostile_explicitly_disproved": 243,
+    "positive": 243
+  },
+  "BA155_exact_fixed_point_retested": false,
+  "BA155_guest_execution": false,
+  "BA155_performance_measured": false,
+  "BA155_runtime_implemented": false,
+  "TC134_unchanged_recheck": {
+    "families": {
+      "anka110_strings_calls": 56,
+      "anka110_strings_copy": 26,
+      "anka110_strings_duplicate": 23,
+      "anka110_strings_lifetime": 67,
+      "anka110_strings_literals": 116,
+      "anka110_strings_lowering": 39,
+      "anka110_strings_memory": 46,
+      "anka110_strings_representation": 46,
+      "anka110_strings_returns": 18,
+      "anka110_strings_scanning": 34,
+      "anka110_strings_search": 37,
+      "anka110_strings_tokenize": 28
+    },
+    "hostile_explicitly_disproved": 536,
+    "positive": 536
+  },
+  "base_archive_sha256": "591165d60075f844e8c7064229c1dce1b357a76d75f51bb3261926433b394685",
+  "compiler_inputs_changed": false,
+  "date": "2026-12-23",
+  "existing_contracts_changed": false,
+  "input_and_log_sha256": {
+    "README.md": "dbb85a744d5f4b10f57e371f2a6ee58c5c77f3ce8d420dabc86418eed8095e20",
+    "docs/ACCEPTANCE.md": "397abcd802e2b146bfdbdd329400134678936b9a58854353b491656cfffe5317",
+    "docs/BYTE_ACCESS.md": "236745afdf6f90664a176601a5ad67674e8024060be27f9c3c3d960c7ec3513b",
+    "docs/BYTE_ACCESS_KLEIS.log": "12d9ac3b9159eabbf011d5ad556a0af9dee1f06633c2fc48a29d6d2ce5a39ffb",
+    "docs/BYTE_ACCESS_PREDECESSORS.json": "cb13dabac3d6464d11cd36fa07a036b55d8611669cbe168282f3a425f6be34c8",
+    "docs/BYTE_ACCESS_PYTHON_RECHECK.log": "4808a28946ba01445d0877953dffc32ab5e2a7057c6d45aa58dc0e93c7e78df8",
+    "docs/BYTE_ACCESS_TC134_RECHECK.log": "b988351467601a427d8c69cfc85968c1f1558dc9c4581db759b8f47d93907f80",
+    "docs/NANO_GAPS.md": "8fa2b923dcb8992e3db493aa8eadd5eb80d7db32f10ee1703e5da6d3d30105ca",
+    "docs/NANO_MILESTONE_ROADMAP.md": "3c2ddfcd83dc69cc33618d60379538c848cf0849081e723368735c8541e582c6",
+    "scripts/check-anka109-gates.py": "4f73a8a9b06df4cf8b5b7def362a6fa7da9aa9ae454c5128109078579b5ce71f",
+    "scripts/check-anka110-byte-access.sh": "29e81a771dad46835d7b888b23e532a8ad3fbe11e13db735284a3c8256049612",
+    "scripts/generate-anka110-byte-access.py": "42ff401b7d26ebb7d66ec78a03c37432763ee5d80b9a07c8dbae494b3d5d0fd8",
+    "scripts/test_anka110_byte_access.py": "d25b7e5ee747a5f9af41434c833a32caeac93c1092c86f995674aa4649c05a32",
+    "theories/anka110_byte_access_authority.kleis": "ad053c11a46c98c1bd6b8f5d2bb916204b7140269143fb892dd99b403ba0392a",
+    "theories/anka110_byte_access_authority_core.kleis": "c0d701cb655aad9166501e51d6415616007924a8ef883281adaf3cc2517f1982",
+    "theories/anka110_byte_access_authority_false_witnesses.kleis": "492ba162e1cdbd7ca02a3f3a28115dde0121e60c7f39385155eaf3f76b2b9509",
+    "theories/anka110_byte_access_copy.kleis": "46ab935a02486ac0888868bcb80cb292314531524b660ef913a64310031d8a6e",
+    "theories/anka110_byte_access_copy_core.kleis": "acbea8bfdcc1360e0ff3d007f7ed7f1a9a67717e038d82d5db133eca22ac77f6",
+    "theories/anka110_byte_access_copy_false_witnesses.kleis": "73e742d50e6fbe2649288e8113235894e1a1bcf03b4b50369a4a51413707aa77",
+    "theories/anka110_byte_access_effects.kleis": "019a6271f0701e2d426d171228b597cd88197bf08e5c947c10c7f0db83fca035",
+    "theories/anka110_byte_access_effects_core.kleis": "1adcc283d7ec66e6a904ae15c0a055b29e61d77b21d31214ad287394af3914f1",
+    "theories/anka110_byte_access_effects_false_witnesses.kleis": "dc93f5c4b5788ba39f838ab5946b874b0455e21b1a8b55437763dcdf83ed3105",
+    "theories/anka110_byte_access_resources.kleis": "80499ba3d5b1110801fc1e09e6d89af8db24a285f0f8e95d5ca767b83d810702",
+    "theories/anka110_byte_access_resources_core.kleis": "1ac16e2655d2509ab75c15d7eae9ed6285804dcd223387b190ffc0e2b0862bc7",
+    "theories/anka110_byte_access_resources_false_witnesses.kleis": "eb26c133f1d236af8b1daa1f621bd25e5ce567420a2fa64559701c8e151aef92",
+    "theories/anka110_byte_access_routing.kleis": "4d2be8299385af416075136dd795c6cdf2e65cfbd331176976700933afe9ded3",
+    "theories/anka110_byte_access_routing_core.kleis": "4bfbb306e072529c4142a14bdde4f5bad0ab973c816e02de90b5a6232c39330e",
+    "theories/anka110_byte_access_routing_false_witnesses.kleis": "6005a7b5ac1122d234a9ec74431e6f81d2dd5107d26ed737fe2197d98de6763a",
+    "theories/anka110_byte_access_scan.kleis": "faee20226b424d01336944e9ea1a35fcc798f5f550189747ab7ae0d47ef55887",
+    "theories/anka110_byte_access_scan_core.kleis": "69d385b9fb7c140dbe15bfd5958c87e431a9f8ad3e002db9e608b5968aec614f",
+    "theories/anka110_byte_access_scan_false_witnesses.kleis": "f31e5b1f8727d3648540931a82626fa745d0222ff743b65dbe14bc3916ac5af3"
+  },
+  "kleis": {
+    "binary_sha256": "ef5b71a1bf1f4263e668dedd155d9349c6b640ae747aea3ba8f480e92375187c",
+    "prelude_sha256": "86014730d7bf2cc048632208d21c20aec6390f2c7ceaa8230cb2291976158432",
+    "solver_timeout_seconds": 900,
+    "version": "1.0.0"
+  },
+  "new_instructions": false,
+  "resource_configuration_changed": false,
+  "rust_compile_or_tests_run_remotely": false,
+  "schema": 1,
+  "supporting_python_checks": 9,
+  "task": "BA155 protected byte access \u2014 formal only",
+  "tc153_laptop_evidence": {
+    "actual_translation_accepted": false,
+    "archive_sha256": "f3a952a5506557b2e6ef9d03aa619d9276e76ac3405170afad9f8e00910f87df",
+    "exact_fixed_point_aom_bytes": 777896,
+    "exact_linked_image_bytes": 506448,
+    "guest_test_seconds": 642.07,
+    "selected_guest_check_passed": true
+  },
+  "unchanged_existing_runtime_compiler_config_and_theory_files": 1587,
+  "universal_claims": [
+    "ba_direct_ok implies ba_legacy_ok for all BAProof, BAAccess, Bool",
+    "ba_refines for all BARequest, BAProof, BAAccess, BitVec64"
+  ]
+}

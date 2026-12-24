@@ -1,0 +1,134 @@
+// BA155 resources; generated, formal only.
+import "anka110_byte_access_resources_core.kleis"
+
+example "BA155 resources 001: available configured budget" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(5),st_u(3),st_u(45)),st_no(),st_yes())=BAProceed)
+}
+
+example "BA155 resources 002: dispatch exhausted" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(100),st_u(5),st_u(3),st_u(45)),st_no(),st_yes())=BAExhausted)
+}
+
+example "BA155 resources 003: zero dispatch" {
+    assert(ba_boundary(BAPolicy(st_u(0),st_u(10),st_u(20)),BAUsage(st_u(0),st_u(5),st_u(3),st_u(45)),st_no(),st_yes())=BAExhausted)
+}
+
+example "BA155 resources 004: quantum zero" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(0),st_u(20)),BAUsage(st_u(50),st_u(0),st_u(3),st_u(45)),st_no(),st_yes())=BAExhausted)
+}
+
+example "BA155 resources 005: over quantum" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(11),st_u(3),st_u(45)),st_no(),st_yes())=BAExhausted)
+}
+
+example "BA155 resources 006: round zero" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(5),st_u(0),st_u(45)),st_no(),st_yes())=BAExhausted)
+}
+
+example "BA155 resources 007: round over" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(5),st_u(21),st_u(45)),st_no(),st_yes())=BAExhausted)
+}
+
+example "BA155 resources 008: round final full slice" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(10),st_u(20),st_u(45)),st_no(),st_yes())=BAExhausted)
+}
+
+example "BA155 resources 009: round final partial slice" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(5),st_u(20),st_u(45)),st_no(),st_yes())=BAProceed)
+}
+
+example "BA155 resources 010: slice full" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(10),st_u(3),st_u(45)),st_no(),st_yes())=BAYield)
+}
+
+example "BA155 resources 011: pending event" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(5),st_u(3),st_u(45)),st_yes(),st_yes())=BAEvent)
+}
+
+example "BA155 resources 012: masked pending" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(5),st_u(3),st_u(45)),st_yes(),st_no())=BAProceed)
+}
+
+example "BA155 resources 013: retired counter cannot wrap" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(5),st_u(3),st_u(18446744073709551615)),st_no(),st_yes())=BAExhausted)
+}
+
+example "BA155 resources 014: maximum dispatch" {
+    assert(ba_boundary(BAPolicy(st_u(18446744073709551615),st_u(10),st_u(20)),BAUsage(st_u(18446744073709551615),st_u(5),st_u(3),st_u(45)),st_no(),st_yes())=BAExhausted)
+}
+
+example "BA155 resources 015: enlarged quantum" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(11),st_u(20)),BAUsage(st_u(50),st_u(10),st_u(3),st_u(45)),st_no(),st_yes())=BAProceed)
+}
+
+example "BA155 resources 016: enlarged dispatch" {
+    assert(ba_boundary(BAPolicy(st_u(101),st_u(10),st_u(20)),BAUsage(st_u(100),st_u(5),st_u(3),st_u(45)),st_no(),st_yes())=BAProceed)
+}
+
+example "BA155 resources 017: enlarged rounds" {
+    assert(ba_boundary(BAPolicy(st_u(100),st_u(10),st_u(21)),BAUsage(st_u(50),st_u(10),st_u(20),st_u(45)),st_no(),st_yes())=BAYield)
+}
+
+example "BA155 resources 018: successful direct instruction counted" {
+    assert(ba_attempt(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(5),st_u(3),st_u(45)),st_no(),st_yes(),st_yes())=BAUsage(st_u(51),st_u(6),st_u(3),st_u(46)))
+}
+
+example "BA155 resources 019: fault attempt not retired" {
+    assert(ba_attempt(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(5),st_u(3),st_u(45)),st_no(),st_yes(),st_no())=BAUsage(st_u(51),st_u(6),st_u(3),st_u(45)))
+}
+
+example "BA155 resources 020: event before access no progress" {
+    assert(ba_attempt(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(5),st_u(3),st_u(45)),st_yes(),st_yes(),st_yes())=BAUsage(st_u(50),st_u(5),st_u(3),st_u(45)))
+}
+
+example "BA155 resources 021: full slice waits" {
+    assert(ba_attempt(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(10),st_u(3),st_u(45)),st_no(),st_yes(),st_yes())=BAUsage(st_u(50),st_u(10),st_u(3),st_u(45)))
+}
+
+example "BA155 resources 022: exhaustion before access" {
+    assert(ba_attempt(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(100),st_u(5),st_u(3),st_u(45)),st_no(),st_yes(),st_yes())=BAUsage(st_u(100),st_u(5),st_u(3),st_u(45)))
+}
+
+example "BA155 resources 023: exact last dispatch" {
+    assert(ba_attempt(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(99),st_u(5),st_u(3),st_u(45)),st_no(),st_yes(),st_yes())=BAUsage(st_u(100),st_u(6),st_u(3),st_u(46)))
+}
+
+example "BA155 resources 024: resume next round" {
+    assert(ba_resume(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(10),st_u(3),st_u(45)),st_no(),st_yes())=BAUsage(st_u(50),st_u(0),st_u(4),st_u(45)))
+}
+
+example "BA155 resources 025: resume cannot ignore limit" {
+    assert(ba_resume(BAPolicy(st_u(100),st_u(10),st_u(20)),BAUsage(st_u(50),st_u(10),st_u(20),st_u(45)),st_no(),st_yes())=BAUsage(st_u(50),st_u(10),st_u(20),st_u(45)))
+}
+
+example "BA155 resources 026: metadata 0/0/0/0/0/0" {
+    assert(ba_metadata_room(st_u(0),st_u(0),st_u(0),st_u(0),st_u(0),st_u(0))=st_yes())
+}
+
+example "BA155 resources 027: metadata 5/5/10/1/1/2" {
+    assert(ba_metadata_room(st_u(5),st_u(5),st_u(10),st_u(1),st_u(1),st_u(2))=st_yes())
+}
+
+example "BA155 resources 028: metadata 5/6/10/1/1/2" {
+    assert(ba_metadata_room(st_u(5),st_u(6),st_u(10),st_u(1),st_u(1),st_u(2))=st_no())
+}
+
+example "BA155 resources 029: metadata 5/5/10/2/1/2" {
+    assert(ba_metadata_room(st_u(5),st_u(5),st_u(10),st_u(2),st_u(1),st_u(2))=st_no())
+}
+
+example "BA155 resources 030: metadata 18446744073709551615/1/18446744073709551615/0/0/0" {
+    assert(ba_metadata_room(st_u(18446744073709551615),st_u(1),st_u(18446744073709551615),st_u(0),st_u(0),st_u(0))=st_no())
+}
+
+example "BA155 resources 031: metadata 0/0/0/18446744073709551615/1/18446744073709551615" {
+    assert(ba_metadata_room(st_u(0),st_u(0),st_u(0),st_u(18446744073709551615),st_u(1),st_u(18446744073709551615))=st_no())
+}
+
+example "BA155 resources 032: metadata 18446744073709551615/0/18446744073709551615/18446744073709551615/0/18446744073709551615" {
+    assert(ba_metadata_room(st_u(18446744073709551615),st_u(0),st_u(18446744073709551615),st_u(18446744073709551615),st_u(0),st_u(18446744073709551615))=st_yes())
+}
+
+example "BA155 resources 033: metadata 7/1/6/0/0/0" {
+    assert(ba_metadata_room(st_u(7),st_u(1),st_u(6),st_u(0),st_u(0),st_u(0))=st_no())
+}

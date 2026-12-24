@@ -1,0 +1,36 @@
+// TC153: no synthetic success. Fallback returns only the validated caller
+// original; a translated result requires admitted exact catalog and plural index.
+import "anka110_nls_surface_core.kleis"
+import "anka110_nls_catalog_core.kleis"
+data NIString = NIString(pointer : CPValue,object : BitVec(256),generation : BitVec64,
+ extent : BitVec64,length : BitVec64)
+define ni_string_live(s : NIString,current : Bool,authentic : Bool,nul : Bool) : Bool =
+ match s { NIString(p,o,g,e,l) => nul ∧ l≠cf_max() ∧ cp_live(p,o,g,e,bvadd(l,cf_u(1)),cf_u(1),current,authentic) }
+define ni_catalog_string(s : NIString,current : Bool,authentic : Bool,nul : Bool) : Bool =
+ ni_string_live(s,current,authentic,nul) ∧
+ (match s { NIString(p,o,g,e,l) => match p {
+ CPPointer(i,gen,lo,hi,at,rights) => rights=cf_u(1) | other => cf_no() } })
+// Entry and selection are independently checked observations of bytes and
+// bounded plural evaluation for this exact catalog; not proof of evaluator.
+data NIHit = NIHit(index : BitVec64,forms : BitVec64,verified : Bool,plural_checked : Bool)
+define ni_hit_ready(d : NIHit,plural : Bool) : Bool = match d {
+ NIHit(i,n,v,p) => v ∧ n≠cf_u(0) ∧ bvult(i,n) ∧
+ (if plural then p else i=cf_u(0))
+}
+data NIOutcome = NIHitFound | NIMissingCatalog | NIMissingMessage | NIMalformed | NIUnsupportedEncoding | NICatalogDenied | NIResourceRefusal
+data NIResult = NIOriginalFirst | NIOriginalSecond | NITranslated(index : BitVec64) | NIRefused
+define ni_fallback(plural : Bool,n : BitVec64) : NIResult =
+ if plural ∧ n≠cf_u(1) then NIOriginalSecond else NIOriginalFirst
+define ni_lookup(api : NIAPI,category : BitVec64,n : BitVec64,first : Bool,second : Bool,
+ request_admitted : Bool,outcome : NIOutcome,catalog_admitted : Bool,record : NIHit,returned_readonly : Bool) : NIResult =
+ let plural=ni_plural(api) in
+ if ¬ni_category_ready(api,category) ∨ ¬first ∨ (plural ∧ ¬second) ∨ ¬request_admitted then NIRefused
+ else if outcome=NIHitFound ∧ catalog_admitted ∧ ni_hit_ready(record,plural) ∧ returned_readonly
+ then (match record { NIHit(i,k,v,p) => NITranslated(i) })
+ else ni_fallback(plural,n)
+
+// The reference must also match the admitted catalog buffer identity.
+define ni_catalog_return(s : NIString,object : BitVec(256),generation : BitVec64,
+ current : Bool,authentic : Bool,nul : Bool) : Bool =
+ ni_catalog_string(s,current,authentic,nul) ∧
+ (match s { NIString(p,o,g,e,l) => o=object ∧ g=generation })

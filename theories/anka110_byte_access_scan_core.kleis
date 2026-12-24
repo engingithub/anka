@@ -1,0 +1,31 @@
+// Retain TC134's entry authentication and exact byte horizon, including NUL.
+import "anka110_byte_access_effects_core.kleis"
+import "anka110_strings_scanning_core.kleis"
+data BAScan = BAScan(scan : SSScan, reads : BitVec64)
+// Keep the original entry span check (including backing/owner/union rules).
+// 'entry_checked' is its actual trusted verdict, not a guest boolean.
+define ba_scan_start(a : BAAccess,entry_checked : Bool) : BAScan =
+    BAScan(SSScan(st_u(0),st_no(),¬(entry_checked ∧ sm_allowed(ba_access(a),st_u(0),st_no()))),st_u(0))
+define ba_scan_step(s : BAScan,byte : BitVec64,bound : BitVec64,bounded : Bool,
+    allowed : Bool) : BAScan = match s {
+    BAScan(t,n) =>
+        if ss_reads(t,bound) ∧ allowed ∧ n=st_max() then BAScan(SSScan(ss_position(t),st_no(),st_yes()),n)
+        else BAScan(ss_scan(t,byte,bound,bounded,allowed),
+            if ss_reads(t,bound) ∧ allowed then bvadd(n,st_u(1)) else n)
+}
+define ba_scan_reads(s : BAScan) : BitVec64 = match s { BAScan(t,n) => n }
+define ba_scan_position(s : BAScan) : BitVec64 = match s { BAScan(t,n) => ss_position(t) }
+define ba_scan_can_access(s : BAScan,bound : BitVec64) : Bool = match s {
+    BAScan(t,n) => ss_reads(t,bound) ∧ n≠st_max()
+}
+// Connect each step to the exact next derived view, not a fresh wider pointer.
+define ba_scan_at(base : STView,s : BAScan,a : BAAccess) : Bool =
+    st_advance_fits(base,ba_scan_position(s)) ∧
+    sm_view(ba_access(a))=st_advance(base,ba_scan_position(s))
+define ba_scan_complete(s : BAScan,bytes : SBBytes,extent : BitVec64,bound : BitVec64,
+    bounded : Bool) : Bool = match s {
+    BAScan(t,n) => ss_done(t) ∧ ¬ss_failed(t) ∧
+        (if bounded then sb_bounded_length(bytes,extent,bound,ss_position(t))
+         else sb_length(bytes,extent,ss_position(t))) ∧
+        n=(if bounded ∧ ss_position(t)=bound then bound else bvadd(ss_position(t),st_u(1)))
+}

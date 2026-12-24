@@ -43,3 +43,9 @@ trusted terminal signal delivery or POSIX process semantics. See
 For per-probe evidence, including real guest/fixed-point acceptance, consult
 [acceptance records](../../docs/ACCEPTANCE.md). Historical program results
 are preserved in the [previous README](../../docs/history/readme-2026-12-22/userspace__bin.md).
+
+### BA155 byte-access probe
+
+`byte_access_probe.c` is a focused guest acceptance witness for protected
+byte checks, single evaluation, unsigned bytes, and TC134 scan/copy
+behavior. See [BA155 runtime](../../docs/BYTE_ACCESS_RUNTIME.md).

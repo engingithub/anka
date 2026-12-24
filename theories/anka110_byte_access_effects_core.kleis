@@ -1,0 +1,52 @@
+// A one-byte refinement over the SAME actual pre-access observation.
+// A refusal has no observable byte/result/metadata commit. This is not
+// whole-library-call rollback or identical scheduler timing.
+import "anka110_byte_access_routing_core.kleis"
+data BAResult = BARead(value : BitVec64) | BAWritten(value : BitVec64, reply : BitVec64) | BARefused
+define ba_legacy(r : BARequest,a : BAAccess,old : BitVec64) : BAResult =
+    match r {
+        BARequest(b,m,n,c,k,e,s) =>
+            if b≠BAByteCheck ∨ ¬s then BARefused
+            else if m=st_u(2) ∧ n=st_u(1) ∧ ba_legacy_ok(a,st_no()) then BARead(bvand(old,st_u(255)))
+            else if m=st_u(3) ∧ bvule(n,st_u(255)) ∧ ba_legacy_ok(a,st_yes()) then BAWritten(n,st_u(0))
+            else BARefused
+    }
+define ba_fast(r : BARequest,p : BAProof,a : BAAccess,old : BitVec64) : BAResult =
+    match r {
+        BARequest(b,m,n,c,k,e,s) =>
+            if ba_route(r,p,a)=BADirectRead then BARead(bvand(old,st_u(255)))
+            else if ba_route(r,p,a)=BADirectWrite then BAWritten(bvand(n,st_u(255)),st_u(0))
+            else BARefused
+    }
+// Only numeric byte modes are modeled by ba_legacy; every other request
+// remains with its own unchanged handler. Fallback is not synthetic success.
+define ba_dispatch(r : BARequest,p : BAProof,a : BAAccess,old : BitVec64) : BAResult =
+    if ba_route(r,p,a)=BALegacy then ba_legacy(r,a,old) else ba_fast(r,p,a,old)
+define ba_byte_after(result : BAResult,target : BitVec64,query : BitVec64,old : BitVec64) : BitVec64 =
+    match result {
+        BAWritten(v,r) => if target=query then v else old |
+        BARead(v) => old | BARefused => old
+    }
+// Direct reads/writes cannot add, clear or export a pointer kind. A full
+// metadata snapshot equality is required, independent of numerical bytes.
+define ba_effect(result : BAResult,target : BitVec64,query : BitVec64,
+    before : BitVec64,after : BitVec64,tags_before : BitVec64,tags_after : BitVec64,
+    committed : Bool,scalar_reply : Bool) : Bool =
+    after=ba_byte_after(result,target,query,before) ∧ tags_before=tags_after ∧
+    (match result {
+        BARefused => ¬committed ∧ ¬scalar_reply |
+        BARead(v) => committed ∧ scalar_reply |
+        BAWritten(v,r) => committed ∧ scalar_reply
+    })
+// Preconditions are explicit; no assertion that runtime can yet establish
+// the new guard. Quantified refinement of byte outcomes over all requests.
+define ba_refines(r : BARequest,p : BAProof,a : BAAccess,old : BitVec64) : Bool =
+    ba_route(r,p,a)=BALegacy ∨ ba_fast(r,p,a,old)=ba_legacy(r,a,old)
+// Union discriminator/metadata effects must match the existing TC134 commit,
+// not a blanket metadata freeze. Only protected pointer-cell tags are frozen.
+define ba_union_effect(result : BAResult,before : BitVec64,legacy_after : BitVec64,
+    actual_after : BitVec64) : Bool = match result {
+    BAWritten(v,r) => actual_after=legacy_after |
+    BARead(v) => actual_after=before |
+    BARefused => actual_after=before
+}

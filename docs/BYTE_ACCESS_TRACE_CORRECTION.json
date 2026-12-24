@@ -1,0 +1,27 @@
+{
+  "task": "BA155",
+  "observed_laptop_rounds": [
+    244,
+    250
+  ],
+  "observed_trace_retained": [
+    1003883,
+    1388197
+  ],
+  "observed_same_pointer_byte_offsets": [
+    4674,
+    2713
+  ],
+  "watchdog_exit": 124,
+  "watchdog_silence_seconds": 60,
+  "classification": "progress with accelerating cost caused by unbounded transaction retention in the generic Stage-3 acceptance runner",
+  "correction": "existing TC134 protected rebuild plus accounted C application runner; focused trace retention regression and configured per-case capacity assertion",
+  "unchanged": "production sources, formal theories, resource policy, guest cases, exact fixed-point comparison, ABI-2 execution",
+  "native_tests_passed": 63,
+  "remote_rust_compilation_or_tests": false,
+  "laptop_corrected_execution_pending": true,
+  "sha256": {
+    "src/anka64/userspace_rebuild/byte_access_tests.rs": "3e7239baa181f2a72c8d16c349c349fc488c442027b199ada9aa0b056e78655f",
+    "scripts/anka_byte_access_runtime.py": "1ef327209574d013a0d42f2593692a1c1d8f00bf0b39b44c9a171140bb7773c0"
+  }
+}

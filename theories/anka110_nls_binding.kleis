@@ -1,0 +1,146 @@
+// TC153 binding; generated, formal only.
+import "anka110_nls_binding_core.kleis"
+
+example "TC153 binding 001: exact binding" {
+    assert(ni_binding_current(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes()))
+}
+
+example "TC153 binding 002: foreign owner" {
+    assert(¬(ni_binding_current(NIBinding(NIContext(cf_id(6),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes())))
+}
+
+example "TC153 binding 003: other execution" {
+    assert(¬(ni_binding_current(NIBinding(NIContext(cf_id(1),cf_u(6),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes())))
+}
+
+example "TC153 binding 004: locale changed" {
+    assert(¬(ni_binding_current(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(6)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes())))
+}
+
+example "TC153 binding 005: domain changed" {
+    assert(¬(ni_binding_current(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(6),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes())))
+}
+
+example "TC153 binding 006: revision changed" {
+    assert(¬(ni_binding_current(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(8),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes())))
+}
+
+example "TC153 binding 007: binding generation changed" {
+    assert(¬(ni_binding_current(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(8)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes())))
+}
+
+example "TC153 binding 008: ordinary not directory" {
+    assert(¬(ni_binding_current(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64))),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes())))
+}
+
+example "TC153 binding 009: no grant" {
+    assert(¬(ni_binding_current(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_no())))
+}
+
+example "TC153 binding 010: wrong current context" {
+    assert(¬(ni_binding_current(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(6),cf_u(4)),cf_yes())))
+}
+
+example "TC153 binding 011: zero execution even exact" {
+    assert(¬(ni_binding_current(NIBinding(NIContext(cf_id(1),cf_u(0),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(0),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(0),cf_id(3),cf_u(4)),cf_yes())))
+}
+
+example "TC153 binding 012: fresh next generation" {
+    assert(ni_change_binding(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(10)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(10)))
+}
+
+example "TC153 binding 013: mutation missing authority" {
+    assert(ni_change_binding(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(10)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)))
+}
+
+example "TC153 binding 014: mutation missing directory grant" {
+    assert(ni_change_binding(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(10)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes())=NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)))
+}
+
+example "TC153 binding 015: mutation missing copy" {
+    assert(ni_change_binding(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(10)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes())=NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)))
+}
+
+example "TC153 binding 016: mutation missing budget" {
+    assert(ni_change_binding(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(10)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes())=NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)))
+}
+
+example "TC153 binding 017: mutation missing atomicity" {
+    assert(ni_change_binding(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(10)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())=NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)))
+}
+
+example "TC153 binding 018: stale selection unchanged" {
+    assert(ni_change_binding(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(8)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(10)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)))
+}
+
+example "TC153 binding 019: wrong domain unchanged" {
+    assert(ni_change_binding(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(2),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(10)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)))
+}
+
+example "TC153 binding 020: no generation wrap" {
+    assert(ni_change_binding(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(18446744073709551615)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(18446744073709551615)),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(1)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(18446744073709551615)))
+}
+
+example "TC153 binding 021: null query" {
+    assert(ni_domain_change(cf_id(8),cf_id(9),cf_id(10),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes())=cf_id(8))
+}
+
+example "TC153 binding 022: default reset" {
+    assert(ni_domain_change(cf_id(8),cf_id(9),cf_id(10),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=cf_id(10))
+}
+
+example "TC153 binding 023: select named" {
+    assert(ni_domain_change(cf_id(8),cf_id(9),cf_id(10),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes())=cf_id(9))
+}
+
+example "TC153 binding 024: refused selection" {
+    assert(ni_domain_change(cf_id(8),cf_id(9),cf_id(10),cf_no(),cf_no(),cf_yes(),cf_no(),cf_yes())=cf_id(8))
+}
+
+example "TC153 binding 025: UTF8 codeset chosen" {
+    assert(ni_codeset_ready(NIUtf8,cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC153 binding 026: unsupported codeset refused" {
+    assert(¬(ni_codeset_ready(NIOtherCodeset,cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC153 binding 027: codeset query nonmutating" {
+    assert(ni_codeset_ready(NIQueryCodeset,cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC153 binding 028: UTF8 mutation needs owned copy" {
+    assert(¬(ni_codeset_ready(NIUtf8,cf_yes(),cf_no(),cf_yes())))
+}
+
+example "TC153 binding 029: exact ordinary catalog" {
+    assert(ni_catalog_current(NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC153 binding 030: catalog missing authority" {
+    assert(¬(ni_catalog_current(NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC153 binding 031: catalog missing descendant" {
+    assert(¬(ni_catalog_current(NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "TC153 binding 032: catalog missing pin" {
+    assert(¬(ni_catalog_current(NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "TC153 binding 033: catalog missing readability" {
+    assert(¬(ni_catalog_current(NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "TC153 binding 034: stale cached binding" {
+    assert(¬(ni_catalog_current(NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(10)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC153 binding 035: same size different version" {
+    assert(¬(ni_catalog_current(NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(8),FMBytes(cf_u(64)))),NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMOrdinary,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC153 binding 036: AOM cannot be ordinary catalog" {
+    assert(¬(ni_catalog_current(NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMModule,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NICatalog(NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),FMView(FMKey(FMModule,cf_u(1),cf_u(2),cf_u(3),cf_u(12),cf_u(5)),cf_u(6),cf_u(7),FMBytes(cf_u(64)))),NIBinding(NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_id(8),FMView(FMKey(FMDirectory,cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),cf_u(6),cf_u(7),FMNoExtent),cf_u(9)),NIContext(cf_id(1),cf_u(2),cf_id(3),cf_u(4)),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}

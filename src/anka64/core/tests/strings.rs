@@ -150,3 +150,75 @@ fn tc134_token_cursor_is_context_owned_single_use_and_does_not_extend_lifetime()
     c.retire_all_pointer_frames(&mut f); // Includes suspended event frames.
     assert!(c.string_cursor().is_none());assert!(c.string_span(&f,p,0,false).is_err());
 }
+
+#[test]
+fn ba155_atomic_byte_rules_and_unchanged_scalar_access() {
+    let (mut f,_,data,domain,mut c)=setup();
+    f.register_agent(c.agent,AgentKind::Cpu(CoreId(0)),domain);
+    let scope=f.scoped_pointers.enter_scope_for(c.context_id).unwrap();
+    c.register_local_pointer(&mut f,scope,R2,0x8000,32,true).unwrap();
+    c.write_register(1,255);c.write_register(4,3);
+    assert_eq!(c.checked_byte_instruction(&mut f,true).unwrap(),0);
+    c.write_register(1,1);c.write_register(4,2);
+    assert_eq!(c.checked_byte_instruction(&mut f,false).unwrap(),255);
+    c.write_register(1,256);c.write_register(4,3);
+    assert!(c.checked_byte_instruction(&mut f,true).is_err());
+    assert_eq!(f.read_physical(0x10000,1),&[255]);
+    c.register_local_pointer(&mut f,scope,R6,0x8000,1,true).unwrap();
+    c.pointer_store(&mut f,R6,0x8010).unwrap();
+    let p=c.captured_pointer(R2).unwrap().unwrap();
+    let overlap=f.scoped_pointers.add(p,domain.0,17).unwrap();
+    c.install_pointer(R2,Some(overlap)).unwrap();
+    let before=f.read_physical(0x10010,16).to_vec();
+    c.write_register(1,1);c.write_register(4,2);
+    assert!(c.checked_byte_instruction(&mut f,false).is_err());
+    c.write_register(4,3);
+    assert!(c.checked_byte_instruction(&mut f,true).is_err());
+    assert_eq!(f.read_physical(0x10010,16),before.as_slice());
+    // Ordinary scalar reads retain their pre-BA155 semantics.
+    assert!(c.pointer_read_payload(&mut f,R2,Width::Byte).is_ok());
+    c.install_pointer(R2,Some(p)).unwrap();
+    f.domains.get_mut(&domain).unwrap().capabilities.clear();
+    assert!(c.checked_byte_instruction(&mut f,true).is_err());
+    f.grant(domain,data,0,32,Permissions::RW).unwrap();
+    f.scoped_pointers.leave_scope(scope).unwrap();
+    assert!(c.checked_byte_instruction(&mut f,true).is_err());
+    assert_eq!(f.read_physical(0x10000,1),&[255]);
+}
+
+#[test]
+fn ba155_sealed_instruction_sites_execute_without_trap() {
+    let aom=include_bytes!("../../../../scripts/fixtures/ba155-byte-sites.aom");
+    let w=|at:usize|u64::from_le_bytes(aom[at..at+8].try_into().unwrap()) as usize;
+    let code=&aom[w(32)..w(32)+w(40)];
+    let meta=&aom[w(56)..w(56)+w(64)];
+    let program=ValidatedPointerProgram::from_image(code,meta).unwrap().unwrap();
+    let read=(0..code.len()).step_by(4).find(|&pc|program.calls.byte_site(pc as u64)==Some(2)).unwrap();
+    let write=(0..code.len()).step_by(4).find(|&pc|program.calls.byte_site(pc as u64)==Some(3)).unwrap();
+    assert!(write<read);
+    // This fixture uses &s with a scalar local, so it requires no kernel
+    // array-view service. Check every instruction, not just SYS_BYTE_CHECK.
+    assert!(code.chunks_exact(4).all(|bytes|
+        u32::from_le_bytes(bytes.try_into().unwrap())>>26!=57));
+    // Validate exact words, scalar type and wire identity before execution.
+    let mut wrong=code.to_vec();wrong[read]|=1;
+    let (mut f,text,_,domain,mut c)=setup();
+    if let Ok(Some(malformed))=ValidatedPointerProgram::from_image(&wrong,meta) {
+        assert!(malformed.calls.validate(&wrong,&malformed.frames,f.compiler_run_config,&std::collections::BTreeSet::new()).is_err());
+    }
+    f.register_agent(c.agent,AgentKind::Cpu(CoreId(0)),domain);
+    f.write_physical(0,code);f.write_physical(((code.len()+7)&!7) as u64,meta);
+    seal_text(&mut f,text,domain);
+    c.admit_pointer_program(&mut f,program,0,0x8000,0x9000).unwrap();
+    for _ in 0..code.len()/4{
+        if c.pc==read as u64 {break;}
+        let pc=c.pc;
+        assert!(matches!(c.step(&mut f),StepResult::Continue),"pc={pc:#x}");
+        assert!(c.event_frames.is_empty() && c.privilege==Privilege::User,
+            "unexpected event transition at pc={pc:#x}");
+    }
+    assert_eq!(c.pc,read as u64);
+    assert!(matches!(c.step(&mut f),StepResult::Continue));
+    assert_eq!(c.r[4],255);
+    assert_eq!(c.pc,read as u64+4);
+}

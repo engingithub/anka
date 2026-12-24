@@ -1,0 +1,194 @@
+// TC153 catalog; generated, formal only.
+import "anka110_nls_catalog_core.kleis"
+
+example "TC153 catalog 001: magic little" {
+    assert(ni_magic(IHWire(cf_u(222),cf_u(18),cf_u(4),cf_u(149)),cf_u(4),cf_yes())=NILittle)
+}
+
+example "TC153 catalog 002: magic big" {
+    assert(ni_magic(IHWire(cf_u(149),cf_u(4),cf_u(18),cf_u(222)),cf_u(4),cf_yes())=NIBig)
+}
+
+example "TC153 catalog 003: magic wrong" {
+    assert(ni_magic(IHWire(cf_u(0),cf_u(18),cf_u(4),cf_u(149)),cf_u(4),cf_yes())=NIBadOrder)
+}
+
+example "TC153 catalog 004: magic short" {
+    assert(ni_magic(IHWire(cf_u(222),cf_u(18),cf_u(4),cf_u(149)),cf_u(3),cf_yes())=NIBadOrder)
+}
+
+example "TC153 catalog 005: magic denied" {
+    assert(ni_magic(IHWire(cf_u(222),cf_u(18),cf_u(4),cf_u(149)),cf_u(4),cf_no())=NIBadOrder)
+}
+
+example "TC153 catalog 006: magic nonbyte" {
+    assert(ni_magic(IHWire(cf_u(256),cf_u(18),cf_u(4),cf_u(149)),cf_u(4),cf_yes())=NIBadOrder)
+}
+
+example "TC153 catalog 007: table 1/28/8/36" {
+    assert(ni_table(cf_u(1),cf_u(28),cf_u(8),cf_u(36))=cf_yes())
+}
+
+example "TC153 catalog 008: table 1/28/8/35" {
+    assert(ni_table(cf_u(1),cf_u(28),cf_u(8),cf_u(35))=cf_no())
+}
+
+example "TC153 catalog 009: table 0/36/8/36" {
+    assert(ni_table(cf_u(0),cf_u(36),cf_u(8),cf_u(36))=cf_yes())
+}
+
+example "TC153 catalog 010: table 0/37/8/36" {
+    assert(ni_table(cf_u(0),cf_u(37),cf_u(8),cf_u(36))=cf_no())
+}
+
+example "TC153 catalog 011: table 1/0/0/36" {
+    assert(ni_table(cf_u(1),cf_u(0),cf_u(0),cf_u(36))=cf_no())
+}
+
+example "TC153 catalog 012: table 4294967295/0/8/34359738360" {
+    assert(ni_table(cf_u(4294967295),cf_u(0),cf_u(8),cf_u(34359738360))=cf_yes())
+}
+
+example "TC153 catalog 013: table 4294967295/0/8/34359738359" {
+    assert(ni_table(cf_u(4294967295),cf_u(0),cf_u(8),cf_u(34359738359))=cf_no())
+}
+
+example "TC153 catalog 014: table 4294967296/0/8/18446744073709551615" {
+    assert(ni_table(cf_u(4294967296),cf_u(0),cf_u(8),cf_u(18446744073709551615))=cf_no())
+}
+
+example "TC153 catalog 015: table 1/4294967296/8/18446744073709551615" {
+    assert(ni_table(cf_u(1),cf_u(4294967296),cf_u(8),cf_u(18446744073709551615))=cf_no())
+}
+
+example "TC153 catalog 016: table 2/4294967295/18446744073709551615/18446744073709551615" {
+    assert(ni_table(cf_u(2),cf_u(4294967295),cf_u(18446744073709551615),cf_u(18446744073709551615))=cf_no())
+}
+
+example "TC153 catalog 017: table 1/0/18446744073709551615/18446744073709551615" {
+    assert(ni_table(cf_u(1),cf_u(0),cf_u(18446744073709551615),cf_u(18446744073709551615))=cf_yes())
+}
+
+example "TC153 catalog 018: table 0/0/1/0" {
+    assert(ni_table(cf_u(0),cf_u(0),cf_u(1),cf_u(0))=cf_yes())
+}
+
+example "TC153 catalog 019: table 2/24/8/40" {
+    assert(ni_table(cf_u(2),cf_u(24),cf_u(8),cf_u(40))=cf_yes())
+}
+
+example "TC153 catalog 020: table 3/24/8/40" {
+    assert(ni_table(cf_u(3),cf_u(24),cf_u(8),cf_u(40))=cf_no())
+}
+
+example "TC153 catalog 021: revision0 little valid" {
+    assert(ni_mo_ready(NIMo(NILittle,cf_u(0),cf_u(64),cf_u(1),cf_u(28),cf_u(36),cf_u(1),cf_u(44)),cf_yes(),cf_yes()))
+}
+
+example "TC153 catalog 022: revision0 big valid" {
+    assert(ni_mo_ready(NIMo(NIBig,cf_u(0),cf_u(64),cf_u(1),cf_u(28),cf_u(36),cf_u(1),cf_u(44)),cf_yes(),cf_yes()))
+}
+
+example "TC153 catalog 023: bad order" {
+    assert(¬(ni_mo_ready(NIMo(NIBadOrder,cf_u(0),cf_u(64),cf_u(1),cf_u(28),cf_u(36),cf_u(1),cf_u(44)),cf_yes(),cf_yes())))
+}
+
+example "TC153 catalog 024: extension revision" {
+    assert(¬(ni_mo_ready(NIMo(NILittle,cf_u(1),cf_u(64),cf_u(1),cf_u(28),cf_u(36),cf_u(1),cf_u(44)),cf_yes(),cf_yes())))
+}
+
+example "TC153 catalog 025: truncated header" {
+    assert(¬(ni_mo_ready(NIMo(NILittle,cf_u(0),cf_u(27),cf_u(1),cf_u(28),cf_u(36),cf_u(1),cf_u(44)),cf_yes(),cf_yes())))
+}
+
+example "TC153 catalog 026: bad originals" {
+    assert(¬(ni_mo_ready(NIMo(NILittle,cf_u(0),cf_u(64),cf_u(1),cf_u(63),cf_u(36),cf_u(1),cf_u(44)),cf_yes(),cf_yes())))
+}
+
+example "TC153 catalog 027: bad translations" {
+    assert(¬(ni_mo_ready(NIMo(NILittle,cf_u(0),cf_u(64),cf_u(1),cf_u(28),cf_u(63),cf_u(1),cf_u(44)),cf_yes(),cf_yes())))
+}
+
+example "TC153 catalog 028: bad hash" {
+    assert(¬(ni_mo_ready(NIMo(NILittle,cf_u(0),cf_u(64),cf_u(1),cf_u(28),cf_u(36),cf_u(1),cf_u(63)),cf_yes(),cf_yes())))
+}
+
+example "TC153 catalog 029: count too wide" {
+    assert(¬(ni_mo_ready(NIMo(NILittle,cf_u(0),cf_u(64),cf_u(4294967296),cf_u(28),cf_u(36),cf_u(1),cf_u(44)),cf_yes(),cf_yes())))
+}
+
+example "TC153 catalog 030: optional hash omitted" {
+    assert(ni_mo_ready(NIMo(NILittle,cf_u(0),cf_u(64),cf_u(1),cf_u(28),cf_u(36),cf_u(0),cf_u(4294967295)),cf_yes(),cf_yes()))
+}
+
+example "TC153 catalog 031: unvalidated decode" {
+    assert(¬(ni_mo_ready(NIMo(NILittle,cf_u(0),cf_u(64),cf_u(1),cf_u(28),cf_u(36),cf_u(1),cf_u(44)),cf_no(),cf_yes())))
+}
+
+example "TC153 catalog 032: unreadable catalog" {
+    assert(¬(ni_mo_ready(NIMo(NILittle,cf_u(0),cf_u(64),cf_u(1),cf_u(28),cf_u(36),cf_u(1),cf_u(44)),cf_yes(),cf_no())))
+}
+
+example "TC153 catalog 033: descriptor 0/0/1/1/1" {
+    assert(ni_string_desc(cf_u(0),cf_u(0),cf_u(1),cf_yes(),cf_yes())=cf_yes())
+}
+
+example "TC153 catalog 034: descriptor 0/1/1/1/1" {
+    assert(ni_string_desc(cf_u(0),cf_u(1),cf_u(1),cf_yes(),cf_yes())=cf_no())
+}
+
+example "TC153 catalog 035: descriptor 3/4/8/1/1" {
+    assert(ni_string_desc(cf_u(3),cf_u(4),cf_u(8),cf_yes(),cf_yes())=cf_yes())
+}
+
+example "TC153 catalog 036: descriptor 4/4/8/1/1" {
+    assert(ni_string_desc(cf_u(4),cf_u(4),cf_u(8),cf_yes(),cf_yes())=cf_no())
+}
+
+example "TC153 catalog 037: descriptor 3/4/8/0/1" {
+    assert(ni_string_desc(cf_u(3),cf_u(4),cf_u(8),cf_no(),cf_yes())=cf_no())
+}
+
+example "TC153 catalog 038: descriptor 3/4/8/1/0" {
+    assert(ni_string_desc(cf_u(3),cf_u(4),cf_u(8),cf_yes(),cf_no())=cf_no())
+}
+
+example "TC153 catalog 039: descriptor 4294967295/4294967295/8589934591/1/1" {
+    assert(ni_string_desc(cf_u(4294967295),cf_u(4294967295),cf_u(8589934591),cf_yes(),cf_yes())=cf_yes())
+}
+
+example "TC153 catalog 040: descriptor 4294967295/4294967295/8589934590/1/1" {
+    assert(ni_string_desc(cf_u(4294967295),cf_u(4294967295),cf_u(8589934590),cf_yes(),cf_yes())=cf_no())
+}
+
+example "TC153 catalog 041: descriptor 4294967296/0/18446744073709551615/1/1" {
+    assert(ni_string_desc(cf_u(4294967296),cf_u(0),cf_u(18446744073709551615),cf_yes(),cf_yes())=cf_no())
+}
+
+example "TC153 catalog 042: hash index 0/0" {
+    assert(ni_hash_index(cf_u(0),cf_u(0))=cf_yes())
+}
+
+example "TC153 catalog 043: hash index 0/5" {
+    assert(ni_hash_index(cf_u(0),cf_u(5))=cf_yes())
+}
+
+example "TC153 catalog 044: hash index 1/5" {
+    assert(ni_hash_index(cf_u(1),cf_u(5))=cf_yes())
+}
+
+example "TC153 catalog 045: hash index 5/5" {
+    assert(ni_hash_index(cf_u(5),cf_u(5))=cf_yes())
+}
+
+example "TC153 catalog 046: hash index 6/5" {
+    assert(ni_hash_index(cf_u(6),cf_u(5))=cf_no())
+}
+
+example "TC153 catalog 047: hash index 4294967295/4294967295" {
+    assert(ni_hash_index(cf_u(4294967295),cf_u(4294967295))=cf_yes())
+}
+
+example "TC153 catalog 048: hash index 4294967296/4294967295" {
+    assert(ni_hash_index(cf_u(4294967296),cf_u(4294967295))=cf_no())
+}

@@ -50,7 +50,14 @@ impl CallModule {
     }
 }
 #[derive(Clone,Debug,Default)]
-pub(crate) struct CallMetadata {pub modules:Vec<CallModule>,pub wire_offset:usize,pub wire_bytes:Vec<u8>}
+pub(crate) struct CallMetadata {pub modules:Vec<CallModule>,pub wire_offset:usize,pub wire_bytes:Vec<u8>,
+    // BA155: sorted index derived only from the same sealed site records.
+    // Absent for ordinary programs; no lookup through their call-site table.
+    byte_sites:Vec<(u64,u64)>}
+pub(crate) const BYTE_READ_SITE:u64=2;
+pub(crate) const BYTE_WRITE_SITE:u64=3;
+pub(crate) const BYTE_READ_WORD:u32=(42<<26)|(4<<22)|(2<<18);
+pub(crate) const BYTE_WRITE_WORD:u32=(43<<26)|(1<<22)|(2<<18);
 struct Reader<'a>{bytes:&'a [u8],at:usize}
 impl<'a> Reader<'a>{
     fn take(&mut self,n:usize)->Result<&'a [u8],FrameError>{
@@ -92,7 +99,23 @@ impl CallMetadata {
             modules.push(CallModule{base,length,entries,sites,types});
         }
         if r.at!=total{return Err(FrameError::Geometry);}
-        let wire_offset=*at;let mut wire_bytes=Vec::new();wire_bytes.try_reserve_exact(r.bytes.len()).map_err(|_|FrameError::Capacity)?;wire_bytes.extend_from_slice(r.bytes);*at=bytes.len();Ok(Self{modules,wire_offset,wire_bytes})
+        // One index entry per already bounded 128-byte site record.
+        // Use the selected validation-work budget, not a second hard cap.
+        let mut byte_sites=Vec::new();
+        let count=modules.iter().flat_map(|m|m.sites.iter()).filter(|s|matches!(s.kind,BYTE_READ_SITE|BYTE_WRITE_SITE)).count();
+        if count>policy.call_validation_steps{return Err(FrameError::Capacity);}
+        byte_sites.try_reserve_exact(count).map_err(|_|FrameError::Capacity)?;
+        for m in &modules {for site in &m.sites {
+            if matches!(site.kind,BYTE_READ_SITE|BYTE_WRITE_SITE) {
+                byte_sites.push((m.base.checked_add(site.pc).ok_or(FrameError::Geometry)?,site.kind));
+            }
+        }}
+        byte_sites.sort_unstable_by_key(|&(pc,_)|pc);
+        if byte_sites.windows(2).any(|w|w[0].0==w[1].0){return Err(FrameError::Manifest);}
+        let wire_offset=*at;let mut wire_bytes=Vec::new();wire_bytes.try_reserve_exact(r.bytes.len()).map_err(|_|FrameError::Capacity)?;wire_bytes.extend_from_slice(r.bytes);*at=bytes.len();Ok(Self{modules,wire_offset,wire_bytes,byte_sites})
+    }
+    pub(crate) fn byte_site(&self,pc:u64)->Option<u64>{
+        self.byte_sites.binary_search_by_key(&pc,|&(at,_)|at).ok().map(|i|self.byte_sites[i].1)
     }
     pub fn entry(&self,pc:u64)->Option<(usize,usize)>{
         self.modules.iter().enumerate().find_map(|(m,module)|module.entries.iter().find_map(|&(entry,index)|
@@ -105,7 +128,7 @@ impl CallMetadata {
     pub fn validate(&self,code:&[u8],frames:&[FrameManifest],policy:CompilerRunConfig,imports:&std::collections::BTreeSet<u64>)->Result<(),FrameError>{
         use super::desc::Sem;
         let mut work=TypeWork::new(policy.call_validation_steps as u64);
-        let mut entries=std::collections::BTreeSet::new();let mut sites=std::collections::BTreeSet::new();let mut previous=0;let mut arities=std::collections::BTreeMap::new();
+        let mut entries=std::collections::BTreeSet::new();let mut sites=std::collections::BTreeSet::new();let mut previous=0;let mut arities=std::collections::BTreeMap::new();let mut byte_sites=0usize;
         for module in &self.modules{
             let stop=module.base.checked_add(module.length).ok_or(FrameError::Geometry)?;
             if module.base!=previous || stop>code.len() as u64 || module.types.len()>policy.call_signature_bytes{return Err(FrameError::Capacity);}
@@ -146,9 +169,17 @@ impl CallMetadata {
                     if insn.desc.semantics!=Sem::PointerVa||insn.raw&0x3fff!=1||!site.arguments.is_empty()||site.packet_local.is_some(){return Err(FrameError::Manifest);}
                     types.same_reference(&site.expected,&types,&site.expected,&mut work).map_err(|_|FrameError::Manifest)?;
                     if !pointer_type(&site.expected)&&!matches!(word(&site.expected,0)?,1|10..=14){return Err(FrameError::Manifest);}
+                }else if matches!(site.kind,BYTE_READ_SITE|BYTE_WRITE_SITE){
+                    // Descriptor requests a stricter access, never grants authority.
+                    let exact=if site.kind==BYTE_READ_SITE{BYTE_READ_WORD}else{BYTE_WRITE_WORD};
+                    if insn.raw!=exact||!site.arguments.is_empty()||site.packet_local.is_some()
+                        || word(&site.expected,0)?!=1||site.expected[8..].iter().any(|&b|b!=0)
+                        || self.byte_site(pc)!=Some(site.kind){return Err(FrameError::Manifest);}
+                    byte_sites=byte_sites.checked_add(1).ok_or(FrameError::Capacity)?;
                 }else{return Err(FrameError::Manifest);}
             }
         }
+        if byte_sites!=self.byte_sites.len(){return Err(FrameError::Manifest);}
         if !self.modules.is_empty()&&(previous!=code.len() as u64||entries.len()!=frames.len()){return Err(FrameError::Manifest);}
         for (i,raw) in code.chunks_exact(4).enumerate(){
             work.take(1).map_err(|_|FrameError::Capacity)?;

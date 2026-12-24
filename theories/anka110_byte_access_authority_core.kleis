@@ -1,0 +1,51 @@
+// BA155: abstract trusted evidence, not a new pointer encoding or guest token.
+// Import TC134 unchanged. Plain means no overlap with ANY protected cell,
+// including stale tags and partial overlaps, through physical aliases.
+import "anka110_strings_memory_core.kleis"
+data BAKind = BASealedRead | BAEnforcedBytes | BAUnproved
+data BAAnchor = BAAnchor(object : BitVec64, generation : BitVec64,
+    mapping_epoch : BitVec64, tag_epoch : BitVec64, offset : BitVec64, extent : BitVec64)
+data BAProof = BAProof(kind : BAKind, view : STView, anchor : BAAnchor)
+// The following fields describe trusted observations at the access, not
+// values supplied by a guest: issuer, live alias invariant, mapping and owner,
+// same validation/commit exclusion, union and Fabric access checks.
+data BAAccess = BAAccess(access : SMAccess, anchor : BAAnchor, issued : Bool,
+    all_aliases : Bool, owner_equivalent : Bool, atomic : Bool, union_ok : Bool,
+    fabric_ok : Bool, user : Bool)
+define ba_access(a : BAAccess) : SMAccess = match a { BAAccess(s,h,i,l,o,t,u,f,p) => s }
+define ba_same_scope(a : STView, b : STView) : Bool =
+    st_identity(a)=st_identity(b) ∧ st_begin(a)=st_begin(b) ∧
+    st_end(a)=st_end(b) ∧ st_readonly(a)=st_readonly(b)
+define ba_anchor_valid(h : BAAnchor) : Bool = match h {
+    BAAnchor(o,g,m,t,p,e) => o≠st_u(0) ∧ g≠st_u(0) ∧ m≠st_u(0) ∧ t≠st_u(0) ∧
+        st_span(p,e,st_max())
+}
+define ba_common(a : BAAccess) : Bool = match a {
+    BAAccess(s,h,i,l,o,t,u,f,p) => u ∧ f ∧ p
+}
+// Ordinary scalar PREAD/PWRITE need not exclude protected cells. This is
+// deliberately NOT a new restriction on their general instruction semantics.
+define ba_scalar_access(a : BAAccess, write : Bool) : Bool =
+    ba_common(a) ∧ (match ba_access(a) {
+        SMAccess(v,i,e,a,l,r,w,k) => st_current(v,i,e,a,l) ∧
+            st_span(st_position(v),st_u(1),st_end(v)) ∧
+            (if write then w ∧ ¬st_readonly(v) else r)
+    })
+define ba_plain(a : BAAccess) : Bool = match ba_access(a) {
+    SMAccess(v,i,e,a,l,r,w,k) => k
+}
+define ba_guard(p : BAProof, a : BAAccess, write : Bool) : Bool = match p {
+    BAProof(k,v,h) => match a {
+        BAAccess(s,j,i,l,o,t,u,f,b) => i ∧ l ∧ o ∧ t ∧ ba_anchor_valid(h) ∧ h=j ∧
+            ba_same_scope(v,sm_view(s)) ∧
+            (match h { BAAnchor(x,g,m,z,off,e) => e=sm_extent(s) }) ∧
+            (k=BAEnforcedBytes ∨ (k=BASealedRead ∧ st_readonly(v) ∧ ¬write))
+    }
+}
+// No widened view, stale certificate, mutable alias of a sealed literal, or
+// check-then-use race. The guarded fact must hold at EACH commit. An enforced
+// invariant can establish plainness without issuing another per-byte syscall.
+define ba_direct_ok(p : BAProof, a : BAAccess, write : Bool) : Bool =
+    ba_guard(p,a,write) ∧ ba_scalar_access(a,write) ∧ ba_plain(a)
+define ba_legacy_ok(a : BAAccess, write : Bool) : Bool =
+    ba_common(a) ∧ sm_allowed(ba_access(a),st_u(1),write)

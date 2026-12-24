@@ -1,0 +1,37 @@
+{
+  "base_archive": "Archive(20261223-203325).zip",
+  "base_archive_sha256": "591165d60075f844e8c7064229c1dce1b357a76d75f51bb3261926433b394685",
+  "observed_policy_sha256": {
+    "config/application-run.conf": "739b7ce17d562da0fc7bb008d437a390c371cf6a509c9420ef319452a223441c"
+  },
+  "predecessors": {
+    "theories/anka110_strings_bytes_core.kleis": "21731a361ffbb0297cc4dbce034f51c8aa254c1312d0d9df98a6a81b9770ab6b",
+    "theories/anka110_strings_core.kleis": "9132a364ee727848b5146cc9b2b3ed4dc843df4d87677f37fad487e4d63da91d",
+    "theories/anka110_strings_lifetime_core.kleis": "2a02c16ffef9570bcc04c18b5410ef939b611884d6072238ef95cd8ac1180ff8",
+    "theories/anka110_strings_memory_core.kleis": "f3cbd4ecac4b2a4c558c075deeca36668135531cc994efd23b82bca5577e8a4e",
+    "theories/anka110_strings_returns_core.kleis": "944ccf101d664eb6364031941ddbd2f86bb273e17e4e736b11584e02b9f48d87",
+    "theories/anka110_strings_scanning_core.kleis": "801567940d34b8642f82b129df3f9bfb909cfe5c411c94bd3d6c98db44eb86f9"
+  },
+  "schema": 1,
+  "source_observations_sha256": {
+    "src/anka64/core.rs": "61b5f116f34b72de996f1a05d35ab873476c784d490b7dd7061a0628678f05f4",
+    "src/anka64/core/heap.rs": "60808ad9735583eaa5d857ec0f31bb10a6e553d0283976f727bf7105a65d19a4",
+    "src/anka64/core/strings.rs": "d0a9c029467aa14edc77e2d1f190104a3d3df73cff88bf9fe05a99d476eccae7",
+    "src/anka64/fabric.rs": "6ed295815b389e6a4578d209897071f5826ba3384fce6be8f2c92111c2ab7be3",
+    "src/anka64/fabric/heap/application.rs": "cc2783c929b835e3368b95f3ea58fc030f5fa9c2c43d68f72e3c235d40ae1355",
+    "src/anka64/fabric/heap/cells.rs": "8d3b96b3cf8ff40ff69b7fa2b507f6b3edf070a7ce34e6e74da20125c389c99a",
+    "src/anka64/fabric/unions.rs": "d8eaf39bb88e368d687c76895418396ab8bd65ab8f6085b7be3036cfa4a8fe2a",
+    "src/anka64/isa.rs": "ebccf7b4b54b2ca47e5d627e2ad1976a0570d60fea957cc072cdc658d38a9ef3",
+    "src/anka64/os.rs": "0e77a6d45b738581cf9d6619996571c4c3a5afb7200086cf4da100f5849ddad4",
+    "src/anka64/os/application_run.rs": "3a915005a2bbc5d5feaa0736b1dd7fae2df5e704245b910ef3654b7a8c70c291",
+    "src/anka64/os/strings.rs": "640c4116829652e2aeeeda95bfbaa3cecb6267213926243beeebfc0fd3266d4c",
+    "src/anka64/scoped_pointers.rs": "5c7b2df43d50456af4c8b812e78f2a464131c93f0fa08cf2db4a532607ec1ef8",
+    "src/anka64/scoped_pointers/heap.rs": "b9d4e697ba2a993e40aae5eea62117eaff95102b2fe762a84ffc1974e548cb84",
+    "src/anka64/scoped_pointers/heap/application.rs": "2bf9767c8b0cf6ba867701d7404f82c5ab5ff3b1d99eb729e60626df2410255b",
+    "src/anka64/scoped_pointers/heap/cells.rs": "6e379dcec67efece8c4c474932b5941e196b8c70928ccfa3b74f63c02b40dc04",
+    "userspace/lib/string.c": "9baf3ed189701b4fc8b1c06031f564d626c1a2d5862033049e7143252e1d54ac",
+    "userspace/system/compiler/ankacc2_abi2.c": "419c4539335fccc140dd161a7b7e710901501361f0349c4e8f33e646cc435da1",
+    "userspace/system/compiler/ankacc2_stage3.c": "ac7a3898c6915f68913050c199aea720b7b1dc4fb3af3835959a65e4d4446e34"
+  },
+  "task": "BA155 formal-only"
+}

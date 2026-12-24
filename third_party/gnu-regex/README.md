@@ -1,5 +1,10 @@
 # GNU regex — nano 9.3 bundled snapshot
 
+[TC153 pinned audit](../../docs/NLS_DEPENDENCY_AUDIT.md) advances the
+selected regex unit past `libintl.h` to `uchar.h` at
+`lib/regex_internal.h:127`. NLS remains selected. The full target library
+build is not yet accepted.
+
 Source identity is the nano 9.3 archive and file hashes in
 [build.json](build.json), referenced by the
 [lockfile](../dependencies.lock.json). No separate gnulib release or commit

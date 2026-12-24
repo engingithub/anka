@@ -1,0 +1,134 @@
+// BA155 scan; generated, formal only.
+import "anka110_byte_access_scan_core.kleis"
+
+example "BA155 scan 001: empty entry still authentic" {
+    assert(ba_scan_start(BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_no(),st_yes(),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes())=BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(0)))
+}
+
+example "BA155 scan 002: empty entry rejects auth" {
+    assert(ba_scan_start(BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_no(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes())=BAScan(SSScan(st_u(0),st_no(),st_yes()),st_u(0)))
+}
+
+example "BA155 scan 003: empty entry rejects live" {
+    assert(ba_scan_start(BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes())=BAScan(SSScan(st_u(0),st_no(),st_yes()),st_u(0)))
+}
+
+example "BA155 scan 004: empty entry rejects out of bounds" {
+    assert(ba_scan_start(BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(9),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes())=BAScan(SSScan(st_u(0),st_no(),st_yes()),st_u(0)))
+}
+
+example "BA155 scan 005: entry rejects failed actual span check" {
+    assert(ba_scan_start(BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())=BAScan(SSScan(st_u(0),st_no(),st_yes()),st_u(0)))
+}
+
+example "BA155 scan 006: first byte" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(0)),st_u(65),st_u(8),st_no(),st_yes())=BAScan(SSScan(st_u(1),st_no(),st_no()),st_u(1)))
+}
+
+example "BA155 scan 007: zero byte counted" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(0)),st_u(0),st_u(8),st_no(),st_yes())=BAScan(SSScan(st_u(0),st_yes(),st_no()),st_u(1)))
+}
+
+example "BA155 scan 008: high byte nonzero" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(0)),st_u(255),st_u(8),st_no(),st_yes())=BAScan(SSScan(st_u(1),st_no(),st_no()),st_u(1)))
+}
+
+example "BA155 scan 009: terminator after three" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(3),st_no(),st_no()),st_u(3)),st_u(0),st_u(8),st_no(),st_yes())=BAScan(SSScan(st_u(3),st_yes(),st_no()),st_u(4)))
+}
+
+example "BA155 scan 010: no reads after done" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(3),st_yes(),st_no()),st_u(4)),st_u(65),st_u(8),st_no(),st_yes())=BAScan(SSScan(st_u(3),st_yes(),st_no()),st_u(4)))
+}
+
+example "BA155 scan 011: sticky failure" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(2),st_no(),st_yes()),st_u(2)),st_u(65),st_u(8),st_no(),st_yes())=BAScan(SSScan(st_u(2),st_no(),st_yes()),st_u(2)))
+}
+
+example "BA155 scan 012: read revoked before terminator" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(2),st_no(),st_no()),st_u(2)),st_u(0),st_u(8),st_no(),st_no())=BAScan(SSScan(st_u(2),st_no(),st_yes()),st_u(2)))
+}
+
+example "BA155 scan 013: bound zero no read" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(0)),st_u(65),st_u(0),st_yes(),st_no())=BAScan(SSScan(st_u(0),st_yes(),st_no()),st_u(0)))
+}
+
+example "BA155 scan 014: no terminator at end faults" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(8),st_no(),st_no()),st_u(8)),st_u(0),st_u(8),st_no(),st_yes())=BAScan(SSScan(st_u(8),st_no(),st_yes()),st_u(8)))
+}
+
+example "BA155 scan 015: bounded limit success without read" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(8),st_no(),st_no()),st_u(8)),st_u(65),st_u(8),st_yes(),st_no())=BAScan(SSScan(st_u(8),st_yes(),st_no()),st_u(8)))
+}
+
+example "BA155 scan 016: oversized signed profile count rejected" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(0)),st_u(65),st_u(9223372036854775808),st_no(),st_yes())=BAScan(SSScan(st_u(0),st_no(),st_yes()),st_u(0)))
+}
+
+example "BA155 scan 017: counter cannot overflow" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(18446744073709551615)),st_u(65),st_u(8),st_no(),st_yes())=BAScan(SSScan(st_u(0),st_no(),st_yes()),st_u(18446744073709551615)))
+}
+
+example "BA155 scan 018: arbitrary large legitimate cursor" {
+    assert(ba_scan_step(BAScan(SSScan(st_u(9223372036854775806),st_no(),st_no()),st_u(9223372036854775806)),st_u(65),st_u(9223372036854775807),st_no(),st_yes())=BAScan(SSScan(st_u(9223372036854775807),st_no(),st_no()),st_u(9223372036854775807)))
+}
+
+example "BA155 scan 019: read horizon BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(0)) 0" {
+    assert(ba_scan_can_access(BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(0)),st_u(0))=st_no())
+}
+
+example "BA155 scan 020: read horizon BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(0)) 1" {
+    assert(ba_scan_can_access(BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(0)),st_u(1))=st_yes())
+}
+
+example "BA155 scan 021: read horizon BAScan(SSScan(st_u(0),st_yes(),st_no()),st_u(0)) 8" {
+    assert(ba_scan_can_access(BAScan(SSScan(st_u(0),st_yes(),st_no()),st_u(0)),st_u(8))=st_no())
+}
+
+example "BA155 scan 022: read horizon BAScan(SSScan(st_u(0),st_no(),st_yes()),st_u(0)) 8" {
+    assert(ba_scan_can_access(BAScan(SSScan(st_u(0),st_no(),st_yes()),st_u(0)),st_u(8))=st_no())
+}
+
+example "BA155 scan 023: read horizon BAScan(SSScan(st_u(8),st_no(),st_no()),st_u(8)) 8" {
+    assert(ba_scan_can_access(BAScan(SSScan(st_u(8),st_no(),st_no()),st_u(8)),st_u(8))=st_no())
+}
+
+example "BA155 scan 024: read horizon BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(18446744073709551615)) 8" {
+    assert(ba_scan_can_access(BAScan(SSScan(st_u(0),st_no(),st_no()),st_u(18446744073709551615)),st_u(8))=st_no())
+}
+
+example "BA155 scan 025: derived exact cursor" {
+    assert(ba_scan_at(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAScan(SSScan(st_u(3),st_no(),st_no()),st_u(3)),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "BA155 scan 026: wrong next byte" {
+    assert(¬(ba_scan_at(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAScan(SSScan(st_u(3),st_no(),st_no()),st_u(3)),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "BA155 scan 027: wider view is not derivation" {
+    assert(¬(ba_scan_at(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no()),BAScan(SSScan(st_u(3),st_no(),st_no()),st_u(3)),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "BA155 scan 028: strlen actual first nul" {
+    assert(ba_scan_complete(BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),SBWord(st_u(117505857)),st_u(4),st_u(4),st_no()))
+}
+
+example "BA155 scan 029: strlen claims later nul" {
+    assert(¬(ba_scan_complete(BAScan(SSScan(st_u(3),st_yes(),st_no()),st_u(4)),SBWord(st_u(16711745)),st_u(4),st_u(4),st_no())))
+}
+
+example "BA155 scan 030: strlen must count terminator" {
+    assert(¬(ba_scan_complete(BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(2)),SBWord(st_u(117505857)),st_u(4),st_u(4),st_no())))
+}
+
+example "BA155 scan 031: strnlen ends at bound" {
+    assert(ba_scan_complete(BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(2)),SBWord(st_u(117505857)),st_u(4),st_u(2),st_yes()))
+}
+
+example "BA155 scan 032: strnlen may not inspect after bound" {
+    assert(¬(ba_scan_complete(BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),SBWord(st_u(117505857)),st_u(4),st_u(2),st_yes())))
+}
+
+example "BA155 scan 033: strnlen zero bound" {
+    assert(ba_scan_complete(BAScan(SSScan(st_u(0),st_yes(),st_no()),st_u(0)),SBWord(st_u(65)),st_u(1),st_u(0),st_yes()))
+}

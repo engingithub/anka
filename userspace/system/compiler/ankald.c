@@ -1068,7 +1068,14 @@ prior=q;i=0;while(i<sites){if((tgwork()==0)|(end-q<128)){return 0;}pc=*q;op=*(q+
 if((pc<0)|((pc&3)!=0)|(*(b+40)-4<pc)|(count<0)|((end-q-128)/96<count)|(trefok(b,q+16)==0)){return 0;}
 typed=ankaload32(b+112+pc)>>26;
 if(op==0){if((typed!=50)&(typed!=49)){return 0;}}
-else{if((op!=1)|(typed!=53)|(count!=0)|(*(q+120)!=0-1)){return 0;}}
+else{if(op==1){if((typed!=53)|(count!=0)|(*(q+120)!=0-1)){return 0;}}
+else{if((op!=2)&(op!=3)){return 0;}
+int scan=prior;while(scan<q){if((tgwork()==0)|(*scan==pc)){return 0;}scan=scan+128+*(scan+112)*96;}
+if((count!=0)|(*(q+120)!=0-1)|(*(q+16)!=1)){return 0;}
+j=1;while(j<12){if(*(q+16+j*8)!=0){return 0;}j=j+1;}
+if(op==2){if(ankaload32(b+112+pc)!=((42<<26)|(4<<22)|(2<<18))){return 0;}}
+else{if(ankaload32(b+112+pc)!=((43<<26)|(1<<22)|(2<<18))){return 0;}}
+}}
 j=0;while(j<count){if((tgwork()==0)|(trefok(b,q+128+j*96)==0)){return 0;}j=j+1;}
 q=q+128+count*96;i=i+1;}
 if((end-q!=types)|(types!=*(tbase(b)+16))){return 0;}

@@ -1,0 +1,26 @@
+// Only the canonical byte-check intrinsic, not a textual name match.
+// The proof of source evaluation, ABI, and binding belongs to both compilers.
+import "anka110_byte_access_authority_core.kleis"
+data BAIntrinsic = BAByteCheck | BABytePair | BACursor | BAOrdinary
+data BARequest = BARequest(binding : BAIntrinsic, mode : BitVec64, operand : BitVec64,
+    canonical : Bool, constant_mode : Bool, evaluated_once : Bool, scalar : Bool)
+data BARoute = BALegacy | BADirectRead | BADirectWrite
+define ba_shape(r : BARequest) : BARoute = match r {
+    BARequest(b,m,n,c,k,e,s) =>
+        if b≠BAByteCheck ∨ ¬c ∨ ¬k ∨ ¬e ∨ ¬s then BALegacy
+        else if m=st_u(2) ∧ n=st_u(1) then BADirectRead
+        else if m=st_u(3) ∧ bvule(n,st_u(255)) then BADirectWrite
+        else BALegacy
+}
+define ba_route(r : BARequest, p : BAProof, a : BAAccess) : BARoute =
+    if ba_shape(r)=BADirectRead ∧ ba_direct_ok(p,a,st_no()) then BADirectRead
+    else if ba_shape(r)=BADirectWrite ∧ ba_direct_ok(p,a,st_yes()) then BADirectWrite
+    else BALegacy
+// Direct width is exactly one byte, never a word or speculative lookahead.
+// No PLOAD/PSTORE, new opcode, or silent change to any other intrinsic.
+define ba_width(route : BARoute) : BitVec64 =
+    if route=BALegacy then st_u(0) else st_u(1)
+// Per-access trap count ONLY for a canonical numeric byte operation.
+// BALegacy of an unrelated symbol uses that symbol’s own behavior.
+define ba_traps(route : BARoute) : BitVec64 =
+    if route=BALegacy then st_u(1) else st_u(0)

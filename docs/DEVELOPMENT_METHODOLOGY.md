@@ -111,3 +111,55 @@ Host Rust compilation and regression remain developer-machine activities
 unless explicitly changed by the developer. Keep the existing formal and
 runtime gates reproducible and resource limits policy-selected as the
 development environment evolves.
+
+## Change-impact-based testing (effective 2026-12-23)
+
+**Do not run the full Rust regression for every small change.** TC152's most
+recent laptop full regression took 3,160.26 seconds (52 min 40 s), in addition
+to a 621.86-second dedicated protected guest witness. Those results form the
+accepted baseline; their duration is a measurement, not a new fixed limit.
+From TC153 onward, select evidence according to the *transitive effect* of
+the proposed change, not its line count, PR size, or merely its directory.
+A header that changes the compiler's effective input, for example, is not
+automatically a library-only change.
+
+Before implementation, record the changed files, selected configuration,
+affected contracts, producers/consumers, dependency closure, planned checks
+and rationale for any reused evidence. Include negative controls for each
+changed authority/ABI behavior. At review, reconcile the actual diff with
+the plan; if the affected closure is uncertain, expand the checks. A green
+focused result does not mean the entire suite was run.
+
+| Change impact | Required checks before accepting that scope | Escalation |
+| --- | --- | --- |
+| Documentation only | Diff/links or format checks; source/evidence references unchanged | If executable examples or generated configuration change, classify their actual impact |
+| Kleis specifications, generators or gate runner | Selected positive and explicitly disproved hostile witnesses; deterministic generation, exact predecessor imports, runner failure controls; replay affected dependent gates | A Kleis evaluator/solver/prelude change invalidates affected evidence; repeat all affected gates, including precision controls when relevant |
+| Target header or generated configuration (no effective compiler lineage change) | Pinned source diagnostic, selected preprocessing and both compiler paths, type/ABI/negative cases and protected guest consumer witness where behavior is exercised | If effective compiler inputs, ABI, preprocessing or provider linkage change, use applicable compiler/runtime row |
+| Isolated target library or service | Focused native and protected guest behavior, failed operations, authority, cleanup, resource limits, and affected dependent consumers; regenerate pinned audit where applicable | Shared kernel, allocator, ABI, protection or lifecycle impact escalates |
+| Compiler/preprocessor/linker, effective build inputs or producer/consumer ABI | Focused language/format tests on both paths, storage preflight, exact AOM and complete linked-image fixed point for the effective lineage, protected guest witnesses, predecessor and dependent gates | Broad code generation/ABI or protection change requires wider regression and normally full suite |
+| Kernel, MCPUR, Fabric, pointer/authority, resource custody or common execution lifecycle | Affected Kleis and runtime contracts, hostile/cross-scope tests, existing invariants, protected integration witnesses | Full ordinary regression before accepting broad/shared changes; exact compiler convergence if the lineage or execution environment is affected |
+| Integration/release checkpoint | Full ordinary Rust regression, selected formal/native gates, exact compiler convergence and protected integration/guest acceptance | Run at completion of the pinned GNU regex/gettext/libiconv integration, and at interactive nano milestone; also for broad or uncertain earlier changes |
+
+**Evidence reuse, not weaker evidence.** The exact compiler fixed point remains
+a mandatory invariant. A previously accepted fixed-point result can be
+cited without rebuilding only when the complete effective source/include/
+generated-input closure, compiler toolchain and selected build/storage
+profiles, producer/consumer ABI, protected execution/lifecycle semantics,
+and artifact/receipt identities are demonstrably unchanged and applicable.
+Equality of byte counts, filenames, or a small diff is insufficient. Otherwise
+rerun the exact two-generation complete-byte equality check. Apply the same
+rule to prior runtime and formal evidence: tools (including Kleis/prelude),
+inputs, policy, relevant dependency closure and observed acceptance scope
+must still match. Reuse is recorded explicitly, not treated as a new run.
+If exact identity cannot be established or a failure is observed, invalidate
+the affected evidence and rerun/escalate. Never relax a limit or skip an
+adverse case to make a focused check pass.
+
+Record a result for each applicable layer: **executed/passed**, **failed**,
+**reused with exact provenance**, **not applicable**, or **deferred to a
+named integration checkpoint** (not passed). Keep ignored tests distinct
+from executed tests. Note what changed since the last full run, source and
+configuration hashes, exact commands, selected configurable limits, logged
+results and outstanding blockers. Keep the full-regression selectors
+available; this policy changes their scheduling, not their contents.
+Rust compilation and test execution remain on the developer's machine.

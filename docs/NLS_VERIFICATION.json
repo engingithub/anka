@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-23",
+  "executed": [
+    "pinned lexical source scan",
+    "paired Kleis gate",
+    "Python generator and gate-runner tests"
+  ],
+  "explicitly_disproved_total": 227,
+  "families": {
+    "binding": {
+      "explicitly_disproved": 36,
+      "positive": 36
+    },
+    "catalog": {
+      "explicitly_disproved": 48,
+      "positive": 48
+    },
+    "configuration": {
+      "explicitly_disproved": 36,
+      "positive": 36
+    },
+    "lookup": {
+      "explicitly_disproved": 49,
+      "positive": 49
+    },
+    "resources": {
+      "explicitly_disproved": 20,
+      "positive": 20
+    },
+    "surface": {
+      "explicitly_disproved": 38,
+      "positive": 38
+    }
+  },
+  "input_and_log_sha256": {
+    "config/nano-target.json": "834dc29094b44eb53ff03cc6680e224aa716e32c99a3e453863323b8ab2976ef",
+    "docs/NLS_KLEIS.log": "99b4180fa91a5a82b93166a112c61d538e4fe58094a0c40fa281bacfde77aa2f",
+    "docs/NLS_PREDECESSORS.json": "dd1d166fe6fd4c489ca1098ab06c5eb01ce5c2aad78e0ca6683521c889dcecf6",
+    "docs/NLS_SOURCE_INVENTORY.json": "c1f6b4ae2879acfbc93a444ee55ecae4a435c271fd02383e0b8061689671adc0",
+    "scripts/audit-anka110-nls-sources.py": "17b50f09a3b31a58b12e489a2b3907e4005ac18e789c4f25ff2744aea8c08e4b",
+    "scripts/check-anka109-gates.py": "2c5df7a7e6e50cb55d1a10c3dada4462072a92e00ffa17b14d11bd75d198d6ba",
+    "scripts/check-anka110-nls.sh": "af723336313bd87a906c9fee3ddf2a1058dac11e2cfdee05ab4b05fd991ff4d0",
+    "scripts/generate-anka110-nls.py": "3fdf1531c5bd78583e8857636b5ce7c0ff6f7d37628e60e7123aadb3d6dfae8d",
+    "scripts/test_anka110_nls.py": "caa9068317ef8e29f00d6ed60a4dc503726cac980d3998f12fdd98da0b8ca9b2",
+    "theories/anka110_nls_binding.kleis": "cb5331627daf2a05de56d882611cc711cf3a52c2da8d3839e12ca471d3d69bce",
+    "theories/anka110_nls_binding_core.kleis": "d498871dee924ec50902130ee305f00bc2d5f4d81a28c3049552611b826e1d72",
+    "theories/anka110_nls_binding_false_witnesses.kleis": "7eb3214cd003a9424eee65160b8323115c696de2369658dff9c52947f9d73e64",
+    "theories/anka110_nls_catalog.kleis": "790662ade211b0f58dad53bf99a6f69275261562145a61b188452e9a1616afc4",
+    "theories/anka110_nls_catalog_core.kleis": "5f5a970045e9f2130ebb1346a6cf6162e61bc30f5a54220b739fcc8d00ac7982",
+    "theories/anka110_nls_catalog_false_witnesses.kleis": "bb72211fedb198552bb022e1eb161a71e504c643f9f9596722280d1a4c053adb",
+    "theories/anka110_nls_configuration.kleis": "4c13e072859a10c9d12d69da767f07f9f9ff77504e1bfcc688aee61a6f816e50",
+    "theories/anka110_nls_configuration_core.kleis": "8f589a99ea9f4a4318bd39dce6889d976ec3790d1e29f8b7885e48af06383ffc",
+    "theories/anka110_nls_configuration_false_witnesses.kleis": "e98f935842c472291cb750eb8797061970cfddd99eea2657d5a4b4b271fa07d0",
+    "theories/anka110_nls_lookup.kleis": "ba9c460eb6293e98feaf7f87e48bef5dfd04c5e77283b433d433fd23a997b875",
+    "theories/anka110_nls_lookup_core.kleis": "d08bdd71f760fcd81423448278968beab36c0536335139709b5a4f5aa2347cda",
+    "theories/anka110_nls_lookup_false_witnesses.kleis": "cf1c21daf926766b595e3177ed66cc666c7828d87940357047b51752e1f803f6",
+    "theories/anka110_nls_resources.kleis": "0f086ba88eec5f462587f903851b72188c3ae430af9f340bb5e917066137d153",
+    "theories/anka110_nls_resources_core.kleis": "0dc9606e7ded72186d287570ef8376ebafd47145c00d5416e5bde951855c917b",
+    "theories/anka110_nls_resources_false_witnesses.kleis": "57d8c081ce4ec2e5ac8bc5df813cd878c06a1c4e9ad80ce288699b540bf0b9f6",
+    "theories/anka110_nls_surface.kleis": "6e5b6a2ad1fbc39a9f9e7300ee1377288eb77e5ce7100a2f378c828b225525ed",
+    "theories/anka110_nls_surface_core.kleis": "bf0fd40ff8fd3107b78c6a7695913e5c3b2953385ca55cd1e5101e99be493dbe",
+    "theories/anka110_nls_surface_false_witnesses.kleis": "af9555d69e99784510bd3cabc8a746f61aee07b87ffd97124245a30794e3a30f",
+    "third_party/dependencies.lock.json": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa",
+    "userspace/include/locale.h": "1dbe239278798b6a045fbc056e5cd879e6b46bf18a6c5c5959f3e231e708a7c7"
+  },
+  "nls_enabled": true,
+  "not_run": [
+    "Rust compilation/tests",
+    "native C compilation",
+    "guest execution",
+    "new compiler fixed point",
+    "new dependency compile audit"
+  ],
+  "positive_total": 227,
+  "prior_acceptance": "TC152 developer laptop evidence; not a fresh run; effective runtime and compiler inputs unchanged by TC153 formal packet",
+  "project_predecessors": 20,
+  "python_tests_passed": 10,
+  "schema": 1,
+  "scope": "TC153 formal contracts and supporting Python checks only",
+  "source_provenance": {
+    "accepted_docs_overlay_sha256": "9161668c37a09895d5b2c9826a574a48abc66ca483f41552fbb0e48cf3c9a7ac",
+    "predecessors": {
+      "theories/anka109_persistence.kleis": "c956989aab0951232e6b7284ea6c6dbeebebc481677ccad8c7e872eedd139d46",
+      "theories/anka109_recognition.kleis": "5748126249c6165accf8a359cc440887131d6871caa70be050256f2423328d0f",
+      "theories/anka110_checked_integer_add_core.kleis": "245a4ab6b53ebb535b421e66992d0b0ef4cde8b49a24e397787cce7763ddda3d",
+      "theories/anka110_checked_integer_types_core.kleis": "2d16a866bcf5c48cc85314419d4431b22b9ac28a9631d816a49a1aa10368dd2b",
+      "theories/anka110_compiler_foundations_core.kleis": "0d7a44194261262a5e7cc102bd0517f05d92cbc6df8c6b7e0218fbe08d5d766f",
+      "theories/anka110_durable_record.kleis": "dc0fb7f2f65bc19a2071de3e956583ef468d312c42ddd3683c035e67eb9f4480",
+      "theories/anka110_file_metadata_identity_core.kleis": "c43fefdeb9f74d99313d4d9c8d4b651a4ab0a35d9f9231faf2aa2d52c21dc2e0",
+      "theories/anka110_file_snapshots_core.kleis": "0d4e11fabb754ffd5590758e6edca2df621da47e2418ef6d8789e3cfbbb56460",
+      "theories/anka110_guest_files_core.kleis": "67d8afa6a2b11c52886450bdef82895547f95e2bd27e9f8af5736cf5806bd307",
+      "theories/anka110_integer_header_limits_core.kleis": "76f2a0927eaa365a4367a8db98f822de5221ea811c796986de1e66553fef8168",
+      "theories/anka110_integer_header_portability_core.kleis": "1f8245d863ce2338eb4ff7a3a251628a6d7165546a6cf15da67719442d74d0f2",
+      "theories/anka110_integer_header_types_core.kleis": "06231fab39ea0016b79abd0d131d860982c2cbb2dc9a75c778aa5659dd6fc8e5",
+      "theories/anka110_nano_common_core.kleis": "bcd9d0239c1b4fcb4a0c896c894c796a8362eff684d69af8ed210aa9cf0caabd",
+      "theories/anka110_ordinary_files_core.kleis": "ec241eadc2bd3f2ef2768928aa86c4a482ff82a7bb5dc5c2012ddc3d8cf99798",
+      "theories/anka110_preprocessing_core.kleis": "a20b1881cf025c9ef2f22a8cb3c711fbf87efdd17b1d865627252d9c408c59c5",
+      "theories/anka110_storage_profiles_core.kleis": "fcd23e968b3c1ea332049e20cd03e2e2de56468b9cad8e75434a255a55351c30",
+      "theories/anka110_target_configuration_core.kleis": "008e7fcffeb0baa25e6e82e27b31527ead2f54d546c0724ec738644caca8d8c6",
+      "theories/anka110_target_types_core.kleis": "b89d5913442f434f8022bb3f98c9aa0848cd4ffe293385af7fb90cec1ea2c287",
+      "theories/anka110_types_conversions_core.kleis": "e68ff2a361fc0624cb83cffbba7bb93d56e5f46f8810254c5ab9b1b44ec97961",
+      "theories/anka110_types_core.kleis": "44c75f79076154976ee291b6cafba65dc230f829e4024dc6b4d0bfcdbb895279"
+    },
+    "schema": 1,
+    "scope": "Transitive project-local Kleis imports, unchanged from developer snapshot and TC152 accepted documentation overlay",
+    "source_archive_sha256": "304b77f14e385d97bd7fb429c2b9fbc62496b6187a938f42af36532b73f24da3"
+  },
+  "status": "passed",
+  "tools": {
+    "kleis_cli_sha256": "ef5b71a1bf1f4263e668dedd155d9349c6b640ae747aea3ba8f480e92375187c",
+    "kleis_precision_fix": "corrected CLI previously used for TC152 (PR #95)",
+    "prelude_sha256": "86014730d7bf2cc048632208d21c20aec6390f2c7ceaa8230cb2291976158432",
+    "timeout_per_theory_seconds": 900
+  },
+  "unchanged_existing_source_config_theory_and_dependency_files": 1577,
+  "utf8_enabled": true
+}

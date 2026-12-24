@@ -1,0 +1,22 @@
+// No replacement of the pair/span checks or the direction/partial-copy
+// contracts. Admission covers the ENTIRE source/destination before writes.
+import "anka110_byte_access_effects_core.kleis"
+define ba_copy_entry(src : SMAccess,dst : SMAccess,n : BitVec64,move : Bool,custody : Bool) : Bool =
+    bvule(n,st_limit()) ∧ sm_pair(src,dst,n,n,move,custody)
+define ba_copy_offset(src : STView,dst : STView,n : BitVec64,completed : BitVec64) : BitVec64 =
+    if sm_backward(src,dst,n) then bvsub(bvsub(n,st_u(1)),completed) else completed
+define ba_copy_step(src : SMAccess,dst : SMAccess,n : BitVec64,completed : BitVec64,
+    move : Bool,custody : Bool,read : BAAccess,write : BAAccess) : Bool =
+    ba_copy_entry(src,dst,n,move,custody) ∧ sm_step_safe(src,dst,n,completed) ∧
+    st_advance_fits(sm_view(src),ba_copy_offset(sm_view(src),sm_view(dst),n,completed)) ∧
+    st_advance_fits(sm_view(dst),ba_copy_offset(sm_view(src),sm_view(dst),n,completed)) ∧
+    sm_view(ba_access(read))=st_advance(sm_view(src),ba_copy_offset(sm_view(src),sm_view(dst),n,completed)) ∧
+    sm_view(ba_access(write))=st_advance(sm_view(dst),ba_copy_offset(sm_view(src),sm_view(dst),n,completed)) ∧
+    ba_legacy_ok(read,st_no()) ∧ ba_legacy_ok(write,st_yes())
+define ba_copy_progress(n : BitVec64,completed : BitVec64,read : Bool,write : Bool) : BitVec64 =
+    if bvult(completed,n) ∧ read ∧ write then bvadd(completed,st_u(1)) else completed
+define ba_copy_effect(src : SMAccess,dst : SMAccess,before_src : SBBytes,before_dst : SBBytes,
+    after : SBBytes,n : BitVec64,completed : BitVec64) : Bool =
+    sm_prefix(src,dst,before_src,before_dst,after,n,completed)
+define ba_explicit(n : BitVec64,completed : BitVec64,ordered : Bool) : Bool =
+    sm_explicit_complete(n,completed,ordered)

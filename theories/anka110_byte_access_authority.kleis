@@ -1,0 +1,226 @@
+// BA155 authority; generated, formal only.
+import "anka110_byte_access_authority_core.kleis"
+
+example "BA155 authority 001: enforced byte read" {
+    assert(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no()))
+}
+
+example "BA155 authority 002: enforced byte write" {
+    assert(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes()))
+}
+
+example "BA155 authority 003: sealed read-only literal" {
+    assert(ba_direct_ok(BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no()))
+}
+
+example "BA155 authority 004: sealed cannot write" {
+    assert(¬(ba_direct_ok(BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes())))
+}
+
+example "BA155 authority 005: sealed cannot describe mutable view" {
+    assert(¬(ba_direct_ok(BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 006: no proof kind" {
+    assert(¬(ba_direct_ok(BAProof(BAUnproved,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 007: missing current issued" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 008: missing current aliases" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 009: missing current owner" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 010: missing current atomic" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 011: missing current union" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 012: missing current fabric" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_no())))
+}
+
+example "BA155 authority 013: missing current user" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),st_no())))
+}
+
+example "BA155 authority 014: read missing auth" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_no(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 015: read missing live" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 016: read missing r" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 017: read missing plain" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 018: write permission denied" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes())))
+}
+
+example "BA155 authority 019: write-only permitted write" {
+    assert(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes()))
+}
+
+example "BA155 authority 020: write through readonly view" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes())))
+}
+
+example "BA155 authority 021: changed current object" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 022: different valid proof object" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 023: changed current generation" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(9),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 024: different valid proof generation" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(9),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 025: changed current process" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(9),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 026: different valid proof process" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(9),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 027: changed current context" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(9)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 028: different valid proof context" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(9)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 029: changed anchor o" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(9),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 030: changed anchor g" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(9),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 031: changed anchor map" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(9),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 032: changed anchor tag" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(9),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 033: changed anchor offset" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(9),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 034: changed anchor extent" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(9)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 035: zero anchor o" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(0),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(0),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 036: zero anchor g" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(0),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(0),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 037: zero anchor map" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(0),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(0),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 038: zero anchor tag" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(0),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(0),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 039: physical overflow" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(18446744073709551615),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(18446744073709551615),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 040: anchor extent differs from observed extent" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(9),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 041: geometry 0/8/7" {
+    assert(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(7),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(7),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())=st_yes())
+}
+
+example "BA155 authority 042: geometry 0/8/8" {
+    assert(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())=st_no())
+}
+
+example "BA155 authority 043: geometry 0/8/9" {
+    assert(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(9),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(9),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())=st_no())
+}
+
+example "BA155 authority 044: geometry 2/8/1" {
+    assert(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(2),st_u(8),st_u(1),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(2),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())=st_no())
+}
+
+example "BA155 authority 045: geometry 2/8/2" {
+    assert(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(2),st_u(8),st_u(2),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(2),st_u(8),st_u(2),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())=st_yes())
+}
+
+example "BA155 authority 046: geometry 0/9/0" {
+    assert(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(9),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(9),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())=st_no())
+}
+
+example "BA155 authority 047: geometry 8/8/8" {
+    assert(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(8),st_u(8),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())=st_no())
+}
+
+example "BA155 authority 048: geometry 0/8/18446744073709551615" {
+    assert(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(18446744073709551615),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(18446744073709551615),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())=st_no())
+}
+
+example "BA155 authority 049: proof cannot widen view" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(7),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 050: proof cannot replace lower bound" {
+    assert(¬(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(1),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 051: derived cursor same scope" {
+    assert(ba_direct_ok(BAProof(BAEnforcedBytes,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no()))
+}
+
+example "BA155 authority 052: raw read may accept tagged payload" {
+    assert(ba_scalar_access(BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no()))
+}
+
+example "BA155 authority 053: raw write may clear a tag" {
+    assert(ba_scalar_access(BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes()))
+}
+
+example "BA155 authority 054: legacy rejects tagged read" {
+    assert(¬(ba_legacy_ok(BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "BA155 authority 055: legacy rejects tagged write" {
+    assert(¬(ba_legacy_ok(BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes())))
+}
+
+example "BA155 authority 056: all direct byte admissions imply TC134" {
+    assert(∀ p : BAProof . ∀ x : BAAccess . ∀ w : Bool . ba_direct_ok(p,x,w) → ba_legacy_ok(x,w))
+}

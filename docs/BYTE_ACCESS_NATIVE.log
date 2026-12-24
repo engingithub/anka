@@ -1,0 +1,164 @@
+BA155 test_anka110_byte_access: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_byte_access.py
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.ByteAccess.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.ByteAccess.test_generated_positive_hostile_pairs) ... routing: 35 positive / 35 hostile
+authority: 56 positive / 56 hostile
+effects: 47 positive / 47 hostile
+scan: 33 positive / 33 hostile
+copy: 39 positive / 39 hostile
+resources: 33 positive / 33 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.ByteAccess.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.ByteAccess.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.ByteAccess.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.ByteAccess.test_selector_exclusive_exact_and_default) ... ok
+test_source_observations_exact (__main__.ByteAccess.test_source_observations_exact) ... ok
+test_timeout_configurable_and_runner_selection (__main__.ByteAccess.test_timeout_configurable_and_runner_selection) ... ok
+test_wide_exact_reference_oracles (__main__.ByteAccess.test_wide_exact_reference_oracles) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.664s
+
+OK
+ority: 56 positive / 56 hostile
+effects: 47 positive / 47 hostile
+scan: 33 positive / 33 hostile
+copy: 39 positive / 39 hostile
+resources: 33 positive / 33 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.ByteAccess.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.ByteAccess.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.ByteAccess.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.ByteAccess.test_selector_exclusive_exact_and_default) ... ok
+test_source_observations_exact (__main__.ByteAccess.test_source_observations_exact) ... ok
+test_timeout_configurable_and_runner_selection (__main__.ByteAccess.test_timeout_configurable_and_runner_selection) ... ok
+test_wide_exact_reference_oracles (__main__.ByteAccess.test_wide_exact_reference_oracles) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.664s
+
+OK
+
+BA155 test_anka110_byte_access_compiler: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_byte_access_compiler.py
+test_dynamic_write_has_unsigned_checked_fallback (__main__.ByteAccessCompiler.test_dynamic_write_has_unsigned_checked_fallback) ... ok
+test_guest_probe_compiles (__main__.ByteAccessCompiler.test_guest_probe_compiles) ... ok
+test_hostile_site_records_refused (__main__.ByteAccessCompiler.test_hostile_site_records_refused) ... ok
+test_legacy_shapes (__main__.ByteAccessCompiler.test_legacy_shapes) ... ok
+test_literal_read_and_write (__main__.ByteAccessCompiler.test_literal_read_and_write) ... ok
+test_ordinary_and_unevaluated_access_is_not_annotated (__main__.ByteAccessCompiler.test_ordinary_and_unevaluated_access_is_not_annotated) ... ok
+test_real_library_and_relocation (__main__.ByteAccessCompiler.test_real_library_and_relocation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.327s
+
+OK
+test_dynamic_write_has_unsigned_checked_fallback (__main__.ByteAccessCompiler.test_dynamic_write_has_unsigned_checked_fallback) ... ok
+test_guest_probe_compiles (__main__.ByteAccessCompiler.test_guest_probe_compiles) ... ok
+test_hostile_site_records_refused (__main__.ByteAccessCompiler.test_hostile_site_records_refused) ... ok
+test_legacy_shapes (__main__.ByteAccessCompiler.test_legacy_shapes) ... ok
+test_literal_read_and_write (__main__.ByteAccessCompiler.test_literal_read_and_write) ... ok
+test_ordinary_and_unevaluated_access_is_not_annotated (__main__.ByteAccessCompiler.test_ordinary_and_unevaluated_access_is_not_annotated) ... ok
+test_real_library_and_relocation (__main__.ByteAccessCompiler.test_real_library_and_relocation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.327s
+
+OK
+
+BA155 test_anka110_strings_compiler: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_strings_compiler.py
+test_all_library_functions_compile_and_link_with_six_argument_lanes (__main__.StringCompilerChecks.test_all_library_functions_compile_and_link_with_six_argument_lanes) ... ok
+test_decoding_exact_payload_and_one_terminator (__main__.StringCompilerChecks.test_decoding_exact_payload_and_one_terminator) ... ok
+test_diagnostics_and_no_partial_publication (__main__.StringCompilerChecks.test_diagnostics_and_no_partial_publication) ... ok
+test_linker_rejects_malformed_or_redirected_literal_records (__main__.StringCompilerChecks.test_linker_rejects_malformed_or_redirected_literal_records) ... ok
+test_literal_relocations_follow_module_permutation (__main__.StringCompilerChecks.test_literal_relocations_follow_module_permutation) ... ok
+test_real_guest_acceptance_sources_compile_in_both_producers (__main__.StringCompilerChecks.test_real_guest_acceptance_sources_compile_in_both_producers) ... ok
+test_sizeof_does_not_require_or_relocate_unevaluated_external_calls (__main__.StringCompilerChecks.test_sizeof_does_not_require_or_relocate_unevaluated_external_calls) ... ok
+test_sizeof_initialization_and_address_of_array (__main__.StringCompilerChecks.test_sizeof_initialization_and_address_of_array) ... ok
+test_stage3_remains_within_ccb_seed_numeric_and_syntax_profile (__main__.StringCompilerChecks.test_stage3_remains_within_ccb_seed_numeric_and_syntax_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.479s
+
+OK
+edirected_literal_records (__main__.StringCompilerChecks.test_linker_rejects_malformed_or_redirected_literal_records) ... ok
+test_literal_relocations_follow_module_permutation (__main__.StringCompilerChecks.test_literal_relocations_follow_module_permutation) ... ok
+test_real_guest_acceptance_sources_compile_in_both_producers (__main__.StringCompilerChecks.test_real_guest_acceptance_sources_compile_in_both_producers) ... ok
+test_sizeof_does_not_require_or_relocate_unevaluated_external_calls (__main__.StringCompilerChecks.test_sizeof_does_not_require_or_relocate_unevaluated_external_calls) ... ok
+test_sizeof_initialization_and_address_of_array (__main__.StringCompilerChecks.test_sizeof_initialization_and_address_of_array) ... ok
+test_stage3_remains_within_ccb_seed_numeric_and_syntax_profile (__main__.StringCompilerChecks.test_stage3_remains_within_ccb_seed_numeric_and_syntax_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.479s
+
+OK
+
+BA155 test_anka110_strings_library: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_strings_library.py
+test_copy_set_padding_termination_and_overlap_fault (__main__.StringLibraryChecks.test_copy_set_padding_termination_and_overlap_fault) ... ok
+test_large_probe_requires_more_than_ten_thousand_service_calls (__main__.StringLibraryChecks.test_large_probe_requires_more_than_ten_thousand_service_calls) ... ok
+test_memmove_overlap_exhaustive_small_ranges (__main__.StringLibraryChecks.test_memmove_overlap_exhaustive_small_ranges) ... ok
+test_owned_duplicates_and_capacity_failure (__main__.StringLibraryChecks.test_owned_duplicates_and_capacity_failure) ... ok
+test_scanning_comparison_unsigned_bytes_and_case (__main__.StringLibraryChecks.test_scanning_comparison_unsigned_bytes_and_case) ... ok
+test_search_and_read_horizons (__main__.StringLibraryChecks.test_search_and_read_horizons) ... ok
+test_tokenization_changed_delimiters_exhaustion_and_state (__main__.StringLibraryChecks.test_tokenization_changed_delimiters_exhaustion_and_state) ... ok
+test_zero_ranges_bounds_rights_tags_and_stale_buffers (__main__.StringLibraryChecks.test_zero_ranges_bounds_rights_tags_and_stale_buffers) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.489s
+
+OK
+_service_calls (__main__.StringLibraryChecks.test_large_probe_requires_more_than_ten_thousand_service_calls) ... ok
+test_memmove_overlap_exhaustive_small_ranges (__main__.StringLibraryChecks.test_memmove_overlap_exhaustive_small_ranges) ... ok
+test_owned_duplicates_and_capacity_failure (__main__.StringLibraryChecks.test_owned_duplicates_and_capacity_failure) ... ok
+test_scanning_comparison_unsigned_bytes_and_case (__main__.StringLibraryChecks.test_scanning_comparison_unsigned_bytes_and_case) ... ok
+test_search_and_read_horizons (__main__.StringLibraryChecks.test_search_and_read_horizons) ... ok
+test_tokenization_changed_delimiters_exhaustion_and_state (__main__.StringLibraryChecks.test_tokenization_changed_delimiters_exhaustion_and_state) ... ok
+test_zero_ranges_bounds_rights_tags_and_stale_buffers (__main__.StringLibraryChecks.test_zero_ranges_bounds_rights_tags_and_stale_buffers) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.489s
+
+OK
+
+BA155 test_anka110_extended_calls: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_extended_calls.py
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 5.594s
+
+OK
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 5.594s
+
+OK
+
+BA155 test_anka110_bootstrap_tables: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_bootstrap_tables.py
+test_65_functions_fit_and_configured_exhaustion_is_atomic (__main__.NativeTables.test_65_functions_fit_and_configured_exhaustion_is_atomic) ... ok
+test_capacity_initializer_and_both_compiler_sources_are_integrated (__main__.NativeTables.test_capacity_initializer_and_both_compiler_sources_are_integrated) ... ok
+test_deferred_calls_keep_indices_and_cannot_overrun_frames (__main__.NativeTables.test_deferred_calls_keep_indices_and_cannot_overrun_frames) ... ok
+test_malformed_header_has_no_partial_directory_install (__main__.NativeTables.test_malformed_header_has_no_partial_directory_install) ... ok
+test_old_or_missing_descriptor_never_selects_64_slots (__main__.NativeTables.test_old_or_missing_descriptor_never_selects_64_slots) ... ok
+test_repeated_declaration_is_stable_duplicate_definition_rejects (__main__.NativeTables.test_repeated_declaration_is_stable_duplicate_definition_rejects) ... ok
+test_selected_boundaries_and_frame_geometry (__main__.NativeTables.test_selected_boundaries_and_frame_geometry) ... ok
+test_signature_mismatch_precedes_existing_record_mutation (__main__.NativeTables.test_signature_mismatch_precedes_existing_record_mutation) ... ok
+test_seed_literal_guard_rejects_original_failure_and_other_wide_constants (__main__.SeedSourceChecks.test_seed_literal_guard_rejects_original_failure_and_other_wide_constants) ... ok
+test_shared_initializer_fits_seed_numeric_tokens (__main__.SeedSourceChecks.test_shared_initializer_fits_seed_numeric_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.345s
+
+OK
+ry_install) ... ok
+test_old_or_missing_descriptor_never_selects_64_slots (__main__.NativeTables.test_old_or_missing_descriptor_never_selects_64_slots) ... ok
+test_repeated_declaration_is_stable_duplicate_definition_rejects (__main__.NativeTables.test_repeated_declaration_is_stable_duplicate_definition_rejects) ... ok
+test_selected_boundaries_and_frame_geometry (__main__.NativeTables.test_selected_boundaries_and_frame_geometry) ... ok
+test_signature_mismatch_precedes_existing_record_mutation (__main__.NativeTables.test_signature_mismatch_precedes_existing_record_mutation) ... ok
+test_seed_literal_guard_rejects_original_failure_and_other_wide_constants (__main__.SeedSourceChecks.test_seed_literal_guard_rejects_original_failure_and_other_wide_constants) ... ok
+test_shared_initializer_fits_seed_numeric_tokens (__main__.SeedSourceChecks.test_shared_initializer_fits_seed_numeric_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.345s
+
+OK
+
+Selected BA155 checks passed: --native /workspace/scratch/566de8098de9/ba155-laptop-fix/target/byte-access-acceptance/result-native.json
+Native evidence only. No Rust build, exact guest fixed point, or guest execution claimed.
+Formal Kleis proof, native diagnostics, guest acceptance and full regression are distinct selections.

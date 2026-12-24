@@ -1,0 +1,52 @@
+surface: 38 positive / 38 hostile
+configuration: 36 positive / 36 hostile
+binding: 36 positive / 36 hostile
+catalog: 48 positive / 48 hostile
+lookup: 49 positive / 49 hostile
+resources: 20 positive / 20 hostile
+test_archive_pin_refused_before_scan (__main__.NLS.test_archive_pin_refused_before_scan) ... ok
+test_catalog_geometry_oracle (__main__.NLS.test_catalog_geometry_oracle) ... ok
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.NLS.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.NLS.test_generated_positive_hostile_pairs) ... surface: 38 positive / 38 hostile
+configuration: 36 positive / 36 hostile
+binding: 36 positive / 36 hostile
+catalog: 48 positive / 48 hostile
+lookup: 49 positive / 49 hostile
+resources: 20 positive / 20 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.NLS.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.NLS.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.NLS.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.NLS.test_selector_exclusive_exact_and_default) ... ok
+test_source_inventory_lexical_controls (__main__.NLS.test_source_inventory_lexical_controls) ... ok
+test_timeout_configurable_and_runner_selection (__main__.NLS.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.536s
+
+OK
+TC153: checking anka110_nls_surface.kleis (38 witnesses)
+PASS: anka110_nls_surface.kleis: 38 positive witnesses
+TC153: checking anka110_nls_surface_false_witnesses.kleis (38 witnesses)
+PASS: anka110_nls_surface_false_witnesses.kleis: 38/38 explicitly disproved
+TC153: checking anka110_nls_configuration.kleis (36 witnesses)
+PASS: anka110_nls_configuration.kleis: 36 positive witnesses
+TC153: checking anka110_nls_configuration_false_witnesses.kleis (36 witnesses)
+PASS: anka110_nls_configuration_false_witnesses.kleis: 36/36 explicitly disproved
+TC153: checking anka110_nls_binding.kleis (36 witnesses)
+PASS: anka110_nls_binding.kleis: 36 positive witnesses
+TC153: checking anka110_nls_binding_false_witnesses.kleis (36 witnesses)
+PASS: anka110_nls_binding_false_witnesses.kleis: 36/36 explicitly disproved
+TC153: checking anka110_nls_catalog.kleis (48 witnesses)
+PASS: anka110_nls_catalog.kleis: 48 positive witnesses
+TC153: checking anka110_nls_catalog_false_witnesses.kleis (48 witnesses)
+PASS: anka110_nls_catalog_false_witnesses.kleis: 48/48 explicitly disproved
+TC153: checking anka110_nls_lookup.kleis (49 witnesses)
+PASS: anka110_nls_lookup.kleis: 49 positive witnesses
+TC153: checking anka110_nls_lookup_false_witnesses.kleis (49 witnesses)
+PASS: anka110_nls_lookup_false_witnesses.kleis: 49/49 explicitly disproved
+TC153: checking anka110_nls_resources.kleis (20 witnesses)
+PASS: anka110_nls_resources.kleis: 20 positive witnesses
+TC153: checking anka110_nls_resources_false_witnesses.kleis (20 witnesses)
+PASS: anka110_nls_resources_false_witnesses.kleis: 20/20 explicitly disproved
+TC153 formal checks passed; target header, actual catalog/translation providers and protected dependency builds are separate.

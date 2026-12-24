@@ -1,0 +1,28 @@
+{
+  "task": "BA155",
+  "date": "2026-12-24",
+  "selection": "--full-regression",
+  "evidence_kind": "developer-reported laptop console excerpt, not original runner JSON or raw regression log",
+  "source_archive_sha256": "dbfa6c8162616037fdb7c310acb65e988e27b6e21dba5292be61b09b61ba0f6c",
+  "source_archive_matches_native_source_pins": 2003,
+  "source_pin_mismatches": 0,
+  "native_verification_sha256": "40e718861f750bf949dd46abf5b7fc66072cd9aea97da062aa723521cfd45b53",
+  "reported_test_result": {
+    "passed": 2595,
+    "failed": 0,
+    "ignored": 55,
+    "measured": 0,
+    "filtered_out": 0,
+    "elapsed_seconds": 3127.62
+  },
+  "host_watchdog_exit": 0,
+  "host_watchdog_elapsed_seconds": 3127.673,
+  "reported_log_path": "target/byte-access-acceptance/regression.log",
+  "reported_result_path": "target/byte-access-acceptance/result-full-regression.json",
+  "selected_checks_passed": true,
+  "full_regression_passed": true,
+  "combined_working_tree_includes_tc153_interface": true,
+  "actual_nls_translation_runtime_accepted": false,
+  "performance_benchmark_passed": null,
+  "remote_rust_compile_or_test": false
+}

@@ -1,0 +1,29 @@
+// TC153: selected GNU public interface; canonical target ranks and symbol routes.
+// No new C type, kernel semantics or runtime evidence.
+import "anka110_integer_header_types_core.kleis"
+data NIAPI = NIGettext | NIDgettext | NIDCgettext | NINgettext | NIDngettext |
+ NIDcngettext | NITextdomain | NIBindtextdomain | NICodeset
+// Shape records const char* arguments, optional unsigned long count and int
+// category, char* result, const inputs, nonvariadic declaration. Same-width
+// alternative integer ranks and host pointers do not match.
+data NIShape = NIShape(strings : BitVec64,count : IHType,category : IHType,
+ result_pointer : Bool,const_inputs : Bool,variadic : Bool)
+define ni_strings(api : NIAPI) : BitVec64 = match api {
+ NIGettext => cf_u(1) | NIDgettext => cf_u(2) | NIDCgettext => cf_u(2) |
+ NINgettext => cf_u(2) | NIDngettext => cf_u(3) | NIDcngettext => cf_u(3) |
+ NITextdomain => cf_u(1) | NIBindtextdomain => cf_u(2) | NICodeset => cf_u(2)
+}
+define ni_plural(api : NIAPI) : Bool = api=NINgettext ∨ api=NIDngettext ∨ api=NIDcngettext
+define ni_category(api : NIAPI) : Bool = api=NIDCgettext ∨ api=NIDcngettext
+define ni_lookup_api(api : NIAPI) : Bool = api≠NITextdomain ∧ api≠NIBindtextdomain ∧ api≠NICodeset
+define ni_shape(api : NIAPI) : NIShape = NIShape(ni_strings(api),
+ if ni_plural(api) then IHKind(TDULong) else IHUnavailable,
+ if ni_category(api) then IHKind(TDInt) else IHUnavailable,
+ cf_yes(),cf_yes(),cf_no())
+define ni_declaration(api : NIAPI,link : NIAPI,shape : NIShape,prefixed : Bool,protected : Bool) : Bool =
+ api=link ∧ shape=ni_shape(api) ∧ prefixed ∧ protected
+// GNU category-taking functions select LC_MESSAGES (5 in the current
+// Anka locale provider) for the first port. Other categories are unsupported,
+// not silently translated using LC_MESSAGES. The enum value is not a grant.
+define ni_category_ready(api : NIAPI,value : BitVec64) : Bool =
+ ni_lookup_api(api) ∧ (¬ni_category(api) ∨ value=cf_u(5))

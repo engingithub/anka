@@ -1,5 +1,11 @@
 # GNU gettext 1.0 — libintl runtime
 
+The [TC153 interface](../../docs/NLS_RUNTIME.md) supplies the reviewed
+target `libintl.h` declarations, not the library itself. The
+[pinned audit](../../docs/NLS_DEPENDENCY_AUDIT.md) still observes the
+generated `libgnuintl.h` varargs selection and exact-width source gaps.
+Actual translation remains unresolved.
+
 The [lockfile](../dependencies.lock.json) pins the original archive and
 [build.json](build.json) pins its source files. Anka port revision is **1**,
 with no patches. Preserve gettext's upstream version and notices, including

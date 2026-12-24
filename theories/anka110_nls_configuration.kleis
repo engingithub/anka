@@ -1,0 +1,146 @@
+// TC153 configuration; generated, formal only.
+import "anka110_nls_configuration_core.kleis"
+
+example "TC153 configuration 001: verified target header present" {
+    assert(ni_header_fact(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THPresent)
+}
+
+example "TC153 configuration 002: header rejects t" {
+    assert(ni_header_fact(NIHeader(cf_id(9),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 003: header rejects p" {
+    assert(ni_header_fact(NIHeader(cf_id(1),cf_id(9),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 004: header rejects auth" {
+    assert(ni_header_fact(NIHeader(cf_id(1),cf_id(2),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 005: header rejects guard" {
+    assert(ni_header_fact(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 006: header rejects sig" {
+    assert(ni_header_fact(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 007: header rejects link" {
+    assert(ni_header_fact(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 008: header rejects pp" {
+    assert(ni_header_fact(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 009: header rejects host" {
+    assert(ni_header_fact(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 010: unchecked" {
+    assert(ni_header_fact(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_no()))=THUnknown)
+}
+
+example "TC153 configuration 011: foreign" {
+    assert(ni_header_fact(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(9),THHeaderEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 012: runtime not header" {
+    assert(ni_header_fact(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THRuntimeEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 013: unknown" {
+    assert(ni_header_fact(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THUnknown,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 014: absent header undefines" {
+    assert(ni_header_macro(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THAbsent,cf_yes()))=THUndefine)
+}
+
+example "TC153 configuration 015: present header defines one" {
+    assert(ni_header_macro(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THDefineOne)
+}
+
+example "TC153 configuration 016: unknown header unresolved" {
+    assert(ni_header_macro(NIHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THUnknown,cf_yes()))=THUnresolved)
+}
+
+example "TC153 configuration 017: runtime accepted independently" {
+    assert(ni_runtime_fact(NIProvider(cf_id(1),cf_id(3),cf_id(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(3),cf_id(4),THObservation(cf_id(1),THRuntimeEvidence,THPresent,cf_yes()))=THPresent)
+}
+
+example "TC153 configuration 018: runtime rejects t" {
+    assert(ni_runtime_fact(NIProvider(cf_id(8),cf_id(3),cf_id(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(3),cf_id(4),THObservation(cf_id(1),THRuntimeEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 019: runtime rejects i" {
+    assert(ni_runtime_fact(NIProvider(cf_id(1),cf_id(8),cf_id(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(3),cf_id(4),THObservation(cf_id(1),THRuntimeEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 020: runtime rejects r" {
+    assert(ni_runtime_fact(NIProvider(cf_id(1),cf_id(3),cf_id(8),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(3),cf_id(4),THObservation(cf_id(1),THRuntimeEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 021: runtime rejects link" {
+    assert(ni_runtime_fact(NIProvider(cf_id(1),cf_id(3),cf_id(4),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(3),cf_id(4),THObservation(cf_id(1),THRuntimeEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 022: runtime rejects guard" {
+    assert(ni_runtime_fact(NIProvider(cf_id(1),cf_id(3),cf_id(4),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(3),cf_id(4),THObservation(cf_id(1),THRuntimeEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 023: runtime rejects nls" {
+    assert(ni_runtime_fact(NIProvider(cf_id(1),cf_id(3),cf_id(4),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_no()),cf_id(1),cf_id(3),cf_id(4),THObservation(cf_id(1),THRuntimeEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 024: runtime rejects cleanup" {
+    assert(ni_runtime_fact(NIProvider(cf_id(1),cf_id(3),cf_id(4),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_no()),cf_id(1),cf_id(3),cf_id(4),THObservation(cf_id(1),THRuntimeEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 025: runtime rejects host" {
+    assert(ni_runtime_fact(NIProvider(cf_id(1),cf_id(3),cf_id(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_id(1),cf_id(3),cf_id(4),THObservation(cf_id(1),THRuntimeEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 026: header fact not runtime" {
+    assert(ni_runtime_fact(NIProvider(cf_id(1),cf_id(3),cf_id(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(3),cf_id(4),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnknown)
+}
+
+example "TC153 configuration 027: verified header diagnostic only" {
+    assert(ni_diagnostic_ready(cf_yes(),cf_yes(),THPresent,cf_no()))
+}
+
+example "TC153 configuration 028: production 1/1/THPresent/THPresent/1/0" {
+    assert(ni_production_ready(cf_yes(),cf_yes(),THPresent,THPresent,cf_yes(),cf_no())=cf_yes())
+}
+
+example "TC153 configuration 029: production 0/1/THPresent/THPresent/1/0" {
+    assert(ni_production_ready(cf_no(),cf_yes(),THPresent,THPresent,cf_yes(),cf_no())=cf_no())
+}
+
+example "TC153 configuration 030: production 1/0/THPresent/THPresent/1/0" {
+    assert(ni_production_ready(cf_yes(),cf_no(),THPresent,THPresent,cf_yes(),cf_no())=cf_no())
+}
+
+example "TC153 configuration 031: production 1/1/THAbsent/THPresent/1/0" {
+    assert(ni_production_ready(cf_yes(),cf_yes(),THAbsent,THPresent,cf_yes(),cf_no())=cf_no())
+}
+
+example "TC153 configuration 032: production 1/1/THUnknown/THPresent/1/0" {
+    assert(ni_production_ready(cf_yes(),cf_yes(),THUnknown,THPresent,cf_yes(),cf_no())=cf_no())
+}
+
+example "TC153 configuration 033: production 1/1/THPresent/THUnknown/1/0" {
+    assert(ni_production_ready(cf_yes(),cf_yes(),THPresent,THUnknown,cf_yes(),cf_no())=cf_no())
+}
+
+example "TC153 configuration 034: production 1/1/THPresent/THAbsent/1/0" {
+    assert(ni_production_ready(cf_yes(),cf_yes(),THPresent,THAbsent,cf_yes(),cf_no())=cf_no())
+}
+
+example "TC153 configuration 035: production 1/1/THPresent/THPresent/0/0" {
+    assert(ni_production_ready(cf_yes(),cf_yes(),THPresent,THPresent,cf_no(),cf_no())=cf_no())
+}
+
+example "TC153 configuration 036: production 1/1/THPresent/THPresent/1/1" {
+    assert(ni_production_ready(cf_yes(),cf_yes(),THPresent,THPresent,cf_yes(),cf_yes())=cf_no())
+}

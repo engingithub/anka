@@ -83,6 +83,21 @@ protected guest paths exit 42, and 2,589 ordinary Rust tests passed
 [TC151 checked array counting](docs/ARRAY_COUNT_ACCEPTANCE.md) is accepted
 through both compiler paths, with corrected-Kleis revalidation, exact guest
 fixed point and full ordinary Rust regression. The
+[TC153 target gettext interface](docs/NLS_RUNTIME.md) and truthful target
+configuration passed focused native checks; NLS and UTF-8 remain enabled.
+The [pinned dependency audit](docs/NLS_DEPENDENCY_AUDIT.md) reaches
+`uchar.h` in GNU regex. The developer confirmed protected guest linkage
+and the exact complete-byte fixed point; actual translation runtime and
+full GNU dependency builds remain open. [BA155](docs/BYTE_ACCESS_ACCEPTANCE.md) implements strict TC134 byte-access
+refinement using existing PREAD/PWRITE in both producers. Native diagnostics,
+focused laptop checks, complete-byte fixed point, both guest paths and broad
+integration regression pass (2,595 passed, 0 failed, 55 ignored).
+Measured performance comparison remains separate.
+No ISA change or replacement for the next dependency task.
+[Change-impact-based acceptance](docs/DEVELOPMENT_METHODOLOGY.md#change-impact-based-testing-effective-2026-12-23)
+uses focused gates for isolated changes and full regression at broad-impact
+and integration checkpoints, without relaxing exact compiler convergence.
+
 [TC152 integer header](docs/INTEGER_HEADER_ACCEPTANCE.md) is accepted:
 652 positive and 652 explicitly disproved hostile Kleis witnesses, 127 native
 tests plus preflight, exact compiler fixed point, both protected guest paths,

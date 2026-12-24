@@ -1,0 +1,198 @@
+// TC153 lookup; generated, formal only.
+import "anka110_nls_lookup_core.kleis"
+
+example "TC153 lookup 001: validated string and terminator" {
+    assert(ni_string_live(NIString(CPPointer(cf_id(3),cf_u(4),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_id(3),cf_u(4),cf_u(8),cf_u(7)),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC153 lookup 002: missing terminator" {
+    assert(¬(ni_string_live(NIString(CPPointer(cf_id(3),cf_u(4),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_id(3),cf_u(4),cf_u(8),cf_u(7)),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "TC153 lookup 003: stale" {
+    assert(¬(ni_string_live(NIString(CPPointer(cf_id(3),cf_u(4),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_id(3),cf_u(4),cf_u(8),cf_u(7)),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "TC153 lookup 004: unauthenticated" {
+    assert(¬(ni_string_live(NIString(CPPointer(cf_id(3),cf_u(4),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_id(3),cf_u(4),cf_u(8),cf_u(7)),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "TC153 lookup 005: short view" {
+    assert(¬(ni_string_live(NIString(CPPointer(cf_id(3),cf_u(4),cf_u(0),cf_u(7),cf_u(0),cf_u(1)),cf_id(3),cf_u(4),cf_u(8),cf_u(7)),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC153 lookup 006: generation mismatch" {
+    assert(¬(ni_string_live(NIString(CPPointer(cf_id(3),cf_u(5),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_id(3),cf_u(4),cf_u(8),cf_u(7)),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC153 lookup 007: size overflow" {
+    assert(¬(ni_string_live(NIString(CPPointer(cf_id(3),cf_u(4),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_id(3),cf_u(4),cf_u(8),cf_u(18446744073709551615)),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC153 lookup 008: at end" {
+    assert(¬(ni_string_live(NIString(CPPointer(cf_id(3),cf_u(4),cf_u(0),cf_u(8),cf_u(8),cf_u(1)),cf_id(3),cf_u(4),cf_u(8),cf_u(7)),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC153 lookup 009: catalog pointer readonly" {
+    assert(ni_catalog_return(NIString(CPPointer(cf_id(3),cf_u(4),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_id(3),cf_u(4),cf_u(8),cf_u(7)),cf_id(3),cf_u(4),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC153 lookup 010: catalog pointer not granting write" {
+    assert(¬(ni_catalog_return(NIString(CPPointer(cf_id(3),cf_u(4),cf_u(0),cf_u(8),cf_u(0),cf_u(3)),cf_id(3),cf_u(4),cf_u(8),cf_u(7)),cf_id(3),cf_u(4),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC153 lookup 011: catalog other object" {
+    assert(¬(ni_catalog_return(NIString(CPPointer(cf_id(3),cf_u(4),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_id(3),cf_u(4),cf_u(8),cf_u(7)),cf_id(7),cf_u(4),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC153 lookup 012: catalog other generation" {
+    assert(¬(ni_catalog_return(NIString(CPPointer(cf_id(3),cf_u(4),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_id(3),cf_u(4),cf_u(8),cf_u(7)),cf_id(3),cf_u(5),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC153 lookup 013: plural translated checked second form" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIHitFound,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NITranslated(cf_u(1)))
+}
+
+example "TC153 lookup 014: singular translated first" {
+    assert(ni_lookup(NIGettext,cf_u(5),cf_u(2),cf_yes(),cf_no(),cf_yes(),NIHitFound,cf_yes(),NIHit(cf_u(0),cf_u(1),cf_yes(),cf_yes()),cf_yes())=NITranslated(cf_u(0)))
+}
+
+example "TC153 lookup 015: NIMissingCatalog n=0" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(0),cf_yes(),cf_yes(),cf_yes(),NIMissingCatalog,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 016: NIMissingCatalog n=1" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(1),cf_yes(),cf_yes(),cf_yes(),NIMissingCatalog,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalFirst)
+}
+
+example "TC153 lookup 017: NIMissingCatalog n=2" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIMissingCatalog,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 018: NIMissingCatalog n=18446744073709551615" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(18446744073709551615),cf_yes(),cf_yes(),cf_yes(),NIMissingCatalog,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 019: NIMissingMessage n=0" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(0),cf_yes(),cf_yes(),cf_yes(),NIMissingMessage,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 020: NIMissingMessage n=1" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(1),cf_yes(),cf_yes(),cf_yes(),NIMissingMessage,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalFirst)
+}
+
+example "TC153 lookup 021: NIMissingMessage n=2" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIMissingMessage,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 022: NIMissingMessage n=18446744073709551615" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(18446744073709551615),cf_yes(),cf_yes(),cf_yes(),NIMissingMessage,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 023: NIMalformed n=0" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(0),cf_yes(),cf_yes(),cf_yes(),NIMalformed,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 024: NIMalformed n=1" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(1),cf_yes(),cf_yes(),cf_yes(),NIMalformed,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalFirst)
+}
+
+example "TC153 lookup 025: NIMalformed n=2" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIMalformed,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 026: NIMalformed n=18446744073709551615" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(18446744073709551615),cf_yes(),cf_yes(),cf_yes(),NIMalformed,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 027: NIUnsupportedEncoding n=0" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(0),cf_yes(),cf_yes(),cf_yes(),NIUnsupportedEncoding,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 028: NIUnsupportedEncoding n=1" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(1),cf_yes(),cf_yes(),cf_yes(),NIUnsupportedEncoding,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalFirst)
+}
+
+example "TC153 lookup 029: NIUnsupportedEncoding n=2" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIUnsupportedEncoding,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 030: NIUnsupportedEncoding n=18446744073709551615" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(18446744073709551615),cf_yes(),cf_yes(),cf_yes(),NIUnsupportedEncoding,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 031: NICatalogDenied n=0" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(0),cf_yes(),cf_yes(),cf_yes(),NICatalogDenied,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 032: NICatalogDenied n=1" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(1),cf_yes(),cf_yes(),cf_yes(),NICatalogDenied,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalFirst)
+}
+
+example "TC153 lookup 033: NICatalogDenied n=2" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NICatalogDenied,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 034: NICatalogDenied n=18446744073709551615" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(18446744073709551615),cf_yes(),cf_yes(),cf_yes(),NICatalogDenied,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 035: NIResourceRefusal n=0" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(0),cf_yes(),cf_yes(),cf_yes(),NIResourceRefusal,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 036: NIResourceRefusal n=1" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(1),cf_yes(),cf_yes(),cf_yes(),NIResourceRefusal,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalFirst)
+}
+
+example "TC153 lookup 037: NIResourceRefusal n=2" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIResourceRefusal,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 038: NIResourceRefusal n=18446744073709551615" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(18446744073709551615),cf_yes(),cf_yes(),cf_yes(),NIResourceRefusal,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 039: bad catalog" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIHitFound,cf_no(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 040: bad record" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIHitFound,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_no(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 041: unchecked plural" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIHitFound,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_no()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 042: zero forms" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIHitFound,cf_yes(),NIHit(cf_u(0),cf_u(0),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 043: out of range" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIHitFound,cf_yes(),NIHit(cf_u(2),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIOriginalSecond)
+}
+
+example "TC153 lookup 044: writable result" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIHitFound,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_no())=NIOriginalSecond)
+}
+
+example "TC153 lookup 045: first pointer invalid" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_no(),cf_yes(),cf_yes(),NIHitFound,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIRefused)
+}
+
+example "TC153 lookup 046: second pointer invalid" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_no(),cf_yes(),NIHitFound,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIRefused)
+}
+
+example "TC153 lookup 047: unadmitted request" {
+    assert(ni_lookup(NINgettext,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_no(),NIHitFound,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIRefused)
+}
+
+example "TC153 lookup 048: wrong category" {
+    assert(ni_lookup(NIDcngettext,cf_u(6),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIHitFound,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIRefused)
+}
+
+example "TC153 lookup 049: binding not lookup" {
+    assert(ni_lookup(NITextdomain,cf_u(5),cf_u(2),cf_yes(),cf_yes(),cf_yes(),NIHitFound,cf_yes(),NIHit(cf_u(1),cf_u(2),cf_yes(),cf_yes()),cf_yes())=NIRefused)
+}

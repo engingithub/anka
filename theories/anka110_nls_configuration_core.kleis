@@ -1,0 +1,32 @@
+// TC153: NLS requested != header observed != runtime admitted.
+import "anka110_nls_surface_core.kleis"
+import "anka110_target_configuration_core.kleis"
+data NIHeader = NIHeader(target : BitVec(256),provider : BitVec(256),authorized : Bool,
+ guarded : Bool,signatures : Bool,link_routes : Bool,preprocessed : Bool,host : Bool)
+define ni_header_ready(h : NIHeader,target : BitVec(256),provider : BitVec(256)) : Bool =
+ match h { NIHeader(t,p,a,g,s,l,pp,host) =>
+ t=target ∧ p=provider ∧ target≠cf_id(0) ∧ provider≠cf_id(0) ∧ a ∧ g ∧ s ∧ l ∧ pp ∧ ¬host }
+define ni_header_fact(h : NIHeader,target : BitVec(256),provider : BitVec(256),o : THObservation) : THFact =
+ let f=th_fact(o,target,THHeaderEvidence) in
+ if f=THPresent then (if ni_header_ready(h,target,provider) then THPresent else THUnknown) else f
+define ni_header_macro(h : NIHeader,target : BitVec(256),provider : BitVec(256),o : THObservation) : THMacro =
+ th_config_macro(ni_header_fact(h,target,provider,o),THPresenceMacro)
+// Expected identity of an accepted provider and exact validated dependency
+// scope, not the header identity or existence of a host gettext library.
+data NIProvider = NIProvider(target : BitVec(256),image : BitVec(256),recipe : BitVec(256),
+ linked : Bool,protected : Bool,translations : Bool,cleanup : Bool,host : Bool)
+define ni_provider_ready(p : NIProvider,target : BitVec(256),image : BitVec(256),recipe : BitVec(256)) : Bool =
+ match p { NIProvider(t,i,r,l,g,n,c,h) => t=target ∧ i=image ∧ r=recipe ∧
+ t≠cf_id(0) ∧ i≠cf_id(0) ∧ r≠cf_id(0) ∧ l ∧ g ∧ n ∧ c ∧ ¬h }
+define ni_runtime_fact(p : NIProvider,target : BitVec(256),image : BitVec(256),recipe : BitVec(256),o : THObservation) : THFact =
+ let f=th_fact(o,target,THRuntimeEvidence) in
+ if f=THPresent then (if ni_provider_ready(p,target,image,recipe) then THPresent else THUnknown) else f
+// The selected nano full-editor profile cannot use a false feature decision,
+// even if missing declarations/providers would otherwise be hidden.
+define ni_nls_selection(enabled : Bool,utf8 : Bool,host_configure : Bool) : Bool =
+ enabled ∧ utf8 ∧ ¬host_configure
+define ni_diagnostic_ready(enabled : Bool,utf8 : Bool,header : THFact,host_configure : Bool) : Bool =
+ ni_nls_selection(enabled,utf8,host_configure) ∧ header=THPresent
+define ni_production_ready(enabled : Bool,utf8 : Bool,header : THFact,runtime : THFact,
+ dependencies : Bool,host_configure : Bool) : Bool =
+ ni_diagnostic_ready(enabled,utf8,header,host_configure) ∧ th_feature_ready(enabled,runtime) ∧ dependencies

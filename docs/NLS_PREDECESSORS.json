@@ -1,0 +1,28 @@
+{
+  "accepted_docs_overlay_sha256": "9161668c37a09895d5b2c9826a574a48abc66ca483f41552fbb0e48cf3c9a7ac",
+  "predecessors": {
+    "theories/anka109_persistence.kleis": "c956989aab0951232e6b7284ea6c6dbeebebc481677ccad8c7e872eedd139d46",
+    "theories/anka109_recognition.kleis": "5748126249c6165accf8a359cc440887131d6871caa70be050256f2423328d0f",
+    "theories/anka110_checked_integer_add_core.kleis": "245a4ab6b53ebb535b421e66992d0b0ef4cde8b49a24e397787cce7763ddda3d",
+    "theories/anka110_checked_integer_types_core.kleis": "2d16a866bcf5c48cc85314419d4431b22b9ac28a9631d816a49a1aa10368dd2b",
+    "theories/anka110_compiler_foundations_core.kleis": "0d7a44194261262a5e7cc102bd0517f05d92cbc6df8c6b7e0218fbe08d5d766f",
+    "theories/anka110_durable_record.kleis": "dc0fb7f2f65bc19a2071de3e956583ef468d312c42ddd3683c035e67eb9f4480",
+    "theories/anka110_file_metadata_identity_core.kleis": "c43fefdeb9f74d99313d4d9c8d4b651a4ab0a35d9f9231faf2aa2d52c21dc2e0",
+    "theories/anka110_file_snapshots_core.kleis": "0d4e11fabb754ffd5590758e6edca2df621da47e2418ef6d8789e3cfbbb56460",
+    "theories/anka110_guest_files_core.kleis": "67d8afa6a2b11c52886450bdef82895547f95e2bd27e9f8af5736cf5806bd307",
+    "theories/anka110_integer_header_limits_core.kleis": "76f2a0927eaa365a4367a8db98f822de5221ea811c796986de1e66553fef8168",
+    "theories/anka110_integer_header_portability_core.kleis": "1f8245d863ce2338eb4ff7a3a251628a6d7165546a6cf15da67719442d74d0f2",
+    "theories/anka110_integer_header_types_core.kleis": "06231fab39ea0016b79abd0d131d860982c2cbb2dc9a75c778aa5659dd6fc8e5",
+    "theories/anka110_nano_common_core.kleis": "bcd9d0239c1b4fcb4a0c896c894c796a8362eff684d69af8ed210aa9cf0caabd",
+    "theories/anka110_ordinary_files_core.kleis": "ec241eadc2bd3f2ef2768928aa86c4a482ff82a7bb5dc5c2012ddc3d8cf99798",
+    "theories/anka110_preprocessing_core.kleis": "a20b1881cf025c9ef2f22a8cb3c711fbf87efdd17b1d865627252d9c408c59c5",
+    "theories/anka110_storage_profiles_core.kleis": "fcd23e968b3c1ea332049e20cd03e2e2de56468b9cad8e75434a255a55351c30",
+    "theories/anka110_target_configuration_core.kleis": "008e7fcffeb0baa25e6e82e27b31527ead2f54d546c0724ec738644caca8d8c6",
+    "theories/anka110_target_types_core.kleis": "b89d5913442f434f8022bb3f98c9aa0848cd4ffe293385af7fb90cec1ea2c287",
+    "theories/anka110_types_conversions_core.kleis": "e68ff2a361fc0624cb83cffbba7bb93d56e5f46f8810254c5ab9b1b44ec97961",
+    "theories/anka110_types_core.kleis": "44c75f79076154976ee291b6cafba65dc230f829e4024dc6b4d0bfcdbb895279"
+  },
+  "schema": 1,
+  "scope": "Transitive project-local Kleis imports, unchanged from developer snapshot and TC152 accepted documentation overlay",
+  "source_archive_sha256": "304b77f14e385d97bd7fb429c2b9fbc62496b6187a938f42af36532b73f24da3"
+}

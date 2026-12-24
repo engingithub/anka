@@ -1,0 +1,20 @@
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.ByteAccess.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.ByteAccess.test_generated_positive_hostile_pairs) ... routing: 35 positive / 35 hostile
+authority: 56 positive / 56 hostile
+effects: 47 positive / 47 hostile
+scan: 33 positive / 33 hostile
+copy: 39 positive / 39 hostile
+resources: 33 positive / 33 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.ByteAccess.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.ByteAccess.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.ByteAccess.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.ByteAccess.test_selector_exclusive_exact_and_default) ... ok
+test_source_observations_exact (__main__.ByteAccess.test_source_observations_exact) ... ok
+test_timeout_configurable_and_runner_selection (__main__.ByteAccess.test_timeout_configurable_and_runner_selection) ... ok
+test_wide_exact_reference_oracles (__main__.ByteAccess.test_wide_exact_reference_oracles) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.589s
+
+OK

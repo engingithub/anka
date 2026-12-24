@@ -1,0 +1,82 @@
+// TC153 resources; generated, formal only.
+import "anka110_nls_resources_core.kleis"
+
+example "TC153 resources 001: exact all capacities" {
+    assert(ni_reserve(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIRequest(cf_u(90),cf_u(180),cf_u(270),cf_u(17)))=NIUsage(cf_u(100),cf_u(200),cf_u(300),cf_u(20),cf_no()))
+}
+
+example "TC153 resources 002: work refusal" {
+    assert(ni_reserve(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIRequest(cf_u(91),cf_u(180),cf_u(270),cf_u(17)))=NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}
+
+example "TC153 resources 003: transient refusal charges work only" {
+    assert(ni_reserve(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIRequest(cf_u(90),cf_u(181),cf_u(270),cf_u(17)))=NIUsage(cf_u(100),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}
+
+example "TC153 resources 004: retained refusal charges work only" {
+    assert(ni_reserve(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIRequest(cf_u(90),cf_u(180),cf_u(271),cf_u(17)))=NIUsage(cf_u(100),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}
+
+example "TC153 resources 005: entries refusal charges work only" {
+    assert(ni_reserve(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIRequest(cf_u(90),cf_u(180),cf_u(270),cf_u(18)))=NIUsage(cf_u(100),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}
+
+example "TC153 resources 006: zero work refused" {
+    assert(ni_reserve(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIRequest(cf_u(0),cf_u(180),cf_u(270),cf_u(17)))=NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}
+
+example "TC153 resources 007: sticky failure" {
+    assert(ni_reserve(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_yes()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIRequest(cf_u(90),cf_u(180),cf_u(270),cf_u(17)))=NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}
+
+example "TC153 resources 008: larger configured limits" {
+    assert(ni_reserve(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(101),cf_u(201),cf_u(301),cf_u(21)),NIRequest(cf_u(91),cf_u(181),cf_u(271),cf_u(18)))=NIUsage(cf_u(101),cf_u(201),cf_u(301),cf_u(21),cf_no()))
+}
+
+example "TC153 resources 009: work overflow refused" {
+    assert(ni_reserve(NIUsage(cf_u(18446744073709551615),cf_u(0),cf_u(0),cf_u(0),cf_no()),NIBudget(cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615)),NIRequest(cf_u(1),cf_u(0),cf_u(0),cf_u(0)))=NIUsage(cf_u(18446744073709551615),cf_u(0),cf_u(0),cf_u(0),cf_yes()))
+}
+
+example "TC153 resources 010: transient overflow refused" {
+    assert(ni_reserve(NIUsage(cf_u(0),cf_u(18446744073709551615),cf_u(0),cf_u(0),cf_no()),NIBudget(cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615)),NIRequest(cf_u(1),cf_u(1),cf_u(0),cf_u(0)))=NIUsage(cf_u(1),cf_u(18446744073709551615),cf_u(0),cf_u(0),cf_yes()))
+}
+
+example "TC153 resources 011: retained overflow refused" {
+    assert(ni_reserve(NIUsage(cf_u(0),cf_u(0),cf_u(18446744073709551615),cf_u(0),cf_no()),NIBudget(cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615)),NIRequest(cf_u(1),cf_u(0),cf_u(1),cf_u(0)))=NIUsage(cf_u(1),cf_u(0),cf_u(18446744073709551615),cf_u(0),cf_yes()))
+}
+
+example "TC153 resources 012: entries overflow refused" {
+    assert(ni_reserve(NIUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(18446744073709551615),cf_no()),NIBudget(cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615)),NIRequest(cf_u(1),cf_u(0),cf_u(0),cf_u(1)))=NIUsage(cf_u(1),cf_u(0),cf_u(0),cf_u(18446744073709551615),cf_yes()))
+}
+
+example "TC153 resources 013: commit retained only releases scratch" {
+    assert(ni_finish(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIRequest(cf_u(90),cf_u(180),cf_u(270),cf_u(17)),cf_yes(),cf_yes())=NIUsage(cf_u(100),cf_u(20),cf_u(300),cf_u(20),cf_no()))
+}
+
+example "TC153 resources 014: unvalidated exact rollback" {
+    assert(ni_finish(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIRequest(cf_u(90),cf_u(180),cf_u(270),cf_u(17)),cf_no(),cf_yes())=NIUsage(cf_u(100),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}
+
+example "TC153 resources 015: unauthorized exact rollback" {
+    assert(ni_finish(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIRequest(cf_u(90),cf_u(180),cf_u(270),cf_u(17)),cf_yes(),cf_no())=NIUsage(cf_u(100),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}
+
+example "TC153 resources 016: consumer work mismatch exact rollback" {
+    assert(ni_finish(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIBudget(cf_u(101),cf_u(200),cf_u(300),cf_u(20)),NIRequest(cf_u(90),cf_u(180),cf_u(270),cf_u(17)),cf_yes(),cf_yes())=NIUsage(cf_u(100),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}
+
+example "TC153 resources 017: consumer transient mismatch exact rollback" {
+    assert(ni_finish(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIBudget(cf_u(100),cf_u(201),cf_u(300),cf_u(20)),NIRequest(cf_u(90),cf_u(180),cf_u(270),cf_u(17)),cf_yes(),cf_yes())=NIUsage(cf_u(100),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}
+
+example "TC153 resources 018: consumer retained mismatch exact rollback" {
+    assert(ni_finish(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIBudget(cf_u(100),cf_u(200),cf_u(301),cf_u(20)),NIRequest(cf_u(90),cf_u(180),cf_u(270),cf_u(17)),cf_yes(),cf_yes())=NIUsage(cf_u(100),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}
+
+example "TC153 resources 019: consumer entries mismatch exact rollback" {
+    assert(ni_finish(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(21)),NIRequest(cf_u(90),cf_u(180),cf_u(270),cf_u(17)),cf_yes(),cf_yes())=NIUsage(cf_u(100),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}
+
+example "TC153 resources 020: reservation refused exact rollback" {
+    assert(ni_finish(NIUsage(cf_u(10),cf_u(20),cf_u(30),cf_u(3),cf_no()),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIBudget(cf_u(100),cf_u(200),cf_u(300),cf_u(20)),NIRequest(cf_u(90),cf_u(181),cf_u(270),cf_u(17)),cf_yes(),cf_yes())=NIUsage(cf_u(100),cf_u(20),cf_u(30),cf_u(3),cf_yes()))
+}

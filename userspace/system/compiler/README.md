@@ -120,3 +120,10 @@ or configuration work.
 
 Earlier ABI-2 profiling, bootstrap and acceptance details remain in the
 [previous compiler README](../../../docs/history/readme-2026-12-22/userspace__system__compiler.md).
+
+### BA155 protected byte accesses
+
+Both AnkaCC paths use existing PREAD/PWRITE at eligible TC134 byte-check
+sites. Strict sealed-site admission and per-access checks retain the TC134
+contract. Other intrinsic modes and ordinary protected scalar instructions
+retain their original lowering. See [runtime acceptance](../../../docs/BYTE_ACCESS_RUNTIME.md).

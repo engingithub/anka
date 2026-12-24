@@ -1,0 +1,2607 @@
+{
+  "archives": {
+    "gettext": {
+      "archive_usage": {
+        "archive_bytes": 10721600,
+        "archive_members": 9346,
+        "expanded_regular_bytes": 247291870,
+        "regular_files": 9038
+      },
+      "filename": "gettext-1.0.tar.xz",
+      "files_scanned": 15,
+      "matches": [
+        {
+          "file": "gettext-runtime/intl/bindtextdom.c",
+          "hits": [
+            {
+              "line": 29,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 60,
+              "tokens": [
+                "libintl_bindtextdomain"
+              ]
+            },
+            {
+              "line": 61,
+              "tokens": [
+                "libintl_bind_textdomain_codeset"
+              ]
+            },
+            {
+              "line": 417,
+              "tokens": [
+                "libintl_wbindtextdomain"
+              ]
+            },
+            {
+              "line": 435,
+              "tokens": [
+                "bindtextdomain"
+              ]
+            },
+            {
+              "line": 436,
+              "tokens": [
+                "bind_textdomain_codeset"
+              ]
+            }
+          ],
+          "sha256": "5e957529b802dbeb01e35749e394be71050d91626c0adcb4c85e5ec19082213c"
+        },
+        {
+          "file": "gettext-runtime/intl/dcgettext.c",
+          "hits": [
+            {
+              "line": 25,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 40,
+              "tokens": [
+                "libintl_dcgettext"
+              ]
+            },
+            {
+              "line": 41,
+              "tokens": [
+                "libintl_dcigettext"
+              ]
+            },
+            {
+              "line": 54,
+              "tokens": [
+                "dcgettext"
+              ]
+            }
+          ],
+          "sha256": "7173d6cfd542fbad24a0ebf3f646a3c8ee2f4c542184da47c40b7792ebb9831a"
+        },
+        {
+          "file": "gettext-runtime/intl/dcigettext.c",
+          "hits": [
+            {
+              "line": 86,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 364,
+              "tokens": [
+                "libintl_dcigettext"
+              ]
+            },
+            {
+              "line": 466,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 856,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 875,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 876,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 877,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 878,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 882,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 1373,
+              "tokens": [
+                "plural_eval"
+              ]
+            },
+            {
+              "line": 1434,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 1435,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            }
+          ],
+          "sha256": "45207e8ae3149af68a73de267e46ec05a996d6b0ca0fee0ed8f9e56f7e5de6b4"
+        },
+        {
+          "file": "gettext-runtime/intl/dcngettext.c",
+          "hits": [
+            {
+              "line": 25,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 40,
+              "tokens": [
+                "libintl_dcngettext"
+              ]
+            },
+            {
+              "line": 41,
+              "tokens": [
+                "libintl_dcigettext"
+              ]
+            },
+            {
+              "line": 56,
+              "tokens": [
+                "dcngettext"
+              ]
+            }
+          ],
+          "sha256": "a5ebac1e0d033c57170aa5d0b30ef963a82b7c129df7fefc732fc439ca223399"
+        },
+        {
+          "file": "gettext-runtime/intl/dgettext.c",
+          "hits": [
+            {
+              "line": 28,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 43,
+              "tokens": [
+                "libintl_dgettext"
+              ]
+            },
+            {
+              "line": 44,
+              "tokens": [
+                "libintl_dcgettext"
+              ]
+            },
+            {
+              "line": 52,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 57,
+              "tokens": [
+                "dgettext"
+              ]
+            }
+          ],
+          "sha256": "aac8dae440388efb4e77a8bd9fd36cf21d2a488e48a601ffebda238db5807e21"
+        },
+        {
+          "file": "gettext-runtime/intl/dngettext.c",
+          "hits": [
+            {
+              "line": 28,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 43,
+              "tokens": [
+                "libintl_dngettext"
+              ]
+            },
+            {
+              "line": 44,
+              "tokens": [
+                "libintl_dcngettext"
+              ]
+            },
+            {
+              "line": 53,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 58,
+              "tokens": [
+                "dngettext"
+              ]
+            }
+          ],
+          "sha256": "5816bbf1cc0804f21aaf5c52229873d9a14908379ad51668ca5c16dc362ac4ca"
+        },
+        {
+          "file": "gettext-runtime/intl/gettext.c",
+          "hits": [
+            {
+              "line": 32,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 47,
+              "tokens": [
+                "libintl_gettext"
+              ]
+            },
+            {
+              "line": 48,
+              "tokens": [
+                "libintl_dcgettext"
+              ]
+            },
+            {
+              "line": 57,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 62,
+              "tokens": [
+                "gettext"
+              ]
+            }
+          ],
+          "sha256": "e6837f3745b7b48420ae71ddc977271c122bb08cde4a432ce045a74fa559f72f"
+        },
+        {
+          "file": "gettext-runtime/intl/gmo.h",
+          "hits": [
+            {
+              "line": 27,
+              "tokens": [
+                "_MAGIC"
+              ]
+            },
+            {
+              "line": 28,
+              "tokens": [
+                "_MAGIC_SWAPPED"
+              ]
+            },
+            {
+              "line": 31,
+              "tokens": [
+                "MO_REVISION_NUMBER"
+              ]
+            },
+            {
+              "line": 56,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 59,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 62,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 76,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 78,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 83,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 85,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 87,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 89,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 91,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 96,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 98,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 100,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 102,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 104,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 111,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 113,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 122,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 124,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 131,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 133,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 140,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 148,
+              "tokens": [
+                "nls_uint32"
+              ]
+            }
+          ],
+          "sha256": "283d4e40f3b33c6dfe8704703b4052e5ae820d891a29c4ebd1d18efce126f818"
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/printf-args.h",
+          "hits": [
+            {
+              "line": 130,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 131,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 159,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 169,
+              "tokens": [
+                "uint32_t"
+              ]
+            }
+          ],
+          "sha256": "a0d7b2e46004ca415e32297bde331ed5423d4ad5eb4d4ea5b7950b9fcd784f11"
+        },
+        {
+          "file": "gettext-runtime/intl/libgnuintl.in.h",
+          "hits": [
+            {
+              "line": 34,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 35,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 50,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 60,
+              "tokens": [
+                "libintl_version"
+              ]
+            },
+            {
+              "line": 202,
+              "tokens": [
+                "libintl_gettext"
+              ]
+            },
+            {
+              "line": 210,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 212,
+              "tokens": [
+                "libintl_gettext"
+              ]
+            },
+            {
+              "line": 216,
+              "tokens": [
+                "gettext",
+                "libintl_gettext"
+              ]
+            },
+            {
+              "line": 218,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 219,
+              "tokens": [
+                "libintl_gettext"
+              ]
+            },
+            {
+              "line": 226,
+              "tokens": [
+                "libintl_dgettext"
+              ]
+            },
+            {
+              "line": 234,
+              "tokens": [
+                "dgettext"
+              ]
+            },
+            {
+              "line": 236,
+              "tokens": [
+                "libintl_dgettext"
+              ]
+            },
+            {
+              "line": 240,
+              "tokens": [
+                "dgettext",
+                "libintl_dgettext"
+              ]
+            },
+            {
+              "line": 242,
+              "tokens": [
+                "dgettext"
+              ]
+            },
+            {
+              "line": 243,
+              "tokens": [
+                "libintl_dgettext"
+              ]
+            },
+            {
+              "line": 250,
+              "tokens": [
+                "libintl_dcgettext"
+              ]
+            },
+            {
+              "line": 259,
+              "tokens": [
+                "dcgettext"
+              ]
+            },
+            {
+              "line": 261,
+              "tokens": [
+                "libintl_dcgettext"
+              ]
+            },
+            {
+              "line": 265,
+              "tokens": [
+                "dcgettext",
+                "libintl_dcgettext"
+              ]
+            },
+            {
+              "line": 267,
+              "tokens": [
+                "dcgettext"
+              ]
+            },
+            {
+              "line": 269,
+              "tokens": [
+                "libintl_dcgettext"
+              ]
+            },
+            {
+              "line": 277,
+              "tokens": [
+                "libintl_ngettext"
+              ]
+            },
+            {
+              "line": 286,
+              "tokens": [
+                "ngettext"
+              ]
+            },
+            {
+              "line": 289,
+              "tokens": [
+                "libintl_ngettext"
+              ]
+            },
+            {
+              "line": 293,
+              "tokens": [
+                "libintl_ngettext",
+                "ngettext"
+              ]
+            },
+            {
+              "line": 295,
+              "tokens": [
+                "ngettext"
+              ]
+            },
+            {
+              "line": 297,
+              "tokens": [
+                "libintl_ngettext"
+              ]
+            },
+            {
+              "line": 304,
+              "tokens": [
+                "libintl_dngettext"
+              ]
+            },
+            {
+              "line": 313,
+              "tokens": [
+                "dngettext"
+              ]
+            },
+            {
+              "line": 316,
+              "tokens": [
+                "libintl_dngettext"
+              ]
+            },
+            {
+              "line": 320,
+              "tokens": [
+                "dngettext",
+                "libintl_dngettext"
+              ]
+            },
+            {
+              "line": 322,
+              "tokens": [
+                "dngettext"
+              ]
+            },
+            {
+              "line": 325,
+              "tokens": [
+                "libintl_dngettext"
+              ]
+            },
+            {
+              "line": 332,
+              "tokens": [
+                "libintl_dcngettext"
+              ]
+            },
+            {
+              "line": 342,
+              "tokens": [
+                "dcngettext"
+              ]
+            },
+            {
+              "line": 346,
+              "tokens": [
+                "libintl_dcngettext"
+              ]
+            },
+            {
+              "line": 350,
+              "tokens": [
+                "dcngettext",
+                "libintl_dcngettext"
+              ]
+            },
+            {
+              "line": 352,
+              "tokens": [
+                "dcngettext"
+              ]
+            },
+            {
+              "line": 355,
+              "tokens": [
+                "libintl_dcngettext"
+              ]
+            },
+            {
+              "line": 364,
+              "tokens": [
+                "libintl_textdomain"
+              ]
+            },
+            {
+              "line": 370,
+              "tokens": [
+                "textdomain"
+              ]
+            },
+            {
+              "line": 372,
+              "tokens": [
+                "libintl_textdomain"
+              ]
+            },
+            {
+              "line": 376,
+              "tokens": [
+                "libintl_textdomain",
+                "textdomain"
+              ]
+            },
+            {
+              "line": 378,
+              "tokens": [
+                "textdomain"
+              ]
+            },
+            {
+              "line": 379,
+              "tokens": [
+                "libintl_textdomain"
+              ]
+            },
+            {
+              "line": 385,
+              "tokens": [
+                "libintl_bindtextdomain"
+              ]
+            },
+            {
+              "line": 392,
+              "tokens": [
+                "bindtextdomain"
+              ]
+            },
+            {
+              "line": 394,
+              "tokens": [
+                "libintl_bindtextdomain"
+              ]
+            },
+            {
+              "line": 398,
+              "tokens": [
+                "bindtextdomain",
+                "libintl_bindtextdomain"
+              ]
+            },
+            {
+              "line": 400,
+              "tokens": [
+                "bindtextdomain"
+              ]
+            },
+            {
+              "line": 401,
+              "tokens": [
+                "libintl_bindtextdomain"
+              ]
+            },
+            {
+              "line": 408,
+              "tokens": [
+                "libintl_wbindtextdomain"
+              ]
+            },
+            {
+              "line": 417,
+              "tokens": [
+                "libintl_wbindtextdomain"
+              ]
+            },
+            {
+              "line": 421,
+              "tokens": [
+                "libintl_wbindtextdomain"
+              ]
+            },
+            {
+              "line": 425,
+              "tokens": [
+                "libintl_wbindtextdomain"
+              ]
+            },
+            {
+              "line": 432,
+              "tokens": [
+                "libintl_bind_textdomain_codeset"
+              ]
+            },
+            {
+              "line": 439,
+              "tokens": [
+                "bind_textdomain_codeset"
+              ]
+            },
+            {
+              "line": 441,
+              "tokens": [
+                "libintl_bind_textdomain_codeset"
+              ]
+            },
+            {
+              "line": 445,
+              "tokens": [
+                "bind_textdomain_codeset",
+                "libintl_bind_textdomain_codeset"
+              ]
+            },
+            {
+              "line": 447,
+              "tokens": [
+                "bind_textdomain_codeset"
+              ]
+            },
+            {
+              "line": 449,
+              "tokens": [
+                "libintl_bind_textdomain_codeset"
+              ]
+            },
+            {
+              "line": 472,
+              "tokens": [
+                "HAVE_POSIX_PRINTF"
+              ]
+            },
+            {
+              "line": 486,
+              "tokens": [
+                "libintl_vfprintf"
+              ]
+            },
+            {
+              "line": 500,
+              "tokens": [
+                "libintl_vfprintf"
+              ]
+            },
+            {
+              "line": 507,
+              "tokens": [
+                "libintl_fprintf"
+              ]
+            },
+            {
+              "line": 510,
+              "tokens": [
+                "libintl_fprintf"
+              ]
+            },
+            {
+              "line": 514,
+              "tokens": [
+                "libintl_fprintf"
+              ]
+            },
+            {
+              "line": 520,
+              "tokens": [
+                "libintl_vfprintf"
+              ]
+            },
+            {
+              "line": 531,
+              "tokens": [
+                "libintl_vfprintf"
+              ]
+            },
+            {
+              "line": 536,
+              "tokens": [
+                "libintl_vfprintf"
+              ]
+            },
+            {
+              "line": 539,
+              "tokens": [
+                "libintl_vfprintf"
+              ]
+            },
+            {
+              "line": 543,
+              "tokens": [
+                "libintl_vfprintf"
+              ]
+            },
+            {
+              "line": 550,
+              "tokens": [
+                "libintl_vprintf"
+              ]
+            },
+            {
+              "line": 564,
+              "tokens": [
+                "libintl_vprintf"
+              ]
+            },
+            {
+              "line": 581,
+              "tokens": [
+                "libintl_printf"
+              ]
+            },
+            {
+              "line": 583,
+              "tokens": [
+                "libintl_printf"
+              ]
+            },
+            {
+              "line": 586,
+              "tokens": [
+                "libintl_printf"
+              ]
+            },
+            {
+              "line": 590,
+              "tokens": [
+                "libintl_printf"
+              ]
+            },
+            {
+              "line": 596,
+              "tokens": [
+                "libintl_vprintf"
+              ]
+            },
+            {
+              "line": 607,
+              "tokens": [
+                "libintl_vprintf"
+              ]
+            },
+            {
+              "line": 612,
+              "tokens": [
+                "libintl_vprintf"
+              ]
+            },
+            {
+              "line": 615,
+              "tokens": [
+                "libintl_vprintf"
+              ]
+            },
+            {
+              "line": 619,
+              "tokens": [
+                "libintl_vprintf"
+              ]
+            },
+            {
+              "line": 626,
+              "tokens": [
+                "libintl_vsprintf"
+              ]
+            },
+            {
+              "line": 640,
+              "tokens": [
+                "libintl_vsprintf"
+              ]
+            },
+            {
+              "line": 647,
+              "tokens": [
+                "libintl_sprintf"
+              ]
+            },
+            {
+              "line": 650,
+              "tokens": [
+                "libintl_sprintf"
+              ]
+            },
+            {
+              "line": 654,
+              "tokens": [
+                "libintl_sprintf"
+              ]
+            },
+            {
+              "line": 660,
+              "tokens": [
+                "libintl_vsprintf"
+              ]
+            },
+            {
+              "line": 671,
+              "tokens": [
+                "libintl_vsprintf"
+              ]
+            },
+            {
+              "line": 676,
+              "tokens": [
+                "libintl_vsprintf"
+              ]
+            },
+            {
+              "line": 679,
+              "tokens": [
+                "libintl_vsprintf"
+              ]
+            },
+            {
+              "line": 683,
+              "tokens": [
+                "libintl_vsprintf"
+              ]
+            },
+            {
+              "line": 692,
+              "tokens": [
+                "libintl_vsnprintf"
+              ]
+            },
+            {
+              "line": 706,
+              "tokens": [
+                "libintl_vsnprintf"
+              ]
+            },
+            {
+              "line": 713,
+              "tokens": [
+                "libintl_snprintf"
+              ]
+            },
+            {
+              "line": 716,
+              "tokens": [
+                "libintl_snprintf"
+              ]
+            },
+            {
+              "line": 720,
+              "tokens": [
+                "libintl_snprintf"
+              ]
+            },
+            {
+              "line": 726,
+              "tokens": [
+                "libintl_vsnprintf"
+              ]
+            },
+            {
+              "line": 737,
+              "tokens": [
+                "libintl_vsnprintf"
+              ]
+            },
+            {
+              "line": 742,
+              "tokens": [
+                "libintl_vsnprintf"
+              ]
+            },
+            {
+              "line": 745,
+              "tokens": [
+                "libintl_vsnprintf"
+              ]
+            },
+            {
+              "line": 749,
+              "tokens": [
+                "libintl_vsnprintf"
+              ]
+            },
+            {
+              "line": 760,
+              "tokens": [
+                "libintl_vasprintf"
+              ]
+            },
+            {
+              "line": 774,
+              "tokens": [
+                "libintl_vasprintf"
+              ]
+            },
+            {
+              "line": 781,
+              "tokens": [
+                "libintl_asprintf"
+              ]
+            },
+            {
+              "line": 784,
+              "tokens": [
+                "libintl_asprintf"
+              ]
+            },
+            {
+              "line": 788,
+              "tokens": [
+                "libintl_asprintf"
+              ]
+            },
+            {
+              "line": 794,
+              "tokens": [
+                "libintl_vasprintf"
+              ]
+            },
+            {
+              "line": 805,
+              "tokens": [
+                "libintl_vasprintf"
+              ]
+            },
+            {
+              "line": 810,
+              "tokens": [
+                "libintl_vasprintf"
+              ]
+            },
+            {
+              "line": 813,
+              "tokens": [
+                "libintl_vasprintf"
+              ]
+            },
+            {
+              "line": 817,
+              "tokens": [
+                "libintl_vasprintf"
+              ]
+            },
+            {
+              "line": 827,
+              "tokens": [
+                "libintl_vfwprintf"
+              ]
+            },
+            {
+              "line": 840,
+              "tokens": [
+                "libintl_vfwprintf"
+              ]
+            },
+            {
+              "line": 847,
+              "tokens": [
+                "libintl_fwprintf"
+              ]
+            },
+            {
+              "line": 850,
+              "tokens": [
+                "libintl_fwprintf"
+              ]
+            },
+            {
+              "line": 853,
+              "tokens": [
+                "libintl_fwprintf"
+              ]
+            },
+            {
+              "line": 857,
+              "tokens": [
+                "libintl_vfwprintf"
+              ]
+            },
+            {
+              "line": 867,
+              "tokens": [
+                "libintl_vfwprintf"
+              ]
+            },
+            {
+              "line": 872,
+              "tokens": [
+                "libintl_vfwprintf"
+              ]
+            },
+            {
+              "line": 875,
+              "tokens": [
+                "libintl_vfwprintf"
+              ]
+            },
+            {
+              "line": 878,
+              "tokens": [
+                "libintl_vfwprintf"
+              ]
+            },
+            {
+              "line": 883,
+              "tokens": [
+                "libintl_vwprintf"
+              ]
+            },
+            {
+              "line": 896,
+              "tokens": [
+                "libintl_vwprintf"
+              ]
+            },
+            {
+              "line": 903,
+              "tokens": [
+                "libintl_wprintf"
+              ]
+            },
+            {
+              "line": 906,
+              "tokens": [
+                "libintl_wprintf"
+              ]
+            },
+            {
+              "line": 909,
+              "tokens": [
+                "libintl_wprintf"
+              ]
+            },
+            {
+              "line": 913,
+              "tokens": [
+                "libintl_vwprintf"
+              ]
+            },
+            {
+              "line": 923,
+              "tokens": [
+                "libintl_vwprintf"
+              ]
+            },
+            {
+              "line": 928,
+              "tokens": [
+                "libintl_vwprintf"
+              ]
+            },
+            {
+              "line": 931,
+              "tokens": [
+                "libintl_vwprintf"
+              ]
+            },
+            {
+              "line": 934,
+              "tokens": [
+                "libintl_vwprintf"
+              ]
+            },
+            {
+              "line": 939,
+              "tokens": [
+                "libintl_vswprintf"
+              ]
+            },
+            {
+              "line": 952,
+              "tokens": [
+                "libintl_vswprintf"
+              ]
+            },
+            {
+              "line": 959,
+              "tokens": [
+                "libintl_swprintf"
+              ]
+            },
+            {
+              "line": 962,
+              "tokens": [
+                "libintl_swprintf"
+              ]
+            },
+            {
+              "line": 965,
+              "tokens": [
+                "libintl_swprintf"
+              ]
+            },
+            {
+              "line": 969,
+              "tokens": [
+                "libintl_vswprintf"
+              ]
+            },
+            {
+              "line": 979,
+              "tokens": [
+                "libintl_vswprintf"
+              ]
+            },
+            {
+              "line": 984,
+              "tokens": [
+                "libintl_vswprintf"
+              ]
+            },
+            {
+              "line": 987,
+              "tokens": [
+                "libintl_vswprintf"
+              ]
+            },
+            {
+              "line": 990,
+              "tokens": [
+                "libintl_vswprintf"
+              ]
+            },
+            {
+              "line": 1004,
+              "tokens": [
+                "libintl_newlocale"
+              ]
+            },
+            {
+              "line": 1012,
+              "tokens": [
+                "libintl_newlocale"
+              ]
+            },
+            {
+              "line": 1017,
+              "tokens": [
+                "libintl_newlocale"
+              ]
+            },
+            {
+              "line": 1020,
+              "tokens": [
+                "libintl_newlocale"
+              ]
+            },
+            {
+              "line": 1022,
+              "tokens": [
+                "libintl_newlocale"
+              ]
+            },
+            {
+              "line": 1029,
+              "tokens": [
+                "libintl_duplocale"
+              ]
+            },
+            {
+              "line": 1037,
+              "tokens": [
+                "libintl_duplocale"
+              ]
+            },
+            {
+              "line": 1042,
+              "tokens": [
+                "libintl_duplocale"
+              ]
+            },
+            {
+              "line": 1045,
+              "tokens": [
+                "libintl_duplocale"
+              ]
+            },
+            {
+              "line": 1047,
+              "tokens": [
+                "libintl_duplocale"
+              ]
+            },
+            {
+              "line": 1054,
+              "tokens": [
+                "libintl_freelocale"
+              ]
+            },
+            {
+              "line": 1062,
+              "tokens": [
+                "libintl_freelocale"
+              ]
+            },
+            {
+              "line": 1067,
+              "tokens": [
+                "libintl_freelocale"
+              ]
+            },
+            {
+              "line": 1070,
+              "tokens": [
+                "libintl_freelocale"
+              ]
+            },
+            {
+              "line": 1072,
+              "tokens": [
+                "libintl_freelocale"
+              ]
+            },
+            {
+              "line": 1085,
+              "tokens": [
+                "libintl_setlocale"
+              ]
+            },
+            {
+              "line": 1093,
+              "tokens": [
+                "libintl_setlocale"
+              ]
+            },
+            {
+              "line": 1098,
+              "tokens": [
+                "libintl_setlocale"
+              ]
+            },
+            {
+              "line": 1101,
+              "tokens": [
+                "libintl_setlocale"
+              ]
+            },
+            {
+              "line": 1103,
+              "tokens": [
+                "libintl_setlocale"
+              ]
+            },
+            {
+              "line": 1113,
+              "tokens": [
+                "libintl_newlocale"
+              ]
+            },
+            {
+              "line": 1121,
+              "tokens": [
+                "libintl_newlocale"
+              ]
+            },
+            {
+              "line": 1126,
+              "tokens": [
+                "libintl_newlocale"
+              ]
+            },
+            {
+              "line": 1129,
+              "tokens": [
+                "libintl_newlocale"
+              ]
+            },
+            {
+              "line": 1131,
+              "tokens": [
+                "libintl_newlocale"
+              ]
+            },
+            {
+              "line": 1148,
+              "tokens": [
+                "libintl_set_relocation_prefix"
+              ]
+            },
+            {
+              "line": 1150,
+              "tokens": [
+                "libintl_set_relocation_prefix"
+              ]
+            }
+          ],
+          "sha256": "a51e9539a6052ce168f05f2b160317c8e3909e8a1cfc861119e8b52669e2ce82"
+        },
+        {
+          "file": "gettext-runtime/intl/loadmsgcat.c",
+          "hits": [
+            {
+              "line": 811,
+              "tokens": [
+                "_MAGIC",
+                "_MAGIC_SWAPPED"
+              ]
+            },
+            {
+              "line": 840,
+              "tokens": [
+                "_MAGIC"
+              ]
+            },
+            {
+              "line": 858,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 874,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 884,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 887,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 888,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 889,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 894,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 912,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 924,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 927,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 936,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 960,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 961,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 990,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 1035,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 1036,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 1060,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 1121,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 1123,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 1160,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 1161,
+              "tokens": [
+                "nls_uint32"
+              ]
+            },
+            {
+              "line": 1162,
+              "tokens": [
+                "nls_uint32"
+              ]
+            }
+          ],
+          "sha256": "11dd7679776b12dfd81db5aff3bc92404a510475278ac57e3b8da9b972ada161"
+        },
+        {
+          "file": "gettext-runtime/intl/ngettext.c",
+          "hits": [
+            {
+              "line": 32,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 49,
+              "tokens": [
+                "libintl_ngettext"
+              ]
+            },
+            {
+              "line": 50,
+              "tokens": [
+                "libintl_dcngettext"
+              ]
+            },
+            {
+              "line": 59,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 64,
+              "tokens": [
+                "ngettext"
+              ]
+            }
+          ],
+          "sha256": "4061c4a0decac29f5e15a9e1b37e8d9995e0ee6b917ae753afcd0f690e12c07a"
+        },
+        {
+          "file": "gettext-runtime/intl/plural-exp.c",
+          "hits": [],
+          "sha256": "ba388d99ad0e0ec67e66cfa45afbdd4a89f3c35818bc9074c6ce4094b784b55e"
+        },
+        {
+          "file": "gettext-runtime/intl/plural.c",
+          "hits": [
+            {
+              "line": 366,
+              "tokens": [
+                "ENABLE_NLS"
+              ]
+            },
+            {
+              "line": 367,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 368,
+              "tokens": [
+                "dgettext"
+              ]
+            }
+          ],
+          "sha256": "2f761e4e86275032ddbd75f4ab213fffe6390f516e3ea8c8a8038006c2aaa641"
+        },
+        {
+          "file": "gettext-runtime/intl/textdomain.c",
+          "hits": [
+            {
+              "line": 28,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 56,
+              "tokens": [
+                "libintl_textdomain"
+              ]
+            },
+            {
+              "line": 115,
+              "tokens": [
+                "textdomain"
+              ]
+            }
+          ],
+          "sha256": "be5e8a20648336f4e0135b4e5c2fb1900f3f40bb433fb9d002a4b067a97f81f5"
+        }
+      ],
+      "sha256": "71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7"
+    },
+    "nano": {
+      "archive_usage": {
+        "archive_bytes": 1776496,
+        "archive_members": 821,
+        "expanded_regular_bytes": 15736520,
+        "regular_files": 807
+      },
+      "filename": "nano-9.3.tar.xz",
+      "files_scanned": 6,
+      "matches": [
+        {
+          "file": "lib/gettext.h",
+          "hits": [
+            {
+              "line": 23,
+              "tokens": [
+                "ENABLE_NLS"
+              ]
+            },
+            {
+              "line": 26,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 32,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 33,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 34,
+              "tokens": [
+                "dgettext"
+              ]
+            },
+            {
+              "line": 35,
+              "tokens": [
+                "ngettext"
+              ]
+            },
+            {
+              "line": 36,
+              "tokens": [
+                "ngettext"
+              ]
+            },
+            {
+              "line": 37,
+              "tokens": [
+                "dngettext"
+              ]
+            },
+            {
+              "line": 56,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 127,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 141,
+              "tokens": [
+                "dgettext"
+              ]
+            },
+            {
+              "line": 156,
+              "tokens": [
+                "dcgettext"
+              ]
+            },
+            {
+              "line": 172,
+              "tokens": [
+                "ngettext"
+              ]
+            },
+            {
+              "line": 186,
+              "tokens": [
+                "dngettext"
+              ]
+            },
+            {
+              "line": 201,
+              "tokens": [
+                "dcngettext"
+              ]
+            },
+            {
+              "line": 217,
+              "tokens": [
+                "textdomain"
+              ]
+            },
+            {
+              "line": 237,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 238,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 246,
+              "tokens": [
+                "dgettext"
+              ]
+            },
+            {
+              "line": 247,
+              "tokens": [
+                "dgettext"
+              ]
+            },
+            {
+              "line": 256,
+              "tokens": [
+                "dcgettext"
+              ]
+            },
+            {
+              "line": 257,
+              "tokens": [
+                "dcgettext"
+              ]
+            },
+            {
+              "line": 264,
+              "tokens": [
+                "ngettext"
+              ]
+            },
+            {
+              "line": 265,
+              "tokens": [
+                "ngettext"
+              ]
+            },
+            {
+              "line": 273,
+              "tokens": [
+                "dngettext"
+              ]
+            },
+            {
+              "line": 274,
+              "tokens": [
+                "dngettext"
+              ]
+            },
+            {
+              "line": 283,
+              "tokens": [
+                "dcngettext"
+              ]
+            },
+            {
+              "line": 284,
+              "tokens": [
+                "dcngettext"
+              ]
+            },
+            {
+              "line": 290,
+              "tokens": [
+                "textdomain"
+              ]
+            },
+            {
+              "line": 291,
+              "tokens": [
+                "textdomain"
+              ]
+            },
+            {
+              "line": 295,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 296,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 297,
+              "tokens": [
+                "dgettext"
+              ]
+            },
+            {
+              "line": 298,
+              "tokens": [
+                "dgettext"
+              ]
+            },
+            {
+              "line": 299,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 300,
+              "tokens": [
+                "dcgettext"
+              ]
+            },
+            {
+              "line": 301,
+              "tokens": [
+                "dcgettext"
+              ]
+            },
+            {
+              "line": 303,
+              "tokens": [
+                "dgettext"
+              ]
+            },
+            {
+              "line": 304,
+              "tokens": [
+                "ngettext"
+              ]
+            },
+            {
+              "line": 305,
+              "tokens": [
+                "ngettext"
+              ]
+            },
+            {
+              "line": 311,
+              "tokens": [
+                "dngettext"
+              ]
+            },
+            {
+              "line": 312,
+              "tokens": [
+                "dngettext"
+              ]
+            },
+            {
+              "line": 314,
+              "tokens": [
+                "ngettext"
+              ]
+            },
+            {
+              "line": 315,
+              "tokens": [
+                "dcngettext"
+              ]
+            },
+            {
+              "line": 316,
+              "tokens": [
+                "dcngettext"
+              ]
+            },
+            {
+              "line": 318,
+              "tokens": [
+                "dngettext"
+              ]
+            },
+            {
+              "line": 319,
+              "tokens": [
+                "textdomain"
+              ]
+            },
+            {
+              "line": 320,
+              "tokens": [
+                "textdomain"
+              ]
+            },
+            {
+              "line": 324,
+              "tokens": [
+                "bindtextdomain"
+              ]
+            },
+            {
+              "line": 325,
+              "tokens": [
+                "bindtextdomain"
+              ]
+            },
+            {
+              "line": 328,
+              "tokens": [
+                "bind_textdomain_codeset"
+              ]
+            },
+            {
+              "line": 329,
+              "tokens": [
+                "bind_textdomain_codeset"
+              ]
+            },
+            {
+              "line": 364,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 365,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 370,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 373,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 376,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 381,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 384,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 387,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 401,
+              "tokens": [
+                "dcgettext"
+              ]
+            },
+            {
+              "line": 420,
+              "tokens": [
+                "dcngettext"
+              ]
+            },
+            {
+              "line": 453,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 455,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 484,
+              "tokens": [
+                "dcgettext"
+              ]
+            },
+            {
+              "line": 497,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 499,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 529,
+              "tokens": [
+                "dcngettext"
+              ]
+            }
+          ],
+          "sha256": "d7b8ab54a7599819dc3200f3671ccc68ee6765ae885acdd4a82b9b997e4bda6f"
+        },
+        {
+          "file": "lib/regcomp.c",
+          "hits": [
+            {
+              "line": 227,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 366,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 530,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 669,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 686,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 702,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 2794,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 2796,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 2805,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 2823,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 2827,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 2851,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 2897,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 2899,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 2903,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 2904,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 2937,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 2938,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 2943,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 2945,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 2964,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 2986,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 2988,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 3020,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 3413,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 3416,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 3419,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 3424,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 3429,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 3463,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 3464,
+              "tokens": [
+                "int32_t"
+              ]
+            }
+          ],
+          "sha256": "5ecede1fe82c36a470a7224dcc8601f948b156211921307915bc4ab0d86ac004"
+        },
+        {
+          "file": "lib/regex.c",
+          "hits": [],
+          "sha256": "5480f6df554fa3a913f02a1eb952f37858a4649f024ff26532a3c8f6082123b8"
+        },
+        {
+          "file": "lib/regex_internal.h",
+          "hits": [
+            {
+              "line": 101,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 102,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 103,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 104,
+              "tokens": [
+                "LC_MESSAGES"
+              ]
+            },
+            {
+              "line": 107,
+              "tokens": [
+                "gettext.h"
+              ]
+            },
+            {
+              "line": 313,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 318,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 323,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 324,
+              "tokens": [
+                "uint32_t"
+              ]
+            },
+            {
+              "line": 821,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 826,
+              "tokens": [
+                "int32_t"
+              ]
+            },
+            {
+              "line": 829,
+              "tokens": [
+                "int32_t"
+              ]
+            }
+          ],
+          "sha256": "79403219994590bc17f99f3c4fdfea814ad08c58b9c689d1c2aedde8add7d0de"
+        },
+        {
+          "file": "src/definitions.h",
+          "hits": [
+            {
+              "line": 75,
+              "tokens": [
+                "ENABLE_NLS"
+              ]
+            },
+            {
+              "line": 76,
+              "tokens": [
+                "HAVE_LIBINTL_H"
+              ]
+            },
+            {
+              "line": 77,
+              "tokens": [
+                "libintl.h"
+              ]
+            },
+            {
+              "line": 79,
+              "tokens": [
+                "gettext"
+              ]
+            },
+            {
+              "line": 80,
+              "tokens": [
+                "ngettext"
+              ]
+            },
+            {
+              "line": 133,
+              "tokens": [
+                "ENABLE_UTF8"
+              ]
+            }
+          ],
+          "sha256": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb"
+        },
+        {
+          "file": "src/nano.c",
+          "hits": [
+            {
+              "line": 32,
+              "tokens": [
+                "ENABLE_UTF8"
+              ]
+            },
+            {
+              "line": 781,
+              "tokens": [
+                "ENABLE_NLS"
+              ]
+            },
+            {
+              "line": 784,
+              "tokens": [
+                "ENABLE_UTF8"
+              ]
+            },
+            {
+              "line": 1860,
+              "tokens": [
+                "ENABLE_UTF8"
+              ]
+            },
+            {
+              "line": 1869,
+              "tokens": [
+                "ENABLE_NLS"
+              ]
+            },
+            {
+              "line": 1870,
+              "tokens": [
+                "bindtextdomain"
+              ]
+            },
+            {
+              "line": 1871,
+              "tokens": [
+                "textdomain"
+              ]
+            },
+            {
+              "line": 2383,
+              "tokens": [
+                "ENABLE_UTF8"
+              ]
+            },
+            {
+              "line": 2715,
+              "tokens": [
+                "ENABLE_UTF8"
+              ]
+            }
+          ],
+          "sha256": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783"
+        }
+      ],
+      "sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d"
+    }
+  },
+  "lock_sha256": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa",
+  "nano_target": {
+    "libintl_header_absent": true,
+    "selection": {
+      "ENABLE_NLS": "1",
+      "ENABLE_UTF8": "1"
+    },
+    "sha256": "834dc29094b44eb53ff03cc6680e224aa716e32c99a3e453863323b8ab2976ef"
+  },
+  "schema": 1,
+  "scope": "Selected source/template lexical inventory only; comments/literals excluded; no active-branch or compilation claims",
+  "selected_limits": {
+    "abi_table_entries": 2048,
+    "abi_workspace_bytes": 2097152,
+    "archive_bytes": 67108864,
+    "archive_members": 50000,
+    "compiler_output_bytes": 1048576,
+    "compiler_source_bytes": 1048576,
+    "download_timeout_seconds": 30,
+    "expanded_bytes": 268435456,
+    "native_memory_bytes": 16777216,
+    "note": "Diagnostic transport reservations only. PP136 and compiler policies are independently selected from their existing configuration paths. All refusals remain visible; no clipping or retry with silently raised limits.",
+    "schema": 1,
+    "worker_timeout_seconds": 180
+  }
+}

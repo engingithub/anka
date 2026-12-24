@@ -52,6 +52,22 @@ impl Anka64Core {
         }
     }
 
+    /// BA155: an admitted byte site requests the original TC134 checks
+    /// inside this instruction; it supplies no pointer authority. The current
+    /// authenticated pair, numeric operands, and checked physical byte are
+    /// observed under one exclusive Fabric borrow. No check/use gap or cached
+    /// claim of plainness, including across preemption, remapping or revocation.
+    pub(super) fn checked_byte_instruction(&self, fabric:&mut Fabric, write:bool) -> Result<u8,PointerMachineError> {
+        if self.privilege!=Privilege::User || self.pointer_pairs[0].is_some()
+            || self.pointer_pairs[2].is_some() || self.r[4]!=(if write {3} else {2}) {
+            return Err(PointerMachineError::MissingKind);
+        }
+        let n=self.r[1];
+        if (write && n>255) || (!write && n!=1) {return Err(PointerMachineError::MissingKind);}
+        let p=self.authenticated_pointer(fabric,2)?.ok_or(PointerMachineError::MissingKind)?;
+        self.string_byte(fabric,p,if write {Some(n as u8)} else {None})
+    }
+
     /// Caller-owned strtok_r state is typed storage, not a byte-copy operand.
     pub(crate) fn string_state_slot(&self,fabric:&Fabric,p:ScopedPointer)->Result<(),PointerMachineError> {
         let read=self.syscall_read_span(fabric,p,16)?;

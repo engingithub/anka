@@ -1,0 +1,35 @@
+// Local accounting model for a direct instruction at a dispatch boundary.
+// Existing scheduling policy is selected externally; no default caps here.
+// Do not confuse a syscall turn with an instruction or a scheduler round.
+import "anka110_byte_access_routing_core.kleis"
+data BAPolicy = BAPolicy(dispatch_limit : BitVec64,quantum : BitVec64,round_limit : BitVec64)
+data BAUsage = BAUsage(dispatched : BitVec64,slice : BitVec64,rounds : BitVec64,retired : BitVec64)
+data BABoundary = BAProceed | BAYield | BAEvent | BAExhausted
+define ba_room(used : BitVec64,requested : BitVec64,limit : BitVec64) : Bool =
+    bvule(used,limit) ∧ bvule(requested,bvsub(limit,used))
+define ba_boundary(p : BAPolicy,u : BAUsage,pending : Bool,enabled : Bool) : BABoundary =
+    match p {
+        BAPolicy(d,q,r) => match u {
+            BAUsage(x,y,z,t) =>
+                if ¬ba_room(x,st_u(1),d) ∨ q=st_u(0) ∨ z=st_u(0) ∨ bvugt(z,r) ∨ bvugt(y,q) then BAExhausted
+                else if y=q then (if ba_room(z,st_u(1),r) then BAYield else BAExhausted)
+                else if enabled ∧ pending then BAEvent
+                else if t=st_max() then BAExhausted else BAProceed
+        }
+    }
+// Count an attempted direct instruction, but a failed instruction retires
+// nothing. This is an abstract dispatch-unit observation, not elapsed time.
+define ba_attempt(p : BAPolicy,u : BAUsage,pending : Bool,enabled : Bool,committed : Bool) : BAUsage =
+    if ba_boundary(p,u,pending,enabled)≠BAProceed then u
+    else match u {
+        BAUsage(x,y,z,t) => BAUsage(bvadd(x,st_u(1)),bvadd(y,st_u(1)),z,
+            if committed then bvadd(t,st_u(1)) else t)
+    }
+define ba_resume(p : BAPolicy,u : BAUsage,pending : Bool,enabled : Bool) : BAUsage =
+    if ba_boundary(p,u,pending,enabled)≠BAYield then u
+    else match u { BAUsage(x,y,z,t) => BAUsage(x,st_u(0),bvadd(z,st_u(1)),t) }
+// No new storage is required by the proof itself. If implementation adds
+// metadata, charge its actual requests to configured, independent capacities.
+define ba_metadata_room(used : BitVec64,request : BitVec64,limit : BitVec64,
+    entries : BitVec64,new_entries : BitVec64,entry_limit : BitVec64) : Bool =
+    ba_room(used,request,limit) ∧ ba_room(entries,new_entries,entry_limit)

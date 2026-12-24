@@ -1,0 +1,26 @@
+{
+  "task": "BA155",
+  "reason": "original bare-core array fixture issued SYS_ARRAY_VIEW before the marked byte instructions; it then reached the unhandled default vector",
+  "laptop_first_attempt": {
+    "rust_build": "passed",
+    "storage_preflight": "passed",
+    "atomic_rules": "passed",
+    "bare_core_fixture": "failed",
+    "guest_fixed_point": "not run"
+  },
+  "native_corrected_fixture": {
+    "code_bytes": 156,
+    "PWRITE_offset": 64,
+    "PREAD_offset": 132,
+    "any_TRAP_count": 0,
+    "both_native_producers_byte_equal": true,
+    "native_suites_passed": 6
+  },
+  "production_source_policy_theory_unchanged": true,
+  "rust_corrected_fixture_remotely_run": false,
+  "sha256": {
+    "scripts/fixtures/ba155-byte-sites.aom": "3aaac5e88acc77bf5d41c5ce1612c1366473568a7e811da90206569a5aa41455",
+    "scripts/test_anka110_byte_access_compiler.py": "c6f1678762537a36db79ccca66a268e2140c11d0f61a3e5c4a1fbcdea47cb980",
+    "src/anka64/core/tests/strings.rs": "95e4f6d128c722c7bc48e85772d1776d832a68651ee9bf6debe80b9f4e42f70e"
+  }
+}

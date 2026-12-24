@@ -1165,7 +1165,12 @@ impl Anka64Core {
         }
         match insn.desc.semantics {
             Sem::PointerMove|Sem::PointerAdd|Sem::PointerLoad|Sem::PointerStore|Sem::PointerRead|Sem::PointerWrite|Sem::PointerFrame|Sem::PointerLocal|Sem::PointerUnframe|Sem::PointerFunction|Sem::PointerArgument|Sem::PointerVa => {
-                if let Err(error)=self.frame_current(fabric) { return self.pointer_fault(error); }
+                let byte_site=match self.frame_current(fabric) {
+                    Ok(state) => if matches!(insn.desc.semantics,Sem::PointerRead|Sem::PointerWrite) {
+                        state.program.calls.byte_site(self.pc-state.code_base)
+                    } else {None},
+                    Err(error)=>return self.pointer_fault(error),
+                };
                 let result=(|| {
                     match insn.desc.semantics {
                         Sem::PointerMove=>self.pointer_move(fabric,insn.rd,insn.rs1),
@@ -1173,12 +1178,27 @@ impl Anka64Core {
                         Sem::PointerLoad=>self.pointer_load_indirect(fabric,insn.rd,insn.rs1,insn.imm),
                         Sem::PointerStore=>self.pointer_store_indirect(fabric,insn.rd,insn.rs1,insn.imm),
                         Sem::PointerRead=> {
+                            if let Some(kind)=byte_site {
+                                if kind!=super::calls::BYTE_READ_SITE||insn.raw!=super::calls::BYTE_READ_WORD {
+                                    return Err(PointerMachineError::MissingKind);
+                                }
+                                let byte=self.checked_byte_instruction(fabric,false)?;
+                                self.write_register(insn.rd as usize,u64::from(byte));
+                                return Ok(());
+                            }
                             let width=match insn.raw&3 {0=>Width::Byte,1=>Width::Half,2=>Width::Word,_=>Width::Double};
                             let bytes=self.pointer_read_payload(fabric,insn.rs1,width)?;
                             let mut word=[0u8;8];word[..bytes.len()].copy_from_slice(&bytes);
                             self.write_register(insn.rd as usize,u64::from_le_bytes(word));Ok(())
                         },
                         Sem::PointerWrite=> {
+                            if let Some(kind)=byte_site {
+                                if kind!=super::calls::BYTE_WRITE_SITE||insn.raw!=super::calls::BYTE_WRITE_WORD {
+                                    return Err(PointerMachineError::MissingKind);
+                                }
+                                self.checked_byte_instruction(fabric,true)?;
+                                return Ok(());
+                            }
                             let width=match insn.raw&3 {0=>Width::Byte,1=>Width::Half,2=>Width::Word,_=>Width::Double};
                             let bytes=self.r[insn.rd as usize].to_le_bytes()[..width.bytes() as usize].to_vec();
                             self.pointer_write(fabric,insn.rs1,width,bytes)

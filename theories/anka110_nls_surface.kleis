@@ -1,0 +1,154 @@
+// TC153 surface; generated, formal only.
+import "anka110_nls_surface_core.kleis"
+
+example "TC153 surface 001: NIGettext exact declaration" {
+    assert(ni_declaration(NIGettext,NIGettext,NIShape(cf_u(1),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes()))
+}
+
+example "TC153 surface 002: NIGettext wrong arity" {
+    assert(¬(ni_declaration(NIGettext,NIGettext,NIShape(cf_u(2),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 003: NIDgettext exact declaration" {
+    assert(ni_declaration(NIDgettext,NIDgettext,NIShape(cf_u(2),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes()))
+}
+
+example "TC153 surface 004: NIDgettext wrong arity" {
+    assert(¬(ni_declaration(NIDgettext,NIDgettext,NIShape(cf_u(3),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 005: NIDCgettext exact declaration" {
+    assert(ni_declaration(NIDCgettext,NIDCgettext,NIShape(cf_u(2),IHUnavailable,IHKind(TDInt),cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes()))
+}
+
+example "TC153 surface 006: NIDCgettext wrong arity" {
+    assert(¬(ni_declaration(NIDCgettext,NIDCgettext,NIShape(cf_u(3),IHUnavailable,IHKind(TDInt),cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 007: NIDCgettext same width wrong category rank" {
+    assert(¬(ni_declaration(NIDCgettext,NIDCgettext,NIShape(cf_u(2),IHUnavailable,IHKind(TDLong),cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 008: NINgettext exact declaration" {
+    assert(ni_declaration(NINgettext,NINgettext,NIShape(cf_u(2),IHKind(TDULong),IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes()))
+}
+
+example "TC153 surface 009: NINgettext wrong arity" {
+    assert(¬(ni_declaration(NINgettext,NINgettext,NIShape(cf_u(3),IHKind(TDULong),IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 010: NINgettext same width wrong count rank" {
+    assert(¬(ni_declaration(NINgettext,NINgettext,NIShape(cf_u(2),IHKind(TDUInt),IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 011: NIDngettext exact declaration" {
+    assert(ni_declaration(NIDngettext,NIDngettext,NIShape(cf_u(3),IHKind(TDULong),IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes()))
+}
+
+example "TC153 surface 012: NIDngettext wrong arity" {
+    assert(¬(ni_declaration(NIDngettext,NIDngettext,NIShape(cf_u(4),IHKind(TDULong),IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 013: NIDngettext same width wrong count rank" {
+    assert(¬(ni_declaration(NIDngettext,NIDngettext,NIShape(cf_u(3),IHKind(TDUInt),IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 014: NIDcngettext exact declaration" {
+    assert(ni_declaration(NIDcngettext,NIDcngettext,NIShape(cf_u(3),IHKind(TDULong),IHKind(TDInt),cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes()))
+}
+
+example "TC153 surface 015: NIDcngettext wrong arity" {
+    assert(¬(ni_declaration(NIDcngettext,NIDcngettext,NIShape(cf_u(4),IHKind(TDULong),IHKind(TDInt),cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 016: NIDcngettext same width wrong count rank" {
+    assert(¬(ni_declaration(NIDcngettext,NIDcngettext,NIShape(cf_u(3),IHKind(TDUInt),IHKind(TDInt),cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 017: NIDcngettext same width wrong category rank" {
+    assert(¬(ni_declaration(NIDcngettext,NIDcngettext,NIShape(cf_u(3),IHKind(TDULong),IHKind(TDLong),cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 018: NITextdomain exact declaration" {
+    assert(ni_declaration(NITextdomain,NITextdomain,NIShape(cf_u(1),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes()))
+}
+
+example "TC153 surface 019: NITextdomain wrong arity" {
+    assert(¬(ni_declaration(NITextdomain,NITextdomain,NIShape(cf_u(2),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 020: NIBindtextdomain exact declaration" {
+    assert(ni_declaration(NIBindtextdomain,NIBindtextdomain,NIShape(cf_u(2),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes()))
+}
+
+example "TC153 surface 021: NIBindtextdomain wrong arity" {
+    assert(¬(ni_declaration(NIBindtextdomain,NIBindtextdomain,NIShape(cf_u(3),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 022: NICodeset exact declaration" {
+    assert(ni_declaration(NICodeset,NICodeset,NIShape(cf_u(2),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes()))
+}
+
+example "TC153 surface 023: NICodeset wrong arity" {
+    assert(¬(ni_declaration(NICodeset,NICodeset,NIShape(cf_u(3),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 024: nonpointer" {
+    assert(¬(ni_declaration(NICodeset,NICodeset,NIShape(cf_u(2),IHUnavailable,IHUnavailable,cf_no(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 025: nonconst inputs" {
+    assert(¬(ni_declaration(NICodeset,NICodeset,NIShape(cf_u(2),IHUnavailable,IHUnavailable,cf_yes(),cf_no(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 026: variadic" {
+    assert(¬(ni_declaration(NICodeset,NICodeset,NIShape(cf_u(2),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 027: unprefixed" {
+    assert(¬(ni_declaration(NICodeset,NICodeset,NIShape(cf_u(2),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_no(),cf_yes())))
+}
+
+example "TC153 surface 028: unprotected" {
+    assert(¬(ni_declaration(NICodeset,NICodeset,NIShape(cf_u(2),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_no())))
+}
+
+example "TC153 surface 029: wrong symbol" {
+    assert(¬(ni_declaration(NICodeset,NIBindtextdomain,NIShape(cf_u(2),IHUnavailable,IHUnavailable,cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes())))
+}
+
+example "TC153 surface 030: NIDCgettext category 0" {
+    assert(ni_category_ready(NIDCgettext,cf_u(0))=cf_no())
+}
+
+example "TC153 surface 031: NIDCgettext category 5" {
+    assert(ni_category_ready(NIDCgettext,cf_u(5))=cf_yes())
+}
+
+example "TC153 surface 032: NIDCgettext category 6" {
+    assert(ni_category_ready(NIDCgettext,cf_u(6))=cf_no())
+}
+
+example "TC153 surface 033: NIDCgettext category 18446744073709551615" {
+    assert(ni_category_ready(NIDCgettext,cf_u(18446744073709551615))=cf_no())
+}
+
+example "TC153 surface 034: NIDcngettext category 0" {
+    assert(ni_category_ready(NIDcngettext,cf_u(0))=cf_no())
+}
+
+example "TC153 surface 035: NIDcngettext category 5" {
+    assert(ni_category_ready(NIDcngettext,cf_u(5))=cf_yes())
+}
+
+example "TC153 surface 036: NIDcngettext category 6" {
+    assert(ni_category_ready(NIDcngettext,cf_u(6))=cf_no())
+}
+
+example "TC153 surface 037: NIDcngettext category 18446744073709551615" {
+    assert(ni_category_ready(NIDcngettext,cf_u(18446744073709551615))=cf_no())
+}
+
+example "TC153 surface 038: domain query is not message lookup" {
+    assert(¬(ni_category_ready(NITextdomain,cf_u(5))))
+}
