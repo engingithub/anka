@@ -14,11 +14,50 @@ pub(crate) struct AggregateRegion {
     pub(super) length:usize,
     pub(super) storage:AggregateStorage,
 }
+// TC156 leaf extension: low octet 7, then width (7 bits) and shift
+// (6 bits). No other high bits are accepted. Ordinary rows remain exact.
+pub(super) fn bit_field_mask(kind:usize,length:usize)->Result<u64,()> {
+    if kind&255!=7 || kind>>21!=0 || !matches!(length,1|2|8){return Err(());}
+    let width=(kind>>8)&127;let shift=(kind>>15)&63;
+    if width==0 || width+shift>length*8 {return Err(());}
+    Ok((if width==64 {u64::MAX}else{(1u64<<width)-1})<<shift)
+}
+pub(super) fn validate_leaf(previous:Option<(usize,usize,usize)>,offset:usize,length:usize,
+    kind:usize,lo:usize,hi:usize)->Result<(),()> {
+    if length==0 || offset<lo || offset>hi || length>hi-offset{return Err(());}
+    match kind {0=>{},1=>{if length!=16 || offset%16!=0{return Err(());}},_=>{
+        bit_field_mask(kind,length)?;if offset%length!=0{return Err(());}
+    }}
+    if let Some((old,n,k))=previous {
+        if offset<old+n {
+            if offset!=old || length!=n || k&255!=7 || kind&255!=7
+                || ((kind>>15)&63)<((k>>15)&63)+((k>>8)&127){return Err(());}
+        }
+    }
+    Ok(())
+}
+// TC137 integer semantics for an already promoted/common 64-bit pair.
+// Do not narrow before arithmetic. Signed overflow and invalid shifts/division
+// are refused before the only store; unsigned arithmetic is modulo 2^64.
+fn bit_field_arithmetic(op:u64,a:u64,b:u64,unsigned:bool)->Result<u64,()> {
+    let (x,y)=(a as i64,b as i64);
+    Ok(match op {
+        12=>a&b,33=>a|b,75=>a^b,
+        21=>if unsigned {a.wrapping_add(b)}else{x.checked_add(y).ok_or(())? as u64},
+        22=>if unsigned {a.wrapping_sub(b)}else{x.checked_sub(y).ok_or(())? as u64},
+        11=>if unsigned {a.wrapping_mul(b)}else{x.checked_mul(y).ok_or(())? as u64},
+        51=>if unsigned {a.checked_div(b).ok_or(())?}else{x.checked_div(y).ok_or(())? as u64},
+        52=>if unsigned {a.checked_rem(b).ok_or(())?}else{x.checked_rem(y).ok_or(())? as u64},
+        31=>{if b>=64 || (!unsigned && (x<0 || a>(i64::MAX as u64)>>b)){return Err(());}a<<b},
+        32=>{if b>=64{return Err(());}if unsigned {a>>b}else{(x>>b) as u64}},
+        _=>return Err(()),
+    })
+}
 #[derive(Debug)]
-pub(crate) struct AggregateShape {pub(crate) size:usize, leaves:Vec<(usize,usize,bool)>,union_selection:bool}
+pub(crate) struct AggregateShape {pub(crate) size:usize, leaves:Vec<(usize,usize,usize)>,union_selection:bool}
 impl AggregateShape {
-    pub(super) fn union_selection(size:usize,leaves:Vec<(usize,usize,bool)>)->Self {Self{size,leaves,union_selection:true}}
-    pub(crate) fn leaves(&self)->&[(usize,usize,bool)] {&self.leaves}
+    pub(super) fn union_selection(size:usize,leaves:Vec<(usize,usize,usize)>)->Self {Self{size,leaves,union_selection:true}}
+    pub(crate) fn leaves(&self)->&[(usize,usize,usize)] {&self.leaves}
     fn header(bytes:&[u8], limits:super::super::structures::StructureLimits)->Result<(usize,usize),()> {
         fn word(bytes:&[u8],at:usize)->Result<usize,()> {
             usize::try_from(u64::from_le_bytes(bytes.get(at..at+8).ok_or(())?.try_into().map_err(|_|())?)).map_err(|_|())
@@ -31,24 +70,23 @@ impl AggregateShape {
     }
     pub(crate) fn decode(bytes:&[u8], limits:super::super::structures::StructureLimits)->Result<Self,()> {
         let (size,count)=Self::header(bytes,limits)?;
-        let leaf_bytes=count.checked_mul(std::mem::size_of::<(usize,usize,bool)>()).ok_or(())?;
+        let leaf_bytes=count.checked_mul(std::mem::size_of::<(usize,usize,usize)>()).ok_or(())?;
         if leaf_bytes>limits.scratch_bytes {return Err(());}
         let word=|at:usize|->Result<usize,()> {
             usize::try_from(u64::from_le_bytes(bytes.get(at..at+8).ok_or(())?.try_into().map_err(|_|())?)).map_err(|_|())
         };
         let mut leaves=Vec::new();leaves.try_reserve_exact(count).map_err(|_|())?;
         if leaves.capacity()!=count {return Err(());}
-        let mut end=0;
+        let mut previous=None;
         for i in 0..count {
             let at=24+i*24;let offset=word(at)?;let length=word(at+8)?;let kind=word(at+16)?;
-            if length==0 || offset<end || offset>size || length>size-offset || kind>1
-                || (kind==1 && (length!=16 || offset%16!=0)) {return Err(());}
-            end=offset+length;leaves.push((offset,length,kind==1));
+            validate_leaf(previous,offset,length,kind,0,size)?;
+            previous=Some((offset,length,kind));leaves.push((offset,length,kind));
         }
         Ok(Self {size,leaves,union_selection:false})
     }
     fn pointer_at(&self,offset:usize)->bool {
-        self.leaves.binary_search_by_key(&offset,|l|l.0).ok().is_some_and(|i|self.leaves[i].2)
+        self.leaves.binary_search_by_key(&offset,|l|l.0).ok().is_some_and(|i|self.leaves[i].2==1)
     }
 }
 #[derive(Debug)]
@@ -77,7 +115,7 @@ impl Fabric {
     /// Descriptor bytes are borrowed, not copied. Leaves, payload, tags and the
     /// replacement sparse map coexist until the atomic commit.
     pub(super) fn aggregate_scratch_bytes(&self,size:usize,count:usize)->Result<usize,()> {
-        let leaves=count.checked_mul(std::mem::size_of::<(usize,usize,bool)>()).ok_or(())?;
+        let leaves=count.checked_mul(std::mem::size_of::<(usize,usize,usize)>()).ok_or(())?;
         let tags=count.checked_mul(std::mem::size_of::<Option<ScopedPointer>>()).ok_or(())?;
         // Conservative sparse-tree node reservation per potential entry. The
         // std B-tree has <=11 entries and <=12 edges per node; allow 16 and 32
@@ -177,14 +215,61 @@ impl Fabric {
         let end=base+length;
         for r in &mut self.aggregate_init {
             let lo=base.max(r.base as u64);let hi=end.min(r.base as u64+r.initialized.len() as u64);
-            if lo<hi {r.initialized[(lo-r.base as u64) as usize..(hi-r.base as u64) as usize].fill(1);}
+            if lo<hi {r.initialized[(lo-r.base as u64) as usize..(hi-r.base as u64) as usize].fill(255);}
         }
     }
     pub(super) fn aggregate_initialized(&self,base:usize,length:usize)->bool {
         self.aggregate_init.iter().all(|r| {
             let lo=base.max(r.base);let hi=(base+length).min(r.base+r.initialized.len());
-            lo>=hi || r.initialized[lo-r.base..hi-r.base].iter().all(|b|*b==1)
+            lo>=hi || r.initialized[lo-r.base..hi-r.base].iter().all(|b|*b==255)
         })
+    }
+    // The existing one-byte-per-storage-byte shadow is now a bit mask.
+    // Ordinary writes still initialize all eight bits, with no extra charge.
+    fn mask_initialized(&self,base:usize,length:usize,mask:u64)->bool {
+        self.aggregate_init.iter().all(|r| {
+            let lo=base.max(r.base);let hi=(base+length).min(r.base+r.initialized.len());
+            (lo..hi).all(|at| {
+                let m=(mask>>((at-base)*8)) as u8;
+                r.initialized[at-r.base]&m==m
+            })
+        })
+    }
+    fn mark_mask_initialized(&mut self,base:usize,length:usize,mask:u64) {
+        for r in &mut self.aggregate_init {
+            let lo=base.max(r.base);let hi=(base+length).min(r.base+r.initialized.len());
+            for at in lo..hi {r.initialized[at-r.base]|=(mask>>((at-base)*8)) as u8;}
+        }
+    }
+    /// Called with a freshly authorized, plain, whole-unit region. No guest
+    /// pointer kind is created. No dynamic storage or uninitialized sibling
+    /// value is exposed; the preserved bits are opaque payload.
+    pub(crate) fn bit_field_access(&mut self,region:AggregateRegion,descriptor:u64,
+        value:Option<u64>,operation:u64,flags:u64)->Result<u64,()> {
+        let width=(descriptor&127) as usize;let shift=((descriptor>>7)&63) as usize;
+        let size=((descriptor>>13)&15) as usize;
+        let signed=descriptor&(1<<17)!=0;let boolean=descriptor&(1<<18)!=0;
+        if descriptor>>19!=0 || size!=region.length || !matches!(size,1|2|8)
+            || region.base%size!=0 || (boolean && (signed || width!=1 || size!=1)){return Err(());}
+        let mask=bit_field_mask(7|(width<<8)|(shift<<15),size)?;
+        if (operation==0 && flags!=0) || (operation!=0 && (value.is_none() || flags>3
+            || !matches!(operation,11|12|21|22|31|32|33|51|52|75))){return Err(());}
+        if (value.is_none() || operation!=0) && !self.mask_initialized(region.base,size,mask){return Err(());}
+        let mut bytes=[0u8;8];bytes[..size].copy_from_slice(self.aggregate_bytes(region)?);
+        let old=u64::from_le_bytes(bytes);
+        let project=|word:u64| {
+            let field=(word&mask)>>shift;
+            if signed && width<64 && field&(1u64<<(width-1))!=0 {field|(!0u64<<width)}else{field}
+        };
+        let word=if let Some(v)=value {
+            let v=if operation==0 {v}else{bit_field_arithmetic(operation,project(old),v,flags&1!=0)?};
+            let v=if boolean {u64::from(v!=0)}else{v};
+            let next=(old&!mask)|((v<<shift)&mask);
+            self.memory[region.base..region.base+size].copy_from_slice(&next.to_le_bytes()[..size]);
+            self.mark_mask_initialized(region.base,size,mask);
+            next
+        }else{old};
+        Ok(project(if flags&2!=0 {old}else{word}))
     }
     fn aggregate_tag(&self,region:AggregateRegion,offset:usize)->Option<ScopedPointer> {
         match region.storage {
@@ -209,6 +294,21 @@ impl Fabric {
             }
         }
     }
+    // Alternative selection can retire old pointer tags, but a masked
+    // operation must never preserve payload from an overlapping tagged cell.
+    fn bit_field_destination_plain(&self,region:AggregateRegion,shape:&AggregateShape)->bool {
+        let overlaps=|at:usize| shape.leaves.iter().any(|&(offset,length,kind)|
+            kind&255==7 && at<region.base+offset+length && region.base+offset<at+16);
+        match region.storage {
+            AggregateStorage::Local{..}=>self.pointer_cells.keys().all(|(object,_,offset)|
+                self.translate(*object,*offset).is_some_and(|at|!overlaps(at as usize))),
+            AggregateStorage::Heap{first,alignment}=>{
+                let count=(alignment+region.length+15)/16;
+                (0..count).all(|i|self.aggregate_heap_tag(first+i).is_none()
+                    || !overlaps(region.base-alignment+i*16))
+            }
+        }
+    }
     pub(crate) fn aggregate_copy(&mut self,dst:AggregateRegion,src:Option<AggregateRegion>,shape:&AggregateShape)->Result<(),()> {
         self.aggregate_copy_mode(dst,src,shape,shape.union_selection)
     }
@@ -217,12 +317,16 @@ impl Fabric {
     }
     fn aggregate_copy_mode(&mut self,dst:AggregateRegion,src:Option<AggregateRegion>,shape:&AggregateShape,union_selection:bool)->Result<(),()> {
         if dst.length!=shape.size || src.is_some_and(|r|r.length!=shape.size)
-            || (!union_selection && !self.aggregate_tags_fit(dst,shape)) {return Err(());}
+            || (!union_selection && !self.aggregate_tags_fit(dst,shape))
+            || (union_selection && shape.leaves.iter().any(|l|l.2&255==7)
+                && !self.bit_field_destination_plain(dst,shape)) {return Err(());}
         if let Some(src)=src {
             if (dst.base!=src.base && dst.base<src.base+src.length && src.base<dst.base+dst.length)
                 || !self.aggregate_tags_fit(src,shape) {return Err(());}
-            for &(offset,length,_) in &shape.leaves {
-                if !self.aggregate_initialized(src.base+offset,length) {return Err(());}
+            for &(offset,length,kind) in &shape.leaves {
+                if kind&255==7 {
+                    if !self.mask_initialized(src.base+offset,length,bit_field_mask(kind,length)?) {return Err(());}
+                } else if !self.aggregate_initialized(src.base+offset,length) {return Err(());}
             }
         }
         let scratch=self.aggregate_scratch_bytes(shape.size,shape.leaves.capacity())?;
@@ -234,16 +338,20 @@ impl Fabric {
         if tags.capacity()!=shape.leaves.len(){return Err(());}
         for &(offset,length,pointer) in &shape.leaves {
             let mut tag=None;
+            if pointer&255==7 {
+                if (dst.base+offset)%length!=0 || src.is_some_and(|r|(r.base+offset)%length!=0){return Err(());}
+                bit_field_mask(pointer,length)?;
+            }
             if let Some(src)=src {
                 bytes[offset..offset+length].copy_from_slice(&self.memory[src.base+offset..src.base+offset+length]);
-                if pointer {
+                if pointer==1 {
                     if (src.base+offset)%16!=0 {return Err(());}
                     tag=self.aggregate_tag(src,offset);
                     let words=tag.map(|p|p.words()).unwrap_or([0,0]);
                     if bytes[offset..offset+8]!=words[0].to_le_bytes() || bytes[offset+8..offset+16]!=words[1].to_le_bytes() {return Err(());}
                 }
             }
-            if pointer && (dst.base+offset)%16!=0 {return Err(());}
+            if pointer==1 && (dst.base+offset)%16!=0 {return Err(());}
             tags.push(tag);
         }
         let mut replacement=self.pointer_cells.clone();
@@ -256,7 +364,7 @@ impl Fabric {
         });
         if let AggregateStorage::Local{object,generation,offset:at}=dst.storage {
             for (&(offset,_,pointer),tag) in shape.leaves.iter().zip(&tags) {
-                if pointer {
+                if pointer==1 {
                     let key=(object,generation,at+offset as u64);
                     replacement.remove(&key);
                     if let Some(p)=tag {replacement.insert(key,*p);}
@@ -270,8 +378,18 @@ impl Fabric {
             for i in 0..(alignment+dst.length+15)/16 {self.aggregate_heap_set(first+i,None);}
         }}
         for (&(offset,length,pointer),tag) in shape.leaves.iter().zip(tags) {
+            if pointer&255==7 {
+                let mask=bit_field_mask(pointer,length).expect("preflight bit-field mask");
+                for i in 0..length {
+                    let m=(mask>>(8*i)) as u8;
+                    let at=dst.base+offset+i;
+                    self.memory[at]=(self.memory[at]&!m)|(bytes[offset+i]&m);
+                }
+                self.mark_mask_initialized(dst.base+offset,length,mask);
+                continue;
+            }
             self.memory[dst.base+offset..dst.base+offset+length].copy_from_slice(&bytes[offset..offset+length]);
-            if pointer {
+            if pointer==1 {
                 if let AggregateStorage::Heap{first,alignment}=dst.storage {self.aggregate_heap_set(first+(alignment+offset)/16,tag);}
             }
             self.mark_aggregate_initialized((dst.base+offset) as u64,length as u64);

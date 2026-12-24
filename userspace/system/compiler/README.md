@@ -1,5 +1,7 @@
 # AnkaCC, AnkaPP and AnkaLD
 
+[TC156 protected scalar bit-fields](../../../docs/BIT_FIELDS_RUNTIME.md) extends both producers with checked width, allocation-unit layout, promoted field expressions and typed masked aggregate leaves. Complete exported bit-field types use ATY1 v7 (ordinary descriptors retain v6). Native checks and [corrected laptop acceptance](../../../docs/BIT_FIELDS_CORRECTED_LAPTOP_VERIFICATION.json) passed: exact guest fixed point, both protected execution paths, and the formerly failing TC144 mutation test. A new full regression is deferred to the next integration checkpoint; a fresh pinned dependency audit remains pending.
+
 [TC152 integer header](../../../docs/INTEGER_HEADER_RUNTIME.md) adds target
 `stdint.h` and checked constant expansion in the shared PP136 preprocessor,
 without changing the two compiler emitters or integer/pointer ABI. Native

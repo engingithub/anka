@@ -1,0 +1,18 @@
+import "anka110_bit_fields_aggregates_core.kleis"
+// Model identities are full canonical declaration identities, not live grants.
+// Order 0 denotes this selected low-to-high, little-endian layout. It is not
+// an assigned wire feature bit. Unknown/unsupported feature is a refusal.
+data BFDescriptor = BFDescriptor(tag : BitVec(256),member : BitVec(256),field : BFField,order : BitVec64)
+define bf_descriptor_ok(d : BFDescriptor) = match d { BFDescriptor(t,m,f,o) =>
+    t≠cf_id(0) ∧ m≠cf_id(0) ∧ bf_field_ok(f) ∧ o=cf_u(0) ∧
+    match f { BFField(k,p,s,w,q,n) => n } }
+define bf_module(a : BFDescriptor,b : BFDescriptor,canonical : Bool,enabled : Bool,profiles : Bool) =
+    bf_descriptor_ok(a) ∧ bf_descriptor_ok(b) ∧ enabled ∧ profiles ∧
+    sg_module_pair(cf_yes(),cf_yes(),cf_yes(),canonical ∧ a=b)
+define bf_publish(known : Bool,checked : Bool,exact_fixed_point : Bool,integer_abi : Bool,pointer_abi : Bool,aggregate_abi : Bool) =
+    known ∧ checked ∧ exact_fixed_point ∧ integer_abi ∧ pointer_abi ∧ aggregate_abi
+
+// Exact existing publication/profile checks plus the bit-field descriptor proof.
+define bf_artifact(layout : BitVec(256),loaded : BitVec(256),profile : BitVec(256),receipt : BitVec(256),
+    version : Bool,complete : Bool,relocations : Bool,grant : Bool,fields : Bool) =
+    fields ∧ ux_publication(layout,loaded,profile,receipt,version,complete,relocations,grant)

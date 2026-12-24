@@ -8,6 +8,8 @@
 
 pub const TYPE_MAGIC: &[u8; 8] = b"ANKATY1\0";
 pub const TYPE_VERSION: u64 = 6;
+pub const BIT_FIELD_TYPE_VERSION: u64 = 7;
+const BIT_FIELD: u64 = 1 << 31;
 pub const HEADER_BYTES: usize = 40;
 pub const DECL_BYTES: usize = 112;
 pub const FIELD_BYTES: usize = 176;
@@ -154,9 +156,10 @@ impl<'a> TypeEvidence<'a> {
     pub fn parse(bytes: &'a [u8], limits: TypeLimits, work: &mut TypeWork) -> Result<Self, TypeError> {
         work.take(1)?;
         if bytes.len() < HEADER_BYTES || bytes.get(..8) != Some(TYPE_MAGIC.as_slice())
-            || word(bytes,8)? != TYPE_VERSION || word(bytes,16)? != bytes.len() as u64 {
+            || !matches!(word(bytes,8)?,TYPE_VERSION|BIT_FIELD_TYPE_VERSION) || word(bytes,16)? != bytes.len() as u64 {
             return Err(TypeError::Header);
         }
+        let version = word(bytes,8)?;
         let declarations = word(bytes,24)?;
         let functions = word(bytes,32)?;
         if bytes.len() as u64 > limits.bytes || declarations > limits.declarations
@@ -214,6 +217,7 @@ impl<'a> TypeEvidence<'a> {
         }
         if next!=bytes.len(){return Err(TypeError::Bounds);}
         at = HEADER_BYTES;
+        let mut saw_bit_field = false;
         for _ in 0..declarations {
             work.take(1)?;
             let d = this.decl_at(at)?;
@@ -230,13 +234,21 @@ impl<'a> TypeEvidence<'a> {
                 continue;
             }
             let (mut used, mut alignment, mut rank) = (0u64,1u64,1u64);
+            let mut open:Option<(u64,u64,u64,u64)>=None; // integer rank, size, offset, used bits
+            let mut named=false;
             for i in 0..d.count() {
                 work.take(1)?;
                 let f = d.field(i);
-                if !identifier(&f[..64]) { return Err(TypeError::Name); }
-                for j in 0..i {
-                    work.take(1)?;
-                    if d.field(j)[..64] == f[..64] { return Err(TypeError::Duplicate); }
+                let count=word(f,168)?;
+                let bit_field=count&BIT_FIELD!=0;
+                let has_name=identifier(&f[..64]);
+                if !has_name && !(bit_field && f[..64].iter().all(|&b|b==0)) {return Err(TypeError::Name);}
+                if has_name {
+                    named=true;
+                    for j in 0..i {
+                        work.take(1)?;
+                        if d.field(j)[..64] == f[..64] { return Err(TypeError::Duplicate); }
+                    }
                 }
                 let r = this.reference(&f[64..160],work)?;
                 let (size,a,child_rank) = this.layout(r,work)?;
@@ -245,7 +257,29 @@ impl<'a> TypeEvidence<'a> {
                 if child_rank >= d.rank() { return Err(TypeError::Cycle); }
                 rank = rank.max(child_rank.checked_add(1).ok_or(TypeError::Cycle)?);
                 let offset = word(f,160)?;
-                let count = word(f,168)?;
+                if bit_field {
+                    if version!=BIT_FIELD_TYPE_VERSION || !matches!(d.kind(),0|1)
+                        || count&!(BIT_FIELD|8191)!=0 || r.depth()!=0 {return Err(TypeError::Layout);}
+                    let integer_rank=match r.kind() {5=>0,2|6|7=>1,8|9=>2,1|10=>3,11|12=>4,13|14=>5,_=>return Err(TypeError::Type)};
+                    let width=count&127;let shift=(count>>7)&63;
+                    if width>(if r.kind()==5 {1}else{size*8}) || width==0 && has_name{return Err(TypeError::Layout);}
+                    alignment=alignment.max(a);
+                    if width==0 {
+                        used=align(used,a)?;open=None;
+                        if offset!=used || shift!=0{return Err(TypeError::Layout);}
+                    }else{
+                        let (start,expected)=match open {
+                            Some((k,n,at,bits)) if k==integer_rank && n==size && bits+width<=size*8=>(at,bits),
+                            _=>{let at=align(used,a)?;used=at.checked_add(size).filter(|&n|n<=SIGNED_MAX).ok_or(TypeError::Layout)?;(at,0)}
+                        };
+                        if offset!=start || shift!=expected{return Err(TypeError::Layout);}
+                        open=Some((integer_rank,size,start,shift+width));
+                    }
+                    saw_bit_field = true;
+                    continue;
+                }
+                open=None;
+                if count>=BIT_FIELD {return Err(TypeError::Layout);}
                 if (count == 0 && (d.kind()!=2 || d.complete())) || offset != if d.kind()>=3 {0} else {align(used,a)?} {
                     return Err(TypeError::Layout);
                 }
@@ -256,9 +290,14 @@ impl<'a> TypeEvidence<'a> {
                 used = if d.kind()>=3 {used.max(next)} else {next};
                 alignment = alignment.max(a);
             }
-            if d.size() != align(used,alignment)? || d.alignment() != alignment || d.rank() != rank {
+            if !named || d.size() != align(used,alignment)? || d.alignment() != alignment || d.rank() != rank {
                 return Err(TypeError::Layout);
             }
+        }
+        // The version is canonical, not an optional feature advertisement.
+        // Ordinary type evidence retains v6; v7 requires a validated bit-field.
+        if (version == BIT_FIELD_TYPE_VERSION) != saw_bit_field {
+            return Err(TypeError::Header);
         }
         for i in 0..functions {
             work.take(1)?;
@@ -365,7 +404,7 @@ impl<'a> TypeEvidence<'a> {
                 if chosen.is_some_and(|member|member!=i){continue;}
                 work.take(1)?;let f=d.field(i);let child=Ref{raw:&f[64..160]};
                 let (stride,_)=geometry(child,child.depth(),work)?;
-                let count=word(f,168)?;work.take(count)?;
+                let count=word(f,168)?;if count&BIT_FIELD!=0{continue;}work.take(count)?;
                 let count=usize::try_from(count).map_err(|_|TypeError::Limit)?;
                 todo.try_reserve(count).map_err(|_|TypeError::Limit)?;
                 for j in (0..count).rev() {
@@ -399,7 +438,7 @@ impl<'a> TypeEvidence<'a> {
             }else{None};
             for i in (0..d.count()).rev(){
                 if chosen.is_some_and(|member|member!=i){continue;}
-                let f=d.field(i);let child:&[u8]=&f[64..160];let count=word(f,168)?;work.take(count)?;
+                let f=d.field(i);let child:&[u8]=&f[64..160];let count=word(f,168)?;if count&BIT_FIELD!=0{continue;}work.take(count)?;
                 let (stride,_,_)=self.layout(Ref{raw:child},work)?;
                 let start=base.checked_add(word(f,160)?).ok_or(TypeError::Bounds)?;
                 todo.try_reserve(usize::try_from(count).map_err(|_|TypeError::Limit)?).map_err(|_|TypeError::Limit)?;

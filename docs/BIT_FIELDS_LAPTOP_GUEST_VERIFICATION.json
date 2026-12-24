@@ -1,0 +1,80 @@
+{
+  "task": "TC156",
+  "date": "2026-12-24",
+  "scope": "user-supplied laptop --guest-only acceptance, verified archive source pins; no remote Rust execution",
+  "source_ledger_sha256": "2fd6724676e60013632ac2ba20790d7fd515a2467268f7406c639c0efa6ab26c",
+  "archive_runtime_source_pins_verified": {
+    "userspace/system/compiler/ankacc2_abi2.c": "9f8d0cf8ec1b93fb583255ef0f890aa0cfec06d47f6004861663e760f0d0c0e0",
+    "userspace/system/compiler/ankacc2_stage3.c": "6a158d5012a2c48cc4a8c3c240ad7e06e486ff094d9a411261304b69c279f420",
+    "userspace/system/compiler/ankald.c": "eff1044ef1bdc283ed5729f9e9bae205a9d2891ef9bfc9d0337f27a123c9c221",
+    "src/anka64/compiler_adapter/interfaces/tests.rs": "dcba19588031896edf2179946d6201fe344d060f799c0ede4b1850bafe9dd1bd",
+    "src/anka64/compiler_adapter/interfaces.rs": "7a0c3ef650ecc6c9189fcaecb398a7868bf7979a3e7cf860081617d5b2732277",
+    "src/anka64/core/structures.rs": "839fb970e1fec5ee14943bc810f2feaa8e187903d0e9eb8eb06e3170319f87bb",
+    "src/anka64/core/tests/structures.rs": "042cb3a4d53a4b26737d074b61ec07655a64a7a387eadd2783a839a9b05bf1b6",
+    "src/anka64/fabric/structures.rs": "9575c61b0f37e0a2d31f4eb4df0e312445e379af6b6f7b2b18588d5898d5ddc4",
+    "src/anka64/fabric/unions.rs": "9e14a706f886bdb211d3f53e1766878558544c06b630032efba43b55136112d4",
+    "src/anka64/os/structures.rs": "3c4dc845bfe68975865b2eb946cff180c37e1ba74cfaca1d37893dee9f505b16",
+    "src/anka64/userspace_rebuild/bit_fields_tests.rs": "24b597a584996b78edc4b58ce189769b48ba24a28bae031a58d040e3e30e548e",
+    "src/anka64/userspace_rebuild.rs": "f97b7b627d7a84cf50f0e61a68690b8e9684e33d464de944bfe3c8e727083a2c",
+    "userspace/bin/bit_fields_probe.c": "ea8a1f030d807d327e9978aa2137c9d3c64ebd5e603e429a68adaac87a453eb2",
+    "scripts/anka_bit_fields_runtime.py": "7f16e3f12ecf060362d1385e4e13ecc590f9d679013903c19c816c85d8531a36",
+    "scripts/check-anka110-bit-fields-runtime.sh": "32c290a98b459bbf1e09ff823d5fa9811e3f0fa03579f28d86179fef922ca2b6",
+    "scripts/test_anka110_bit_fields_compiler.py": "800fe25332c0079262432913ed3e5ff885ead4dbacf79b166631958e6f59dcec",
+    "config/bit-fields-acceptance.json": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c"
+  },
+  "archive_formal_and_immutable_pins_verified": 23,
+  "archive_configuration_sha256": {
+    "config/compiler-run.conf": "6ac6f2ed7fe32a0bd89a6d33e4baf6b16690d65dea48c4b4a7a6cfaa65cf5885",
+    "config/structures.conf": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2",
+    "config/preprocessing.conf": "ea06454604e61d94e18cb63e509cbff891fbf7e72a091718bfdb7b1e0a35d304",
+    "config/application-run.conf": "739b7ce17d562da0fc7bb008d437a390c371cf6a509c9420ef319452a223441c",
+    "config/compiler-memory.conf": "265eedea04660aa431f0371a6a1993d9a30e8442bb4ac5045210855224882228",
+    "config/linker-memory.conf": "63dfd95d6639b8dc45a2370230ec7a5be0ce68fb60f2ad96326b1437d0055b4d",
+    "config/compiler-service-memory.conf": "ca2f5f81f2479103da6147380c89d664cc840eeb422708e71579020b0d3aa4db",
+    "config/compiler-storage-large.conf": "df68d9c6ffd7c27ad402c472deab41c739e50c6b1abaeda7b2d8d372c73ddeea",
+    "config/stdio.conf": "4000759641fcb0f11d286e4aa087f4963b97645b49eae3ab32af3a9ad51a14b4",
+    "config/locale.conf": "f585f438ab6598ea93abd4208a771237424445ed2f7e65e30b8e4ff19e5b235b",
+    "config/target-headers.conf": "1309977276be73faa2029a8c70db0ced8cda7732a4f2d629bec8201c5296f045",
+    "config/regex-audit.json": "68d8efd99b0754db4c828c6ee18a3a20f2b76b5ee413f0d7c867a332203cd17e",
+    "config/bit-fields-acceptance.json": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c"
+  },
+  "uploaded_log_sha256": "101279e0966450df93f9c2e89e01dfc91838e9bdd5328700c0e4c6639bf6d66b",
+  "stored_log_sha256": "c7f851532607639f092f4c36f73c0ab3cd9f6b9cb7ddd6eed7e5f0d5a4cf6fe9",
+  "log_normalization": "strip trailing ASCII spaces/tabs only",
+  "laptop_native_preprocessor_and_compiler_tests_passed": 9,
+  "laptop_rust_build_passed": true,
+  "laptop_focused_tests_passed": 8,
+  "exact_guest_fixed_point": {
+    "aom_bytes": 811408,
+    "linked_image_bytes": 532008,
+    "complete_byte_equality_reported": true
+  },
+  "guest_stage3_and_abi2_expected_results": {
+    "complete bit-field probe": "Exited(42)",
+    "uninitialized sibling": "ProtectionFault",
+    "uninitialized copy": "ProtectionFault",
+    "signed compound overflow": "ProtectionFault",
+    "inactive union update": "ProtectionFault",
+    "tagged allocation unit": "ProtectionFault",
+    "one past structure": "ProtectionFault"
+  },
+  "guest_stage3_cases_passed": 7,
+  "guest_abi2_cases_passed": 7,
+  "abi2_transient_bytes_after_each_case": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "guest_elapsed_seconds": 638.94,
+  "guest_only_selection_passed": true,
+  "full_regression_passed": null,
+  "fresh_pinned_dependency_audit_passed": null,
+  "remaining_contract_refinement_limits": [
+    "independent typed-site descriptor attestation",
+    "partial allocation-unit union common-prefix access"
+  ]
+}

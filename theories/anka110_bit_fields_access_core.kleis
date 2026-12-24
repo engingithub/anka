@@ -1,0 +1,25 @@
+// Only trusted layout validation constructs an internal whole-unit view.
+// It is not an addressable C bit-field and cannot escape into a scalar value.
+import "anka110_bit_fields_values_core.kleis"
+import "anka110_structures_lifetime_core.kleis"
+data BFContext = BFContext(base : SGAddress,object : BitVec(256),generation : BitVec64,scope : BitVec64,
+    extent : BitVec64,current : Bool,authentic : Bool,typed : Bool,plain : Bool,
+    active : Bool,common_read : Bool,readonly : Bool)
+define bf_unit(f : BFField,c : BFContext,write : Bool,initial : Bool) : SGAddress =
+    match c { BFContext(base,id,g,scope,e,live,auth,typed,plain,active,common,ro) =>
+    match f { BFField(k,o,s,w,q,n) =>
+        if bf_field_ok(f) ∧ n ∧ plain ∧ (active ∨ (¬write ∧ common)) ∧
+            (¬write ∨ (¬ro ∧ (initial ∨ bvand(q,cf_u(1))=cf_u(0)))) then
+            match sg_member(base,o,td_bytes(k),id,g,scope,e,if write then cf_u(3) else cf_u(1),live,auth,typed) {
+                SGDenied => SGDenied |
+                SGAddress(ptr,frame) => match ptr {
+                    CPPointer(i,gen,l,h,p,r) => if cf_padding(p,td_bytes(k))=cf_u(0) then SGAddress(ptr,frame) else SGDenied |
+                    other => SGDenied }
+            }
+        else SGDenied } }
+define bf_admit(f : BFField,c : BFContext,write : Bool,initial : Bool) = bf_unit(f,c,write,initial)≠SGDenied
+// Same checked whole unit under current identity, generation, permissions,
+// layout, plain classification and serialized custody at the commit boundary.
+define bf_commit(f : BFField,before : BFContext,now : BFContext,initial : Bool,custody : Bool) =
+    custody ∧ bf_admit(f,before,cf_yes(),initial) ∧
+    bf_unit(f,before,cf_yes(),initial)=bf_unit(f,now,cf_yes(),initial)

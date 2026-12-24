@@ -1,0 +1,52 @@
+// Allocation geometry uses TC137 storage and TC135 checked layout.
+// The open unit is fully reserved; no field crosses its boundary.
+import "anka110_bit_fields_types_core.kleis"
+import "anka110_structures_layout_core.kleis"
+data BFField = BFField(kind : TDIntKind,offset : BitVec64,shift : BitVec64,width : BitVec64,cv : BitVec64,named : Bool)
+define bf_storage(k : TDIntKind) = bvmul(td_bytes(k),cf_u(8))
+define bf_field_ok(f : BFField) : Bool = match f { BFField(k,o,s,w,q,n) =>
+    td_qualifiers(q) ∧ bvule(w,td_width(k)) ∧ cf_span(s,w,bf_storage(k)) ∧
+    cf_padding(o,td_bytes(k))=cf_u(0) }
+data BFLayout = BFLayout(layout : SGLayout,open : Bool,kind : TDIntKind,start : BitVec64,used : BitVec64,named : Bool)
+define bf_layout(s : BFLayout) = match s { BFLayout(l,o,k,p,u,n) => l }
+define bf_empty(rank : BitVec64) = BFLayout(sg_empty(rank),cf_no(),TDInt,cf_u(0),cf_u(0),cf_no())
+define bf_bad(s : BFLayout) = match s { BFLayout(l,o,k,p,u,n) =>
+    BFLayout(SGLayout(sg_end(l),sg_align(l),sg_fields(l),sg_rank(l),cf_no()),o,k,p,u,n) }
+define bf_shape(s : BFLayout) : Bool = match s { BFLayout(l,o,k,p,u,n) =>
+    sg_valid(l) ∧ cf_alignment(sg_align(l)) ∧
+    (¬o ∨ (cf_span(p,td_bytes(k),sg_end(l)) ∧ bvadd(p,td_bytes(k))=sg_end(l) ∧
+    cf_padding(p,td_bytes(k))=cf_u(0) ∧ u≠cf_u(0) ∧ bvule(u,bf_storage(k)))) }
+define bf_share(s : BFLayout,k : TDIntKind,w : BitVec64) : Bool = match s { BFLayout(l,o,old,p,u,n) =>
+    bf_shape(s) ∧ o ∧ td_rank(old)=td_rank(k) ∧ td_bytes(old)=td_bytes(k) ∧
+    cf_span(u,w,bf_storage(k)) }
+define bf_place(s : BFLayout,k : TDIntKind,w : BitVec64,q : BitVec64,n : Bool) = match s { BFLayout(l,o,old,p,u,any) =>
+    if bf_share(s,k,w) then BFField(k,p,u,w,q,n)
+    else BFField(k,cf_start(sg_end(l),td_bytes(k)),cf_u(0),w,q,n) }
+define bf_append(s : BFLayout,k : TDIntKind,w : BitVec64,q : BitVec64,n : Bool,unique : Bool,bytes : BitVec64,fields : BitVec64) =
+    match s { BFLayout(l,o,old,p,u,any) =>
+    if ¬bf_shape(s) ∨ ¬unique ∨ ¬td_qualifiers(q) ∨ bvugt(w,td_width(k)) ∨ (n ∧ w=cf_u(0)) ∨
+        ¬bvult(sg_fields(l),fields) ∨ bvugt(sg_end(l),bytes) then bf_bad(s)
+    else if w=cf_u(0) then
+        if bvule(cf_padding(sg_end(l),td_bytes(k)),bvsub(bytes,sg_end(l))) then
+            BFLayout(SGLayout(cf_start(sg_end(l),td_bytes(k)),sg_max(sg_align(l),td_bytes(k)),
+                bvadd(sg_fields(l),cf_u(1)),sg_rank(l),cf_yes()),cf_no(),k,cf_u(0),cf_u(0),any)
+        else bf_bad(s)
+    else if bf_share(s,k,w) then
+        BFLayout(SGLayout(sg_end(l),sg_align(l),bvadd(sg_fields(l),cf_u(1)),sg_rank(l),cf_yes()),
+            cf_yes(),k,p,bvadd(u,w),any ∨ n)
+    else let next=sg_append(l,td_bytes(k),td_bytes(k),cf_no(),cf_yes(),cf_u(0),bytes,fields,unique) in
+        if sg_valid(next) then BFLayout(next,cf_yes(),k,cf_start(sg_end(l),td_bytes(k)),w,any ∨ n) else bf_bad(s) }
+define bf_ordinary(s : BFLayout,z : BitVec64,a : BitVec64,pointer : Bool,complete : Bool,child : BitVec64,bytes : BitVec64,fields : BitVec64,unique : Bool) =
+    if bf_shape(s) then
+        let next=sg_append(bf_layout(s),z,a,pointer,complete,child,bytes,fields,unique) in
+        if sg_valid(next) then BFLayout(next,cf_no(),TDInt,cf_u(0),cf_u(0),cf_yes()) else bf_bad(s)
+    else bf_bad(s)
+define bf_finish(s : BFLayout,limit : BitVec64) = match s { BFLayout(l,o,k,p,u,n) =>
+    bf_shape(s) ∧ n ∧ sg_finishable(l,limit) }
+// Declaration admission ties the evaluated ICE to checked layout. No separate
+// width supplied by a caller may disagree with the canonical constant.
+define bf_declare(s : BFLayout,t : TDType,w : TDExpression,ice : Bool,named : Bool,unique : Bool,bytes : BitVec64,fields : BitVec64) =
+    if bf_width_ok(t,w,ice,named) then
+        match td_base(t) { TDInteger(k) => match w { TDExpression(wk,v,ok) =>
+            bf_append(s,k,v,td_cv(t),named,unique,bytes,fields) } | other => bf_bad(s) }
+    else bf_bad(s)

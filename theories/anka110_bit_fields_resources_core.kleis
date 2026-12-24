@@ -1,0 +1,11 @@
+import "anka110_bit_fields_metadata_core.kleis"
+import "anka110_structures_resources_core.kleis"
+// Representation limits and policy are independently selected. Unit storage
+// does not create one allocation, pointer, or protected capability per member.
+define bf_capacity(fields : BitVec64,policy : BitVec64,wire : BitVec64,record : BitVec64,metadata : BitVec64) =
+    sg_capacity(fields,policy,wire) ∧ cf_array(fields,record,metadata)
+define bf_reserve(used : BitVec64,request : BitVec64,limit : BitVec64) = sg_room(used,request,limit)
+define bf_peak(unit : BitVec64,staging : BitVec64,other : BitVec64,jobs : BitVec64,limit : BitVec64) =
+    sg_peak(unit,other,staging,jobs,limit)
+define bf_release(live : BitVec64,owned : BitVec64,exact : Bool) =
+    if exact then sg_release(live,owned) else live

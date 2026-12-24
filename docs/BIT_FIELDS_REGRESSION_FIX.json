@@ -1,0 +1,127 @@
+{
+  "task": "TC156",
+  "kind": "canonical ATY1 version correction",
+  "date": "2026-12-24",
+  "laptop_reported_regression": {
+    "passed": 2599,
+    "failed": 1,
+    "ignored": 58,
+    "elapsed_seconds": 3265.05,
+    "watchdog_exit": 101,
+    "failed_test": "anka64::calls::tests::tc144_call_contract_mutations_and_limits_fail_closed",
+    "panic_detail_supplied": false
+  },
+  "source_diagnosis": "Likely mutation 4 changes v6 to v7 in the ordinary indirect-spill call-type evidence. Both versions were accepted without requiring a bit-field for v7.",
+  "native_before_fix": {
+    "fixture": "src/anka64/userspace_rebuild/calls_fixtures/stage3-indirect_spill-0.aom",
+    "metadata_offsets": [
+      2936,
+      7512
+    ],
+    "field_marker_present": false,
+    "original_link_status": 0,
+    "single_copy_version_flip_status": 9,
+    "both_copies_version_flip_status": 0
+  },
+  "correction": "Both readers require ATY1 v7 exactly when a validated bit-field record is present; v6 otherwise. Existing traversal and configurable work policy retained; no compiler producer changes.",
+  "native_after_fix": {
+    "predecessor_pins_verified": 23,
+    "selected_tests": 83,
+    "checks": [
+      {
+        "name": "test_anka110_bit_fields",
+        "tests": 12,
+        "passed": true,
+        "log_sha256": "705454ab97f5b6180456bd3196db1ce9ec8f3d13d502d6c25673a58409374e98"
+      },
+      {
+        "name": "test_anka110_bit_fields_compiler",
+        "tests": 9,
+        "passed": true,
+        "log_sha256": "882ad08a41ca74f50cdc2ae9b9a93449621488703cce247ddad277ff62fed1af"
+      },
+      {
+        "name": "test_anka110_structures_compiler",
+        "tests": 11,
+        "passed": true,
+        "log_sha256": "0a49a0edef0b556b22eb275ccd098e21a5b2c46c018e808c3140ca1fe1f7cefc"
+      },
+      {
+        "name": "test_anka110_unions_locale_compiler",
+        "tests": 17,
+        "passed": true,
+        "log_sha256": "357c99891841d194303b7472a57d85e320ede5d6695816dfc006854f71bfccb4"
+      },
+      {
+        "name": "test_anka110_byte_access_compiler",
+        "tests": 7,
+        "passed": true,
+        "log_sha256": "995271eac7e083918bce53e4d175594d1fe543ca7de7647c474ef3f4698cbb83"
+      },
+      {
+        "name": "test_anka110_checked_integer_compiler",
+        "tests": 6,
+        "passed": true,
+        "log_sha256": "36ceaa4bbd0fd5021dfa89e6241836093db3125c62eff67b2a16e256ba614d41"
+      },
+      {
+        "name": "test_anka110_static_storage",
+        "tests": 11,
+        "passed": true,
+        "log_sha256": "750f64df6edff089289fc052590a16ec0bee336880faf669f656066e508916a1"
+      },
+      {
+        "name": "test_anka110_bootstrap_tables",
+        "tests": 10,
+        "passed": true,
+        "log_sha256": "82ac4f64cdeeca1b4332454d10cee9dc68c79eda79d1385ba9166c2cbe492cc0"
+      }
+    ],
+    "extended_calls_tests": 20,
+    "extended_calls_passed": true,
+    "native_log": "docs/BIT_FIELDS_REGRESSION_FIX_NATIVE.log",
+    "native_log_sha256": "5a86e4e7cd068832723f9bfec074a2bff893af07bbad43be89e3db982ba78597",
+    "native_preflight": "docs/BIT_FIELDS_REGRESSION_FIX_PREFLIGHT.json",
+    "native_preflight_sha256": "b9cf45ac6922155fdceae356cb1d353cb1409fcf0e0e56cd1565c969604c343e",
+    "unchanged_artifact_measurements": {
+      "stage3_linked_native": true,
+      "abi2_protected": true
+    },
+    "stage3_image_sha256": "64025e1a649dcee76b9391497626cdcc146eddc4cb51c8224d9857cb30ee6d35",
+    "stage3_aom_bytes": 811408,
+    "stage3_image_bytes": 532008
+  },
+  "changed_source_sha256": {
+    "src/anka64/compiler_adapter/interfaces.rs": {
+      "before": "7a0c3ef650ecc6c9189fcaecb398a7868bf7979a3e7cf860081617d5b2732277",
+      "after": "b756120515e69ccf4b97ba366f5145b8dc4f97946f6ba4fc72ec45c45be56c01"
+    },
+    "src/anka64/compiler_adapter/interfaces/tests.rs": {
+      "before": "dcba19588031896edf2179946d6201fe344d060f799c0ede4b1850bafe9dd1bd",
+      "after": "df01be533ffe694e5124942303d4cb7fd7d91bce1f175afd5ac2e29fe81070b8"
+    },
+    "userspace/system/compiler/ankald.c": {
+      "before": "eff1044ef1bdc283ed5729f9e9bae205a9d2891ef9bfc9d0337f27a123c9c221",
+      "after": "048a977fad2d401fdae482ad45b18cb05f06dc19664cc6c7480a537795db23a0"
+    },
+    "scripts/test_anka110_bit_fields_compiler.py": {
+      "before": "800fe25332c0079262432913ed3e5ff885ead4dbacf79b166631958e6f59dcec",
+      "after": "3939913185308de34429a73b9124f77163959bd4eff5f58e94147e09477f330e"
+    },
+    "scripts/anka_bit_fields_runtime.py": {
+      "before": "7f16e3f12ecf060362d1385e4e13ecc590f9d679013903c19c816c85d8531a36",
+      "after": "79ff8bb45a97bb616056b424bfa31314339e768c7f0f4fc96cfcab5fd008d4d9"
+    },
+    "docs/BIT_FIELDS_RUNTIME_SOURCE_PINS.json": {
+      "before": "2fd6724676e60013632ac2ba20790d7fd515a2467268f7406c639c0efa6ab26c",
+      "after": "47ee52b99257d4032a0fdf44213e70399bcefd5a10e1d74ad0b4fabe158dfce4"
+    }
+  },
+  "formal_contracts_changed": false,
+  "resource_configuration_changed": false,
+  "rust_compilation_run_remotely": false,
+  "rust_tests_run_remotely": false,
+  "corrected_source_focused_rust_accepted": false,
+  "corrected_source_guest_fixed_point_accepted": false,
+  "corrected_source_full_regression_accepted": false
+}

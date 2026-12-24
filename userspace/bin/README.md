@@ -1,5 +1,7 @@
 # Guest programs and probes
 
+`bit_fields_probe.c` is the TC156 positive witness for packed scalar fields, signed/unsigned conversion, single evaluation, typed copy with protected pointers, static storage and nested union common-prefix reads. Native compilation/linking and protected execution passed in both paths (exit 42) ([runtime](../../docs/BIT_FIELDS_RUNTIME.md)).
+
 `file_metadata_probe.c` is the FM150 laptop guest witness for projected metadata, pinned versions and guarded saves (both compiler paths accepted, exit 42; [FM150 acceptance](../../docs/FILE_METADATA_ACCEPTANCE.md)).
 
 These sources exercise Anka64 guest execution, native services, and the

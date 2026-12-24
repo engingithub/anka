@@ -1,0 +1,22 @@
+test_archive_identity_and_resource_refusals_precede_use (__main__.AuditChecks.test_archive_identity_and_resource_refusals_precede_use) ... ok
+test_comments_and_uninstantiated_templates_do_not_supply_headers (__main__.AuditChecks.test_comments_and_uninstantiated_templates_do_not_supply_headers) ... ok
+test_configuration_preserves_nls_without_inventing_host_types (__main__.AuditChecks.test_configuration_preserves_nls_without_inventing_host_types) ... ok
+test_invalid_and_nondefault_diagnostic_policies (__main__.AuditChecks.test_invalid_and_nondefault_diagnostic_policies) ... ok
+test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback (__main__.AuditChecks.test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback) ... ok
+test_no_network_without_fetch_and_no_bad_download_publication (__main__.AuditChecks.test_no_network_without_fetch_and_no_bad_download_publication) ... ok
+test_recipe_and_existing_nano_pin_match (__main__.AuditChecks.test_recipe_and_existing_nano_pin_match) ... ok
+test_unicode_port_requires_exact_sources_generator_and_revision (__main__.AuditChecks.test_unicode_port_requires_exact_sources_generator_and_revision) ... ok
+test_unsafe_tar_member_is_never_extracted (__main__.AuditChecks.test_unsafe_tar_member_is_never_extracted) ... ok
+test_call_policy_reaches_both_actual_compilers (__main__.NativeTransportChecks.test_call_policy_reaches_both_actual_compilers) ... ok
+test_controls_and_known_gaps_reach_both_real_compilers (__main__.NativeTransportChecks.test_controls_and_known_gaps_reach_both_real_compilers) ... ok
+test_macro_diagnostic_uses_physical_token_origin (__main__.NativeTransportChecks.test_macro_diagnostic_uses_physical_token_origin) ... ok
+test_missing_header_is_reported_by_real_pp136_before_compilation (__main__.NativeTransportChecks.test_missing_header_is_reported_by_real_pp136_before_compilation) ... ok
+test_native_geometry_refuses_before_writing_outside_transport (__main__.NativeTransportChecks.test_native_geometry_refuses_before_writing_outside_transport) ... ok
+test_nondefault_native_backing_is_honored_and_geometry_refuses_early (__main__.NativeTransportChecks.test_nondefault_native_backing_is_honored_and_geometry_refuses_early) ... ok
+test_output_capacity_request_is_not_a_language_failure (__main__.NativeTransportChecks.test_output_capacity_request_is_not_a_language_failure) ... ok
+test_source_beyond_old_20k_fixture_and_selected_refusal (__main__.NativeTransportChecks.test_source_beyond_old_20k_fixture_and_selected_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 7.258s
+
+OK

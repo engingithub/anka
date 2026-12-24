@@ -2,7 +2,7 @@
 //! The descriptor carries layout only; all bytes and pointer kinds still pass
 //! through the ordinary fabric authority and initialization checks.
 use super::*;
-use super::structures::{AggregateRegion,AggregateShape,AggregateStorage};
+use super::structures::{AggregateRegion,AggregateShape,AggregateStorage,validate_leaf};
 use crate::anka64::scoped_pointers::ScopedPointer;
 use std::sync::Arc;
 
@@ -24,13 +24,15 @@ impl UnionSchema {
         if cursor!=count {return Err(());}Ok(s)
     }
     fn sequence(&mut self,cursor:&mut usize,lo:usize,hi:usize,depth:usize,limit:usize,stop:Option<usize>)->Result<(),()> {
-        if depth>limit {return Err(());}let mut end=lo;
+        if depth>limit {return Err(());}let mut prior=None;
         while *cursor<self.rows.len() {
             let i=*cursor;let [offset,length,kind]=self.rows[i];
             if Some(kind)==stop {if offset!=0 || length!=0{return Err(());}*cursor+=1;return Ok(());}
-            if kind>2 || length==0 || offset<end || offset<lo || offset.checked_add(length).is_none_or(|e|e>hi)
-                || (kind==1 && (length!=16 || offset%16!=0)) {return Err(());}
-            end=offset+length;*cursor+=1;
+            if kind==2 {
+                if length==0 || offset<lo || offset>hi || length>hi-offset
+                    || prior.is_some_and(|(a,n,_)|offset<a+n){return Err(());}
+            }else{validate_leaf(prior,offset,length,kind,lo,hi)?;}
+            prior=Some((offset,length,kind));*cursor+=1;
             if kind==2 {
                 let mut members=Vec::new();
                 while *cursor<self.rows.len() && self.rows[*cursor][2]==3 {
@@ -58,7 +60,7 @@ impl UnionSchema {
         let left=&self.rows[a..self.ends[a]];let right=&other.rows[b..other.ends[b]];
         if left.len()!=right.len(){return false;}
         left.iter().zip(right).all(|(x,y)|{if x[2]!=y[2] || x[1]!=y[1]{return false;}
-            if x[2]<=3 {x[0].checked_sub(self.rows[a][0])==y[0].checked_sub(other.rows[b][0])}else{x[0]==y[0]}})
+            if x[2]<=3 || x[2]&255==7 {x[0].checked_sub(self.rows[a][0])==y[0].checked_sub(other.rows[b][0])}else{x[0]==y[0]}})
     }
     fn plain_range(&self,start:usize,end:usize,lo:usize,hi:usize,base:usize,states:&[UnionState])->Result<bool,()> {
         let mut i=start;let mut covered=lo;
@@ -83,7 +85,7 @@ impl UnionSchema {
     }
     pub(crate) fn initial_pointer_cells(&self)->Result<std::collections::BTreeSet<u64>,()> {
         let mut out=Vec::new();out.try_reserve_exact(self.rows.len()).map_err(|_|())?;self.leaves(0,self.rows.len(),0,&[],true,&mut out)?;
-        Ok(out.into_iter().filter_map(|(o,_,p)|p.then_some(o as u64)).collect())
+        Ok(out.into_iter().filter_map(|(o,_,p)|(p==1).then_some(o as u64)).collect())
     }
     fn members(&self,row:usize)->impl Iterator<Item=usize>+'_ {
         std::iter::successors(Some(row+1),move |i|Some(self.ends[*i]))
@@ -95,11 +97,11 @@ impl UnionSchema {
         while self.rows[i][2]==3 {i=self.ends[i];}
         self.rows[i..self.ends[row]-1].iter().find(|r|r[0]==a && r[1]==b && r[2]&255==6).map_or(0,|r|r[2]>>8)
     }
-    fn leaves(&self,start:usize,end:usize,base:usize,states:&[UnionState],zero:bool,out:&mut Vec<(usize,usize,bool)>)->Result<(),()> {
+    fn leaves(&self,start:usize,end:usize,base:usize,states:&[UnionState],zero:bool,out:&mut Vec<(usize,usize,usize)>)->Result<(),()> {
         let mut i=start;
         while i<end {
             let [offset,length,kind]=self.rows[i];
-            if kind<=1 {out.push((offset,length,kind==1));}
+            if kind<=1 || kind&255==7 {out.push((offset,length,kind));}
             else if kind==2 {
                 let active=if zero {self.initial[i]}else{states.iter().find(|s|s.region.base==base+offset && s.schema.rows[s.row][1]==length && s.schema.same_union(s.row,self,i))
                     .and_then(|s|s.active).ok_or(())?};
@@ -257,7 +259,7 @@ impl Fabric {
         if let Some(source)=src {for &(row,_) in &selected {
             let state=self.union_states.iter().find(|s|s.region.base==source.base+schema.rows[row][0] && s.schema.same_union(s.row,&schema,row)).ok_or(())?;
             for &(offset,_,pointer) in &leaves {let at=source.base+offset;
-                if pointer && state.region.base<=at && at+16<=state.region.base+state.region.length
+                if pointer==1 && state.region.base<=at && at+16<=state.region.base+state.region.length
                     && state.typed.get((at-state.region.base)/16)!=Some(&1){return Err(());}
             }
         }}
@@ -273,7 +275,7 @@ impl Fabric {
         for (id,active) in ids {
             let state=self.union_states.iter_mut().find(|s|s.id==id).unwrap();
             state.active=Some(active);state.typed.fill(0);
-            for &(offset,_,pointer) in shape.leaves() {let at=dst.base+offset;if pointer && at>=state.region.base && at+16<=state.region.base+state.region.length {state.typed[(at-state.region.base)/16]=1;}}
+            for &(offset,_,pointer) in shape.leaves() {let at=dst.base+offset;if pointer==1 && at>=state.region.base && at+16<=state.region.base+state.region.length {state.typed[(at-state.region.base)/16]=1;}}
         }
         Ok(())
     }
@@ -299,6 +301,20 @@ impl Fabric {
         }
         Ok(())
     }
+    pub(crate) fn check_bit_field_union(&self,p:ScopedPointer,length:u64,write:bool)->Result<(),()> {
+        let mut id=p.union_guard();let mut depth=0;
+        while id!=0 {
+            depth+=1;if depth>self.structure_limits.nesting{return Err(());}
+            let v=self.union_views.iter().find(|v|v.id==id).ok_or(())?;
+            let s=self.union_states.iter().find(|s|s.id==v.state).ok_or(())?;
+            let offset=p.words()[1].checked_sub(v.start).ok_or(())?;
+            let end=offset.checked_add(length).ok_or(())?;
+            let active=s.active.ok_or(())?;
+            if end>v.length || (active!=v.member &&
+                (write || end>s.schema.prefix(s.row,active,v.member) as u64)){return Err(());}
+            id=v.parent;
+        }Ok(())
+    }
     pub(crate) fn check_union_active(&self,p:ScopedPointer)->Result<(),()> {
         let mut id=p.union_guard();let mut depth=0;
         while id!=0 {depth+=1;if depth>self.structure_limits.nesting{return Err(());}
@@ -307,14 +323,14 @@ impl Fabric {
             if s.active!=Some(v.member){return Err(());}id=v.parent;
         }Ok(())
     }
-    pub(crate) fn commit_union_copy(&mut self,p:ScopedPointer,size:usize,leaves:&[(usize,usize,bool)]) {
+    pub(crate) fn commit_union_copy(&mut self,p:ScopedPointer,size:usize,leaves:&[(usize,usize,usize)]) {
         self.commit_union_write(p,size as u64,false);
         let mut id=p.union_guard();
         while id!=0 {
             let v=*self.union_views.iter().find(|v|v.id==id).unwrap();
             let s=self.union_states.iter_mut().find(|s|s.id==v.state).unwrap();
             let base=(p.words()[1]-v.start) as usize;
-            for &(offset,_,pointer) in leaves {if pointer{s.typed[(base+offset)/16]=1;}}
+            for &(offset,_,pointer) in leaves {if pointer==1{s.typed[(base+offset)/16]=1;}}
             id=v.parent;
         }
     }

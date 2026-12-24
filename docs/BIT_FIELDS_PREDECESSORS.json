@@ -1,0 +1,39 @@
+{
+  "historical_source_observations_sha256": {
+    "config/nano-target.json": "8855a733f33f5b71aa3a87c3ba727a13c4db8470ad832aebb093ab5a691c5b28",
+    "config/preprocessing.conf": "ea06454604e61d94e18cb63e509cbff891fbf7e72a091718bfdb7b1e0a35d304",
+    "third_party/gnu-regex/build.json": "4b77be82a003bd9ac3a12bfec12ca7008d29dc74a6e02e26c9df6ae9f49f1b99",
+    "userspace/system/compiler/ankacc2_abi2.c": "f91a998e21f79ca8c8ff80606245ad5cbf8440cf2b33747d5e195f2b7613aeb2",
+    "userspace/system/compiler/ankacc2_stage3.c": "b7686277be954ea378f844ca4bd52fc480ff2ced662a72f74de591bc7313e654",
+    "userspace/system/compiler/ankald.c": "8c9d3a19aa390af1f56ca8a06b870294b4068698aa13000263effe298b23b36c",
+    "userspace/system/compiler/ankapp.c": "9c7a367836c9908863bec6968e23218e4aaf512022ca6b04cd0aaba1e8a740bf"
+  },
+  "immutable_evidence_sha256": {
+    "docs/BIT_FIELDS_SOURCE_INVENTORY.json": "671c23d3085727d3e92929337bf9ee50c1bc8bfa3d0171979509a1ef8d2fd4a6",
+    "docs/UCHAR_DEPENDENCY_AUDIT.json": "0ba18b5793ab792f17f0c258624787ff816fdee0abe06bc4210bd171a3faef92",
+    "docs/pp136-workspace/bitfield-control.json": "09ead9f3ee96f1d7d7fe27d3719776beecd5983078b94fd5d53f16cfaeebf104",
+    "docs/pp136-workspace/regex-all.json": "965c32f019f19fb71a4a1de5c76548dafbc6240e708e90c52f745049a9920e8e",
+    "docs/pp136-workspace/regex-map.json": "9e5723949b4f1feb6ba5a0b23562e84f715e66bc34619d53b9f56d8413ef9f1b",
+    "docs/pp136-workspace/regex-service.json": "b2e0cabf4cfc22a9831fdef8cd9d9c806ea39423f20087f2c0e613edcf8380c9",
+    "third_party/dependencies.lock.json": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa"
+  },
+  "predecessors": {
+    "theories/anka110_compiler_foundations_core.kleis": "0d7a44194261262a5e7cc102bd0517f05d92cbc6df8c6b7e0218fbe08d5d766f",
+    "theories/anka110_preprocessing_core.kleis": "a20b1881cf025c9ef2f22a8cb3c711fbf87efdd17b1d865627252d9c408c59c5",
+    "theories/anka110_preprocessing_expressions_core.kleis": "c61cdc0e90794e4571502d0e39d05912eae3ee5e701fc59bfa3656cfa67e63ea",
+    "theories/anka110_structures_copy_core.kleis": "232301fc0b2ebc6055728337136ec5871895a7b11bcf1ca499dbb4d7e993755e",
+    "theories/anka110_structures_initialization_core.kleis": "5fbff9c4d29ef3ac2904475c5a4f8d780b95794ce2c83d4a768dd5bf599c7c42",
+    "theories/anka110_structures_layout_core.kleis": "df05c264780941dad151c6af536572dbe8d3d53bdced1eb54dff2a9863642425",
+    "theories/anka110_structures_lifetime_core.kleis": "a2896ed81973c4bb24b50fa07a70b11f224fdb660690561ef07a1e5ecbfd24fe",
+    "theories/anka110_structures_modules_core.kleis": "b32e47bad24501a13e64b06ec30df6fc252b31c25f89e705c1cc4f78bc45239b",
+    "theories/anka110_structures_resources_core.kleis": "388d34eed0ad2b833b3a6b46f171129a8a88eaae5376ae8e45396c8461b4aadb",
+    "theories/anka110_structures_values_core.kleis": "3f1bf2229f67488e45b1c81a89d5a8e6d0aef6a454590b540f2aad98ebda4d2a",
+    "theories/anka110_types_arithmetic_core.kleis": "c4ca011af65c6a3a8fefe4f35ad7970c6cffb7a2a9291c19d9481929b28487a8",
+    "theories/anka110_types_conversions_core.kleis": "e68ff2a361fc0624cb83cffbba7bb93d56e5f46f8810254c5ab9b1b44ec97961",
+    "theories/anka110_types_core.kleis": "44c75f79076154976ee291b6cafba65dc230f829e4024dc6b4d0bfcdbb895279",
+    "theories/anka110_union_access_core.kleis": "ef41849b199ac7c146c6cd5923d5f28ecd403958cdd99282781b00ff4e08482e",
+    "theories/anka110_union_copy_core.kleis": "c9473be21efac6a2486083a9dba1f9c19c96459c14cff7a26df2bd1c9dc59ce6",
+    "theories/anka110_union_layout_core.kleis": "cdfa7c91c1d060d3adc551dbbd866fe45572cba54e48750d4cf7f859f599b4d4"
+  },
+  "schema": 1
+}

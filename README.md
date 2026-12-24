@@ -104,6 +104,18 @@ without increasing limits. No full-regression rerun was required. The
 [fresh audit](docs/UCHAR_DEPENDENCY_AUDIT.md) advances GNU regex past
 uchar.h to its selected PP136 workspace bound; 26 units now emit
 matching AOMs, preserving all 25 previously accepted artifacts.
+The [PP136 diagnostic investigation](docs/PP136_WORKSPACE_INVESTIGATION.md)
+uses explicitly selected larger resource envelopes to reach a scalar
+bit-field in the complete GNU regex translation unit.
+[TC156 protected scalar bit-fields](docs/BIT_FIELDS.md) has passed formal
+and [corrected protected guest acceptance](docs/BIT_FIELDS_CORRECTED_LAPTOP_VERIFICATION.json)
+through both AnkaCC paths, with exact compiler convergence (811,408-byte AOM /
+532,008-byte image). The canonical ATY1 correction resolves the previously
+failing TC144 mutation test; all nine focused Rust tests pass. The earlier
+full regression reported 2,599 passed, one failed and 58 ignored. Repeat
+full regression at the next integration checkpoint; the fresh pinned
+dependency audit remains open. Integer/pointer representations and
+configured resource limits are unchanged.
 [Change-impact-based acceptance](docs/DEVELOPMENT_METHODOLOGY.md#change-impact-based-testing-effective-2026-12-23)
 uses focused gates for isolated changes and full regression at broad-impact
 and integration checkpoints, without relaxing exact compiler convergence.

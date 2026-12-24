@@ -1,0 +1,15 @@
+// TC156 selected C23 scalar bit-field profile. No new integer kind or ABI ID.
+import "anka110_types_arithmetic_core.kleis"
+define bf_width_ok(t : TDType,w : TDExpression,ice : Bool,named : Bool) : Bool =
+    match td_base(t) {
+        TDInteger(k) => match w { TDExpression(wk,v,ok) =>
+            ice ∧ td_qualifiers(td_cv(t)) ∧ td_expr_ok(w) ∧
+            (td_unsigned(wk) ∨ ¬bvslt(v,cf_u(0))) ∧ bvule(v,td_width(k)) ∧
+            (v≠cf_u(0) ∨ ¬named) } |
+        other => cf_no()
+    }
+define bf_promotion(k : TDIntKind,w : BitVec64) : TDIntKind =
+    if k=TDUInt ∧ bvult(w,td_width(TDInt)) then TDInt else td_promote(k)
+data BFUse = BFRead | BFAssign | BFUpdate | BFInit | BFAddress | BFSizeof | BFOffsetof | BFTypeof
+define bf_use(use : BFUse,named : Bool) : Bool =
+    named ∧ (use=BFRead ∨ use=BFAssign ∨ use=BFUpdate ∨ use=BFInit)

@@ -1,0 +1,20 @@
+import "anka110_bit_fields_access_core.kleis"
+// Counts describe completed evaluations and allocation-unit loads/stores at the
+// expression boundary, not an ISA timing or C atomicity claim.
+data BFOperation = BFLoad | BFStore | BFCompound | BFPost | BFInitialize
+data BFResult = BFResult(word : BFWord,value : TDExpression,bases : BitVec64,rhs : BitVec64,loads : BitVec64,stores : BitVec64,prior : BitVec64,failed : Bool)
+define bf_fail(v : BFWord,rhs : BitVec64,loads : BitVec64,prior : BitVec64) =
+    BFResult(v,TDExpression(TDInt,cf_u(0),cf_no()),cf_u(1),rhs,loads,cf_u(0),prior,cf_yes())
+define bf_effect(op : BFOperation,f : BFField,v : BFWord,x : TDExpression,arith : TDOperator,
+    before : BFContext,now : BFContext,custody : Bool,prior : BitVec64) =
+    let write=op≠BFLoad in let initial=op=BFInitialize in let rhs=if write then cf_u(1) else cf_u(0) in
+    if ¬bf_admit(f,before,write,initial) then bf_fail(v,rhs,cf_u(0),prior)
+    else let old=bf_read(f,v) in
+        if op=BFLoad then
+            if td_expr_ok(old) then BFResult(v,old,cf_u(1),rhs,cf_u(1),cf_u(0),prior,cf_no())
+            else bf_fail(v,rhs,cf_u(1),prior)
+        else let update=op=BFCompound ∨ op=BFPost in
+            let next=if update then td_binary(arith,old,x) else x in
+            if ¬td_expr_ok(next) ∨ ¬bf_commit(f,before,now,initial,custody) then bf_fail(v,rhs,cf_u(1),prior)
+            else let out=bf_put(f,v,next) in
+                BFResult(out,if op=BFPost then old else bf_read(f,out),cf_u(1),rhs,cf_u(1),cf_u(1),prior,cf_no())

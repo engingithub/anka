@@ -1,0 +1,274 @@
+{
+  "task": "TC140",
+  "evidence": "native diagnostics; no Rust/guest execution",
+  "compiler_policy": {
+    "version": 5,
+    "quantum": 100000,
+    "compile_dispatches": 4000000000,
+    "link_dispatches": 4000000000,
+    "bootstrap_source_bytes": 262144,
+    "producer_source_bytes": 262144,
+    "application_source_bytes": 1048576,
+    "service_source_bytes": 4194304,
+    "bootstrap_output_bytes": 2097152,
+    "producer_output_bytes": 8388608,
+    "application_output_bytes": 1048576,
+    "large_application_output_bytes": 2097152,
+    "bootstrap_functions": 256,
+    "bootstrap_fixups": 4096,
+    "control_depth": 256,
+    "expression_depth": 256,
+    "case_labels": 8192,
+    "control_fixups": 32768,
+    "control_work": 10000000,
+    "bootstrap_table_bytes": 1048576,
+    "bootstrap_aliases": 256,
+    "bootstrap_locals": 2048,
+    "bootstrap_enums": 1024,
+    "workspace_bytes": 1048576,
+    "service_jobs": 2,
+    "service_retries": 8,
+    "service_cleanup_rounds": 65536,
+    "service_provenance_objects": 256,
+    "call_arguments": 1024,
+    "call_packet_bytes": 65536,
+    "call_signature_bytes": 1048576,
+    "call_validation_steps": 1000000
+  },
+  "structure_policy": {
+    "version": 1,
+    "object_bytes": 1048576,
+    "frame_bytes": 131056,
+    "array_elements": 65536,
+    "shape_records": 2048,
+    "nesting": 64,
+    "tracked_objects": 4096,
+    "tracked_bytes": 16777216,
+    "scratch_bytes": 4194304,
+    "compiler_stack_bytes": 1048576,
+    "call_depth": 128,
+    "application_live_locals": 4096,
+    "compiler_live_locals": 16384
+  },
+  "compiler_memory_policy": {
+    "application": {
+      "ram_bytes": 16777216,
+      "virtual_bytes": 16777216,
+      "placement_base": 65536,
+      "placement_bytes": 7340032,
+      "supervisor_stack_bytes": 16384
+    },
+    "producer": {
+      "ram_bytes": 67108864,
+      "virtual_bytes": 67108864,
+      "placement_base": 65536,
+      "placement_bytes": 58720256,
+      "supervisor_stack_bytes": 16384
+    }
+  },
+  "bootstrap_machine_at_selected_artifact_ceilings": {
+    "placed_bytes": 5537792,
+    "placement_headroom": 1802240,
+    "kernel_physical_end": 8478720,
+    "ram_headroom": 8298496,
+    "source_backing_bytes": 262144,
+    "source_base": 2170880,
+    "tables_base": 2433024,
+    "compiler_base": 3481600,
+    "launcher_base": 5578752,
+    "child_stack_base": 5586944,
+    "virtual_end": 6639616,
+    "virtual_headroom": 10137600,
+    "call_displacement_words": null
+  },
+  "linker_memory_policy": {
+    "application": {
+      "ram_bytes": 16777216,
+      "virtual_bytes": 8388608,
+      "placement_base": 65536,
+      "placement_bytes": 7340032,
+      "stack_bytes": 16384
+    },
+    "producer": {
+      "ram_bytes": 67108864,
+      "virtual_bytes": 67108864,
+      "placement_base": 65536,
+      "placement_bytes": 58720256,
+      "stack_bytes": 16384
+    }
+  },
+  "service_memory_policy": {
+    "version": 1,
+    "provenance_bytes": 12582912,
+    "heap_bytes": 33554432,
+    "reserved_bytes": 16777216
+  },
+  "artifacts": {
+    "ankacc2_stage3.c": {
+      "source_bytes": 132091,
+      "sha256": "6a158d5012a2c48cc4a8c3c240ad7e06e486ff094d9a411261304b69c279f420",
+      "bootstrap_code_bytes": 360996,
+      "bootstrap_functions": 243,
+      "instructions": {
+        "count": 90249,
+        "nops": 0,
+        "off22_min_words": -88746,
+        "off22_max_words": 63417,
+        "maximum_pframe_ordinal": 0
+      },
+      "bootstrap_source_headroom": 130045,
+      "bootstrap_output_headroom": 1736156,
+      "bootstrap_function_headroom": 13
+    },
+    "ankacc2_abi2.c": {
+      "source_bytes": 198103,
+      "sha256": "9f8d0cf8ec1b93fb583255ef0f890aa0cfec06d47f6004861663e760f0d0c0e0"
+    },
+    "ankapp.c": {
+      "source_bytes": 60897,
+      "sha256": "9c7a367836c9908863bec6968e23218e4aaf512022ca6b04cd0aaba1e8a740bf",
+      "bootstrap_code_bytes": 111272,
+      "bootstrap_functions": 83,
+      "instructions": {
+        "count": 27818,
+        "nops": 0,
+        "off22_min_words": -27629,
+        "off22_max_words": 21372,
+        "maximum_pframe_ordinal": 0
+      },
+      "bootstrap_source_headroom": 201239,
+      "bootstrap_output_headroom": 1985880,
+      "bootstrap_function_headroom": 173
+    },
+    "ankald.c": {
+      "source_bytes": 37359,
+      "sha256": "048a977fad2d401fdae482ad45b18cb05f06dc19664cc6c7480a537795db23a0",
+      "bootstrap_code_bytes": 101644,
+      "bootstrap_functions": 83,
+      "instructions": {
+        "count": 25411,
+        "nops": 0,
+        "off22_min_words": -24206,
+        "off22_max_words": 18576,
+        "maximum_pframe_ordinal": 0
+      },
+      "bootstrap_source_headroom": 224777,
+      "bootstrap_output_headroom": 1995508,
+      "bootstrap_function_headroom": 173
+    },
+    "stage3_linked_native": {
+      "aom_bytes": 811408,
+      "code_bytes": 532008,
+      "image_bytes": 532008,
+      "entry": 314044,
+      "image_sha256": "64025e1a649dcee76b9391497626cdcc146eddc4cb51c8224d9857cb30ee6d35"
+    },
+    "abi2_protected": {
+      "aom_bytes": 4083760,
+      "code_bytes": 838560,
+      "image_bytes": 3790200,
+      "entry": 0,
+      "functions": 251,
+      "maximum_function_locals": 1904,
+      "lit_start": 838560,
+      "alignment_gap": 0,
+      "instructions": {
+        "count": 209640,
+        "nops": 0,
+        "off22_min_words": -203772,
+        "off22_max_words": 170949,
+        "maximum_pframe_ordinal": 250
+      },
+      "aom_sha256": "13e0418ab9cd965245440fcfc561177971e5bb7f4c0fa9fd09afa915291e352a",
+      "image_sha256": "030872d3621d6dd9054f9f6669c1f728c942d02bd4d080f9f2c40ab32a2d3abe",
+      "source_headroom": 64033,
+      "output_headroom": 4304848,
+      "scratch_bytes": 2939808,
+      "peak_output_and_scratch_bytes": 7023568,
+      "simultaneous_output_headroom": 1365040,
+      "bootstrap_table_bytes_required": 307200,
+      "bootstrap_table_headroom": 741376,
+      "function_headroom": 5,
+      "single_frame_live_local_headroom": 14480,
+      "compiler_admission_end": 5955584,
+      "service_input_pool_start": 5955584,
+      "service_tools_backing_estimate": 786432,
+      "service_provenance_end": 16777216,
+      "service_provenance_headroom": 10035200,
+      "service_ram_bytes": 67108864,
+      "service_slots": 2,
+      "per_slot_stack_bytes": 1048576,
+      "producer_static_bytes": 0,
+      "compiler_transport": {
+        "placed_bytes": 9461760,
+        "placement_headroom": 49258496,
+        "kernel_physical_end": 59838464,
+        "ram_headroom": 7270400,
+        "source_backing_bytes": 200704,
+        "source_base": 8462336,
+        "tables_base": 8663040,
+        "compiler_base": 8970240,
+        "launcher_base": 9502720,
+        "child_stack_base": 9510912,
+        "virtual_end": 10563584,
+        "virtual_headroom": 56545280,
+        "call_displacement_words": -54609
+      },
+      "compiler_at_selected_artifact_ceilings": {
+        "placed_bytes": 11829248,
+        "placement_headroom": 46891008,
+        "kernel_physical_end": 59838464,
+        "ram_headroom": 7270400,
+        "source_backing_bytes": 262144,
+        "source_base": 8462336,
+        "tables_base": 8724480,
+        "compiler_base": 9773056,
+        "launcher_base": 11870208,
+        "child_stack_base": 11878400,
+        "virtual_end": 12931072,
+        "virtual_headroom": 54177792,
+        "call_displacement_words": -524288
+      },
+      "linker_transport": {
+        "control_bytes": 168,
+        "scratch_bytes": 12251280,
+        "placed_bytes": 16449536,
+        "publication_bytes": 0,
+        "placement_peak_bytes": 16449536,
+        "virtual_end": 16601088,
+        "placement_headroom": 42270720,
+        "kernel_physical_end": 58806272
+      },
+      "linker_at_selected_artifact_ceilings": {
+        "control_bytes": 168,
+        "scratch_bytes": 25165824,
+        "placed_bytes": 35655680,
+        "publication_bytes": 0,
+        "placement_peak_bytes": 35655680,
+        "virtual_end": 35807232,
+        "placement_headroom": 23064576,
+        "kernel_physical_end": 58806272
+      }
+    }
+  },
+  "sha256": {
+    "config/compiler-run.conf": "6ac6f2ed7fe32a0bd89a6d33e4baf6b16690d65dea48c4b4a7a6cfaa65cf5885",
+    "config/structures.conf": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2",
+    "config/application-run.conf": "739b7ce17d562da0fc7bb008d437a390c371cf6a509c9420ef319452a223441c",
+    "config/linker-memory.conf": "63dfd95d6639b8dc45a2370230ec7a5be0ce68fb60f2ad96326b1437d0055b4d",
+    "config/compiler-service-memory.conf": "ca2f5f81f2479103da6147380c89d664cc840eeb422708e71579020b0d3aa4db",
+    "config/compiler-memory.conf": "265eedea04660aa431f0371a6a1993d9a30e8442bb4ac5045210855224882228",
+    "scripts/anka_compiler_memory.py": "54d7d43e5431b604237462e69d8420a8bfa5d7247dc2019d6b1e2f20d54a8e93",
+    "src/anka64/dev_compiler.rs": "18bcc85a424aa9a5397fb11f342ade34e2e93dca61a50e77104146d9e71df853",
+    "src/anka64/dev_compiler/memory.rs": "251d629884045979e66da55e0450ee95884865b34cb026bf95987605697b95c3",
+    "src/anka64/dev_compiler/bootstrap_tables.rs": "d683834d07d15bea86c545e54879b8596e22ca3ab7d20ed1ccfdc8a128a2cf27",
+    "scripts/preflight-anka110-static-storage.py": "76e61fb2b84a1ed85750f4b1f489083405f6587fbc5fcfc0573c3d9c78ec1829",
+    "src/anka64/os/compiler_retry/admission.rs": "9726416fafe761396b5e200da651c5051a406732582433c50e7d39c647ce3bb0",
+    "scripts/anka_linker_memory.py": "5dd8966f0062f02621f4a81a9d490764836f2aa958c186533dbe710ce21b95d7",
+    "src/anka64/os/compiler_retry/service.rs": "54d25172434121b383a3f30c82cb79e0b99f778377e1072ba1e08d408cb30680",
+    "src/anka64/ankald.rs": "7a634d7b75fa7c13843a4a6528e3cbfc959c696c01d33b96197c10d4705e8f5c",
+    "src/anka64/ankald/memory.rs": "0cc6628c485c853a0354733e2bd4b7132834fa69394c2a7435c07da2416bd6dd",
+    "src/anka64/ankald/storage.rs": "e808e174c65b396c383448b29e7a595aef68aeb1f5e12906a274702ccf6d4698"
+  },
+  "rerun_for": "TC156 canonical type-evidence correction"
+}

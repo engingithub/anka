@@ -1,0 +1,14 @@
+test_complete_probe_and_cast_refusals (__main__.BitFieldCompiler.test_complete_probe_and_cast_refusals) ... ok
+test_compound_updates_emit_one_checked_operation (__main__.BitFieldCompiler.test_compound_updates_emit_one_checked_operation) ... ok
+test_configured_object_and_shape_boundaries (__main__.BitFieldCompiler.test_configured_object_and_shape_boundaries) ... ok
+test_cross_module_and_opaque_bridge (__main__.BitFieldCompiler.test_cross_module_and_opaque_bridge) ... ok
+test_guest_fault_witnesses_compile_and_link (__main__.BitFieldCompiler.test_guest_fault_witnesses_compile_and_link) ... ok
+test_hostile_metadata_rejected_before_link (__main__.BitFieldCompiler.test_hostile_metadata_rejected_before_link) ... ok
+test_selected_layout_metadata_and_version (__main__.BitFieldCompiler.test_selected_layout_metadata_and_version) ... ok
+test_typed_copy_named_masks_no_padding (__main__.BitFieldCompiler.test_typed_copy_named_masks_no_padding) ... ok
+test_unsupported_declarations_and_nonobjects (__main__.BitFieldCompiler.test_unsupported_declarations_and_nonobjects) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.566s
+
+OK

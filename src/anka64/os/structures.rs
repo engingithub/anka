@@ -25,6 +25,13 @@ impl Kernel {
                     let p=core.aggregate_view(&self.fabric,dst,w[4],w[6])?;
                     return core.commit_aggregate_view(w,k,p);
                 },
+                7|8|9=>{
+                    if k[2].is_some() || k[3].is_some() || (w[1]!=9 && (w[5]!=0 || w[7]!=0))
+                        || (w[1]==9 && w[5]==0)
+                        || (w[1]==7 && w[6]!=0){return Err(());}
+                    let result=core.checked_bit_field(&mut self.fabric,dst,w[4],(w[1]!=7).then_some(w[6]),w[5],w[7])?;
+                    core.write_syscall_result(0,result);return Ok(());
+                },
                 6=>{
                     if k[2].is_some(){return Err(());}
                     let descriptor=pointer(&w,&k,6)?;

@@ -226,3 +226,38 @@ fn anonymous_arrays(prefix:&str,inner:u64,outer:u64,binding:u64)->Vec<u8>{
     let mut anonymous=opaque("@0000001");put(&mut anonymous,104,1);
     assert_eq!(parse(&module(vec![anonymous],vec![])).unwrap_err(),TypeError::Incomplete);
 }
+
+#[test]
+fn tc156_bit_field_metadata_version_geometry_and_exact_compatibility() {
+    let make=|a:u64,b:u64| {
+        let mut raw=module(vec![decl("Flags",8,8,1,vec![
+            field("a",ty(10,0,""),0,BIT_FIELD|a),
+            field("b",ty(1,0,""),0,BIT_FIELD|b)])],vec![]);
+        put(&mut raw,8,BIT_FIELD_TYPE_VERSION);raw
+    };
+    let a=make(3,4|(3<<7));let b=make(4,3|(4<<7));
+    let ma=parse(&a).unwrap();let mb=parse(&b).unwrap();
+    assert_eq!(ma.object_layout(&name("Flags"),&mut work()),Ok((8,8)));
+    assert_eq!(CompatibleInterfaces::validate(&[ma,mb],&mut work()).unwrap_err(),TypeError::Conflict);
+    assert!(parse(&make(3,4|(2<<7))).is_err());
+    let mut legacy=a.clone();put(&mut legacy,8,TYPE_VERSION);
+    assert!(parse(&legacy).is_err());
+    // Preserve the TC144 v6-to-v7 mutation refusal for ordinary evidence.
+    for mut ordinary in [
+        module(vec![],vec![function("f",1,ty(1,0,""),vec![])]),
+        module(vec![node()],vec![]),
+        module(vec![opaque("Node")],vec![]),
+    ] {
+        assert!(parse(&ordinary).is_ok());
+        put(&mut ordinary,8,BIT_FIELD_TYPE_VERSION);
+        assert_eq!(parse(&ordinary).unwrap_err(),TypeError::Header);
+        put(&mut ordinary,8,BIT_FIELD_TYPE_VERSION+1);
+        assert_eq!(parse(&ordinary).unwrap_err(),TypeError::Header);
+    }
+    // An unnamed zero-width barrier is still genuine bit-field evidence.
+    let mut barrier=module(vec![decl("Barrier",8,8,1,vec![
+        field("",ty(10,0,""),0,BIT_FIELD),
+        field("value",ty(1,0,""),0,1)])],vec![]);
+    put(&mut barrier,8,BIT_FIELD_TYPE_VERSION);
+    assert!(parse(&barrier).is_ok());
+}

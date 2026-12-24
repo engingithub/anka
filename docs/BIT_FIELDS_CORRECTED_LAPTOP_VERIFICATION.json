@@ -1,0 +1,129 @@
+{
+  "task": "TC156",
+  "date": "2026-12-24",
+  "kind": "post-canonical-version-correction laptop acceptance",
+  "origin": "developer-supplied terminal transcript; no remote Rust compilation/test",
+  "transcript": {
+    "archive_name": "test-output-anka110-bit-fields-regression-fix.txt.zip",
+    "archive_sha256": "efff118797233ed3324684d70b9a85669076546c82b0cf28aa031dec3d26c52d",
+    "raw_member_sha256": "57d520108cc11321b892222d16628940a8ce9db6a79578e55f58a9d385c63d64",
+    "stored_normalized_log": "docs/BIT_FIELDS_CORRECTED_LAPTOP.log",
+    "stored_normalized_sha256": "41bcd59c7d90fedf2d6bc5958dc6df60fa516962a797cdf117c4d2b367bfb376",
+    "normalization": "trim trailing line whitespace and surrounding empty lines; mirrored output retained"
+  },
+  "source_provenance": {
+    "correction_archive": "anka110-bit-fields-regression-fix.zip",
+    "archive_sha256": "6fd45cbf29eb31269c9c535724db5d9add55dd825600025e9ada75542b0ee23e",
+    "source_pins_checked_against_local_delivery": {
+      "src/anka64/compiler_adapter/interfaces.rs": "b756120515e69ccf4b97ba366f5145b8dc4f97946f6ba4fc72ec45c45be56c01",
+      "src/anka64/compiler_adapter/interfaces/tests.rs": "df01be533ffe694e5124942303d4cb7fd7d91bce1f175afd5ac2e29fe81070b8",
+      "userspace/system/compiler/ankald.c": "048a977fad2d401fdae482ad45b18cb05f06dc19664cc6c7480a537795db23a0",
+      "scripts/test_anka110_bit_fields_compiler.py": "3939913185308de34429a73b9124f77163959bd4eff5f58e94147e09477f330e",
+      "scripts/anka_bit_fields_runtime.py": "79ff8bb45a97bb616056b424bfa31314339e768c7f0f4fc96cfcab5fd008d4d9",
+      "docs/BIT_FIELDS_RUNTIME_SOURCE_PINS.json": "47ee52b99257d4032a0fdf44213e70399bcefd5a10e1d74ad0b4fabe158dfce4"
+    },
+    "laptop_reported_extraction_and_successful_pinned_runner": true,
+    "laptop_raw_result_json_or_source_snapshot_supplied": false
+  },
+  "focused_only": {
+    "passed": true,
+    "tests": [
+      "anka64::userspace_rebuild::bit_fields_tests::tc156_storage_preflight",
+      "anka64::core::tests::structures::tc156_masked_access_and_copy_preserve_initialization_and_padding",
+      "anka64::core::tests::structures::tc156_denials_preserve_tags_payload_and_checked_arithmetic",
+      "anka64::core::tests::structures::tc135_late_leaf_denial_preserves_entire_destination_and_tags",
+      "anka64::core::tests::structures::tc135_confidentiality_zero_fill_does_not_initialize_automatic_members",
+      "anka64::core::tests::structures::tc135_shape_rejects_malformed_partial_and_overlapping_pointer_leaves",
+      "anka64::core::tests::unions::tc142_union_byte_overwrite_destroys_null_marker_and_copy_denial_is_atomic",
+      "anka64::compiler_adapter::interfaces::tests::tc156_bit_field_metadata_version_geometry_and_exact_compatibility",
+      "anka64::calls::tests::tc144_call_contract_mutations_and_limits_fail_closed"
+    ],
+    "unique_tests_passed": 9,
+    "unique_tests_failed": 0
+  },
+  "guest_only": {
+    "passed": true,
+    "native_fixture_checks_passed": 9,
+    "focused_rust_tests_passed": 9,
+    "unique_guest_tests_passed": 1,
+    "exact_complete_byte_fixed_point": true,
+    "aom_bytes": 811408,
+    "image_bytes": 532008,
+    "cases": [
+      {
+        "name": "complete bit-field probe",
+        "stage3_expected_result": "Exited(42)",
+        "abi2_expected_result": "Exited(42)",
+        "stage3_passed": true,
+        "abi2_passed": true,
+        "abi2_transient_bytes_after_case": 0
+      },
+      {
+        "name": "uninitialized sibling",
+        "stage3_expected_result": "ProtectionFault",
+        "abi2_expected_result": "ProtectionFault",
+        "stage3_passed": true,
+        "abi2_passed": true,
+        "abi2_transient_bytes_after_case": 0
+      },
+      {
+        "name": "uninitialized copy",
+        "stage3_expected_result": "ProtectionFault",
+        "abi2_expected_result": "ProtectionFault",
+        "stage3_passed": true,
+        "abi2_passed": true,
+        "abi2_transient_bytes_after_case": 0
+      },
+      {
+        "name": "signed compound overflow",
+        "stage3_expected_result": "ProtectionFault",
+        "abi2_expected_result": "ProtectionFault",
+        "stage3_passed": true,
+        "abi2_passed": true,
+        "abi2_transient_bytes_after_case": 0
+      },
+      {
+        "name": "inactive union update",
+        "stage3_expected_result": "ProtectionFault",
+        "abi2_expected_result": "ProtectionFault",
+        "stage3_passed": true,
+        "abi2_passed": true,
+        "abi2_transient_bytes_after_case": 0
+      },
+      {
+        "name": "tagged allocation unit",
+        "stage3_expected_result": "ProtectionFault",
+        "abi2_expected_result": "ProtectionFault",
+        "stage3_passed": true,
+        "abi2_passed": true,
+        "abi2_transient_bytes_after_case": 0
+      },
+      {
+        "name": "one past structure",
+        "stage3_expected_result": "ProtectionFault",
+        "abi2_expected_result": "ProtectionFault",
+        "stage3_passed": true,
+        "abi2_passed": true,
+        "abi2_transient_bytes_after_case": 0
+      }
+    ],
+    "test_seconds": 617.0,
+    "host_watchdog_elapsed_seconds": 617.025,
+    "watchdog_exit": 0
+  },
+  "prior_full_regression": {
+    "passed": 2599,
+    "failed": 1,
+    "ignored": 58,
+    "elapsed_seconds": 3265.05,
+    "watchdog_exit": 101,
+    "failed_test": "anka64::calls::tests::tc144_call_contract_mutations_and_limits_fail_closed",
+    "panic_detail_supplied": false
+  },
+  "corrected_source_full_regression_passed": false,
+  "corrected_source_full_regression_run": false,
+  "full_regression_disposition": "Defer to next broad integration checkpoint; do not claim passing full regression on corrected source.",
+  "fresh_pinned_dependency_audit_run": false,
+  "rust_compilation_run_remotely": false,
+  "rust_tests_run_remotely": false
+}

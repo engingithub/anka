@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "formal_manifest_sha256": "88fd4971b85ce716cc47a32efbfc91355c5ee4ad75971eef950ba8a9804d09f8",
+  "refinements": {
+    "userspace/system/compiler/ankacc2_abi2.c": {
+      "formal_sha256": "f91a998e21f79ca8c8ff80606245ad5cbf8440cf2b33747d5e195f2b7613aeb2",
+      "runtime_sha256": "9f8d0cf8ec1b93fb583255ef0f890aa0cfec06d47f6004861663e760f0d0c0e0"
+    },
+    "userspace/system/compiler/ankacc2_stage3.c": {
+      "formal_sha256": "b7686277be954ea378f844ca4bd52fc480ff2ced662a72f74de591bc7313e654",
+      "runtime_sha256": "6a158d5012a2c48cc4a8c3c240ad7e06e486ff094d9a411261304b69c279f420"
+    },
+    "userspace/system/compiler/ankald.c": {
+      "formal_sha256": "8c9d3a19aa390af1f56ca8a06b870294b4068698aa13000263effe298b23b36c",
+      "runtime_sha256": "048a977fad2d401fdae482ad45b18cb05f06dc19664cc6c7480a537795db23a0"
+    }
+  },
+  "new_runtime_sources_sha256": {
+    "src/anka64/compiler_adapter/interfaces/tests.rs": "df01be533ffe694e5124942303d4cb7fd7d91bce1f175afd5ac2e29fe81070b8",
+    "src/anka64/compiler_adapter/interfaces.rs": "b756120515e69ccf4b97ba366f5145b8dc4f97946f6ba4fc72ec45c45be56c01",
+    "src/anka64/core/structures.rs": "839fb970e1fec5ee14943bc810f2feaa8e187903d0e9eb8eb06e3170319f87bb",
+    "src/anka64/core/tests/structures.rs": "042cb3a4d53a4b26737d074b61ec07655a64a7a387eadd2783a839a9b05bf1b6",
+    "src/anka64/fabric/structures.rs": "9575c61b0f37e0a2d31f4eb4df0e312445e379af6b6f7b2b18588d5898d5ddc4",
+    "src/anka64/fabric/unions.rs": "9e14a706f886bdb211d3f53e1766878558544c06b630032efba43b55136112d4",
+    "src/anka64/os/structures.rs": "3c4dc845bfe68975865b2eb946cff180c37e1ba74cfaca1d37893dee9f505b16",
+    "src/anka64/userspace_rebuild/bit_fields_tests.rs": "24b597a584996b78edc4b58ce189769b48ba24a28bae031a58d040e3e30e548e",
+    "src/anka64/userspace_rebuild.rs": "f97b7b627d7a84cf50f0e61a68690b8e9684e33d464de944bfe3c8e727083a2c",
+    "userspace/bin/bit_fields_probe.c": "ea8a1f030d807d327e9978aa2137c9d3c64ebd5e603e429a68adaac87a453eb2",
+    "scripts/anka_bit_fields_runtime.py": "79ff8bb45a97bb616056b424bfa31314339e768c7f0f4fc96cfcab5fd008d4d9",
+    "scripts/check-anka110-bit-fields-runtime.sh": "32c290a98b459bbf1e09ff823d5fa9811e3f0fa03579f28d86179fef922ca2b6",
+    "scripts/test_anka110_bit_fields_compiler.py": "3939913185308de34429a73b9124f77163959bd4eff5f58e94147e09477f330e",
+    "config/bit-fields-acceptance.json": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c"
+  }
+}

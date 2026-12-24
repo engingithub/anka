@@ -103,3 +103,53 @@ fn tc135_tracking_refusal_preserves_storage_and_retirement_reuses_capacity() {
         f.retire_pointer_frame(scope,&[a,b]).unwrap();
     }
 }
+
+#[test]
+fn tc156_masked_access_and_copy_preserve_initialization_and_padding() {
+    let (mut f,c,a,b)=locals();
+    let src=c.aggregate_region(&f,a,32,true).unwrap();
+    let dst=c.aggregate_region(&f,b,32,true).unwrap();
+    f.write_physical(0x10000,&[0xa5;32]);f.write_physical(0x10040,&[0x5a;32]);
+    f.register_aggregate(a,c.domain,c.context_id,src).unwrap();
+    let unit=c.aggregate_view(&f,a,0,8).unwrap();
+    let first=3|(8<<13);let second=4|(3<<7)|(8<<13)|(1<<17);
+    let layout=shape(32,&[(0,8,7|(3<<8)),(0,8,7|(4<<8)|(3<<15))]);
+    assert!(c.checked_bit_field(&mut f,unit,first,None,0,0).is_err());
+    assert_eq!(c.checked_bit_field(&mut f,unit,first,Some(7),0,0),Ok(7));
+    assert!(c.checked_bit_field(&mut f,unit,second,None,0,0).is_err());
+    assert!(f.aggregate_copy(dst,Some(src),&layout).is_err());
+    assert_eq!(f.read_physical(0x10040,32),[0x5a;32]);
+    assert_eq!(c.checked_bit_field(&mut f,unit,second,Some((-2i64) as u64),0,0),Ok((-2i64) as u64));
+    assert_eq!(c.checked_bit_field(&mut f,unit,first,Some(1),21,2),Ok(7));
+    assert_eq!(c.checked_bit_field(&mut f,unit,first,None,0,0),Ok(0));
+    assert_eq!(f.read_physical(0x10000,1),[0xf0]);
+    f.aggregate_copy(dst,Some(src),&layout).unwrap();
+    assert_eq!(f.read_physical(0x10040,1),[0x70]); // high padding remains destination-owned
+    assert_eq!(f.read_physical(0x10041,31),[0x5a;31]);
+    assert!(c.checked_bit_field(&mut f,a,first,None,0,0).is_err()); // not narrowed
+    assert!(c.checked_bit_field(&mut f,unit,65|(8<<13),Some(1),0,0).is_err());
+}
+
+#[test]
+fn tc156_denials_preserve_tags_payload_and_checked_arithmetic() {
+    let (mut f,mut c,a,b)=locals();
+    let unit=c.aggregate_view(&f,a,0,8).unwrap();
+    c.install_pointer(R8,Some(b)).unwrap();c.pointer_store(&mut f,R8,0x8000).unwrap();
+    let before=f.read_physical(0x10000,16).to_vec();
+    let descriptor=3|(8<<13);
+    assert!(c.checked_bit_field(&mut f,unit,descriptor,None,0,0).is_err());
+    assert!(c.checked_bit_field(&mut f,unit,descriptor,Some(7),0,0).is_err());
+    assert_eq!(f.read_physical(0x10000,16),before);
+    c.pointer_load(&mut f,R10,0x8000).unwrap();assert_eq!(c.captured_pointer(R10).unwrap(),Some(b));
+    let scalar=c.aggregate_view(&f,b,0,8).unwrap();let signed=64|(8<<13)|(1<<17);
+    assert_eq!(c.checked_bit_field(&mut f,scalar,signed,Some(i64::MAX as u64),0,0),Ok(i64::MAX as u64));
+    for (op,rhs) in [(21,1),(51,0),(31,64)] {
+        assert!(c.checked_bit_field(&mut f,scalar,signed,Some(rhs),op,0).is_err());
+        assert_eq!(c.checked_bit_field(&mut f,scalar,signed,None,0,0),Ok(i64::MAX as u64));
+    }
+    let inner=f.scoped_pointers.enter_scope_for(c.context_id).unwrap();
+    c.register_local_pointer(&mut f,inner,R8,0x8080,8,true).unwrap();
+    let stale=c.aggregate_view(&f,c.captured_pointer(R8).unwrap().unwrap(),0,8).unwrap();
+    f.scoped_pointers.leave_scope(inner).unwrap();
+    assert!(c.checked_bit_field(&mut f,stale,descriptor,Some(1),0,0).is_err());
+}

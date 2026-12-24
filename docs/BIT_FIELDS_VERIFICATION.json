@@ -1,0 +1,130 @@
+{
+  "TC156": {
+    "families": {
+      "access": 53,
+      "aggregates": 32,
+      "effects": 10,
+      "layout": 123,
+      "metadata": 22,
+      "resources": 28,
+      "types": 97,
+      "values": 44
+    },
+    "hostile_explicitly_disproved": 409,
+    "positive": 409,
+    "supporting_python_tests": 12
+  },
+  "date": "2026-12-24",
+  "exact_fixed_point_retested": false,
+  "exact_transitive_predecessors": 16,
+  "files_sha256": {
+    "README.md": "da11e839b898d922a3b5278490221467429cefb97a066be1e11f7f32189d7f72",
+    "docs/ACCEPTANCE.md": "35337baca0e0e110a911bb0bb03e0f2c7aa96d193bbc3dbf204f8936cf49f026",
+    "docs/BIT_FIELDS.md": "97b9e853b4db9e8dd2756fde0c6bfa3135f1b9664a434da3f291816d47ec0efb",
+    "docs/BIT_FIELDS_KLEIS.log": "d3f89f1fd6ae99a49a601bd6d03341fe1a3674c9b2f3288f5e0976fb7d0775bd",
+    "docs/BIT_FIELDS_PREDECESSORS.json": "88fd4971b85ce716cc47a32efbfc91355c5ee4ad75971eef950ba8a9804d09f8",
+    "docs/BIT_FIELDS_PREDECESSOR_KLEIS.log": "c50049dc11bf67225ab50b6c66b68ba0358489ba3fad80b335aaff0bf7daa8eb",
+    "docs/BIT_FIELDS_PYTHON_RECHECK.log": "5f1db47453f729174ba50e67123f01200e1cb705c1dcba25b6611b946d1ffdf9",
+    "docs/BIT_FIELDS_SOURCE_INVENTORY.json": "671c23d3085727d3e92929337bf9ee50c1bc8bfa3d0171979509a1ef8d2fd4a6",
+    "docs/NANO_GAPS.md": "d534a5bbf3833a0174c953fdad403af6c6f4e8cd316f7480ff6eb70135cdf171",
+    "docs/NANO_MILESTONE_ROADMAP.md": "4a1466d05c065dd6a1bd1d43f8381880ca10c5537fbcaa596f3f271f316fd93e",
+    "docs/PP136_WORKSPACE_INVESTIGATION.md": "1cfe8008bd68bba65c5f7a393dae72d5cfc0317e9516aba5415d278372b28502",
+    "docs/REGEX_DEPENDENCIES.md": "ad3669e218a3c964a05cb6f63a819033d19f6d9fe7460debffec71a27a1c5920",
+    "docs/pp136-workspace/all.log": "de35124477c4a9a6c1cc81ee70b1b1a85b9c12e72872c44370cee1f5695aec0f",
+    "docs/pp136-workspace/bitfield-control.json": "09ead9f3ee96f1d7d7fe27d3719776beecd5983078b94fd5d53f16cfaeebf104",
+    "docs/pp136-workspace/bitfield-control.log": "ec0967146c74cebe955fc07085d4eeae520178ca3717a7dbd4c730a049432527",
+    "docs/pp136-workspace/diagnostic-compiler-run.conf": "3624e34b51e84da85c96bca0a3432c9b61ab6e72edba95568df404c99cad45bc",
+    "docs/pp136-workspace/map.log": "b5b1e4e67a5fd6f6f27b264413c001cb09fb1744dbf47e6d09d634748459204e",
+    "docs/pp136-workspace/preprocessing-tests.log": "20a96e2501fbdc39fa09367e937af743280347ec6a425aae7c5dd7f2d051840a",
+    "docs/pp136-workspace/regex-all.json": "965c32f019f19fb71a4a1de5c76548dafbc6240e708e90c52f745049a9920e8e",
+    "docs/pp136-workspace/regex-map.json": "9e5723949b4f1feb6ba5a0b23562e84f715e66bc34619d53b9f56d8413ef9f1b",
+    "docs/pp136-workspace/regex-service.json": "b2e0cabf4cfc22a9831fdef8cd9d9c806ea39423f20087f2c0e613edcf8380c9",
+    "docs/pp136-workspace/regex-tests.log": "40cb767abfabc640f83afa0d61f4e0bf17111d80ffd5a9b2efc258ca9af23dcd",
+    "docs/pp136-workspace/service.log": "37a841be20d49d294a662f81756933f0d4fb28f0bf3ced7b9ac2e4470ec2af89",
+    "scripts/audit-anka110-bit-field-sources.py": "265d9d94aff60ba10cbe3be4e6a26915d1167c7822518a39a01734058a06f2cd",
+    "scripts/audit-anka110-pp136-workspace.py": "473e446802e8d475062420f1d7db53953d5bf1a992c7d998d6a1139467d2a5d4",
+    "scripts/check-anka109-gates.py": "575dc9b2161fc4839763cc2fde4126412e8116d6c8819997c99df66ca0b9d8d4",
+    "scripts/check-anka110-bit-fields.sh": "b8089fd0a4ac267a4e0f27459abf54d19c0900da0a6d14a2c619e78e33755a7e",
+    "scripts/generate-anka110-bit-fields.py": "bf58957bc4c027622290c1924e03da5f941b57c404fe61ea36b93339da6208b1",
+    "scripts/test_anka110_bit_fields.py": "0746ece556550ef47e8ccd0885b303b608720631e064015728538077de4a65fd",
+    "theories/anka110_bit_fields_access.kleis": "23da4b5d19c45eb854289f4fb726d6f1835c2cb93ed920dc6620d6454f6856e0",
+    "theories/anka110_bit_fields_access_core.kleis": "c840485b4a372a868d2f56a809682b2fe5c5465e4eaf7235f1cd80c5c1a1e50f",
+    "theories/anka110_bit_fields_access_false_witnesses.kleis": "5feac01558d1c314d5f158260a92301efba7d0039865b43b516de6cda7d40b19",
+    "theories/anka110_bit_fields_aggregates.kleis": "7dde0f312ecd44e8a068cd6fc9e4141e06ad23f6c5bb7dfd7496ca4dbe39f107",
+    "theories/anka110_bit_fields_aggregates_core.kleis": "47e1ae80af91bdfbf530699850740030503f48e0499082fd65c1cea812691da7",
+    "theories/anka110_bit_fields_aggregates_false_witnesses.kleis": "ec6ab8d19915e42e7fab736a1ae828f14050340f009f79caf173b02a248310d6",
+    "theories/anka110_bit_fields_effects.kleis": "8fe782bde1442c2fd1efc28b82746fbe71054e9e2e14201a9aee44169fa44e5c",
+    "theories/anka110_bit_fields_effects_core.kleis": "cbb55e1af7cf848677fb5e873eb0c34da3f004c589476cff3942989da56a8481",
+    "theories/anka110_bit_fields_effects_false_witnesses.kleis": "79b83aa6473985896c80701d0e0712c5d20435c21020ac1323c4f254fcc5146d",
+    "theories/anka110_bit_fields_layout.kleis": "f079dd8f3f3cb48fef6aac58764c0ea11f4db337c57633070d9ea144d4bdc422",
+    "theories/anka110_bit_fields_layout_core.kleis": "1d938219955ec7e707518f42104e3067a08d59422a06cfc058c55fa65979ae5c",
+    "theories/anka110_bit_fields_layout_false_witnesses.kleis": "371218440a470a8d0c1cf6004a5b2394ad8db507b61202c8f367621ad39ab0ca",
+    "theories/anka110_bit_fields_metadata.kleis": "f2c6b97631a5b8fde9511ad032dd914caa0a6b43de28ce8b06bb26de31fb99a5",
+    "theories/anka110_bit_fields_metadata_core.kleis": "67e3cac937d882a894dcfcdb33b2b8d415905994a76c31da237b9bd9b433743d",
+    "theories/anka110_bit_fields_metadata_false_witnesses.kleis": "b04bde349da1008da64ec648d942b70ad0091be035cc91cfc405c8b6887348fd",
+    "theories/anka110_bit_fields_resources.kleis": "4c8088118ae7f37c250482868470fc72023670bac6215419405d7229c9af6911",
+    "theories/anka110_bit_fields_resources_core.kleis": "91902bc55f2e53fe62411efd76d911079e4f9f44777fc4143c90736ffa42cc3a",
+    "theories/anka110_bit_fields_resources_false_witnesses.kleis": "b497408b4a45c5caa7938075a8738976dfc279c7ae34b1320de2da9d7b35fcc3",
+    "theories/anka110_bit_fields_types.kleis": "28281345d28e8a492e364c37d2a1d52645a2d7b496b5dc0111a43675f0b45371",
+    "theories/anka110_bit_fields_types_core.kleis": "34c57515ffae2b100067453c3722dbf9884cd1207410f0e7d664ae0f6ccd8696",
+    "theories/anka110_bit_fields_types_false_witnesses.kleis": "e732bafc6d0d208983c992bc74bda3a117f0f80d80a2ed9f68a93f47b2a384b7",
+    "theories/anka110_bit_fields_values.kleis": "65a563bc2759405860436283e7adbe44d07ca1c1e2a5bd06c7efeb60619b08fb",
+    "theories/anka110_bit_fields_values_core.kleis": "7cb660166532f5a6ee61ec0c86060b6f6963ee1c97d4964e418af4aeaaad4241",
+    "theories/anka110_bit_fields_values_false_witnesses.kleis": "4fd2170f9af91c6af13fa0395a4e38a4982102c25875fc187ef0d61b159d78e9"
+  },
+  "git_diff_check_against_verified_baseline": "pass",
+  "kleis": {
+    "binary_sha256": "ef5b71a1bf1f4263e668dedd155d9349c6b640ae747aea3ba8f480e92375187c",
+    "prelude_sha256": "86014730d7bf2cc048632208d21c20aec6390f2c7ceaa8230cb2291976158432",
+    "solver_timeout_seconds": 180,
+    "version": "1.0.0"
+  },
+  "merged_main_baseline_git_blobs": {
+    "README.md": "31f9ff07e1db58ab6af190fc7b4a18ad8e9a7f44",
+    "docs/ACCEPTANCE.md": "0a94803c68a242c456aeeac4a7aa76a581403ff4",
+    "docs/NANO_GAPS.md": "348947c072c02ff5d26e17d807774ea669b94a74",
+    "docs/NANO_MILESTONE_ROADMAP.md": "54fecd3c11617577a5662677accc2757b012970b",
+    "docs/REGEX_DEPENDENCIES.md": "00f91e31ed7e124c76a690690ad3da31c1abd1d0",
+    "scripts/check-anka109-gates.py": "7d34676716e17350b3b626510099a0117194deff"
+  },
+  "pinned_archives_verified": true,
+  "prior_PP136_investigation_included": true,
+  "production_sources_changed": false,
+  "remote_rust_compile_or_test": false,
+  "resource_defaults_changed": false,
+  "runtime_implemented": false,
+  "status": "formal_only",
+  "task": "TC156",
+  "unchanged_predecessor_rechecks": {
+    "byte-access": {
+      "families": 6,
+      "hostile_explicitly_disproved": 243,
+      "positive": 243
+    },
+    "control-flow": {
+      "families": 8,
+      "hostile_explicitly_disproved": 261,
+      "positive": 261
+    },
+    "preprocessing": {
+      "families": 7,
+      "hostile_explicitly_disproved": 235,
+      "positive": 235
+    },
+    "structures": {
+      "families": 9,
+      "hostile_explicitly_disproved": 240,
+      "positive": 240
+    },
+    "types": {
+      "families": 7,
+      "hostile_explicitly_disproved": 338,
+      "positive": 338
+    },
+    "unions-locale": {
+      "families": 10,
+      "hostile_explicitly_disproved": 311,
+      "positive": 311
+    }
+  }
+}

@@ -1,0 +1,24 @@
+// All shifts use validated geometry. Full-width mask avoids shift-by-64.
+import "anka110_bit_fields_layout_core.kleis"
+define bf_mask(w : BitVec64) = if w=cf_u(64) then cf_max() else bvsub(bvshl(cf_u(1),w),cf_u(1))
+define bf_field_mask(f : BFField) = match f { BFField(k,o,s,w,q,n) => bvshl(bf_mask(w),s) }
+define bf_merge(old : BitVec64,new : BitVec64,mask : BitVec64) =
+    bvor(bvand(old,bvnot(mask)),bvand(new,mask))
+define bf_narrow(k : TDIntKind,w : BitVec64,v : BitVec64) =
+    if k=TDBool then td_repr(k,v) else bvand(v,bf_mask(w))
+define bf_extend(k : TDIntKind,w : BitVec64,v : BitVec64) =
+    let low=bvand(v,bf_mask(w)) in
+        if ¬td_unsigned(k) ∧ bvand(low,bvshl(cf_u(1),bvsub(w,cf_u(1))))≠cf_u(0)
+        then bvor(low,bvnot(bf_mask(w))) else low
+// Abstract initializedness, not a proposal for a new machine tag or ABI.
+data BFWord = BFWord(bits : BitVec64,initialized : BitVec64)
+define bf_bits(v : BFWord) = match v { BFWord(b,i) => b }
+define bf_initialized(v : BFWord) = match v { BFWord(b,i) => i }
+define bf_read(f : BFField,v : BFWord) = match f { BFField(k,o,s,w,q,n) =>
+    TDExpression(bf_promotion(k,w),bf_extend(k,w,bvlshr(bf_bits(v),s)),
+        bf_field_ok(f) ∧ n ∧ bvand(bf_initialized(v),bf_field_mask(f))=bf_field_mask(f)) }
+define bf_put(f : BFField,v : BFWord,x : TDExpression) = match f { BFField(k,o,s,w,q,n) =>
+    match x { TDExpression(xk,xb,ok) =>
+        if bf_field_ok(f) ∧ n ∧ td_expr_ok(x) then
+            BFWord(bf_merge(bf_bits(v),bvshl(bf_narrow(k,w,xb),s),bf_field_mask(f)),
+                bvor(bf_initialized(v),bf_field_mask(f))) else v } }

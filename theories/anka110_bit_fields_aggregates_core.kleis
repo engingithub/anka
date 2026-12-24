@@ -1,0 +1,34 @@
+import "anka110_bit_fields_access_core.kleis"
+import "anka110_union_access_core.kleis"
+import "anka110_union_copy_core.kleis"
+import "anka110_structures_initialization_core.kleis"
+import "anka110_union_layout_core.kleis"
+import "anka110_structures_modules_core.kleis"
+// Mask is derived from all named, validated, non-overlapping scalar members
+// of a single plain unit. Padding and unnamed fields are not semantic leaves.
+// Both source and destination require current protected validation.
+define bf_copy_unit(src : BFWord,dst : BFWord,mask : BitVec64,src_ok : Bool,dst_ok : Bool,layout : Bool,custody : Bool) =
+    if src_ok ∧ dst_ok ∧ layout ∧ custody ∧ mask≠cf_u(0) ∧ bvand(bf_initialized(src),mask)=mask then
+        BFWord(bf_merge(bf_bits(dst),bf_bits(src),mask),
+            bf_merge(bf_initialized(dst),bf_initialized(src),mask))
+    else dst
+define bf_disjoint(a : BFField,b : BFField) = match a { BFField(ak,ao,ash,aw,aq,an) =>
+    match b { BFField(bk,bo,bsh,bw,bq,bn) =>
+        bf_field_ok(a) ∧ bf_field_ok(b) ∧
+        (if ao=bo then td_bytes(ak)=td_bytes(bk) ∧ td_rank(ak)=td_rank(bk) ∧ bvand(bf_field_mask(a),bf_field_mask(b))=cf_u(0)
+        else if bvult(ao,bo) then bvule(td_bytes(ak),bvsub(bo,ao)) else bvule(td_bytes(bk),bvsub(ao,bo))) } }
+define bf_common(a : BFField,b : BFField) = bf_field_ok(a) ∧ bf_field_ok(b) ∧ a=b
+// No direct union bit-field alternative or untyped overlapping pointer write.
+// Existing union transition/aggregate-copy rules are separately required.
+define bf_aggregate_route(struct_member : Bool,typed : Bool,plain_unit : Bool,union_current : Bool,predecessor : Bool) =
+    struct_member ∧ typed ∧ plain_unit ∧ union_current ∧ predecessor
+
+// Explicitly reuse TC135 typed assignment, including range, cost and all leaf
+// checks. The scalar unit plan is additional evidence, never a substitute.
+define bf_assign_aggregate(src : SGImage,dst : SGCopy,kinds : SGKinds,count : BitVec64,cost : BitVec64,
+    compatible : Bool,read : Bool,write : Bool,ranges : Bool,custody : Bool,units : Bool) =
+    if units then sg_assign(src,dst,kinds,count,cost,compatible,read,write,ranges,custody) else dst
+// Omitted named leaves are zero-initialized; automatic without initializer
+// remains indeterminate. Unnamed bits/padding are never additional leaves.
+define bf_initial_field(f : BFField,v : BFWord,supplied : Bool,x : TDExpression,automatic : Bool) =
+    if automatic then v else bf_put(f,v,if supplied then x else td_expr(TDInt,cf_u(0)))

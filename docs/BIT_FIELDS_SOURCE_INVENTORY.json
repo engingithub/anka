@@ -1,0 +1,1456 @@
+{
+  "archives": {
+    "gettext": {
+      "archive_usage": {
+        "archive_bytes": 10721600,
+        "archive_members": 9346,
+        "expanded_regular_bytes": 247291870,
+        "regular_files": 9038
+      },
+      "candidates": 152,
+      "filename": "gettext-1.0.tar.xz",
+      "files_scanned": 3153,
+      "matches": [
+        {
+          "file": "gettext-runtime/gnulib-lib/stdcountof.in.h",
+          "hits": [
+            {
+              "line": 60,
+              "name": "_gl_verify_error_if_negative",
+              "type": "unsigned int",
+              "width": "w"
+            }
+          ],
+          "sha256": "56b3dafcdce8ad09559f79f48b6aefa2e1874e2a3c97da0fbcf6c8a0d76794c7"
+        },
+        {
+          "file": "gettext-runtime/gnulib-lib/time.in.h",
+          "hits": [
+            {
+              "line": 112,
+              "name": "__floating_time_t_unsupported",
+              "type": "unsigned int",
+              "width": "(time_t) 1"
+            }
+          ],
+          "sha256": "bb3ae167e54c04a2aae70e25ab615d9a89dd4dfd0f4717b31af94c8569bc9987"
+        },
+        {
+          "file": "gettext-runtime/gnulib-lib/unictype.in.h",
+          "hits": [
+            {
+              "line": 53,
+              "name": "bitmask",
+              "type": "uint32_t",
+              "width": "31"
+            },
+            {
+              "line": 54,
+              "name": "generic",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 967,
+              "name": "code",
+              "type": "unsigned int",
+              "width": "21"
+            },
+            {
+              "line": 968,
+              "name": "start",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 969,
+              "name": "end",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "3b008139f4cc25a1f3112ecf0028a0d01ebd49b87a43cad3f4018d1068607212"
+        },
+        {
+          "file": "gettext-runtime/gnulib-lib/verify.h",
+          "hits": [
+            {
+              "line": 185,
+              "name": "_gl_verify_error_if_negative",
+              "type": "unsigned int",
+              "width": "w"
+            }
+          ],
+          "sha256": "17b2baa879eb68155c790985d5a3189cf314b4d3482cd82258cb3a54e01ec258"
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/time.in.h",
+          "hits": [
+            {
+              "line": 112,
+              "name": "__floating_time_t_unsupported",
+              "type": "unsigned int",
+              "width": "(time_t) 1"
+            }
+          ],
+          "sha256": "bb3ae167e54c04a2aae70e25ab615d9a89dd4dfd0f4717b31af94c8569bc9987"
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/tsearch.c",
+          "hits": [
+            {
+              "line": 122,
+              "name": "red",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "a16f5508a2dcc506dbb12b0abedf08bed79bdb44f92b5d30398110f2b4d3f238"
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/unictype.in.h",
+          "hits": [
+            {
+              "line": 53,
+              "name": "bitmask",
+              "type": "uint32_t",
+              "width": "31"
+            },
+            {
+              "line": 54,
+              "name": "generic",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 967,
+              "name": "code",
+              "type": "unsigned int",
+              "width": "21"
+            },
+            {
+              "line": 968,
+              "name": "start",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 969,
+              "name": "end",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "3b008139f4cc25a1f3112ecf0028a0d01ebd49b87a43cad3f4018d1068607212"
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/verify.h",
+          "hits": [
+            {
+              "line": 185,
+              "name": "_gl_verify_error_if_negative",
+              "type": "unsigned int",
+              "width": "w"
+            }
+          ],
+          "sha256": "17b2baa879eb68155c790985d5a3189cf314b4d3482cd82258cb3a54e01ec258"
+        },
+        {
+          "file": "gettext-runtime/libasprintf/gnulib-lib/unictype.in.h",
+          "hits": [
+            {
+              "line": 53,
+              "name": "bitmask",
+              "type": "uint32_t",
+              "width": "31"
+            },
+            {
+              "line": 54,
+              "name": "generic",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 967,
+              "name": "code",
+              "type": "unsigned int",
+              "width": "21"
+            },
+            {
+              "line": 968,
+              "name": "start",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 969,
+              "name": "end",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "3b008139f4cc25a1f3112ecf0028a0d01ebd49b87a43cad3f4018d1068607212"
+        },
+        {
+          "file": "gettext-runtime/libasprintf/gnulib-lib/verify.h",
+          "hits": [
+            {
+              "line": 185,
+              "name": "_gl_verify_error_if_negative",
+              "type": "unsigned int",
+              "width": "w"
+            }
+          ],
+          "sha256": "17b2baa879eb68155c790985d5a3189cf314b4d3482cd82258cb3a54e01ec258"
+        },
+        {
+          "file": "gettext-tools/gnulib-lib/javacomp.c",
+          "hits": [
+            {
+              "line": 491,
+              "name": "tested",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 492,
+              "name": "usable",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 493,
+              "name": "nowarn_option",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 494,
+              "name": "source_option",
+              "type": "unsigned int",
+              "width": "7"
+            },
+            {
+              "line": 495,
+              "name": "target_option",
+              "type": "unsigned int",
+              "width": "7"
+            },
+            {
+              "line": 760,
+              "name": "tested",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 761,
+              "name": "usable",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 762,
+              "name": "nowarn_option",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 763,
+              "name": "source_option",
+              "type": "unsigned int",
+              "width": "7"
+            },
+            {
+              "line": 764,
+              "name": "target_option",
+              "type": "unsigned int",
+              "width": "7"
+            }
+          ],
+          "sha256": "049b6c983118686acc91a065552a7a7d906d1fecf4f2d788f16d4b8b70e391ff"
+        },
+        {
+          "file": "gettext-tools/gnulib-lib/libxml/xmlschemastypes.c",
+          "hits": [
+            {
+              "line": 97,
+              "name": "mon",
+              "type": "unsigned int",
+              "width": "4"
+            },
+            {
+              "line": 98,
+              "name": "day",
+              "type": "unsigned int",
+              "width": "5"
+            },
+            {
+              "line": 99,
+              "name": "hour",
+              "type": "unsigned int",
+              "width": "5"
+            },
+            {
+              "line": 100,
+              "name": "min",
+              "type": "unsigned int",
+              "width": "6"
+            },
+            {
+              "line": 102,
+              "name": "tz_flag",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 103,
+              "name": "tzo",
+              "type": "signed int",
+              "width": "12"
+            },
+            {
+              "line": 124,
+              "name": "sign",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 125,
+              "name": "frac",
+              "type": "unsigned int",
+              "width": "7"
+            },
+            {
+              "line": 126,
+              "name": "total",
+              "type": "unsigned int",
+              "width": "8"
+            }
+          ],
+          "sha256": "203d2bde9e2a174fa8a9466312824f8ddf50e2ea2a0da9a62c203deb039f42a0"
+        },
+        {
+          "file": "gettext-tools/gnulib-lib/obstack.in.h",
+          "hits": [
+            {
+              "line": 236,
+              "name": "use_extra_arg",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 237,
+              "name": "maybe_empty_object",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 241,
+              "name": "alloc_failed",
+              "type": "unsigned",
+              "width": "1"
+            }
+          ],
+          "sha256": "dd17dc082ceb55e13637547257f5fee3adbbad4dbb5df874835654957b629ce9"
+        },
+        {
+          "file": "gettext-tools/gnulib-lib/stdcountof.in.h",
+          "hits": [
+            {
+              "line": 60,
+              "name": "_gl_verify_error_if_negative",
+              "type": "unsigned int",
+              "width": "w"
+            }
+          ],
+          "sha256": "56b3dafcdce8ad09559f79f48b6aefa2e1874e2a3c97da0fbcf6c8a0d76794c7"
+        },
+        {
+          "file": "gettext-tools/gnulib-lib/time.in.h",
+          "hits": [
+            {
+              "line": 112,
+              "name": "__floating_time_t_unsupported",
+              "type": "unsigned int",
+              "width": "(time_t) 1"
+            }
+          ],
+          "sha256": "bb3ae167e54c04a2aae70e25ab615d9a89dd4dfd0f4717b31af94c8569bc9987"
+        },
+        {
+          "file": "gettext-tools/gnulib-lib/unicase/special-casing.in.h",
+          "hits": [
+            {
+              "line": 57,
+              "name": "has_next",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 60,
+              "name": "context",
+              "type": "signed int",
+              "width": "7"
+            }
+          ],
+          "sha256": "2a3c1b1be05bfbf29f6a3853b04ddccecd47cb80962ff7f37814cd8a74f77025"
+        },
+        {
+          "file": "gettext-tools/gnulib-lib/unictype.in.h",
+          "hits": [
+            {
+              "line": 53,
+              "name": "bitmask",
+              "type": "uint32_t",
+              "width": "31"
+            },
+            {
+              "line": 54,
+              "name": "generic",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 967,
+              "name": "code",
+              "type": "unsigned int",
+              "width": "21"
+            },
+            {
+              "line": 968,
+              "name": "start",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 969,
+              "name": "end",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "3b008139f4cc25a1f3112ecf0028a0d01ebd49b87a43cad3f4018d1068607212"
+        },
+        {
+          "file": "gettext-tools/gnulib-lib/uniname/uninames.h",
+          "hits": [
+            {
+              "line": 57788,
+              "name": "name",
+              "type": "uint32_t",
+              "width": "24"
+            },
+            {
+              "line": 97064,
+              "name": "name",
+              "type": "uint32_t",
+              "width": "24"
+            }
+          ],
+          "sha256": "92488b6a562d0fdea0ffb8e20964c479bbcdcef3f90882357576579f02ce5a99"
+        },
+        {
+          "file": "gettext-tools/gnulib-lib/verify.h",
+          "hits": [
+            {
+              "line": 185,
+              "name": "_gl_verify_error_if_negative",
+              "type": "unsigned int",
+              "width": "w"
+            }
+          ],
+          "sha256": "17b2baa879eb68155c790985d5a3189cf314b4d3482cd82258cb3a54e01ec258"
+        },
+        {
+          "file": "gettext-tools/gnulib-tests/test-bool.c",
+          "hits": [
+            {
+              "line": 58,
+              "name": "s",
+              "type": "bool",
+              "width": "1"
+            }
+          ],
+          "sha256": "2194e75acecc1d515b0b19f8eeb8d8225a322163e5151bea8c2d7e8f5b316492"
+        },
+        {
+          "file": "gettext-tools/gnulib-tests/test-verify.c",
+          "hits": [
+            {
+              "line": 75,
+              "name": "context",
+              "type": "unsigned int",
+              "width": "4"
+            },
+            {
+              "line": 75,
+              "name": "halt",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "e26936d4cf5b489791b0136fbc17b7403aa4c599747f890cd1a026bf102f7173"
+        },
+        {
+          "file": "gettext-tools/libgettextpo/markup.c",
+          "hits": [
+            {
+              "line": 168,
+              "name": "document_empty",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 169,
+              "name": "parsing",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 170,
+              "name": "awaiting_pop",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "c6a75b256279510c1015553b80821b88d3b9e6ed8665b1f724c913c66ae77d9b"
+        },
+        {
+          "file": "gettext-tools/libgettextpo/obstack.in.h",
+          "hits": [
+            {
+              "line": 236,
+              "name": "use_extra_arg",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 237,
+              "name": "maybe_empty_object",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 241,
+              "name": "alloc_failed",
+              "type": "unsigned",
+              "width": "1"
+            }
+          ],
+          "sha256": "dd17dc082ceb55e13637547257f5fee3adbbad4dbb5df874835654957b629ce9"
+        },
+        {
+          "file": "gettext-tools/libgettextpo/time.in.h",
+          "hits": [
+            {
+              "line": 112,
+              "name": "__floating_time_t_unsupported",
+              "type": "unsigned int",
+              "width": "(time_t) 1"
+            }
+          ],
+          "sha256": "bb3ae167e54c04a2aae70e25ab615d9a89dd4dfd0f4717b31af94c8569bc9987"
+        },
+        {
+          "file": "gettext-tools/libgettextpo/unictype.in.h",
+          "hits": [
+            {
+              "line": 53,
+              "name": "bitmask",
+              "type": "uint32_t",
+              "width": "31"
+            },
+            {
+              "line": 54,
+              "name": "generic",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 967,
+              "name": "code",
+              "type": "unsigned int",
+              "width": "21"
+            },
+            {
+              "line": 968,
+              "name": "start",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 969,
+              "name": "end",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "3b008139f4cc25a1f3112ecf0028a0d01ebd49b87a43cad3f4018d1068607212"
+        },
+        {
+          "file": "gettext-tools/libgettextpo/verify.h",
+          "hits": [
+            {
+              "line": 185,
+              "name": "_gl_verify_error_if_negative",
+              "type": "unsigned int",
+              "width": "w"
+            }
+          ],
+          "sha256": "17b2baa879eb68155c790985d5a3189cf314b4d3482cd82258cb3a54e01ec258"
+        },
+        {
+          "file": "gettext-tools/libgrep/gnulib-lib/regex.h",
+          "hits": [
+            {
+              "line": 446,
+              "name": "__REPB_PREFIX(can_be_null)",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 457,
+              "name": "__REPB_PREFIX(regs_allocated)",
+              "type": "unsigned",
+              "width": "2"
+            },
+            {
+              "line": 461,
+              "name": "__REPB_PREFIX(fastmap_accurate)",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 465,
+              "name": "__REPB_PREFIX(no_sub)",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 469,
+              "name": "__REPB_PREFIX(not_bol)",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 472,
+              "name": "__REPB_PREFIX(not_eol)",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 475,
+              "name": "__REPB_PREFIX(newline_anchor)",
+              "type": "unsigned",
+              "width": "1"
+            }
+          ],
+          "sha256": "fe0050d76253a6d0246ca56c96384519ad679f2c6f23e6222aa130a049fd8b79"
+        },
+        {
+          "file": "gettext-tools/libgrep/gnulib-lib/regex_internal.h",
+          "hits": [
+            {
+              "line": 306,
+              "name": "non_match",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 335,
+              "name": "type",
+              "type": "re_token_type_t",
+              "width": "8"
+            },
+            {
+              "line": 339,
+              "name": "constraint",
+              "type": "unsigned int",
+              "width": "10"
+            },
+            {
+              "line": 340,
+              "name": "duplicated",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 341,
+              "name": "opt_subexp",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 342,
+              "name": "accept_mb",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 345,
+              "name": "mb_partial",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 346,
+              "name": "word_char",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 504,
+              "name": "context",
+              "type": "unsigned int",
+              "width": "4"
+            },
+            {
+              "line": 505,
+              "name": "halt",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 509,
+              "name": "accept_mb",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 511,
+              "name": "has_backref",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 512,
+              "name": "has_constraint",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 641,
+              "name": "has_plural_match",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 645,
+              "name": "has_mb_node",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 646,
+              "name": "is_utf8",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 647,
+              "name": "map_notascii",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 648,
+              "name": "word_ops_used",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "db29c41f11e661163342f6a0df4fc60b7db072f85ce9113a7553c4f6f26a7c81"
+        },
+        {
+          "file": "gettext-tools/src/xg-arglist-context.h",
+          "hits": [
+            {
+              "line": 48,
+              "name": "is_format",
+              "type": "unsigned int",
+              "width": "3"
+            },
+            {
+              "line": 49,
+              "name": "pass_format",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "54957ad78760b13a9f5af0108df0d69c9568303854397e48a70d1a836608f086"
+        },
+        {
+          "file": "gettext-tools/tree-sitter-0.23.2/lib/src/query.c",
+          "hits": [
+            {
+              "line": 93,
+              "name": "is_named",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 94,
+              "name": "is_immediate",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 95,
+              "name": "is_last_child",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 96,
+              "name": "is_pass_through",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 97,
+              "name": "is_dead_end",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 98,
+              "name": "alternative_is_immediate",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 99,
+              "name": "contains_captures",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 100,
+              "name": "root_pattern_guaranteed",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 101,
+              "name": "parent_pattern_guaranteed",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 188,
+              "name": "consumed_capture_count",
+              "type": "uint16_t",
+              "width": "12"
+            },
+            {
+              "line": 189,
+              "name": "seeking_immediate_match",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 190,
+              "name": "has_in_progress_alternatives",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 191,
+              "name": "dead",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 192,
+              "name": "needs_parent",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 226,
+              "name": "done",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 257,
+              "name": "child_index",
+              "type": "uint8_t",
+              "width": "7"
+            },
+            {
+              "line": 258,
+              "name": "done",
+              "type": "bool",
+              "width": "1"
+            }
+          ],
+          "sha256": "3a929efb11ad16bf21d2b2de5972d9a0e3b89d01affee8c64aefac659ac1618c"
+        },
+        {
+          "file": "gettext-tools/tree-sitter-0.23.2/lib/src/subtree.h",
+          "hits": [
+            {
+              "line": 53,
+              "name": "visible",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 54,
+              "name": "named",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 55,
+              "name": "extra",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 56,
+              "name": "has_changes",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 57,
+              "name": "is_missing",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 58,
+              "name": "is_keyword",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 62,
+              "name": "padding_rows",
+              "type": "uint8_t",
+              "width": "4"
+            },
+            {
+              "line": 63,
+              "name": "lookahead_bytes",
+              "type": "uint8_t",
+              "width": "4"
+            },
+            {
+              "line": 74,
+              "name": "unused",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 75,
+              "name": "is_inline",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 86,
+              "name": "unused",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 87,
+              "name": "is_inline",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 94,
+              "name": "is_inline",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 121,
+              "name": "visible",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 122,
+              "name": "named",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 123,
+              "name": "extra",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 124,
+              "name": "fragile_left",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 125,
+              "name": "fragile_right",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 126,
+              "name": "has_changes",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 127,
+              "name": "has_external_tokens",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 128,
+              "name": "has_external_scanner_state_change",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 129,
+              "name": "depends_on_column",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 130,
+              "name": "is_missing",
+              "type": "bool",
+              "width": "1"
+            },
+            {
+              "line": 131,
+              "name": "is_keyword",
+              "type": "bool",
+              "width": "1"
+            }
+          ],
+          "sha256": "c8b8b63733b4a7fdc754847b935ce81616f0aa1473dc33a78595f9cabdeaa92c"
+        },
+        {
+          "file": "gnulib-local/lib/libxml/xmlschemastypes.c",
+          "hits": [
+            {
+              "line": 97,
+              "name": "mon",
+              "type": "unsigned int",
+              "width": "4"
+            },
+            {
+              "line": 98,
+              "name": "day",
+              "type": "unsigned int",
+              "width": "5"
+            },
+            {
+              "line": 99,
+              "name": "hour",
+              "type": "unsigned int",
+              "width": "5"
+            },
+            {
+              "line": 100,
+              "name": "min",
+              "type": "unsigned int",
+              "width": "6"
+            },
+            {
+              "line": 102,
+              "name": "tz_flag",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 103,
+              "name": "tzo",
+              "type": "signed int",
+              "width": "12"
+            },
+            {
+              "line": 124,
+              "name": "sign",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 125,
+              "name": "frac",
+              "type": "unsigned int",
+              "width": "7"
+            },
+            {
+              "line": 126,
+              "name": "total",
+              "type": "unsigned int",
+              "width": "8"
+            }
+          ],
+          "sha256": "203d2bde9e2a174fa8a9466312824f8ddf50e2ea2a0da9a62c203deb039f42a0"
+        },
+        {
+          "file": "gnulib-local/lib/markup.c",
+          "hits": [
+            {
+              "line": 168,
+              "name": "document_empty",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 169,
+              "name": "parsing",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 170,
+              "name": "awaiting_pop",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "c6a75b256279510c1015553b80821b88d3b9e6ed8665b1f724c913c66ae77d9b"
+        }
+      ],
+      "prefixes": [
+        "gettext-runtime/",
+        "gettext-tools/",
+        "gnulib-local/"
+      ],
+      "sha256": "71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7"
+    },
+    "libiconv": {
+      "archive_usage": {
+        "archive_bytes": 5895620,
+        "archive_members": 1122,
+        "expanded_regular_bytes": 22508518,
+        "regular_files": 1090
+      },
+      "candidates": 4,
+      "filename": "libiconv-1.19.1.tar.gz",
+      "files_scanned": 290,
+      "matches": [
+        {
+          "file": "lib/cp1255.h",
+          "hits": [
+            {
+              "line": 98,
+              "name": "comb1",
+              "type": "int",
+              "width": "8"
+            },
+            {
+              "line": 98,
+              "name": "comb2",
+              "type": "signed int",
+              "width": "8"
+            }
+          ],
+          "sha256": "af03ee6d62c246ed9c9e0523af3234a99072b9f2d990362653b61e9aa99600a4"
+        },
+        {
+          "file": "lib/vietcomb.h",
+          "hits": [
+            {
+              "line": 260,
+              "name": "base",
+              "type": "unsigned int",
+              "width": "12"
+            },
+            {
+              "line": 260,
+              "name": "comb1",
+              "type": "int",
+              "width": "4"
+            }
+          ],
+          "sha256": "ea5df5e328acba5db59538180b1545ec3eba1bb4e9cea4a06e4467791c017a3f"
+        }
+      ],
+      "prefixes": [
+        "lib/",
+        "include/"
+      ],
+      "sha256": "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab"
+    },
+    "nano": {
+      "archive_usage": {
+        "archive_bytes": 1776496,
+        "archive_members": 821,
+        "expanded_regular_bytes": 15736520,
+        "regular_files": 807
+      },
+      "candidates": 33,
+      "filename": "nano-9.3.tar.xz",
+      "files_scanned": 397,
+      "matches": [
+        {
+          "file": "lib/regex.h",
+          "hits": [
+            {
+              "line": 446,
+              "name": "__REPB_PREFIX(can_be_null)",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 457,
+              "name": "__REPB_PREFIX(regs_allocated)",
+              "type": "unsigned",
+              "width": "2"
+            },
+            {
+              "line": 461,
+              "name": "__REPB_PREFIX(fastmap_accurate)",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 465,
+              "name": "__REPB_PREFIX(no_sub)",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 469,
+              "name": "__REPB_PREFIX(not_bol)",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 472,
+              "name": "__REPB_PREFIX(not_eol)",
+              "type": "unsigned",
+              "width": "1"
+            },
+            {
+              "line": 475,
+              "name": "__REPB_PREFIX(newline_anchor)",
+              "type": "unsigned",
+              "width": "1"
+            }
+          ],
+          "sha256": "becfa1296f71daa47c2bf0ab1bdf579f62cfebae43fe7429f596829dfe9c237b"
+        },
+        {
+          "file": "lib/regex_internal.h",
+          "hits": [
+            {
+              "line": 334,
+              "name": "non_match",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 363,
+              "name": "type",
+              "type": "re_token_type_t",
+              "width": "8"
+            },
+            {
+              "line": 367,
+              "name": "constraint",
+              "type": "unsigned int",
+              "width": "10"
+            },
+            {
+              "line": 368,
+              "name": "duplicated",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 369,
+              "name": "opt_subexp",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 370,
+              "name": "accept_mb",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 373,
+              "name": "mb_partial",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 374,
+              "name": "word_char",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 536,
+              "name": "context",
+              "type": "unsigned int",
+              "width": "4"
+            },
+            {
+              "line": 537,
+              "name": "halt",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 541,
+              "name": "accept_mb",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 543,
+              "name": "has_backref",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 544,
+              "name": "has_constraint",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 673,
+              "name": "has_plural_match",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 677,
+              "name": "has_mb_node",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 678,
+              "name": "is_utf8",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 679,
+              "name": "map_notascii",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 680,
+              "name": "word_ops_used",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "79403219994590bc17f99f3c4fdfea814ad08c58b9c689d1c2aedde8add7d0de"
+        },
+        {
+          "file": "lib/stdcountof.in.h",
+          "hits": [
+            {
+              "line": 65,
+              "name": "_gl_verify_error_if_negative",
+              "type": "unsigned int",
+              "width": "w"
+            }
+          ],
+          "sha256": "c08a176c383293684f3f0d53388e28a6a68c05e134069e5035babb5131c08249"
+        },
+        {
+          "file": "lib/time.in.h",
+          "hits": [
+            {
+              "line": 114,
+              "name": "__floating_time_t_unsupported",
+              "type": "unsigned int",
+              "width": "(time_t) 1"
+            }
+          ],
+          "sha256": "ba521dfdc981c10018f115af5b41bcf2bd40ec1472246698dfdad7c36499181f"
+        },
+        {
+          "file": "lib/unictype.in.h",
+          "hits": [
+            {
+              "line": 53,
+              "name": "bitmask",
+              "type": "uint32_t",
+              "width": "31"
+            },
+            {
+              "line": 54,
+              "name": "generic",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 967,
+              "name": "code",
+              "type": "unsigned int",
+              "width": "21"
+            },
+            {
+              "line": 968,
+              "name": "start",
+              "type": "unsigned int",
+              "width": "1"
+            },
+            {
+              "line": 969,
+              "name": "end",
+              "type": "unsigned int",
+              "width": "1"
+            }
+          ],
+          "sha256": "3b008139f4cc25a1f3112ecf0028a0d01ebd49b87a43cad3f4018d1068607212"
+        },
+        {
+          "file": "lib/verify.h",
+          "hits": [
+            {
+              "line": 199,
+              "name": "_gl_verify_error_if_negative",
+              "type": "unsigned int",
+              "width": "w"
+            }
+          ],
+          "sha256": "edbc355c2a4cea62d0e72c1733935ae501dcd81f467692b9e43813fc294c2dad"
+        }
+      ],
+      "prefixes": [
+        "lib/",
+        "src/"
+      ],
+      "sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d"
+    }
+  },
+  "limits": {
+    "abi_table_entries": 2048,
+    "abi_workspace_bytes": 2097152,
+    "archive_bytes": 67108864,
+    "archive_members": 50000,
+    "compiler_output_bytes": 1048576,
+    "compiler_source_bytes": 1048576,
+    "download_timeout_seconds": 30,
+    "expanded_bytes": 268435456,
+    "native_memory_bytes": 16777216,
+    "note": "Diagnostic transport reservations only. PP136 and compiler policies are independently selected from their existing configuration paths. All refusals remain visible; no clipping or retry with silently raised limits.",
+    "schema": 1,
+    "worker_timeout_seconds": 180
+  },
+  "lock_sha256": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa",
+  "schema": 1,
+  "scope": "Lexical candidate declarations across conditional branches in selected source/header prefixes; not complete C parsing or effective translation-unit inventory"
+}

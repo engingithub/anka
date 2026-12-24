@@ -10,6 +10,24 @@ impl Anka64Core {
         let (object,offset)=if write {self.syscall_write_span(fabric,p,length)}else{self.syscall_read_span(fabric,p,length)}.map_err(|_|())?;
         fabric.local_aggregate_region(object,offset,length)
     }
+    /// TC156: no independent field pointer or capability is minted. The
+    /// compiler supplies a complete, narrowed unit and scalar descriptor.
+    /// Authority, current union selection and every overlapping tag are
+    /// rechecked under the exclusive Fabric borrow before accessing payload.
+    pub(crate) fn checked_bit_field(&self,fabric:&mut Fabric,p:ScopedPointer,descriptor:u64,
+        value:Option<u64>,operation:u64,flags:u64)->Result<u64,()> {
+        let size=(descriptor>>13)&15;
+        if !matches!(size,1|2|8) || p.narrow(0,size).map_err(|_|())?!=p
+            || p.words()[1]%size!=0{return Err(());}
+        fabric.check_bit_field_union(p,size,value.is_some())?;
+        self.string_span(fabric,p,size,false).map_err(|_|())?;
+        let region=self.aggregate_region(fabric,p,size,false)?;
+        if value.is_some() {
+            self.string_span(fabric,p,size,true).map_err(|_|())?;
+            self.aggregate_region(fabric,p,size,true)?;
+        }
+        fabric.bit_field_access(region,descriptor,value,operation,flags)
+    }
     pub(crate) fn aggregate_view(&self,fabric:&Fabric,p:ScopedPointer,offset:u64,length:u64)->Result<ScopedPointer,()> {
         // Authenticate the complete parent prefix before deriving narrower kind.
         self.aggregate_region(fabric,p,offset.checked_add(length).ok_or(())?,false)?;

@@ -1,0 +1,50 @@
+{
+  "task": "TC156",
+  "date": "2026-12-24",
+  "scope": "test fixtures and acceptance runner only",
+  "laptop_partial": {
+    "source_ledger_sha256": "6f3b8ca9f6372bdb62e6699d6e3b8e494761379c68ab4de0e985c5b25e706f53",
+    "focused_tests_reported_passed": 8,
+    "exact_fixed_point_reported_passed": true,
+    "aom_bytes": 811408,
+    "linked_image_bytes": 532008,
+    "stage3_positive_reported_exit": 42,
+    "failed_fixture": "uninitialized sibling",
+    "preprocessing_status": 9,
+    "physical_offset": 76,
+    "guest_selection_passed": false,
+    "abi2_reached": false,
+    "full_regression_reported_passed": false,
+    "uploaded_log_sha256": "8bd138d1db07f4a1431e021eb7a020bad55cbd21657ffcceb8556204300fb6ce",
+    "stored_log_sha256": "68e7233de62d227c15ea324e429e367a3e0831ec1a44db55774ca5340c8ac87a",
+    "log_normalization": "strip trailing ASCII spaces/tabs only for git diff --check"
+  },
+  "reproduction": {
+    "before": "all six literal fault fixtures, no terminal LF: status 9 at last byte",
+    "after": "all seven corrected exact sources passed actual native PP136, both producer AOM comparison and linking",
+    "resource_limits_changed": false,
+    "production_sources_changed": false,
+    "remote_rust_run": false,
+    "native_tests_passed": 9,
+    "native_log_sha256": "9c7b7427d33b4bd8b0dcf2f805a177aa555cfe35acb23d9e13e7792acf35502d"
+  },
+  "changes_sha256": {
+    "src/anka64/userspace_rebuild/bit_fields_tests.rs": {
+      "before": "20b03c4552ec26528114721a0d3f8a54f241200b74312eb949dedf3b90413544",
+      "after": "24b597a584996b78edc4b58ce189769b48ba24a28bae031a58d040e3e30e548e"
+    },
+    "scripts/test_anka110_bit_fields_compiler.py": {
+      "before": "213ca5f8d455b73d0b22e046da7b44268010d889a8b233c7f91a5d163cf0b8f9",
+      "after": "800fe25332c0079262432913ed3e5ff885ead4dbacf79b166631958e6f59dcec"
+    },
+    "scripts/anka_bit_fields_runtime.py": {
+      "before": "0b8efad49b26040d7d3beb064c1555cd9a1c29968b9530dd1294d4b36e095ff1",
+      "after": "7f16e3f12ecf060362d1385e4e13ecc590f9d679013903c19c816c85d8531a36"
+    },
+    "docs/BIT_FIELDS_RUNTIME_SOURCE_PINS.json": {
+      "before": "6f3b8ca9f6372bdb62e6699d6e3b8e494761379c68ab4de0e985c5b25e706f53",
+      "after": "2fd6724676e60013632ac2ba20790d7fd515a2467268f7406c639c0efa6ab26c"
+    }
+  },
+  "guest_rerun_required": true
+}
