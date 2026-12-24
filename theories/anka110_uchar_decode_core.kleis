@@ -1,0 +1,40 @@
+// One restartable scalar, using TC142 and the TC134 UTF-8 byte transition.
+import "anka110_uchar_types_core.kleis"
+import "anka110_multibyte_state_core.kleis"
+data UCStatus = UCMore | UCBad | UCZero | UCComplete | UCFault
+data UCD = UCD(state : MXState, used : BitVec64, status : UCStatus)
+define uc_d_state(d : UCD) = match d { UCD(s,n,k) => s }
+define uc_used(d : UCD) = match d { UCD(s,n,k) => n }
+define uc_status(d : UCD) = match d { UCD(s,n,k) => k }
+define uc_partial(s : MXState) = sl_remaining(mx_utf(s))≠cf_u(0)
+define uc_saved_valid(s : MXState) =
+ mx_valid(s) ∧ (uc_partial(s) ∨ s=mx_initial())
+define uc_begin(s : MXState, saved : BitVec(256), current : BitVec(256),
+ utf8 : Bool, state_ok : Bool) =
+ if ¬state_ok then UCD(s,cf_u(0),UCFault)
+ else if ¬mx_resume(uc_partial(s),saved,current,uc_saved_valid(s)) ∨ (uc_partial(s) ∧ ¬utf8)
+ then UCD(s,cf_u(0),UCBad) else UCD(s,cf_u(0),UCMore)
+define uc_step(d : UCD, byte : BitVec64,n : BitVec64,utf8 : Bool,read_ok : Bool) =
+ match d { UCD(s,k,status) =>
+ if status≠UCMore ∨ ¬bvult(k,n) then d
+ else if ¬read_ok then UCD(s,k,UCFault)
+ else if ¬utf8 ∧ ¬mx_c_byte(byte) then UCD(s,bvadd(k,cf_u(1)),UCBad)
+ else let next=mx_step(s,byte) in let used=bvadd(k,cf_u(1)) in
+ UCD(next,used,match mx_status(next,used) {
+ MXInvalid => UCBad | MXIncomplete => UCMore | MXNull => UCZero | MXCharacter => UCComplete }) }
+define uc_completed(d : UCD) = uc_status(d)=UCZero ∨ uc_status(d)=UCComplete
+// s==NULL means synthetic NUL, n=1, pc32=NULL; it does not read user input.
+define uc_reset_decode(d : UCD,utf8 : Bool) = uc_step(d,cf_u(0),cf_u(1),utf8,cf_yes())
+data UCReturn = UCNoReturn | UCValue(value : BitVec64)
+define uc_return(d : UCD) : UCReturn = match uc_status(d) {
+ UCFault => UCNoReturn | UCBad => UCValue(cf_max()) |
+ UCMore => UCValue(bvsub(cf_max(),cf_u(1))) |
+ UCZero => UCValue(cf_u(0)) | UCComplete => UCValue(uc_used(d)) }
+define uc_decoded(d : UCD) = mx_scalar(uc_d_state(d))
+// Only a currently valid partial state can be retained; terminal statuses reset.
+define uc_retained(d : UCD) =
+ if uc_status(d)=UCMore then uc_d_state(d) else mx_initial()
+// All-zero committed initial state has no profile token. Only a nonzero
+// reachable partial state records the currently pinned encoding identity.
+define uc_retained_profile(d : UCD,current : BitVec(256)) =
+ if uc_status(d)=UCMore ∧ uc_partial(uc_d_state(d)) then current else cf_id(0)

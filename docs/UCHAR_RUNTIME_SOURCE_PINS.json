@@ -1,0 +1,44 @@
+{
+  "note": "Exact reviewed implementation/source identities; resource policy profiles and explicit overrides remain operator-configurable.",
+  "formal_manifest_sha256": "0d75433d53c16330f64680d8b5989479abf597db8f780695b263b0eec41be9c4",
+  "refinements": {
+    "config/nano-target.json": {
+      "formal_sha256": "3021590931d451ae0a5127a631ccfd860e94377fcd94abcfec3e5858e44ba5a7",
+      "runtime_sha256": "8855a733f33f5b71aa3a87c3ba727a13c4db8470ad832aebb093ab5a691c5b28"
+    },
+    "config/target-headers.json": {
+      "formal_sha256": "75bf3f9971bf93972a18c429df736200e457dfc2ae1487ad30c695a5291faed3",
+      "runtime_sha256": "0a92f18f05d2fb1a2966d1f5a9e13c968b2e0976f23e55f3fada001b18572fbd"
+    }
+  },
+  "new_runtime_sources_sha256": {
+    "config/templates/anka-target.h.in": "f476f0fcdd2e3b9bf6494b75403ea3c64e700bfcf53d759a751ef7e10f1c5d6a",
+    "scripts/anka_nano_target.py": "145aec6728c7809fd12608f35c820f3212a03a321b858061bc0696fbef82783d",
+    "scripts/anka_target_headers.py": "3b0d0fa4ab3d5c4df7cc297a8b50fe4eee2de0785884e9fc4c532e02706a7cc6",
+    "scripts/anka_uchar_header.py": "11280f9ba94534329a5e7a227d10fc2318eb71d96704c7300b5078c43648a102",
+    "scripts/anka_uchar_native.py": "eb3f07e3251a639bb07fe47d877dfc946da07e1c046fd8c369c62731b25250cc",
+    "scripts/anka_uchar_runtime.py": "f46b501e5bcab21bed390ec6889817d5b810a5c36aebc67f12673636be0d98e9",
+    "scripts/check-anka110-uchar-runtime.sh": "b3ea305c50a7ef059784cc7fdb884d768dc8da2e18bc3a058482c528d5d5068c",
+    "scripts/test_anka110_uchar_compiler.py": "0dddfeb6c04b2b09083aa802f086c3591f87c248a22d5efdcf7f64b78f58ba11",
+    "scripts/test_anka110_uchar_library.py": "a5370d4734de318202143743369bfc7587e03d7970378d3a16b07a998766708b",
+    "scripts/test_anka110_regex_audit.py": "419a9bbf3a41c6973d909b9eddb580284e29e43c4963849e794fe9d51b49e606",
+    "src/anka64/userspace_rebuild.rs": "94348179f06e8fd4698c8c42cad20e3a2e18d406fdf870939f913cd832562c56",
+    "src/anka64/userspace_rebuild/uchar_tests.rs": "ef0d6840e78f06a364ce90ed4077a270024074cab9cfaa3986de2e5d68461009",
+    "userspace/include/uchar.h": "0f3aa25e80aad65e2d4057d27bcaba944caefe54f5a20a80fa5ba8dfe476ca29",
+    "userspace/lib/uchar.c": "dc06beb3a091128915f95d3c95253a5e3e9f082dd57a60d9974e470f33416b6d",
+    "userspace/bin/uchar_probe.c": "ba8c6dc9fbb6ef69af66443f38b1e01da4934716a8995c9d29857b8d344ed06f",
+    "scripts/fixtures/uchar/input-cell.c": "49d9fdcce9f6efcfbd3b0530129c4d834afda7fdbf7fe93e1456d02142c7fba3",
+    "scripts/fixtures/uchar/one-past-input.c": "c62c70b69e0b995da17927728144f8c9bc4b8da61d413aca27d948655c598e0c",
+    "scripts/fixtures/uchar/output-cell.c": "56908c2a7f1e03cf58a1bcd81df448b5b276ad31d6dfbedf007ca369ee2baad1",
+    "scripts/fixtures/uchar/overlap-encode.c": "d4ca794e6ca4209c9a7c5e36deb5d4250391d6b82193a9b0708c3d69ab980d48",
+    "scripts/fixtures/uchar/overlap-state.c": "206062449dfbb5b09c8c2f335728afa79fb47231a9c3043d457be5d5f1c6894a",
+    "scripts/fixtures/uchar/readonly-encode.c": "14d3e1776227a50eb7e1032390dc5fae31ba98951bbb4ff264a8efbce0c19396",
+    "scripts/fixtures/uchar/readonly-state.c": "430977a0f6cf3507074666153b9e9549f9ef768895de58a416f245f2270dac6d",
+    "scripts/fixtures/uchar/short-encode.c": "be225167c64e010308678ab3e9c97a655192a22a9a0a1646d6439f51c0368b59",
+    "scripts/fixtures/uchar/short-scalar.c": "ba5fe8724c06a19e6b763c2f4fbf1c8bd434796dfbb675db642ed0bb143a82f3",
+    "scripts/fixtures/uchar/short-state.c": "5c1266b006fda48a0fc3028b6675fcc159f3771ad5f7b615a5a7df71d8786809",
+    "scripts/fixtures/uchar/stale-input.c": "a48a6b7b1433092770c7d45dd46b9af1a08a33e8fdc1262247ed69284e318471",
+    "src/anka64/os/compiler_retry/service/storage_checks.rs": "27e1866613752c2dc95035cf9a450535552e3f16335c0235e0a6026ba7927566",
+    "scripts/test_anka110_uchar_storage_repair.py": "eb4430fd2a7c92deef1ed68cf8e74542348777970c2a4f9bab13f730e87362ee"
+  }
+}

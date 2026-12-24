@@ -75,13 +75,13 @@ class AuditChecks(unittest.TestCase):
         self.assertNotIn('unrelated/assert.h',members)
 
     def test_comments_and_uninstantiated_templates_do_not_supply_headers(self):
-        source=b'/*\n#include <fake.h>\n*/\n#include <uchar.h>\n'
-        self.assertEqual(list(includes(source)),[(60,'uchar.h',4)])
-        members,bindings,missing=make_bundle({'lib/a.c':source,'lib/uchar.in.h':b'@TYPE@\n'},
+        source=b'/*\n#include <fake.h>\n*/\n#include <fixture-uninstantiated.h>\n'
+        self.assertEqual(list(includes(source)),[(60,'fixture-uninstantiated.h',4)])
+        members,bindings,missing=make_bundle({'lib/a.c':source,'lib/fixture-uninstantiated.in.h':b'@TYPE@\n'},
                                            'lib/a.c',{'include_directories':['lib']})
         self.assertEqual(bindings,[])
-        self.assertEqual(missing[0]['templates'],['lib/uchar.in.h'])
-        self.assertNotIn('lib/uchar.in.h',members)
+        self.assertEqual(missing[0]['templates'],['lib/fixture-uninstantiated.in.h'])
+        self.assertNotIn('lib/fixture-uninstantiated.in.h',members)
 
     def test_configuration_preserves_nls_without_inventing_host_types(self):
         data=diagnostic_config()

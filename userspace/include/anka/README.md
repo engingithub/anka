@@ -10,7 +10,7 @@ a capability.
 | --- | --- |
 | [file.h](file.h), [directory.h](directory.h) | Ordinary file and directory interfaces |
 | [file_tools.h](file_tools.h), [path.h](path.h) | File-tool and path helpers |
-| [locale_types.h](locale_types.h) | Target locale type definitions |
+| [locale_types.h](locale_types.h) | Canonical locale type definitions shared by wchar.h and TC154 [uchar.h](../uchar.h), including char32_t and mbstate_t |
 | [native_event.h](native_event.h) | Selected native-event ABI declarations |
 | [signal_adapter.h](signal_adapter.h), [signal_internal.h](signal_internal.h) | User-space signal adapter/implementation boundary |
 | [terminal.h](terminal.h) | Trusted terminal descriptor, safe points and scalar read results |

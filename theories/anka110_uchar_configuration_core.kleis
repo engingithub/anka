@@ -1,0 +1,31 @@
+import "anka110_uchar_types_core.kleis"
+import "anka110_target_configuration_core.kleis"
+data UCHeader = UCHeader(target : BitVec(256),provider : BitVec(256),
+ authorized : Bool, aliases : Bool, state : Bool, prototypes : Bool,
+ guarded : Bool, both_paths : Bool, host : Bool)
+define uc_header_ready(h : UCHeader,target : BitVec(256),provider : BitVec(256)) =
+ match h { UCHeader(t,p,a,b,s,f,g,q,host) =>
+ t=target ∧ p=provider ∧ target≠cf_id(0) ∧ provider≠cf_id(0) ∧
+ a ∧ b ∧ s ∧ f ∧ g ∧ q ∧ ¬host }
+define uc_header_fact(h : UCHeader,t : BitVec(256),p : BitVec(256),o : THObservation) =
+ let f=th_fact(o,t,THHeaderEvidence) in
+ if f=THPresent ∧ ¬uc_header_ready(h,t,p) then THUnknown else f
+define uc_have_uchar(h : UCHeader,t : BitVec(256),p : BitVec(256),o : THObservation) =
+ th_config_macro(uc_header_fact(h,t,p,o),THPresenceMacro)
+define uc_runtime_fact(f : UCFunction,t : BitVec(256),o : THObservation,linked : Bool,
+ protected_cases : Bool) =
+ if ¬uc_selected(f) then THUnknown else
+ let fact=th_fact(o,t,THRuntimeEvidence) in
+ if fact=THPresent ∧ ¬(linked ∧ protected_cases) then THUnknown else fact
+// Do not manufacture a complete C23 header version or compiler literal feature.
+define uc_full_header_claim(all_codecs : Bool, reviewed : Bool) = all_codecs ∧ reviewed
+define uc_profile_preserved(nls : Bool, utf8 : Bool,host : Bool) = nls ∧ utf8 ∧ ¬host
+// Gnulib replacement selection is distinct from the ISO-style entry points.
+// Its C-locale byte preservation can use surrogate-range tokens for 0x80..FF.
+// Do not describe those tokens as Unicode scalars or claim the native C32
+// provider already meets that stronger library contract.
+define uc_gnu_byte_token(c : BitVec64) =
+ bvuge(c,cf_u(57216)) ∧ bvule(c,cf_u(57343))
+define uc_gnu_working(native : THFact, wrapper_observed : Bool,
+ c_locale_compat : Bool, utf8_compat : Bool, symbols_unique : Bool) =
+ native=THPresent ∧ wrapper_observed ∧ c_locale_compat ∧ utf8_compat ∧ symbols_unique

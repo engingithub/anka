@@ -1,0 +1,246 @@
+TC154 test_anka110_uchar: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_uchar.py
+test_archive_pin_refused_before_scan (__main__.UChar.test_archive_pin_refused_before_scan) ... ok
+test_codec_oracle_utf8_prefix_boundaries (__main__.UChar.test_codec_oracle_utf8_prefix_boundaries) ... ok
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.UChar.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.UChar.test_generated_positive_hostile_pairs) ... types: 37 positive / 37 hostile
+decode: 132 positive / 132 hostile
+encode: 45 positive / 45 hostile
+effects: 53 positive / 53 hostile
+configuration: 45 positive / 45 hostile
+resources: 30 positive / 30 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.UChar.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.UChar.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.UChar.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.UChar.test_selector_exclusive_exact_and_default) ... ok
+test_source_inventory_lexical_controls (__main__.UChar.test_source_inventory_lexical_controls) ... ok
+test_source_observations_pinned (__main__.UChar.test_source_observations_pinned) ... ok
+test_timeout_configurable_and_runner_selection (__main__.UChar.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.506s
+
+OK
+hostile
+decode: 132 positive / 132 hostile
+encode: 45 positive / 45 hostile
+effects: 53 positive / 53 hostile
+configuration: 45 positive / 45 hostile
+resources: 30 positive / 30 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.UChar.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.UChar.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.UChar.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.UChar.test_selector_exclusive_exact_and_default) ... ok
+test_source_inventory_lexical_controls (__main__.UChar.test_source_inventory_lexical_controls) ... ok
+test_source_observations_pinned (__main__.UChar.test_source_observations_pinned) ... ok
+test_timeout_configurable_and_runner_selection (__main__.UChar.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.506s
+
+OK
+
+TC154 test_anka110_uchar_compiler: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_uchar_compiler.py
+test_authorized_include_edges_and_work_override (__main__.UCharCompiler.test_authorized_include_edges_and_work_override) ... ok
+test_header_orders_and_exact_types (__main__.UCharCompiler.test_header_orders_and_exact_types) ... ok
+test_incompatible_pointer_and_unselected_api_refused (__main__.UCharCompiler.test_incompatible_pointer_and_unselected_api_refused) ... ok
+test_nano_bundle_transitive_header (__main__.UCharCompiler.test_nano_bundle_transitive_header) ... ok
+test_selected_actual_modules_and_linker (__main__.UCharCompiler.test_selected_actual_modules_and_linker) ... userspace/bin/uchar_probe.c AOM 83880 linked 196128
+scripts/fixtures/uchar/input-cell.c AOM 11072 linked 136880
+scripts/fixtures/uchar/output-cell.c AOM 11056 linked 136864
+scripts/fixtures/uchar/short-scalar.c AOM 10968 linked 136768
+scripts/fixtures/uchar/short-encode.c AOM 14480 linked 138640
+scripts/fixtures/uchar/readonly-encode.c AOM 10432 linked 136416
+scripts/fixtures/uchar/stale-input.c AOM 11184 linked 136992
+scripts/fixtures/uchar/overlap-state.c AOM 10936 linked 136736
+scripts/fixtures/uchar/readonly-state.c AOM 10784 linked 136584
+scripts/fixtures/uchar/one-past-input.c AOM 11312 linked 137120
+scripts/fixtures/uchar/overlap-encode.c AOM 10496 linked 136480
+scripts/fixtures/uchar/short-state.c AOM 10624 linked 136424
+ok
+test_truthful_header_fact_and_provider_changes (__main__.UCharCompiler.test_truthful_header_fact_and_provider_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.779s
+
+OK
+ed_actual_modules_and_linker) ... userspace/bin/uchar_probe.c AOM 83880 linked 196128
+scripts/fixtures/uchar/input-cell.c AOM 11072 linked 136880
+scripts/fixtures/uchar/output-cell.c AOM 11056 linked 136864
+scripts/fixtures/uchar/short-scalar.c AOM 10968 linked 136768
+scripts/fixtures/uchar/short-encode.c AOM 14480 linked 138640
+scripts/fixtures/uchar/readonly-encode.c AOM 10432 linked 136416
+scripts/fixtures/uchar/stale-input.c AOM 11184 linked 136992
+scripts/fixtures/uchar/overlap-state.c AOM 10936 linked 136736
+scripts/fixtures/uchar/readonly-state.c AOM 10784 linked 136584
+scripts/fixtures/uchar/one-past-input.c AOM 11312 linked 137120
+scripts/fixtures/uchar/overlap-encode.c AOM 10496 linked 136480
+scripts/fixtures/uchar/short-state.c AOM 10624 linked 136424
+ok
+test_truthful_header_fact_and_provider_changes (__main__.UCharCompiler.test_truthful_header_fact_and_provider_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.779s
+
+OK
+
+TC154 test_anka110_uchar_library: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_uchar_library.py
+test_actual_probe_under_host_adapter (__main__.UCharLibrary.test_actual_probe_under_host_adapter) ... ok
+test_invalid_input_stops_and_preserves_output (__main__.UCharLibrary.test_invalid_input_stops_and_preserves_output) ... ok
+test_no_input_and_profile_transition (__main__.UCharLibrary.test_no_input_and_profile_transition) ... ok
+test_scalar_roundtrips_and_all_fragment_boundaries (__main__.UCharLibrary.test_scalar_roundtrips_and_all_fragment_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.786s
+
+OK
+test_actual_probe_under_host_adapter (__main__.UCharLibrary.test_actual_probe_under_host_adapter) ... ok
+test_invalid_input_stops_and_preserves_output (__main__.UCharLibrary.test_invalid_input_stops_and_preserves_output) ... ok
+test_no_input_and_profile_transition (__main__.UCharLibrary.test_no_input_and_profile_transition) ... ok
+test_scalar_roundtrips_and_all_fragment_boundaries (__main__.UCharLibrary.test_scalar_roundtrips_and_all_fragment_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.786s
+
+OK
+
+TC154 test_anka110_unions_locale_library: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_unions_locale_library.py
+test_all_pinned_bitmaps_match_upstream_word_geometry (__main__.Algorithms.test_all_pinned_bitmaps_match_upstream_word_geometry) ... ok
+test_bulk_conversion_counting_resume_errors_and_work_refusal (__main__.Algorithms.test_bulk_conversion_counting_resume_errors_and_work_refusal) ... ok
+test_c_profile_eof_and_unicode_semantics (__main__.Algorithms.test_c_profile_eof_and_unicode_semantics) ... ok
+test_invalid_sequences_and_forged_states_reset_without_output (__main__.Algorithms.test_invalid_sequences_and_forged_states_reset_without_output) ... ok
+test_roundtrip_scalars_edges_and_no_lookahead (__main__.Algorithms.test_roundtrip_scalars_edges_and_no_lookahead) ... ok
+test_split_utf8_counts_only_current_fragment_and_profile_changes_reject (__main__.Algorithms.test_split_utf8_counts_only_current_fragment_and_profile_changes_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.994s
+
+OK
+test_all_pinned_bitmaps_match_upstream_word_geometry (__main__.Algorithms.test_all_pinned_bitmaps_match_upstream_word_geometry) ... ok
+test_bulk_conversion_counting_resume_errors_and_work_refusal (__main__.Algorithms.test_bulk_conversion_counting_resume_errors_and_work_refusal) ... ok
+test_c_profile_eof_and_unicode_semantics (__main__.Algorithms.test_c_profile_eof_and_unicode_semantics) ... ok
+test_invalid_sequences_and_forged_states_reset_without_output (__main__.Algorithms.test_invalid_sequences_and_forged_states_reset_without_output) ... ok
+test_roundtrip_scalars_edges_and_no_lookahead (__main__.Algorithms.test_roundtrip_scalars_edges_and_no_lookahead) ... ok
+test_split_utf8_counts_only_current_fragment_and_profile_changes_reject (__main__.Algorithms.test_split_utf8_counts_only_current_fragment_and_profile_changes_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.994s
+
+OK
+
+TC154 test_anka110_target_configuration: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_target_configuration.py
+test_cli_failure_preserves_previous_candidate_and_success_is_complete (__main__.Generation.test_cli_failure_preserves_previous_candidate_and_success_is_complete) ... ok
+test_determinism_and_all_identity_dimensions (__main__.Generation.test_determinism_and_all_identity_dimensions) ... ok
+test_generation_limits_exact_then_one_short_and_larger (__main__.Generation.test_generation_limits_exact_then_one_short_and_larger) ... ok
+test_nondefault_policy_and_invalid_environment (__main__.Generation.test_nondefault_policy_and_invalid_environment) ... ok
+test_sorted_schema_no_duplicates_no_injected_directives (__main__.Generation.test_sorted_schema_no_duplicates_no_injected_directives) ... ok
+test_target_facts_do_not_advertise_gcc_or_nls_runtime (__main__.Generation.test_target_facts_do_not_advertise_gcc_or_nls_runtime) ... ok
+test_unknown_absent_present_and_macro_styles_are_distinct (__main__.Generation.test_unknown_absent_present_and_macro_styles_are_distinct) ... ok
+test_unresolved_real_template_cannot_be_published_as_header (__main__.Generation.test_unresolved_real_template_cannot_be_published_as_header) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.686s
+
+OK
+n__.Generation.test_determinism_and_all_identity_dimensions) ... ok
+test_generation_limits_exact_then_one_short_and_larger (__main__.Generation.test_generation_limits_exact_then_one_short_and_larger) ... ok
+test_nondefault_policy_and_invalid_environment (__main__.Generation.test_nondefault_policy_and_invalid_environment) ... ok
+test_sorted_schema_no_duplicates_no_injected_directives (__main__.Generation.test_sorted_schema_no_duplicates_no_injected_directives) ... ok
+test_target_facts_do_not_advertise_gcc_or_nls_runtime (__main__.Generation.test_target_facts_do_not_advertise_gcc_or_nls_runtime) ... ok
+test_unknown_absent_present_and_macro_styles_are_distinct (__main__.Generation.test_unknown_absent_present_and_macro_styles_are_distinct) ... ok
+test_unresolved_real_template_cannot_be_published_as_header (__main__.Generation.test_unresolved_real_template_cannot_be_published_as_header) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.686s
+
+OK
+
+TC154 test_anka110_nano_target: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_nano_target.py
+test_changed_scope_or_unverified_header_is_rejected (__main__.TargetChecks.test_changed_scope_or_unverified_header_is_rejected) ... ok
+test_diagnostic_config_requires_explicit_opt_in (__main__.TargetChecks.test_diagnostic_config_requires_explicit_opt_in) ... ok
+test_feature_intent_and_absent_headers_have_distinct_truth (__main__.TargetChecks.test_feature_intent_and_absent_headers_have_distinct_truth) ... ok
+test_header_lookup_is_bound_to_requester_and_delimiter (__main__.TargetChecks.test_header_lookup_is_bound_to_requester_and_delimiter) ... ok
+test_profile_header_is_deterministic_and_newline_terminated (__main__.TargetChecks.test_profile_header_is_deterministic_and_newline_terminated) ... ok
+test_unknown_config_slots_stay_unresolved (__main__.TargetChecks.test_unknown_config_slots_stay_unresolved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.466s
+
+OK
+test_changed_scope_or_unverified_header_is_rejected (__main__.TargetChecks.test_changed_scope_or_unverified_header_is_rejected) ... ok
+test_diagnostic_config_requires_explicit_opt_in (__main__.TargetChecks.test_diagnostic_config_requires_explicit_opt_in) ... ok
+test_feature_intent_and_absent_headers_have_distinct_truth (__main__.TargetChecks.test_feature_intent_and_absent_headers_have_distinct_truth) ... ok
+test_header_lookup_is_bound_to_requester_and_delimiter (__main__.TargetChecks.test_header_lookup_is_bound_to_requester_and_delimiter) ... ok
+test_profile_header_is_deterministic_and_newline_terminated (__main__.TargetChecks.test_profile_header_is_deterministic_and_newline_terminated) ... ok
+test_unknown_config_slots_stay_unresolved (__main__.TargetChecks.test_unknown_config_slots_stay_unresolved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.466s
+
+OK
+
+TC154 test_anka110_regex_audit: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_regex_audit.py
+test_archive_identity_and_resource_refusals_precede_use (__main__.AuditChecks.test_archive_identity_and_resource_refusals_precede_use) ... ok
+test_comments_and_uninstantiated_templates_do_not_supply_headers (__main__.AuditChecks.test_comments_and_uninstantiated_templates_do_not_supply_headers) ... ok
+test_configuration_preserves_nls_without_inventing_host_types (__main__.AuditChecks.test_configuration_preserves_nls_without_inventing_host_types) ... ok
+test_invalid_and_nondefault_diagnostic_policies (__main__.AuditChecks.test_invalid_and_nondefault_diagnostic_policies) ... ok
+test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback (__main__.AuditChecks.test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback) ... ok
+test_no_network_without_fetch_and_no_bad_download_publication (__main__.AuditChecks.test_no_network_without_fetch_and_no_bad_download_publication) ... ok
+test_recipe_and_existing_nano_pin_match (__main__.AuditChecks.test_recipe_and_existing_nano_pin_match) ... ok
+test_unicode_port_requires_exact_sources_generator_and_revision (__main__.AuditChecks.test_unicode_port_requires_exact_sources_generator_and_revision) ... ok
+test_unsafe_tar_member_is_never_extracted (__main__.AuditChecks.test_unsafe_tar_member_is_never_extracted) ... ok
+test_call_policy_reaches_both_actual_compilers (__main__.NativeTransportChecks.test_call_policy_reaches_both_actual_compilers) ... ok
+test_controls_and_known_gaps_reach_both_real_compilers (__main__.NativeTransportChecks.test_controls_and_known_gaps_reach_both_real_compilers) ... ok
+test_macro_diagnostic_uses_physical_token_origin (__main__.NativeTransportChecks.test_macro_diagnostic_uses_physical_token_origin) ... ok
+test_missing_header_is_reported_by_real_pp136_before_compilation (__main__.NativeTransportChecks.test_missing_header_is_reported_by_real_pp136_before_compilation) ... ok
+test_native_geometry_refuses_before_writing_outside_transport (__main__.NativeTransportChecks.test_native_geometry_refuses_before_writing_outside_transport) ... ok
+test_nondefault_native_backing_is_honored_and_geometry_refuses_early (__main__.NativeTransportChecks.test_nondefault_native_backing_is_honored_and_geometry_refuses_early) ... ok
+test_output_capacity_request_is_not_a_language_failure (__main__.NativeTransportChecks.test_output_capacity_request_is_not_a_language_failure) ... ok
+test_source_beyond_old_20k_fixture_and_selected_refusal (__main__.NativeTransportChecks.test_source_beyond_old_20k_fixture_and_selected_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 8.625s
+
+OK
+_main__.NativeTransportChecks.test_macro_diagnostic_uses_physical_token_origin) ... ok
+test_missing_header_is_reported_by_real_pp136_before_compilation (__main__.NativeTransportChecks.test_missing_header_is_reported_by_real_pp136_before_compilation) ... ok
+test_native_geometry_refuses_before_writing_outside_transport (__main__.NativeTransportChecks.test_native_geometry_refuses_before_writing_outside_transport) ... ok
+test_nondefault_native_backing_is_honored_and_geometry_refuses_early (__main__.NativeTransportChecks.test_nondefault_native_backing_is_honored_and_geometry_refuses_early) ... ok
+test_output_capacity_request_is_not_a_language_failure (__main__.NativeTransportChecks.test_output_capacity_request_is_not_a_language_failure) ... ok
+test_source_beyond_old_20k_fixture_and_selected_refusal (__main__.NativeTransportChecks.test_source_beyond_old_20k_fixture_and_selected_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 8.625s
+
+OK
+
+TC154 test_anka110_nls_compiler: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_nls_compiler.py
+test_authorized_edges_and_selected_work_limit (__main__.NLSCompiler.test_authorized_edges_and_selected_work_limit) ... ok
+test_header_guards_routes_and_target_locale (__main__.NLSCompiler.test_header_guards_routes_and_target_locale) ... ok
+test_impact_runner_modes (__main__.NLSCompiler.test_impact_runner_modes) ... ok
+test_nano_bundle_binds_header_and_transitive_locale (__main__.NLSCompiler.test_nano_bundle_binds_header_and_transitive_locale) ... ok
+test_real_separate_modules_and_missing_provider (__main__.NLSCompiler.test_real_separate_modules_and_missing_provider) ... ok
+test_truthful_generation_and_changed_provider_refusal (__main__.NLSCompiler.test_truthful_generation_and_changed_provider_refusal) ... ok
+test_wrong_declarations_and_calls_fail_both_paths (__main__.NLSCompiler.test_wrong_declarations_and_calls_fail_both_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.901s
+
+OK
+test_authorized_edges_and_selected_work_limit (__main__.NLSCompiler.test_authorized_edges_and_selected_work_limit) ... ok
+test_header_guards_routes_and_target_locale (__main__.NLSCompiler.test_header_guards_routes_and_target_locale) ... ok
+test_impact_runner_modes (__main__.NLSCompiler.test_impact_runner_modes) ... ok
+test_nano_bundle_binds_header_and_transitive_locale (__main__.NLSCompiler.test_nano_bundle_binds_header_and_transitive_locale) ... ok
+test_real_separate_modules_and_missing_provider (__main__.NLSCompiler.test_real_separate_modules_and_missing_provider) ... ok
+test_truthful_generation_and_changed_provider_refusal (__main__.NLSCompiler.test_truthful_generation_and_changed_provider_refusal) ... ok
+test_wrong_declarations_and_calls_fail_both_paths (__main__.NLSCompiler.test_wrong_declarations_and_calls_fail_both_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.901s
+
+OK
+
+Selected TC154 checks passed: --native /workspace/scratch/566de8098de9/ba155-full-accepted/target/uchar-acceptance/result-native.json
+Native evidence only. No Rust build, exact guest fixed point, or guest execution claimed.
+Selected native C32 interface only; GNU replacement semantics and dependency builds not accepted.

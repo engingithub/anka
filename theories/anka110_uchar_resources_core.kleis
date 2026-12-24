@@ -1,0 +1,14 @@
+import "anka110_uchar_effects_core.kleis"
+// These are profile-selected limits; four bytes is codec geometry, not a
+// configurable ceiling on the caller's n or on all string processing.
+define uc_read_next(used : BitVec64,n : BitVec64,status : UCStatus) =
+ status=UCMore ∧ bvult(used,n) ∧ bvult(used,cf_u(4))
+define uc_charge(used : BitVec64,request : BitVec64,limit : BitVec64) =
+ bvule(used,limit) ∧ bvule(request,bvsub(limit,used))
+data UCPolicy = UCPolicy(work : BitVec64,state_bytes : BitVec64)
+define uc_budget(p : UCPolicy,work_used : BitVec64,work_request : BitVec64,
+ bytes_used : BitVec64, bytes_request : BitVec64) =
+ match p { UCPolicy(w,s) => w≠cf_u(0) ∧ s≠cf_u(0) ∧
+ uc_charge(work_used,work_request,w) ∧ uc_charge(bytes_used,bytes_request,s) }
+define uc_release(used : BitVec64,owned : BitVec64,exact_owner : Bool) =
+ if exact_owner ∧ bvule(owned,used) then bvsub(used,owned) else used

@@ -1,0 +1,2210 @@
+
+Kleis:anka enginatik$
+Kleis:anka enginatik$ cd "$HOME/git/cee/anka" && \
+> unzip -o "$HOME/Downloads/anka110-uchar-storage-fix.zip" -d . && \
+> git diff --check && \
+> bash scripts/check-anka110-uchar-runtime.sh --abi2-continuation
+Archive:  /Users/enginatik/Downloads/anka110-uchar-storage-fix.zip
+  inflating: ./README.md
+  inflating: ./docs/ACCEPTANCE.md
+  inflating: ./docs/NANO_GAPS.md
+  inflating: ./docs/NANO_MILESTONE_ROADMAP.md
+  inflating: ./docs/REGEX_DEPENDENCIES.md
+  inflating: ./docs/UCHAR_LAPTOP_PARTIAL.log
+  inflating: ./docs/UCHAR_LAPTOP_PARTIAL_VERIFICATION.json
+  inflating: ./docs/UCHAR_RUNTIME.md
+  inflating: ./docs/UCHAR_RUNTIME_SOURCE_PINS.json
+  inflating: ./docs/UCHAR_STORAGE_REPAIR.md
+  inflating: ./docs/UCHAR_STORAGE_REPAIR_NATIVE.log
+  inflating: ./docs/UCHAR_STORAGE_REPAIR_NATIVE_VERIFICATION.json
+  inflating: ./scripts/anka_uchar_runtime.py
+  inflating: ./scripts/test_anka110_uchar_storage_repair.py
+  inflating: ./src/anka64/os/compiler_retry/service/storage_checks.rs
+  inflating: ./src/anka64/userspace_rebuild/uchar_tests.rs
+TC154 build: cargo test --release --lib --no-run
+[host watchdog] log=/Users/enginatik/git/cee/anka/target/uchar-acceptance/build.log
+[host watchdog] command=cargo test --release --lib --no-run
+[host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=300s kill-grace=2.0s reap=2.0s
+   Compiling anka v0.1.0 (/Users/enginatik/git/cee/anka)
+warning: unused import: `ValidatedPointerProgram`
+ --> src/anka64/os/compiler_retry/capture.rs:7:61
+  |
+7 | use crate::anka64::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `ValidatedPointerProgram`
+  --> src/anka64/compiler_adapter.rs:14:53
+   |
+14 | use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Evidence`, `self as launch`, and `self as rr`
+ --> src/anka64/hosted_boot.rs:4:148
+  |
+4 | ...oot::{Id,Context,Access,Request,State,Enrollment},artifact::{self as store,Manifest,Caller,Evidence,Scope},Verdict,DurableRecord},
+  |                                                                                               ^^^^^^^^
+5 | ...estart::{self as rr,Authority,RestartGuest,RestartEvidence,BootIdentity,BootAuthorization},stored_launch::{self as launch,LaunchSc...
+  |             ^^^^^^^^^^                                                                                        ^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+ --> src/anka64/static_storage/tests.rs:1:5
+  |
+1 | use super::*;
+  |     ^^^^^^^^
+
+warning: method `version` is never used
+  --> src/anka64/fabric/heap/workers/cleanup.rs:27:19
+   |
+14 | impl HeapCleanupSnapshot {
+   | ------------------------ method in this implementation
+...
+27 |     pub(crate) fn version(self) -> u64 {
+   |                   ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `pointer` is never read
+  --> src/anka64/os/locales.rs:15:59
+   |
+15 | struct Query {reservation:HeapReservation,object:ObjectId,pointer:ScopedPointer}
+   |        ----- field in this struct                         ^^^^^^^
+   |
+   = note: `Query` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:27:16
+   |
+27 |     Executable(ankald::AnkaldPublishError),
+   |     ---------- ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+27 -     Executable(ankald::AnkaldPublishError),
+27 +     Executable(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:28:14
+   |
+28 |     Register(crate::anka64::dev_shell::DevelopmentShellError),
+   |     -------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+28 -     Register(crate::anka64::dev_shell::DevelopmentShellError),
+28 +     Register(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:12:13
+   |
+12 |     Capture(CompilerCaptureError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 -     Capture(CompilerCaptureError),
+12 +     Capture(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:13:13
+   |
+13 |     Runtime(CompilerRuntimeError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+13 -     Runtime(CompilerRuntimeError),
+13 +     Runtime(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:15:15
+   |
+15 |     Candidate(CompilerCandidateError),
+   |     --------- ^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+15 -     Candidate(CompilerCandidateError),
+15 +     Candidate(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:10
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |     ---- ^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(()), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:28
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                      ----- ^^^^^^^^^^^^^^^^^^
+   |                      |
+   |                      field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(()), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:61
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                 ----------- ^^^^^^^^^^^^^^^^
+   |                                                 |
+   |                                                 field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(()), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:85
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                                                ---- ^^^^^^^^^^^^^^^^^
+   |                                                                                |
+   |                                                                                field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(()),
+   |
+
+warning: associated functions `new_with_registry` and `new_with_resources` are never used
+  --> src/anka64/os/compiler_retry/service.rs:80:19
+   |
+47 | impl RebuildService {
+   | ------------------- associated functions in this implementation
+...
+80 |     pub(crate) fn new_with_registry(lineage: &cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^^^^^^^^^^^^^
+...
+84 |     pub(crate) fn new_with_resources(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^^^^^^^^^^^^^^
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:130:22
+    |
+130 |     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+    |     --------         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+130 -     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+130 +     Artifact(&'a[u8],()),
+    |
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:131:26
+    |
+131 |     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+    |     --------             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+131 -     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+131 +     Download(ReadRequest,(),DownloadLane),
+    |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/preprocess.rs:10:22
+   |
+10 |     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |                ----- ^^^^^^^^^^^^^^^^^^
+   |                |
+   |                field in this variant
+   |
+   = note: `CompilerPreprocessError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+10 -     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+10 +     Authority, Input(()), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/admission.rs:12:95
+   |
+12 | pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+   |                                                                                          ---- ^^^^^^^^^
+   |                                                                                          |
+   |                                                                                          field in this variant
+   |
+   = note: `CompilerAdmissionError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 - pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+12 + pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(())}
+   |
+
+warning: constant `CCA_FUNC_COUNT` is never used
+  --> src/anka64/bootstrap_tests.rs:27:11
+   |
+27 |     const CCA_FUNC_COUNT: u64 = 45;
+   |           ^^^^^^^^^^^^^^
+
+warning: field `funcs` is never read
+    --> src/anka64/bootstrap_tests.rs:9818:9
+     |
+9810 |     struct CompileArtifact {
+     |            --------------- field in this struct
+...
+9818 |         funcs: u64,
+     |         ^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/ipv4_icmp_tests.rs:84:5
+   |
+81 | struct NetRun {
+   |        ------ field in this struct
+...
+84 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/udp_tests.rs:68:5
+   |
+65 | struct NetRun {
+   |        ------ field in this struct
+...
+68 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/tcp_tests.rs:67:5
+   |
+64 | struct NetRun {
+   |        ------ field in this struct
+...
+67 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: method `lease` is never used
+  --> src/anka64/scoped_pointers/heap/workers/cleanup.rs:20:19
+   |
+19 | impl HeapCleanupStatus {
+   | ---------------------- method in this implementation
+20 |     pub(crate) fn lease(self) -> CleanupLease {
+   |                   ^^^^^
+
+warning: method `static_shape` is never used
+   --> src/anka64/compiler_adapter/interfaces.rs:317:19
+    |
+104 | impl<'a> TypeEvidence<'a> {
+    | ------------------------- method in this implementation
+...
+317 |     pub(crate) fn static_shape(&self, index:usize, work:&mut TypeWork)
+    |                   ^^^^^^^^^^^^
+
+warning: method `shutdown` is never used
+   --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:136:19
+    |
+ 88 | impl<B: DurableRecord, P: CallerProvider> GuardedServer<B,P> {
+    | ------------------------------------------------------------ method in this implementation
+...
+136 |     pub(crate) fn shutdown(&mut self) {
+    |                   ^^^^^^^^
+
+warning: field `0` is never read
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:41
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                               --------- ^^^^^
+   |                               |
+   |                               field in this variant
+   |
+   = note: `BridgeError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+46 - pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+46 + pub(crate) enum BridgeError { Authority(()), Configuration, Storage(ap::Error), Io, Closed }
+   |
+
+warning: field `0` is never read
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:72
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                                                                ------- ^^^^^^^^^
+   |                                                                |
+   |                                                                field in this variant
+   |
+   = note: `BridgeError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+46 - pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+46 + pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(()), Io, Closed }
+   |
+
+warning: methods `refresh` and `verify` are never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:82:19
+   |
+56 | impl<C: Clock,T: Transport> ReadBridge<C,T> {
+   | ------------------------------------------- methods in this implementation
+...
+82 |     pub(crate) fn refresh(&mut self) -> Result<Refresh,Error> { self.adapter.refresh() }
+   |                   ^^^^^^^
+...
+87 |     pub(crate) fn verify(&mut self, challenge: Challenge, signature: &[u8]) -> Result<PreparedUse,BridgeError> {
+   |                   ^^^^^^
+
+warning: method `prepare_verified` is never used
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:234:19
+    |
+230 | impl<C:Clock> ReadBridge<C,HostedTransport> {
+    | ------------------------------------------- method in this implementation
+...
+234 |     pub(crate) fn prepare_verified(&mut self)->Result<PreparedUse,BridgeError>{
+    |                   ^^^^^^^^^^^^^^^^
+
+warning: fields `generation`, `revision`, `request`, and `count` are never read
+  --> src/anka64/authority_persistence/ordinary_file/snapshots.rs:50:9
+   |
+48 | pub(crate) struct Scope<'a> {
+   |                   ----- fields in this struct
+49 |     pub namespace:Namespace,pub actor:Actor,pub session:u64,pub action:Action,pub name:&'a str,
+50 |     pub generation:u64,pub revision:u64,pub version:u64,pub rights:u64,
+   |         ^^^^^^^^^^         ^^^^^^^^
+51 |     pub request:u64,pub offset:u64,pub count:u64,
+   |         ^^^^^^^                        ^^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `revision`, `object`, `kind`, and `name` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:77:89
+   |
+77 | pub(crate) struct Scope<'a>{pub namespace:Namespace,pub actor:Actor,pub session:u64,pub revision:u64,
+   |                   ----- fields in this struct                                           ^^^^^^^^
+78 |     pub action:Action,pub directory:u64,pub object:u64,pub kind:Kind,pub name:&'a[u8],pub rights:u64,pub request:u64}
+   |                                             ^^^^^^         ^^^^          ^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `budget` is never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:93:100
+   |
+93 | pub(crate) struct Capability{binding:Arc<()>,session:u64,id:u64,rights:u64,actor:Actor,pin:Arc<()>,budget:Arc<()>}
+   |                   ---------- field in this struct                                                  ^^^^^^
+   |
+   = note: `Capability` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `pin` and `budget` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:99:108
+   |
+99 | pub(crate) struct Cursor{binding:Arc<()>,session:u64,revision:u64,id:u64,rights:u64,actor:Actor,next:usize,pin:Arc<()>,budget:Arc<()>}
+   |                   ------ fields in this struct                                                             ^^^         ^^^^^^
+   |
+   = note: `Cursor` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: function `hex` is never used
+  --> src/anka64/setup.rs:28:8
+   |
+28 |     fn hex(source: &str) -> String {
+   |        ^^^
+
+warning: field `runtime` is never read
+  --> src/anka64/hosted_boot.rs:15:73
+   |
+15 | struct Config{root:Id,installation:Id,person:Id,credential:Id,policy:Id,runtime:Id,target_hash:Id,bootstrap_hash:Id,attempt:Id,incar...
+   |        ------ field in this struct                                      ^^^^^^^
+   |
+   = note: `Config` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: constant `SOURCE` is never used
+   --> src/anka64/static_storage/fixtures.rs:763:18
+    |
+763 | pub(super) const SOURCE:&str="struct Node {int n;struct Node *next;};struct Node node={42,&node};const char * const names[2]={\"one...
+    |                  ^^^^^^
+
+warning: `anka` (lib test) generated 39 warnings (run `cargo fix --lib -p anka --tests` to apply 4 suggestions)
+    Finished `release` profile [optimized] target(s) in 19.09s
+  Executable unittests src/lib.rs (target/integer-header-build/release/deps/anka-23aeee31d3f5212f)
+[host watchdog] exit=0 elapsed=19.110s log=/Users/enginatik/git/cee/anka/target/uchar-acceptance/build.log
+oot:Id,installation:Id,person:Id,credential:Id,policy:Id,runtime:Id,target_hash:Id,bootstrap_hash:Id,attempt:Id,incar...
+   |        ------ field in this struct                                      ^^^^^^^
+   |
+   = note: `Config` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: constant `SOURCE` is never used
+   --> src/anka64/static_storage/fixtures.rs:763:18
+    |
+763 | pub(super) const SOURCE:&str="struct Node {int n;struct Node *next;};struct Node node={42,&node};const char * const names[2]={\"one...
+    |                  ^^^^^^
+
+warning: `anka` (lib test) generated 39 warnings (run `cargo fix --lib -p anka --tests` to apply 4 suggestions)
+    Finished `release` profile [optimized] target(s) in 19.09s
+  Executable unittests src/lib.rs (target/integer-header-build/release/deps/anka-23aeee31d3f5212f)
+[host watchdog] exit=0 elapsed=19.110s log=/Users/enginatik/git/cee/anka/target/uchar-acceptance/build.log
+
+TC154 focused: cargo test --release --lib anka64::userspace_rebuild::uchar_tests::tc154_storage_preflight -- --exact --nocapture --test-threads=1
+[host watchdog] log=/Users/enginatik/git/cee/anka/target/uchar-acceptance/focused.log
+[host watchdog] command=cargo test --release --lib anka64::userspace_rebuild::uchar_tests::tc154_storage_preflight -- --exact --nocapture --test-threads=1
+[host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=300s kill-grace=2.0s reap=2.0s
+warning: unused import: `ValidatedPointerProgram`
+ --> src/anka64/os/compiler_retry/capture.rs:7:61
+  |
+7 | use crate::anka64::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `ValidatedPointerProgram`
+  --> src/anka64/compiler_adapter.rs:14:53
+   |
+14 | use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Evidence`, `self as launch`, and `self as rr`
+ --> src/anka64/hosted_boot.rs:4:148
+  |
+4 | ...oot::{Id,Context,Access,Request,State,Enrollment},artifact::{self as store,Manifest,Caller,Evidence,Scope},Verdict,DurableRecord},
+  |                                                                                               ^^^^^^^^
+5 | ...estart::{self as rr,Authority,RestartGuest,RestartEvidence,BootIdentity,BootAuthorization},stored_launch::{self as launch,LaunchSc...
+  |             ^^^^^^^^^^                                                                                        ^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+ --> src/anka64/static_storage/tests.rs:1:5
+  |
+1 | use super::*;
+  |     ^^^^^^^^
+
+warning: method `version` is never used
+  --> src/anka64/fabric/heap/workers/cleanup.rs:27:19
+   |
+14 | impl HeapCleanupSnapshot {
+   | ------------------------ method in this implementation
+...
+27 |     pub(crate) fn version(self) -> u64 {
+   |                   ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `pointer` is never read
+  --> src/anka64/os/locales.rs:15:59
+   |
+15 | struct Query {reservation:HeapReservation,object:ObjectId,pointer:ScopedPointer}
+   |        ----- field in this struct                         ^^^^^^^
+   |
+   = note: `Query` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:27:16
+   |
+27 |     Executable(ankald::AnkaldPublishError),
+   |     ---------- ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+27 -     Executable(ankald::AnkaldPublishError),
+27 +     Executable(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:28:14
+   |
+28 |     Register(crate::anka64::dev_shell::DevelopmentShellError),
+   |     -------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+28 -     Register(crate::anka64::dev_shell::DevelopmentShellError),
+28 +     Register(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:12:13
+   |
+12 |     Capture(CompilerCaptureError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 -     Capture(CompilerCaptureError),
+12 +     Capture(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:13:13
+   |
+13 |     Runtime(CompilerRuntimeError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+13 -     Runtime(CompilerRuntimeError),
+13 +     Runtime(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:15:15
+   |
+15 |     Candidate(CompilerCandidateError),
+   |     --------- ^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+15 -     Candidate(CompilerCandidateError),
+15 +     Candidate(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:10
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |     ---- ^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(()), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:28
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                      ----- ^^^^^^^^^^^^^^^^^^
+   |                      |
+   |                      field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(()), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:61
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                 ----------- ^^^^^^^^^^^^^^^^
+   |                                                 |
+   |                                                 field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(()), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:85
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                                                ---- ^^^^^^^^^^^^^^^^^
+   |                                                                                |
+   |                                                                                field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(()),
+   |
+
+warning: associated functions `new_with_registry` and `new_with_resources` are never used
+  --> src/anka64/os/compiler_retry/service.rs:80:19
+   |
+47 | impl RebuildService {
+   | ------------------- associated functions in this implementation
+...
+80 |     pub(crate) fn new_with_registry(lineage: &cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^^^^^^^^^^^^^
+...
+84 |     pub(crate) fn new_with_resources(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^^^^^^^^^^^^^^
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:130:22
+    |
+130 |     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+    |     --------         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+130 -     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+130 +     Artifact(&'a[u8],()),
+    |
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:131:26
+    |
+131 |     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+    |     --------             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+131 -     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+131 +     Download(ReadRequest,(),DownloadLane),
+    |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/preprocess.rs:10:22
+   |
+10 |     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |                ----- ^^^^^^^^^^^^^^^^^^
+   |                |
+   |                field in this variant
+   |
+   = note: `CompilerPreprocessError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+10 -     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+10 +     Authority, Input(()), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/admission.rs:12:95
+   |
+12 | pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+   |                                                                                          ---- ^^^^^^^^^
+   |                                                                                          |
+   |                                                                                          field in this variant
+   |
+   = note: `CompilerAdmissionError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 - pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+12 + pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(())}
+   |
+
+warning: constant `CCA_FUNC_COUNT` is never used
+  --> src/anka64/bootstrap_tests.rs:27:11
+   |
+27 |     const CCA_FUNC_COUNT: u64 = 45;
+   |           ^^^^^^^^^^^^^^
+
+warning: field `funcs` is never read
+    --> src/anka64/bootstrap_tests.rs:9818:9
+     |
+9810 |     struct CompileArtifact {
+     |            --------------- field in this struct
+...
+9818 |         funcs: u64,
+     |         ^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/ipv4_icmp_tests.rs:84:5
+   |
+81 | struct NetRun {
+   |        ------ field in this struct
+...
+84 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/udp_tests.rs:68:5
+   |
+65 | struct NetRun {
+   |        ------ field in this struct
+...
+68 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/tcp_tests.rs:67:5
+   |
+64 | struct NetRun {
+   |        ------ field in this struct
+...
+67 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: method `lease` is never used
+  --> src/anka64/scoped_pointers/heap/workers/cleanup.rs:20:19
+   |
+19 | impl HeapCleanupStatus {
+   | ---------------------- method in this implementation
+20 |     pub(crate) fn lease(self) -> CleanupLease {
+   |                   ^^^^^
+
+warning: method `static_shape` is never used
+   --> src/anka64/compiler_adapter/interfaces.rs:317:19
+    |
+104 | impl<'a> TypeEvidence<'a> {
+    | ------------------------- method in this implementation
+...
+317 |     pub(crate) fn static_shape(&self, index:usize, work:&mut TypeWork)
+    |                   ^^^^^^^^^^^^
+
+warning: method `shutdown` is never used
+   --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:136:19
+    |
+ 88 | impl<B: DurableRecord, P: CallerProvider> GuardedServer<B,P> {
+    | ------------------------------------------------------------ method in this implementation
+...
+136 |     pub(crate) fn shutdown(&mut self) {
+    |                   ^^^^^^^^
+
+warning: field `0` is never read
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:41
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                               --------- ^^^^^
+   |                               |
+   |                               field in this variant
+   |
+   = note: `BridgeError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+46 - pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+46 + pub(crate) enum BridgeError { Authority(()), Configuration, Storage(ap::Error), Io, Closed }
+   |
+
+warning: field `0` is never read
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:72
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                                                                ------- ^^^^^^^^^
+   |                                                                |
+   |                                                                field in this variant
+   |
+   = note: `BridgeError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+46 - pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+46 + pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(()), Io, Closed }
+   |
+
+warning: methods `refresh` and `verify` are never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:82:19
+   |
+56 | impl<C: Clock,T: Transport> ReadBridge<C,T> {
+   | ------------------------------------------- methods in this implementation
+...
+82 |     pub(crate) fn refresh(&mut self) -> Result<Refresh,Error> { self.adapter.refresh() }
+   |                   ^^^^^^^
+...
+87 |     pub(crate) fn verify(&mut self, challenge: Challenge, signature: &[u8]) -> Result<PreparedUse,BridgeError> {
+   |                   ^^^^^^
+
+warning: method `prepare_verified` is never used
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:234:19
+    |
+230 | impl<C:Clock> ReadBridge<C,HostedTransport> {
+    | ------------------------------------------- method in this implementation
+...
+234 |     pub(crate) fn prepare_verified(&mut self)->Result<PreparedUse,BridgeError>{
+    |                   ^^^^^^^^^^^^^^^^
+
+warning: fields `generation`, `revision`, `request`, and `count` are never read
+  --> src/anka64/authority_persistence/ordinary_file/snapshots.rs:50:9
+   |
+48 | pub(crate) struct Scope<'a> {
+   |                   ----- fields in this struct
+49 |     pub namespace:Namespace,pub actor:Actor,pub session:u64,pub action:Action,pub name:&'a str,
+50 |     pub generation:u64,pub revision:u64,pub version:u64,pub rights:u64,
+   |         ^^^^^^^^^^         ^^^^^^^^
+51 |     pub request:u64,pub offset:u64,pub count:u64,
+   |         ^^^^^^^                        ^^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `revision`, `object`, `kind`, and `name` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:77:89
+   |
+77 | pub(crate) struct Scope<'a>{pub namespace:Namespace,pub actor:Actor,pub session:u64,pub revision:u64,
+   |                   ----- fields in this struct                                           ^^^^^^^^
+78 |     pub action:Action,pub directory:u64,pub object:u64,pub kind:Kind,pub name:&'a[u8],pub rights:u64,pub request:u64}
+   |                                             ^^^^^^         ^^^^          ^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `budget` is never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:93:100
+   |
+93 | pub(crate) struct Capability{binding:Arc<()>,session:u64,id:u64,rights:u64,actor:Actor,pin:Arc<()>,budget:Arc<()>}
+   |                   ---------- field in this struct                                                  ^^^^^^
+   |
+   = note: `Capability` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `pin` and `budget` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:99:108
+   |
+99 | pub(crate) struct Cursor{binding:Arc<()>,session:u64,revision:u64,id:u64,rights:u64,actor:Actor,next:usize,pin:Arc<()>,budget:Arc<()>}
+   |                   ------ fields in this struct                                                             ^^^         ^^^^^^
+   |
+   = note: `Cursor` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: function `hex` is never used
+  --> src/anka64/setup.rs:28:8
+   |
+28 |     fn hex(source: &str) -> String {
+   |        ^^^
+
+warning: field `runtime` is never read
+  --> src/anka64/hosted_boot.rs:15:73
+   |
+15 | struct Config{root:Id,installation:Id,person:Id,credential:Id,policy:Id,runtime:Id,target_hash:Id,bootstrap_hash:Id,attempt:Id,incar...
+   |        ------ field in this struct                                      ^^^^^^^
+   |
+   = note: `Config` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: constant `SOURCE` is never used
+   --> src/anka64/static_storage/fixtures.rs:763:18
+    |
+763 | pub(super) const SOURCE:&str="struct Node {int n;struct Node *next;};struct Node node={42,&node};const char * const names[2]={\"one...
+    |                  ^^^^^^
+
+warning: `anka` (lib test) generated 39 warnings (run `cargo fix --lib -p anka --tests` to apply 4 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.00s
+     Running unittests src/lib.rs (target/integer-header-build/release/deps/anka-23aeee31d3f5212f)
+
+running 1 test
+test anka64::userspace_rebuild::uchar_tests::tc154_storage_preflight ... TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146975718 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146988157 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146972623 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967862 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146978679 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967594 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967552 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967507 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967861 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967393 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967654 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967402 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967708 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967489 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967528 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967480 owner_remaining=409522176 global_remaining=818543392
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2652 filtered out; finished in 0.03s
+
+[host watchdog] exit=0 elapsed=0.390s log=/Users/enginatik/git/cee/anka/target/uchar-acceptance/focused.log
+ined: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967489 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967528 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967480 owner_remaining=409522176 global_remaining=818543392
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2652 filtered out; finished in 0.03s
+
+[host watchdog] exit=0 elapsed=0.390s log=/Users/enginatik/git/cee/anka/target/uchar-acceptance/focused.log
+
+TC154 abi2-continuation: cargo test --release --lib anka64::userspace_rebuild::uchar_tests::tc154_guest_abi2_continuation -- --exact --ignored --nocapture --test-threads=1
+[host watchdog] log=/Users/enginatik/git/cee/anka/target/uchar-acceptance/abi2-continuation.log
+[host watchdog] command=cargo test --release --lib anka64::userspace_rebuild::uchar_tests::tc154_guest_abi2_continuation -- --exact --ignored --nocapture --test-threads=1
+[host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=1200s kill-grace=2.0s reap=2.0s
+warning: unused import: `ValidatedPointerProgram`
+ --> src/anka64/os/compiler_retry/capture.rs:7:61
+  |
+7 | use crate::anka64::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `ValidatedPointerProgram`
+  --> src/anka64/compiler_adapter.rs:14:53
+   |
+14 | use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Evidence`, `self as launch`, and `self as rr`
+ --> src/anka64/hosted_boot.rs:4:148
+  |
+4 | ...oot::{Id,Context,Access,Request,State,Enrollment},artifact::{self as store,Manifest,Caller,Evidence,Scope},Verdict,DurableRecord},
+  |                                                                                               ^^^^^^^^
+5 | ...estart::{self as rr,Authority,RestartGuest,RestartEvidence,BootIdentity,BootAuthorization},stored_launch::{self as launch,LaunchSc...
+  |             ^^^^^^^^^^                                                                                        ^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+ --> src/anka64/static_storage/tests.rs:1:5
+  |
+1 | use super::*;
+  |     ^^^^^^^^
+
+warning: method `version` is never used
+  --> src/anka64/fabric/heap/workers/cleanup.rs:27:19
+   |
+14 | impl HeapCleanupSnapshot {
+   | ------------------------ method in this implementation
+...
+27 |     pub(crate) fn version(self) -> u64 {
+   |                   ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `pointer` is never read
+  --> src/anka64/os/locales.rs:15:59
+   |
+15 | struct Query {reservation:HeapReservation,object:ObjectId,pointer:ScopedPointer}
+   |        ----- field in this struct                         ^^^^^^^
+   |
+   = note: `Query` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:27:16
+   |
+27 |     Executable(ankald::AnkaldPublishError),
+   |     ---------- ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+27 -     Executable(ankald::AnkaldPublishError),
+27 +     Executable(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:28:14
+   |
+28 |     Register(crate::anka64::dev_shell::DevelopmentShellError),
+   |     -------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+28 -     Register(crate::anka64::dev_shell::DevelopmentShellError),
+28 +     Register(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:12:13
+   |
+12 |     Capture(CompilerCaptureError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 -     Capture(CompilerCaptureError),
+12 +     Capture(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:13:13
+   |
+13 |     Runtime(CompilerRuntimeError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+13 -     Runtime(CompilerRuntimeError),
+13 +     Runtime(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:15:15
+   |
+15 |     Candidate(CompilerCandidateError),
+   |     --------- ^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+15 -     Candidate(CompilerCandidateError),
+15 +     Candidate(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:10
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |     ---- ^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(()), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:28
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                      ----- ^^^^^^^^^^^^^^^^^^
+   |                      |
+   |                      field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(()), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:61
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                 ----------- ^^^^^^^^^^^^^^^^
+   |                                                 |
+   |                                                 field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(()), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:85
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                                                ---- ^^^^^^^^^^^^^^^^^
+   |                                                                                |
+   |                                                                                field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(()),
+   |
+
+warning: associated functions `new_with_registry` and `new_with_resources` are never used
+  --> src/anka64/os/compiler_retry/service.rs:80:19
+   |
+47 | impl RebuildService {
+   | ------------------- associated functions in this implementation
+...
+80 |     pub(crate) fn new_with_registry(lineage: &cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^^^^^^^^^^^^^
+...
+84 |     pub(crate) fn new_with_resources(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^^^^^^^^^^^^^^
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:130:22
+    |
+130 |     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+    |     --------         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+130 -     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+130 +     Artifact(&'a[u8],()),
+    |
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:131:26
+    |
+131 |     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+    |     --------             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+131 -     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+131 +     Download(ReadRequest,(),DownloadLane),
+    |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/preprocess.rs:10:22
+   |
+10 |     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |                ----- ^^^^^^^^^^^^^^^^^^
+   |                |
+   |                field in this variant
+   |
+   = note: `CompilerPreprocessError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+10 -     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+10 +     Authority, Input(()), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/admission.rs:12:95
+   |
+12 | pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+   |                                                                                          ---- ^^^^^^^^^
+   |                                                                                          |
+   |                                                                                          field in this variant
+   |
+   = note: `CompilerAdmissionError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 - pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+12 + pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(())}
+   |
+
+warning: constant `CCA_FUNC_COUNT` is never used
+  --> src/anka64/bootstrap_tests.rs:27:11
+   |
+27 |     const CCA_FUNC_COUNT: u64 = 45;
+   |           ^^^^^^^^^^^^^^
+
+warning: field `funcs` is never read
+    --> src/anka64/bootstrap_tests.rs:9818:9
+     |
+9810 |     struct CompileArtifact {
+     |            --------------- field in this struct
+...
+9818 |         funcs: u64,
+     |         ^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/ipv4_icmp_tests.rs:84:5
+   |
+81 | struct NetRun {
+   |        ------ field in this struct
+...
+84 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/udp_tests.rs:68:5
+   |
+65 | struct NetRun {
+   |        ------ field in this struct
+...
+68 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/tcp_tests.rs:67:5
+   |
+64 | struct NetRun {
+   |        ------ field in this struct
+...
+67 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: method `lease` is never used
+  --> src/anka64/scoped_pointers/heap/workers/cleanup.rs:20:19
+   |
+19 | impl HeapCleanupStatus {
+   | ---------------------- method in this implementation
+20 |     pub(crate) fn lease(self) -> CleanupLease {
+   |                   ^^^^^
+
+warning: method `static_shape` is never used
+   --> src/anka64/compiler_adapter/interfaces.rs:317:19
+    |
+104 | impl<'a> TypeEvidence<'a> {
+    | ------------------------- method in this implementation
+...
+317 |     pub(crate) fn static_shape(&self, index:usize, work:&mut TypeWork)
+    |                   ^^^^^^^^^^^^
+
+warning: method `shutdown` is never used
+   --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:136:19
+    |
+ 88 | impl<B: DurableRecord, P: CallerProvider> GuardedServer<B,P> {
+    | ------------------------------------------------------------ method in this implementation
+...
+136 |     pub(crate) fn shutdown(&mut self) {
+    |                   ^^^^^^^^
+
+warning: field `0` is never read
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:41
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                               --------- ^^^^^
+   |                               |
+   |                               field in this variant
+   |
+   = note: `BridgeError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+46 - pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+46 + pub(crate) enum BridgeError { Authority(()), Configuration, Storage(ap::Error), Io, Closed }
+   |
+
+warning: field `0` is never read
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:72
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                                                                ------- ^^^^^^^^^
+   |                                                                |
+   |                                                                field in this variant
+   |
+   = note: `BridgeError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+46 - pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+46 + pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(()), Io, Closed }
+   |
+
+warning: methods `refresh` and `verify` are never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:82:19
+   |
+56 | impl<C: Clock,T: Transport> ReadBridge<C,T> {
+   | ------------------------------------------- methods in this implementation
+...
+82 |     pub(crate) fn refresh(&mut self) -> Result<Refresh,Error> { self.adapter.refresh() }
+   |                   ^^^^^^^
+...
+87 |     pub(crate) fn verify(&mut self, challenge: Challenge, signature: &[u8]) -> Result<PreparedUse,BridgeError> {
+   |                   ^^^^^^
+
+warning: method `prepare_verified` is never used
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:234:19
+    |
+230 | impl<C:Clock> ReadBridge<C,HostedTransport> {
+    | ------------------------------------------- method in this implementation
+...
+234 |     pub(crate) fn prepare_verified(&mut self)->Result<PreparedUse,BridgeError>{
+    |                   ^^^^^^^^^^^^^^^^
+
+warning: fields `generation`, `revision`, `request`, and `count` are never read
+  --> src/anka64/authority_persistence/ordinary_file/snapshots.rs:50:9
+   |
+48 | pub(crate) struct Scope<'a> {
+   |                   ----- fields in this struct
+49 |     pub namespace:Namespace,pub actor:Actor,pub session:u64,pub action:Action,pub name:&'a str,
+50 |     pub generation:u64,pub revision:u64,pub version:u64,pub rights:u64,
+   |         ^^^^^^^^^^         ^^^^^^^^
+51 |     pub request:u64,pub offset:u64,pub count:u64,
+   |         ^^^^^^^                        ^^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `revision`, `object`, `kind`, and `name` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:77:89
+   |
+77 | pub(crate) struct Scope<'a>{pub namespace:Namespace,pub actor:Actor,pub session:u64,pub revision:u64,
+   |                   ----- fields in this struct                                           ^^^^^^^^
+78 |     pub action:Action,pub directory:u64,pub object:u64,pub kind:Kind,pub name:&'a[u8],pub rights:u64,pub request:u64}
+   |                                             ^^^^^^         ^^^^          ^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `budget` is never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:93:100
+   |
+93 | pub(crate) struct Capability{binding:Arc<()>,session:u64,id:u64,rights:u64,actor:Actor,pin:Arc<()>,budget:Arc<()>}
+   |                   ---------- field in this struct                                                  ^^^^^^
+   |
+   = note: `Capability` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `pin` and `budget` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:99:108
+   |
+99 | pub(crate) struct Cursor{binding:Arc<()>,session:u64,revision:u64,id:u64,rights:u64,actor:Actor,next:usize,pin:Arc<()>,budget:Arc<()>}
+   |                   ------ fields in this struct                                                             ^^^         ^^^^^^
+   |
+   = note: `Cursor` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: function `hex` is never used
+  --> src/anka64/setup.rs:28:8
+   |
+28 |     fn hex(source: &str) -> String {
+   |        ^^^
+
+warning: field `runtime` is never read
+  --> src/anka64/hosted_boot.rs:15:73
+   |
+15 | struct Config{root:Id,installation:Id,person:Id,credential:Id,policy:Id,runtime:Id,target_hash:Id,bootstrap_hash:Id,attempt:Id,incar...
+   |        ------ field in this struct                                      ^^^^^^^
+   |
+   = note: `Config` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: constant `SOURCE` is never used
+   --> src/anka64/static_storage/fixtures.rs:763:18
+    |
+763 | pub(super) const SOURCE:&str="struct Node {int n;struct Node *next;};struct Node node={42,&node};const char * const names[2]={\"one...
+    |                  ^^^^^^
+
+warning: `anka` (lib test) generated 39 warnings (run `cargo fix --lib -p anka --tests` to apply 4 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.00s
+     Running unittests src/lib.rs (target/integer-header-build/release/deps/anka-23aeee31d3f5212f)
+
+running 1 test
+test anka64::userspace_rebuild::uchar_tests::tc154_guest_abi2_continuation ... TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146975718 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146988157 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146972623 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967862 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146978679 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967594 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967552 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967507 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967861 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967393 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967654 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967402 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967708 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967489 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967528 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=146967480 owner_remaining=409522176 global_remaining=818543392
+CC2 fixed-point: bootstrapping extended CC_B
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=compile compile_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG source_bytes=21715 source_limit=262144 bootstrap_seed=true output_capacity=2097152
+[DEBUG guest] phase=compile memory_profile=application selected=CompilerMemory { ram_bytes: 16777216, virtual_bytes: 16777216, placement_base: 65536, placement_bytes: 7340032, supervisor_stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 2494464, kernel_physical_end: 8478720 } launcher=0x26b000 compiler=0x263000
+[DEBUG guest] phase=compile terminal compile_dispatches=10000000/4000000000 quantum=100000 scheduler_rounds=100 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=21715/21715 output_cursor=45688/2097152 exit=0 error=0
+TC138 compiler resources: control_peak=0/256 expression_peak=0/256 cases=0/8192 fixups=0/32768 comparison_work=0/10000000
+[DEBUG guest] phase=compile scope-ended elapsed=0.650s timed_out=false
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=compile compile_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG source_bytes=126254 source_limit=262144 bootstrap_seed=false output_capacity=2097152
+[DEBUG guest] phase=compile memory_profile=application selected=CompilerMemory { ram_bytes: 16777216, virtual_bytes: 16777216, placement_base: 65536, placement_bytes: 7340032, supervisor_stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 2613248, kernel_physical_end: 8478720 } launcher=0x288000 compiler=0x27c000
+[DEBUG guest] phase=compile elapsed=5.002s scheduler_rounds=660 compile_dispatches=66000000/4000000000 quantum=100000 scheduler_rounds=660 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=71400/126254 output_cursor=200824/2097152 functions=115 error=0
+[DEBUG guest] phase=compile trace_retained=149563 next_transaction_id=98491870
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x28c000 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile slot=1 pid=1 state=Running pc=0x27ed48 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=10.002s scheduler_rounds=1328 compile_dispatches=132800000/4000000000 quantum=100000 scheduler_rounds=1328 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=126254/126254 output_cursor=345556/2097152 functions=236 error=0
+[DEBUG guest] phase=compile trace_retained=153612 next_transaction_id=199055559
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x28c000 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile slot=1 pid=1 state=Running pc=0x27cecc frames=0 locals=0 result=None
+[DEBUG guest] phase=compile terminal compile_dispatches=137700000/4000000000 quantum=100000 scheduler_rounds=1377 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=126254/126254 output_cursor=345556/2097152 exit=0 error=0
+TC138 compiler resources: control_peak=0/256 expression_peak=0/256 cases=0/8192 fixups=0/32768 comparison_work=0/10000000
+[DEBUG guest] phase=compile scope-ended elapsed=10.356s timed_out=false
+CC2 fixed-point: CC2_0 ready (code=345556 backing=345556)
+CC2 fixed-point: compiling preprocessor with CC_B
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=compile compile_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG source_bytes=60897 source_limit=262144 bootstrap_seed=false output_capacity=2097152
+[DEBUG guest] phase=compile memory_profile=application selected=CompilerMemory { ram_bytes: 16777216, virtual_bytes: 16777216, placement_base: 65536, placement_bytes: 7340032, supervisor_stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 2547712, kernel_physical_end: 8478720 } launcher=0x278000 compiler=0x26c000
+[DEBUG guest] phase=compile terminal compile_dispatches=32200000/4000000000 quantum=100000 scheduler_rounds=322 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=60897/60897 output_cursor=111272/2097152 exit=0 error=0
+TC138 compiler resources: control_peak=0/256 expression_peak=0/256 cases=0/8192 fixups=0/32768 comparison_work=0/10000000
+[DEBUG guest] phase=compile scope-ended elapsed=2.344s timed_out=false
+CC2 fixed-point: compiling linker with extended CC_B arena
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=compile compile_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG source_bytes=35593 source_limit=262144 bootstrap_seed=false output_capacity=2097152
+[DEBUG guest] phase=compile memory_profile=application selected=CompilerMemory { ram_bytes: 16777216, virtual_bytes: 16777216, placement_base: 65536, placement_bytes: 7340032, supervisor_stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 2523136, kernel_physical_end: 8478720 } launcher=0x272000 compiler=0x266000
+[DEBUG guest] phase=compile terminal compile_dispatches=27400000/4000000000 quantum=100000 scheduler_rounds=274 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=35593/35593 output_cursor=97148/2097152 exit=0 error=0
+TC138 compiler resources: control_peak=0/256 expression_peak=0/256 cases=0/8192 fixups=0/32768 comparison_work=0/10000000
+[DEBUG guest] phase=compile scope-ended elapsed=2.018s timed_out=false
+[DEBUG guest] phase=preprocess begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=preprocess elapsed=5.002s scheduler_rounds=806 quantum=100000 dispatch_remaining=31919400000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=119336204
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x5f0 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=10.003s scheduler_rounds=1606 quantum=100000 dispatch_remaining=31839400000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=236654633
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x280 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=15.006s scheduler_rounds=2427 quantum=100000 dispatch_remaining=31757300000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=356964537
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x244 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=20.007s scheduler_rounds=3231 quantum=100000 dispatch_remaining=31676900000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=474801867
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x1374 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=25.009s scheduler_rounds=4049 quantum=100000 dispatch_remaining=31595100000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=594638719
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x2b8 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=30.010s scheduler_rounds=4868 quantum=100000 dispatch_remaining=31513200000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=714633336
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x1dc0 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=35.011s scheduler_rounds=5690 quantum=100000 dispatch_remaining=31431000000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=834895166
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x224 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=40.012s scheduler_rounds=6519 quantum=100000 dispatch_remaining=31348100000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=956119511
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x21c frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=45.015s scheduler_rounds=7327 quantum=100000 dispatch_remaining=31267300000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1074271015
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x244 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=50.018s scheduler_rounds=8121 quantum=100000 dispatch_remaining=31187900000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1191061141
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x23c frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=55.023s scheduler_rounds=8925 quantum=100000 dispatch_remaining=31107500000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1310318257
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x5ec frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=60.029s scheduler_rounds=9736 quantum=100000 dispatch_remaining=31026400000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1428789932
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x298 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=65.032s scheduler_rounds=10565 quantum=100000 dispatch_remaining=30943500000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1549333025
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x2dc frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=70.034s scheduler_rounds=11385 quantum=100000 dispatch_remaining=30861500000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1669156138
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x1074 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=75.036s scheduler_rounds=12215 quantum=100000 dispatch_remaining=30778500000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1790451316
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x240 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=80.040s scheduler_rounds=13038 quantum=100000 dispatch_remaining=30696200000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1910752930
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x1ec frames=0 locals=0 result=None
+PP136 attempt: status=0 capacity=262136 output=126254 dispatched=1341000000 dispatch_remaining=30659000000 semantic_work=1220084 semantic_remaining=98779916 workspace_peak=27585264
+[DEBUG guest] phase=preprocess scope-ended elapsed=82.335s timed_out=false
+CC2 fixed-point: compiling exact source with CC2_0
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=compile compile_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG source_bytes=126254 source_limit=262144 bootstrap_seed=false output_capacity=2097152
+[DEBUG guest] phase=compile memory_profile=application selected=CompilerMemory { ram_bytes: 16777216, virtual_bytes: 16777216, placement_base: 65536, placement_bytes: 7340032, supervisor_stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 2912256, kernel_physical_end: 8478720 } launcher=0x2d1000 compiler=0x27c000
+[DEBUG guest] phase=compile elapsed=5.004s scheduler_rounds=664 compile_dispatches=66400000/4000000000 quantum=100000 scheduler_rounds=664 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=19086/126254 output_cursor=76132/2097152 functions=231 error=0
+[DEBUG guest] phase=compile trace_retained=147509 next_transaction_id=98725665
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x2d5000 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile slot=1 pid=1 state=Running pc=0x283100 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=10.007s scheduler_rounds=1333 compile_dispatches=133300000/4000000000 quantum=100000 scheduler_rounds=1333 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=39304/126254 output_cursor=158204/2097152 functions=233 error=0
+[DEBUG guest] phase=compile trace_retained=149308 next_transaction_id=198261588
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x2d5000 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile slot=1 pid=1 state=Running pc=0x2baf2c frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=15.014s scheduler_rounds=2005 compile_dispatches=200500000/4000000000 quantum=100000 scheduler_rounds=2005 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=55936/126254 output_cursor=232564/2097152 functions=236 error=0
+[DEBUG guest] phase=compile trace_retained=149549 next_transaction_id=298657813
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x2d5000 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile slot=1 pid=1 state=Running pc=0x28a134 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=20.020s scheduler_rounds=2674 compile_dispatches=267400000/4000000000 quantum=100000 scheduler_rounds=2674 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=76168/126254 output_cursor=312596/2097152 functions=236 error=0
+[DEBUG guest] phase=compile trace_retained=147978 next_transaction_id=398253072
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x2d5000 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile slot=1 pid=1 state=Running pc=0x2ae3b0 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=25.020s scheduler_rounds=3323 compile_dispatches=332300000/4000000000 quantum=100000 scheduler_rounds=3323 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=96811/126254 output_cursor=390348/2097152 functions=236 error=0
+[DEBUG guest] phase=compile trace_retained=150946 next_transaction_id=494897095
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x2d5000 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile slot=1 pid=1 state=Running pc=0x27d624 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=30.027s scheduler_rounds=3959 compile_dispatches=395900000/4000000000 quantum=100000 scheduler_rounds=3959 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=117421/126254 output_cursor=470340/2097152 functions=236 error=0
+[DEBUG guest] phase=compile trace_retained=149466 next_transaction_id=589405163
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x2d5000 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile slot=1 pid=1 state=Running pc=0x2c0488 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile terminal compile_dispatches=443400000/4000000000 quantum=100000 scheduler_rounds=4434 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=126254/126254 output_cursor=780504/2097152 exit=0 error=0
+TC138 compiler resources: control_peak=39/256 expression_peak=11/256 cases=0/8192 fixups=7918/32768 comparison_work=147237/10000000
+[DEBUG guest] phase=compile scope-ended elapsed=33.513s timed_out=false
+[DEBUG guest] phase=link begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=link link_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG modules=1 input_bytes=[780504]
+[DEBUG guest] phase=link memory_policy=ANKA_LINKER_MEMORY_CONFIG profile=application selected=LinkerMemory { ram_bytes: 16777216, virtual_bytes: 8388608, placement_base: 65536, placement_bytes: 7340032, stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 3227648, virtual_end: 3379200, publication_bytes: 0 }
+[DEBUG guest] phase=link elapsed=5.003s scheduler_rounds=664 link_dispatches=66400000/4000000000 quantum=100000 scheduler_rounds=664 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150025 next_transaction_id=99644370
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211ec frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=10.008s scheduler_rounds=1330 link_dispatches=133000000/4000000000 quantum=100000 scheduler_rounds=1330 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150118 next_transaction_id=199582621
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21064 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=15.008s scheduler_rounds=1951 link_dispatches=195100000/4000000000 quantum=100000 scheduler_rounds=1951 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150020 next_transaction_id=292759082
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211b4 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=20.014s scheduler_rounds=2600 link_dispatches=260000000/4000000000 quantum=100000 scheduler_rounds=2600 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150025 next_transaction_id=390151452
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21028 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=25.016s scheduler_rounds=3235 link_dispatches=323500000/4000000000 quantum=100000 scheduler_rounds=3235 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=151618 next_transaction_id=485788404
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21274 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=30.022s scheduler_rounds=3892 link_dispatches=389200000/4000000000 quantum=100000 scheduler_rounds=3892 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150036 next_transaction_id=584425222
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21094 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=35.023s scheduler_rounds=4558 link_dispatches=455800000/4000000000 quantum=100000 scheduler_rounds=4558 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150043 next_transaction_id=684382857
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21030 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=40.027s scheduler_rounds=5198 link_dispatches=519800000/4000000000 quantum=100000 scheduler_rounds=5198 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150031 next_transaction_id=780435455
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x2101c frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=45.029s scheduler_rounds=5810 link_dispatches=581000000/4000000000 quantum=100000 scheduler_rounds=5810 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150067 next_transaction_id=872288785
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21068 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=50.032s scheduler_rounds=6434 link_dispatches=643400000/4000000000 quantum=100000 scheduler_rounds=6434 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150119 next_transaction_id=965949486
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21020 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=55.035s scheduler_rounds=7060 link_dispatches=706000000/4000000000 quantum=100000 scheduler_rounds=7060 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150160 next_transaction_id=1059907589
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211a8 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=60.042s scheduler_rounds=7694 link_dispatches=769400000/4000000000 quantum=100000 scheduler_rounds=7694 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150040 next_transaction_id=1155060909
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211e4 frames=0 locals=0 result=None
+[DEBUG guest] phase=link terminal link_dispatches=806000000/4000000000 quantum=100000 scheduler_rounds=8060 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main exit=0
+[DEBUG guest] phase=link scope-ended elapsed=62.964s timed_out=false
+CC2 fixed-point: CC2_1 linked (code=509056 backing=509056 entry=295512)
+[DEBUG guest] phase=preprocess begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=preprocess elapsed=5.001s scheduler_rounds=797 quantum=100000 dispatch_remaining=31920300000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=118003481
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x33c frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=10.004s scheduler_rounds=1605 quantum=100000 dispatch_remaining=31839500000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=236508341
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x1564 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=15.008s scheduler_rounds=2413 quantum=100000 dispatch_remaining=31758700000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=354912003
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x214 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=20.012s scheduler_rounds=3219 quantum=100000 dispatch_remaining=31678100000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=473042980
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x218 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=25.018s scheduler_rounds=4028 quantum=100000 dispatch_remaining=31597200000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=591563748
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x1e0 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=30.023s scheduler_rounds=4833 quantum=100000 dispatch_remaining=31516700000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=709504516
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x24 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=35.025s scheduler_rounds=5636 quantum=100000 dispatch_remaining=31436400000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=826998957
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x24c frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=40.030s scheduler_rounds=6454 quantum=100000 dispatch_remaining=31354600000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=946614305
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x1d8 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=45.032s scheduler_rounds=7268 quantum=100000 dispatch_remaining=31273200000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1065644179
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x7b0 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=50.035s scheduler_rounds=8080 quantum=100000 dispatch_remaining=31192000000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1184979627
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x214 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=55.041s scheduler_rounds=8888 quantum=100000 dispatch_remaining=31111200000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1304830020
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x20c frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=60.044s scheduler_rounds=9703 quantum=100000 dispatch_remaining=31029700000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1423998340
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x604 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=65.046s scheduler_rounds=10517 quantum=100000 dispatch_remaining=30948300000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1542316342
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x240 frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=70.049s scheduler_rounds=11321 quantum=100000 dispatch_remaining=30867900000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1659803787
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x1fc frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=75.054s scheduler_rounds=12109 quantum=100000 dispatch_remaining=30789100000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1774958223
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x21c frames=0 locals=0 result=None
+[DEBUG guest] phase=preprocess elapsed=80.055s scheduler_rounds=12914 quantum=100000 dispatch_remaining=30708600000 capacity=262136 policy=PreprocessingPolicy { source_bytes: 8388608, output_bytes: 8388608, workspace_bytes: 33554432, token_bytes: 1048576, macro_count: 4096, parameter_count: 256, include_depth: 128, conditional_depth: 256, expansion_depth: 128, work_steps: 100000000, member_count: 1024, name_bytes: 4096, stack_bytes: 262144, virtual_bytes: 268435456, quantum: 100000, dispatch_steps: 32000000000, binding_count: 16384, call_depth: 4096, trace_slice: 256, logical_name_bytes: 1048576, location_records: 262144 }
+[DEBUG guest] phase=preprocess trace_retained=0 next_transaction_id=1892629212
+[DEBUG guest] phase=preprocess slot=0 pid=0 state=Running pc=0x98 frames=0 locals=0 result=None
+PP136 attempt: status=0 capacity=262136 output=126254 dispatched=1341000000 dispatch_remaining=30659000000 semantic_work=1220084 semantic_remaining=98779916 workspace_peak=27585264
+[DEBUG guest] phase=preprocess scope-ended elapsed=83.114s timed_out=false
+CC2 fixed-point: compiling exact source with CC2_1
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=compile compile_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG source_bytes=126254 source_limit=262144 bootstrap_seed=false output_capacity=2097152
+[DEBUG guest] phase=compile memory_profile=application selected=CompilerMemory { ram_bytes: 16777216, virtual_bytes: 16777216, placement_base: 65536, placement_bytes: 7340032, supervisor_stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 3076096, kernel_physical_end: 8458240 } launcher=0x2f9000 compiler=0x27c000
+[DEBUG guest] phase=compile elapsed=5.007s scheduler_rounds=668 compile_dispatches=66800000/4000000000 quantum=100000 scheduler_rounds=668 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=13204/126254 output_cursor=43536/2097152 functions=231 error=0
+[DEBUG guest] phase=compile trace_retained=134113 next_transaction_id=89909671
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x27d95c frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=10.008s scheduler_rounds=1338 compile_dispatches=133800000/4000000000 quantum=100000 scheduler_rounds=1338 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=27282/126254 output_cursor=109592/2097152 functions=231 error=0
+[DEBUG guest] phase=compile trace_retained=134103 next_transaction_id=179823366
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x27ef80 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=15.012s scheduler_rounds=2011 compile_dispatches=201100000/4000000000 quantum=100000 scheduler_rounds=2011 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=40661/126254 output_cursor=163732/2097152 functions=233 error=0
+[DEBUG guest] phase=compile trace_retained=133763 next_transaction_id=270360984
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x27e1dc frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=20.012s scheduler_rounds=2706 compile_dispatches=270600000/4000000000 quantum=100000 scheduler_rounds=2706 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=51928/126254 output_cursor=214628/2097152 functions=236 error=0
+[DEBUG guest] phase=compile trace_retained=134349 next_transaction_id=364150246
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x2ca9cc frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=25.014s scheduler_rounds=3393 compile_dispatches=339300000/4000000000 quantum=100000 scheduler_rounds=3393 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=65353/126254 output_cursor=269856/2097152 functions=236 error=0
+[DEBUG guest] phase=compile trace_retained=135828 next_transaction_id=456642205
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x2911e4 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=30.014s scheduler_rounds=4070 compile_dispatches=407000000/4000000000 quantum=100000 scheduler_rounds=4070 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=79234/126254 output_cursor=327140/2097152 functions=236 error=0
+[DEBUG guest] phase=compile trace_retained=134361 next_transaction_id=547670510
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x28f368 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=35.018s scheduler_rounds=4758 compile_dispatches=475800000/4000000000 quantum=100000 scheduler_rounds=4758 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=94254/126254 output_cursor=382604/2097152 functions=236 error=0
+[DEBUG guest] phase=compile trace_retained=134773 next_transaction_id=640257265
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x2c59c8 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=40.025s scheduler_rounds=5410 compile_dispatches=541000000/4000000000 quantum=100000 scheduler_rounds=5410 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=109639/126254 output_cursor=437560/2097152 functions=236 error=0
+[DEBUG guest] phase=compile trace_retained=133452 next_transaction_id=727829958
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x2d889c frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=45.027s scheduler_rounds=6135 compile_dispatches=613500000/4000000000 quantum=100000 scheduler_rounds=6135 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=124327/126254 output_cursor=499892/2097152 functions=236 error=0
+[DEBUG guest] phase=compile trace_retained=134115 next_transaction_id=825278076
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x2b2ce4 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile terminal compile_dispatches=649600000/4000000000 quantum=100000 scheduler_rounds=6496 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=126254/126254 output_cursor=780504/2097152 exit=0 error=0
+TC138 compiler resources: control_peak=39/256 expression_peak=11/256 cases=0/8192 fixups=7918/32768 comparison_work=147237/10000000
+[DEBUG guest] phase=compile scope-ended elapsed=47.533s timed_out=false
+[DEBUG guest] phase=link begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=link link_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG modules=1 input_bytes=[780504]
+[DEBUG guest] phase=link memory_policy=ANKA_LINKER_MEMORY_CONFIG profile=application selected=LinkerMemory { ram_bytes: 16777216, virtual_bytes: 8388608, placement_base: 65536, placement_bytes: 7340032, stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 3227648, virtual_end: 3379200, publication_bytes: 0 }
+[DEBUG guest] phase=link elapsed=5.002s scheduler_rounds=612 link_dispatches=61200000/4000000000 quantum=100000 scheduler_rounds=612 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150023 next_transaction_id=91841324
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21014 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=10.004s scheduler_rounds=1189 link_dispatches=118900000/4000000000 quantum=100000 scheduler_rounds=1189 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150084 next_transaction_id=178424652
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x2102c frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=15.006s scheduler_rounds=1774 link_dispatches=177400000/4000000000 quantum=100000 scheduler_rounds=1774 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150023 next_transaction_id=266202393
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211bc frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=20.011s scheduler_rounds=2368 link_dispatches=236800000/4000000000 quantum=100000 scheduler_rounds=2368 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150019 next_transaction_id=355338581
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21068 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=25.012s scheduler_rounds=2997 link_dispatches=299700000/4000000000 quantum=100000 scheduler_rounds=2997 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150052 next_transaction_id=449719469
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x2107c frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=30.015s scheduler_rounds=3627 link_dispatches=362700000/4000000000 quantum=100000 scheduler_rounds=3627 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150090 next_transaction_id=544653424
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21070 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=35.019s scheduler_rounds=4279 link_dispatches=427900000/4000000000 quantum=100000 scheduler_rounds=4279 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150051 next_transaction_id=642508339
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211cc frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=40.022s scheduler_rounds=4938 link_dispatches=493800000/4000000000 quantum=100000 scheduler_rounds=4938 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150042 next_transaction_id=741415721
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21044 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=45.025s scheduler_rounds=5588 link_dispatches=558800000/4000000000 quantum=100000 scheduler_rounds=5588 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150032 next_transaction_id=838965988
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211fc frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=50.031s scheduler_rounds=6247 link_dispatches=624700000/4000000000 quantum=100000 scheduler_rounds=6247 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150035 next_transaction_id=937882106
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211d4 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=55.031s scheduler_rounds=6882 link_dispatches=688200000/4000000000 quantum=100000 scheduler_rounds=6882 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150027 next_transaction_id=1033189596
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21208 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=60.038s scheduler_rounds=7507 link_dispatches=750700000/4000000000 quantum=100000 scheduler_rounds=7507 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150050 next_transaction_id=1126995000
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21078 frames=0 locals=0 result=None
+[DEBUG guest] phase=link terminal link_dispatches=806000000/4000000000 quantum=100000 scheduler_rounds=8060 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main exit=0
+[DEBUG guest] phase=link scope-ended elapsed=64.385s timed_out=false
+CC2 fixed-point: CC2_2 linked (code=509056 backing=509056 entry=295512)
+TC154 exact fixed point: AOM=780504 image=509056 bytes
+[producer-build] begin source_bytes=193951
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=compile compile_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG source_bytes=193951 source_limit=262144 bootstrap_seed=false output_capacity=8388608
+[DEBUG guest] phase=compile memory_profile=producer selected=CompilerMemory { ram_bytes: 67108864, virtual_bytes: 67108864, placement_base: 65536, placement_bytes: 58720256, supervisor_stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 9437184, kernel_physical_end: 59838464 } launcher=0x90a000 compiler=0x88d000
+[DEBUG guest] phase=compile elapsed=5.001s scheduler_rounds=697 compile_dispatches=69700000/4000000000 quantum=100000 scheduler_rounds=697 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=15535/193951 output_cursor=37272/8388608 functions=239 error=0
+[DEBUG guest] phase=compile trace_retained=132434 next_transaction_id=93784950
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x8e52b0 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=10.005s scheduler_rounds=1415 compile_dispatches=141500000/4000000000 quantum=100000 scheduler_rounds=1415 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=25684/193951 output_cursor=110804/8388608 functions=239 error=0
+[DEBUG guest] phase=compile trace_retained=134910 next_transaction_id=189936414
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x88f0fc frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=15.009s scheduler_rounds=2138 compile_dispatches=213800000/4000000000 quantum=100000 scheduler_rounds=2138 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=39360/193951 output_cursor=172844/8388608 functions=239 error=0
+[DEBUG guest] phase=compile trace_retained=134355 next_transaction_id=287087436
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x8d70b4 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=20.015s scheduler_rounds=2856 compile_dispatches=285600000/4000000000 quantum=100000 scheduler_rounds=2856 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=51680/193951 output_cursor=229408/8388608 functions=240 error=0
+[DEBUG guest] phase=compile trace_retained=134611 next_transaction_id=383626847
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x88f1a0 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=25.022s scheduler_rounds=3537 compile_dispatches=353700000/4000000000 quantum=100000 scheduler_rounds=3537 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=62783/193951 output_cursor=281280/8388608 functions=240 error=0
+[DEBUG guest] phase=compile trace_retained=136028 next_transaction_id=475268607
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x8d5e20 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=30.026s scheduler_rounds=4241 compile_dispatches=424100000/4000000000 quantum=100000 scheduler_rounds=4241 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=74341/193951 output_cursor=333016/8388608 functions=240 error=0
+[DEBUG guest] phase=compile trace_retained=134083 next_transaction_id=570052228
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x88f1e4 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=35.027s scheduler_rounds=4912 compile_dispatches=491200000/4000000000 quantum=100000 scheduler_rounds=4912 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=83846/193951 output_cursor=384348/8388608 functions=243 error=0
+[DEBUG guest] phase=compile trace_retained=136443 next_transaction_id=660418071
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x8a8df0 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=40.031s scheduler_rounds=5575 compile_dispatches=557500000/4000000000 quantum=100000 scheduler_rounds=5575 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=95610/193951 output_cursor=435868/8388608 functions=244 error=0
+[DEBUG guest] phase=compile trace_retained=134855 next_transaction_id=749562872
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x90342c frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=45.037s scheduler_rounds=6239 compile_dispatches=623900000/4000000000 quantum=100000 scheduler_rounds=6239 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=106703/193951 output_cursor=487132/8388608 functions=244 error=0
+[DEBUG guest] phase=compile trace_retained=135339 next_transaction_id=838900763
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x88f0f8 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=50.038s scheduler_rounds=6944 compile_dispatches=694400000/4000000000 quantum=100000 scheduler_rounds=6944 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=121886/193951 output_cursor=543848/8388608 functions=244 error=0
+[DEBUG guest] phase=compile trace_retained=135652 next_transaction_id=933682775
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x8ac7b8 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=55.039s scheduler_rounds=7639 compile_dispatches=763900000/4000000000 quantum=100000 scheduler_rounds=7639 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=137486/193951 output_cursor=595896/8388608 functions=244 error=0
+[DEBUG guest] phase=compile trace_retained=134111 next_transaction_id=1027192683
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x8976a8 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=60.040s scheduler_rounds=8332 compile_dispatches=833200000/4000000000 quantum=100000 scheduler_rounds=8332 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=152177/193951 output_cursor=645544/8388608 functions=244 error=0
+[DEBUG guest] phase=compile trace_retained=134986 next_transaction_id=1120446981
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x8a2984 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=65.045s scheduler_rounds=9010 compile_dispatches=901000000/4000000000 quantum=100000 scheduler_rounds=9010 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=166767/193951 output_cursor=698112/8388608 functions=244 error=0
+[DEBUG guest] phase=compile trace_retained=133407 next_transaction_id=1211596172
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x88f178 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=70.048s scheduler_rounds=9697 compile_dispatches=969700000/4000000000 quantum=100000 scheduler_rounds=9697 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=179858/193951 output_cursor=750708/8388608 functions=244 error=0
+[DEBUG guest] phase=compile trace_retained=133842 next_transaction_id=1304008820
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x890938 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=75.050s scheduler_rounds=10382 compile_dispatches=1038200000/4000000000 quantum=100000 scheduler_rounds=10382 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=193618/193951 output_cursor=804472/8388608 functions=244 error=0
+[DEBUG guest] phase=compile trace_retained=134030 next_transaction_id=1396094487
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x8a6f84 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=80.053s scheduler_rounds=11090 compile_dispatches=1109000000/4000000000 quantum=100000 scheduler_rounds=11090 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=193951/193951 output_cursor=1123560/8388608 functions=244 error=0
+[DEBUG guest] phase=compile trace_retained=133380 next_transaction_id=1490735702
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x8d45d8 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=85.056s scheduler_rounds=11785 compile_dispatches=1178500000/4000000000 quantum=100000 scheduler_rounds=11785 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=193951/193951 output_cursor=1375592/8388608 functions=244 error=0
+[DEBUG guest] phase=compile trace_retained=134655 next_transaction_id=1583591618
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x8d45e0 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=90.059s scheduler_rounds=12470 compile_dispatches=1247000000/4000000000 quantum=100000 scheduler_rounds=12470 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=193951/193951 output_cursor=2266016/8388608 functions=244 error=0
+[DEBUG guest] phase=compile trace_retained=133819 next_transaction_id=1675232977
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x8d5e14 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile elapsed=95.063s scheduler_rounds=13156 compile_dispatches=1315600000/4000000000 quantum=100000 scheduler_rounds=13156 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=193951/193951 output_cursor=3447936/8388608 functions=244 error=0
+[DEBUG guest] phase=compile trace_retained=133551 next_transaction_id=1766834399
+[DEBUG guest] phase=compile slot=0 pid=0 state=Running pc=0x8e47f0 frames=0 locals=0 result=None
+[DEBUG guest] phase=compile terminal compile_dispatches=1365500000/4000000000 quantum=100000 scheduler_rounds=13655 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=193951/193951 output_cursor=3929496/8388608 exit=0 error=0
+TC138 compiler resources: control_peak=25/256 expression_peak=12/256 cases=0/8192 fixups=8025/32768 comparison_work=202593/10000000
+[DEBUG guest] phase=compile scope-ended elapsed=98.748s timed_out=false
+[DEBUG guest] phase=link begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=link link_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG modules=1 input_bytes=[3929496]
+[DEBUG guest] phase=link memory_policy=ANKA_LINKER_MEMORY_CONFIG profile=producer selected=LinkerMemory { ram_bytes: 67108864, virtual_bytes: 67108864, placement_base: 65536, placement_bytes: 58720256, stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 15826944, virtual_end: 15978496, publication_bytes: 0 }
+[DEBUG guest] phase=link elapsed=5.002s scheduler_rounds=608 link_dispatches=60800000/4000000000 quantum=100000 scheduler_rounds=608 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150053 next_transaction_id=91240462
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x2106c frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=10.005s scheduler_rounds=1219 link_dispatches=121900000/4000000000 quantum=100000 scheduler_rounds=1219 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150051 next_transaction_id=182924206
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21084 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=15.013s scheduler_rounds=1831 link_dispatches=183100000/4000000000 quantum=100000 scheduler_rounds=1831 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150028 next_transaction_id=274753509
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21034 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=20.016s scheduler_rounds=2444 link_dispatches=244400000/4000000000 quantum=100000 scheduler_rounds=2444 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150057 next_transaction_id=366735856
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21084 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=25.016s scheduler_rounds=3056 link_dispatches=305600000/4000000000 quantum=100000 scheduler_rounds=3056 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150022 next_transaction_id=458569178
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21084 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=30.024s scheduler_rounds=3662 link_dispatches=366200000/4000000000 quantum=100000 scheduler_rounds=3662 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=153107 next_transaction_id=550030007
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x226c0 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=35.030s scheduler_rounds=4260 link_dispatches=426000000/4000000000 quantum=100000 scheduler_rounds=4260 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=153207 next_transaction_id=641542618
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x226b8 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=40.030s scheduler_rounds=4859 link_dispatches=485900000/4000000000 quantum=100000 scheduler_rounds=4859 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=152737 next_transaction_id=733180145
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x302ec frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=45.038s scheduler_rounds=5459 link_dispatches=545900000/4000000000 quantum=100000 scheduler_rounds=5459 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=153573 next_transaction_id=824849519
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x29bd8 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=50.041s scheduler_rounds=6058 link_dispatches=605800000/4000000000 quantum=100000 scheduler_rounds=6058 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150159 next_transaction_id=916662383
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211e0 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=55.048s scheduler_rounds=6669 link_dispatches=666900000/4000000000 quantum=100000 scheduler_rounds=6669 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150044 next_transaction_id=1008362006
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211b4 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=60.050s scheduler_rounds=7278 link_dispatches=727800000/4000000000 quantum=100000 scheduler_rounds=7278 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150126 next_transaction_id=1099761955
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x21090 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=65.058s scheduler_rounds=7889 link_dispatches=788900000/4000000000 quantum=100000 scheduler_rounds=7889 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150045 next_transaction_id=1191463669
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x2109c frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=70.059s scheduler_rounds=8500 link_dispatches=850000000/4000000000 quantum=100000 scheduler_rounds=8500 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150303 next_transaction_id=1283160066
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211c8 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=75.061s scheduler_rounds=9111 link_dispatches=911100000/4000000000 quantum=100000 scheduler_rounds=9111 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150057 next_transaction_id=1374866568
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211e0 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=80.062s scheduler_rounds=9722 link_dispatches=972200000/4000000000 quantum=100000 scheduler_rounds=9722 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150203 next_transaction_id=1466572715
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x210a0 frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=85.069s scheduler_rounds=10332 link_dispatches=1033200000/4000000000 quantum=100000 scheduler_rounds=10332 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150074 next_transaction_id=1558127452
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x2101c frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=90.074s scheduler_rounds=10926 link_dispatches=1092600000/4000000000 quantum=100000 scheduler_rounds=10926 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=150102 next_transaction_id=1647275213
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x211ec frames=0 locals=0 result=None
+[DEBUG guest] phase=link elapsed=95.077s scheduler_rounds=11521 link_dispatches=1152100000/4000000000 quantum=100000 scheduler_rounds=11521 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main
+[DEBUG guest] phase=link trace_retained=151282 next_transaction_id=1736940935
+[DEBUG guest] phase=link slot=0 pid=0 state=Running pc=0x2d97c frames=0 locals=0 result=None
+[DEBUG guest] phase=link terminal link_dispatches=1181700000/4000000000 quantum=100000 scheduler_rounds=11817 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main exit=0
+[DEBUG guest] phase=link scope-ended elapsed=97.570s timed_out=false
+[producer-build] complete seconds=196.333628 image_bytes=3645056 code_size=805592 lit_start=805592 entry=0
+compiler service storage profile: CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 }; trace records=4096 charge=Some(1068032)
+TC154 ABI-2 compile uchar
+[DEBUG guest] phase=preprocess begin interval=5s timeout=Some(1200s)
+PP136 attempt: status=0 capacity=65536 output=4147 dispatched=29400000 dispatch_remaining=31970600000 semantic_work=30470 semantic_remaining=99969530 workspace_peak=543792
+[DEBUG guest] phase=preprocess scope-ended elapsed=2.133s timed_out=false
+[DEBUG guest] phase=tc154-abi2 begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=tc154-abi2 elapsed=5.000s scheduler_rounds=35506 module=uchar polls=35506 retries=0 state=executing process=ProcessKey { slot: 1, generation: 0 } reserved_work=Some(9089536) source_cursor=1792 source_length=4147 compiler_error=0 output_cursor=164
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=11485493
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=1 state=Running pc=0x6420 frames=12 locals=3945 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=10.000s scheduler_rounds=58014 module=uchar polls=58014 retries=0 state=executing process=ProcessKey { slot: 1, generation: 0 } reserved_work=Some(14851584) source_cursor=2373 source_length=4147 compiler_error=0 output_cursor=1364
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=18749599
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=1 state=Running pc=0x5ba4 frames=22 locals=3920 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=15.000s scheduler_rounds=77679 module=uchar polls=77679 retries=0 state=executing process=ProcessKey { slot: 1, generation: 0 } reserved_work=Some(19885824) source_cursor=2910 source_length=4147 compiler_error=0 output_cursor=2628
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=25086610
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=1 state=Running pc=0x5b70 frames=29 locals=4913 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=20.000s scheduler_rounds=99930 module=uchar polls=99930 retries=0 state=executing process=ProcessKey { slot: 1, generation: 0 } reserved_work=Some(25582080) source_cursor=3412 source_length=4147 compiler_error=0 output_cursor=3728
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=32268141
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=1 state=Running pc=0x9190 frames=15 locals=5310 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=25.001s scheduler_rounds=120319 module=uchar polls=120319 retries=0 state=executing process=ProcessKey { slot: 1, generation: 0 } reserved_work=Some(30801664) source_cursor=3951 source_length=4147 compiler_error=0 output_cursor=5332
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=38841248
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=1 state=Running pc=0x5e1c frames=25 locals=4842 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=30.001s scheduler_rounds=146926 module=uchar polls=146926 retries=0 state=executing process=ProcessKey { slot: 1, generation: 0 } reserved_work=Some(37613056) source_cursor=4147 source_length=4147 compiler_error=0 output_cursor=20728
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=47420090
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=1 state=Running pc=0x5d44 frames=6 locals=1847 result=None
+TC154 module complete: StorageUsage { owner_limit: 536870912, owner_used: 185393152, retained_limit: 402653184, retained_used: 185393152, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 313242848 }
+[DEBUG guest] phase=tc154-abi2 scope-ended elapsed=33.819s timed_out=false
+TC154 ABI-2 compile multibyte
+[DEBUG guest] phase=preprocess begin interval=5s timeout=Some(1200s)
+PP136 attempt: status=0 capacity=65536 output=7564 dispatched=64500000 dispatch_remaining=31935500000 semantic_work=64526 semantic_remaining=99935474 workspace_peak=1214424
+[DEBUG guest] phase=preprocess scope-ended elapsed=4.588s timed_out=false
+[DEBUG guest] phase=tc154-abi2 begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=tc154-abi2 elapsed=5.000s scheduler_rounds=27970 module=multibyte polls=27970 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(7160320) source_cursor=1419 source_length=7564 compiler_error=0 output_cursor=112
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=62661814
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x185c0 frames=8 locals=1821 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=10.000s scheduler_rounds=56369 module=multibyte polls=56369 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(14430464) source_cursor=2401 source_length=7564 compiler_error=0 output_cursor=484
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=71842921
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x5e28 frames=15 locals=2474 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=15.000s scheduler_rounds=75477 module=multibyte polls=75477 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(19322112) source_cursor=2708 source_length=7564 compiler_error=0 output_cursor=3104
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=77988130
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x7c46c frames=7 locals=1307 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=20.000s scheduler_rounds=93736 module=multibyte polls=93736 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(23996416) source_cursor=3056 source_length=7564 compiler_error=0 output_cursor=4868
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=83863932
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x5d78 frames=17 locals=2689 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=25.001s scheduler_rounds=108641 module=multibyte polls=108641 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(27812096) source_cursor=3290 source_length=7564 compiler_error=0 output_cursor=6828
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=88644230
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x611c frames=28 locals=4527 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=30.001s scheduler_rounds=128344 module=multibyte polls=128344 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(32856064) source_cursor=3664 source_length=7564 compiler_error=0 output_cursor=8132
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=94994647
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x5e24 frames=15 locals=2592 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=35.001s scheduler_rounds=146771 module=multibyte polls=146771 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(37573376) source_cursor=3986 source_length=7564 compiler_error=0 output_cursor=9332
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=100947077
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x24a1c frames=19 locals=2883 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=40.001s scheduler_rounds=160553 module=multibyte polls=160553 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(41101568) source_cursor=4257 source_length=7564 compiler_error=0 output_cursor=10660
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=105381849
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x5c9c frames=29 locals=3896 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=45.001s scheduler_rounds=172514 module=multibyte polls=172514 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(44163584) source_cursor=4473 source_length=7564 compiler_error=0 output_cursor=11848
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=109224381
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x5b88 frames=40 locals=5864 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=50.001s scheduler_rounds=185493 module=multibyte polls=185493 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(47486208) source_cursor=4722 source_length=7564 compiler_error=0 output_cursor=12988
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=113407256
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x5b74 frames=21 locals=3543 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=55.002s scheduler_rounds=202118 module=multibyte polls=202118 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(51742208) source_cursor=5032 source_length=7564 compiler_error=0 output_cursor=14288
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=118764086
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x6378 frames=9 locals=1363 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=60.002s scheduler_rounds=222272 module=multibyte polls=222272 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(56901632) source_cursor=5441 source_length=7564 compiler_error=0 output_cursor=15572
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=125273751
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x5d08 frames=24 locals=3937 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=65.002s scheduler_rounds=239137 module=multibyte polls=239137 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(61219072) source_cursor=5720 source_length=7564 compiler_error=0 output_cursor=17392
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=130696274
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x5f74 frames=29 locals=4463 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=70.002s scheduler_rounds=256232 module=multibyte polls=256232 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(65595392) source_cursor=6010 source_length=7564 compiler_error=0 output_cursor=18952
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=136197842
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x6284 frames=9 locals=3521 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=75.002s scheduler_rounds=277053 module=multibyte polls=277053 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(70925568) source_cursor=6349 source_length=7564 compiler_error=0 output_cursor=20084
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=142919779
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0xb8bc4 frames=28 locals=4832 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=80.002s scheduler_rounds=292713 module=multibyte polls=292713 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(74934528) source_cursor=6598 source_length=7564 compiler_error=0 output_cursor=21120
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=147971119
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x6190 frames=19 locals=2953 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=85.002s scheduler_rounds=313797 module=multibyte polls=313797 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(80332032) source_cursor=6964 source_length=7564 compiler_error=0 output_cursor=22140
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=154777897
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x5df4 frames=16 locals=1901 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=90.002s scheduler_rounds=329977 module=multibyte polls=329977 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(84474112) source_cursor=7225 source_length=7564 compiler_error=0 output_cursor=23344
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=159995761
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x782c8 frames=25 locals=3742 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=95.002s scheduler_rounds=345431 module=multibyte polls=345431 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(88430336) source_cursor=7456 source_length=7564 compiler_error=0 output_cursor=24684
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=164975194
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x5f40 frames=21 locals=3157 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=100.003s scheduler_rounds=371049 module=multibyte polls=371049 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(94988544) source_cursor=7564 source_length=7564 compiler_error=0 output_cursor=41656
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=173244589
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x5d30 frames=7 locals=1371 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=105.003s scheduler_rounds=390545 module=multibyte polls=390545 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(99979520) source_cursor=7564 source_length=7564 compiler_error=0 output_cursor=58696
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=179542098
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x4a44c frames=6 locals=1855 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=110.003s scheduler_rounds=410641 module=multibyte polls=410641 retries=0 state=executing process=ProcessKey { slot: 1, generation: 1 } reserved_work=Some(105124096) source_cursor=7564 source_length=7564 compiler_error=0 output_cursor=75152
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=186034651
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=2 state=Running pc=0x5e74 frames=5 locals=1699 result=None
+TC154 module complete: StorageUsage { owner_limit: 536870912, owner_used: 196976640, retained_limit: 402653184, retained_used: 196976640, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 324826336 }
+[DEBUG guest] phase=tc154-abi2 scope-ended elapsed=114.318s timed_out=false
+TC154 ABI-2 compile locale
+[DEBUG guest] phase=preprocess begin interval=5s timeout=Some(1200s)
+PP136 attempt: status=0 capacity=65536 output=3292 dispatched=27200000 dispatch_remaining=31972800000 semantic_work=28708 semantic_remaining=99971292 workspace_peak=510632
+[DEBUG guest] phase=preprocess scope-ended elapsed=1.998s timed_out=false
+[DEBUG guest] phase=tc154-abi2 begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=tc154-abi2 elapsed=5.000s scheduler_rounds=30081 module=locale polls=30081 retries=0 state=executing process=ProcessKey { slot: 1, generation: 2 } reserved_work=Some(7700736) source_cursor=1546 source_length=3292 compiler_error=0 output_cursor=112
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=200729845
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=3 state=Running pc=0x8d2c frames=6 locals=3227 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=10.000s scheduler_rounds=53989 module=locale polls=53989 retries=0 state=executing process=ProcessKey { slot: 1, generation: 2 } reserved_work=Some(13821184) source_cursor=2206 source_length=3292 compiler_error=0 output_cursor=1156
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=208445281
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=3 state=Running pc=0x6434 frames=26 locals=6850 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=15.000s scheduler_rounds=75364 module=locale polls=75364 retries=0 state=executing process=ProcessKey { slot: 1, generation: 2 } reserved_work=Some(19293184) source_cursor=2690 source_length=3292 compiler_error=0 output_cursor=2164
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=215347797
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=3 state=Running pc=0x6234 frames=7 locals=3249 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=20.000s scheduler_rounds=96596 module=locale polls=96596 retries=0 state=executing process=ProcessKey { slot: 1, generation: 2 } reserved_work=Some(24728576) source_cursor=3197 source_length=3292 compiler_error=0 output_cursor=3412
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=222190411
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=3 state=Running pc=0x5eb0 frames=4 locals=852 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=25.000s scheduler_rounds=120800 module=locale polls=120800 retries=0 state=executing process=ProcessKey { slot: 1, generation: 2 } reserved_work=Some(30924800) source_cursor=3292 source_length=3292 compiler_error=0 output_cursor=20672
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=230008414
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=3 state=Running pc=0x5c9c frames=6 locals=1847 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=30.000s scheduler_rounds=141707 module=locale polls=141707 retries=0 state=executing process=ProcessKey { slot: 1, generation: 2 } reserved_work=Some(36276992) source_cursor=3292 source_length=3292 compiler_error=0 output_cursor=39064
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=236763697
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=3 state=Running pc=0x64404 frames=3 locals=1637 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=35.001s scheduler_rounds=162736 module=locale polls=162736 retries=0 state=executing process=ProcessKey { slot: 1, generation: 2 } reserved_work=Some(41660416) source_cursor=3292 source_length=3292 compiler_error=0 output_cursor=60416
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=243560830
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=3 state=Running pc=0x5b7c frames=5 locals=1699 result=None
+TC154 module complete: StorageUsage { owner_limit: 536870912, owner_used: 208257024, retained_limit: 402653184, retained_used: 208257024, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 336106720 }
+[DEBUG guest] phase=tc154-abi2 scope-ended elapsed=35.446s timed_out=false
+TC154 ABI-2 compile errno
+[DEBUG guest] phase=preprocess begin interval=5s timeout=Some(1200s)
+PP136 attempt: status=0 capacity=65536 output=336 dispatched=2300000 dispatch_remaining=31997700000 semantic_work=1646 semantic_remaining=99998354 workspace_peak=85592
+[DEBUG guest] phase=preprocess scope-ended elapsed=0.172s timed_out=false
+[DEBUG guest] phase=tc154-abi2 begin interval=5s timeout=Some(1200s)
+TC154 module complete: StorageUsage { owner_limit: 536870912, owner_used: 219353088, retained_limit: 402653184, retained_used: 219353088, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 347202784 }
+[DEBUG guest] phase=tc154-abi2 scope-ended elapsed=1.878s timed_out=false
+TC154 ABI-2 1/12 C32 conversion probe
+TC154 ABI-2 compile C32 conversion probe
+[DEBUG guest] phase=preprocess begin interval=5s timeout=Some(1200s)
+PP136 attempt: status=0 capacity=65536 output=7016 dispatched=67600000 dispatch_remaining=31932400000 semantic_work=70902 semantic_remaining=99929098 workspace_peak=1249944
+[DEBUG guest] phase=preprocess scope-ended elapsed=4.774s timed_out=false
+[DEBUG guest] phase=tc154-abi2 begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=tc154-abi2 elapsed=5.000s scheduler_rounds=27803 module=C32 conversion probe polls=27803 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(7117568) source_cursor=1339 source_length=7016 compiler_error=0 output_cursor=112
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=255469332
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x5be8 frames=6 locals=1358 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=10.000s scheduler_rounds=55905 module=C32 conversion probe polls=55905 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(14311680) source_cursor=2929 source_length=7016 compiler_error=0 output_cursor=112
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=264575587
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x278ec frames=5 locals=1439 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=15.000s scheduler_rounds=82328 module=C32 conversion probe polls=82328 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(21075968) source_cursor=3636 source_length=7016 compiler_error=0 output_cursor=308
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=273124792
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x5cf0 frames=18 locals=3357 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=20.000s scheduler_rounds=101241 module=C32 conversion probe polls=101241 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(25917696) source_cursor=3889 source_length=7016 compiler_error=0 output_cursor=1456
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=279229101
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x647c frames=12 locals=3945 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=25.000s scheduler_rounds=120147 module=C32 conversion probe polls=120147 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(30757632) source_cursor=4237 source_length=7016 compiler_error=0 output_cursor=3000
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=285331097
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x6374 frames=19 locals=5751 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=30.001s scheduler_rounds=136158 module=C32 conversion probe polls=136158 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(34856448) source_cursor=4509 source_length=7016 compiler_error=0 output_cursor=4060
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=290492886
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x5d84 frames=20 locals=4182 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=35.001s scheduler_rounds=152464 module=C32 conversion probe polls=152464 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(39030784) source_cursor=4813 source_length=7016 compiler_error=0 output_cursor=5412
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=295747170
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x6474 frames=17 locals=2720 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=40.001s scheduler_rounds=168941 module=C32 conversion probe polls=168941 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(43248896) source_cursor=5070 source_length=7016 compiler_error=0 output_cursor=6536
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=301059352
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x33b7c frames=27 locals=6074 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=45.003s scheduler_rounds=185573 module=C32 conversion probe polls=185573 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(47506688) source_cursor=5343 source_length=7016 compiler_error=0 output_cursor=8060
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=306417395
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x8c34 frames=12 locals=3793 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=50.003s scheduler_rounds=202526 module=C32 conversion probe polls=202526 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(51846656) source_cursor=5704 source_length=7016 compiler_error=0 output_cursor=9368
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=311882861
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x5cc8 frames=11 locals=1833 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=55.003s scheduler_rounds=219992 module=C32 conversion probe polls=219992 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(56317952) source_cursor=6001 source_length=7016 compiler_error=0 output_cursor=10736
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=317515698
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x5d8c frames=19 locals=3922 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=60.003s scheduler_rounds=238509 module=C32 conversion probe polls=238509 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(61058304) source_cursor=6296 source_length=7016 compiler_error=0 output_cursor=13796
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=323480850
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x5bd0 frames=11 locals=1779 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=65.003s scheduler_rounds=255676 module=C32 conversion probe polls=255676 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(65453056) source_cursor=6602 source_length=7016 compiler_error=0 output_cursor=15840
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=329014220
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x5d9c frames=15 locals=1946 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=70.003s scheduler_rounds=272232 module=C32 conversion probe polls=272232 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(69691392) source_cursor=6870 source_length=7016 compiler_error=0 output_cursor=17688
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=334349635
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x5c84 frames=20 locals=3324 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=75.003s scheduler_rounds=294025 module=C32 conversion probe polls=294025 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(75270400) source_cursor=7016 source_length=7016 compiler_error=0 output_cursor=29176
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=341383122
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x5bb4 frames=5 locals=1159 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=80.004s scheduler_rounds=317706 module=C32 conversion probe polls=317706 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(81332736) source_cursor=7016 source_length=7016 compiler_error=0 output_cursor=51064
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=349028516
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x74d54 frames=8 locals=1842 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=85.004s scheduler_rounds=334716 module=C32 conversion probe polls=334716 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(85687296) source_cursor=7016 source_length=7016 compiler_error=0 output_cursor=65216
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=354521194
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x596c frames=7 locals=1871 result=None
+[DEBUG guest] phase=tc154-abi2 elapsed=90.004s scheduler_rounds=354240 module=C32 conversion probe polls=354240 retries=0 state=executing process=ProcessKey { slot: 1, generation: 4 } reserved_work=Some(90685440) source_cursor=7016 source_length=7016 compiler_error=0 output_cursor=81208
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=360826754
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=5 state=Running pc=0x5d28 frames=9 locals=1781 result=None
+TC154 module complete: StorageUsage { owner_limit: 536870912, owner_used: 230838272, retained_limit: 402653184, retained_used: 230838272, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 358687968 }
+[DEBUG guest] phase=tc154-abi2 scope-ended elapsed=90.762s timed_out=false
+TC154 pre-link custody: StorageUsage { owner_limit: 536870912, owner_used: 230838272, retained_limit: 402653184, retained_used: 230838272, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 358687968 }
+TC154 refused link: StorageUsage { owner_limit: 536870912, owner_used: 230838272, retained_limit: 402653184, retained_used: 230838272, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 358687968 }
+[DEBUG guest] phase=link begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=link link_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG modules=5 input_bytes=[83880, 38392, 90728, 62248, 5224]
+[DEBUG guest] phase=link memory_policy=ANKA_LINKER_MEMORY_CONFIG profile=application selected=LinkerMemory { ram_bytes: 16777216, virtual_bytes: 8388608, placement_base: 65536, placement_bytes: 7340032, stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 1241088, virtual_end: 1392640, publication_bytes: 0 }
+[DEBUG guest] phase=link terminal link_dispatches=38200000/4000000000 quantum=100000 scheduler_rounds=382 policy=ANKA_COMPILER_RUN_CONFIG modules=5 entry=main exit=0
+[DEBUG guest] phase=link scope-ended elapsed=2.536s timed_out=false
+[DEBUG guest] phase=application begin interval=5s timeout=Some(1200s)
+application trace handoff: retired=0 previous_capacity=0 selected_records=16384 next_transaction_id=0
+[DEBUG guest] phase=application scope-ended elapsed=0.128s timed_out=false
+TC154 ABI-2 C32 conversion probe: Exited(42)
+TC154 linked custody: StorageUsage { owner_limit: 536870912, owner_used: 242216960, retained_limit: 402653184, retained_used: 242216960, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 370066656 }
+TC154 reclaimed link: StorageUsage { owner_limit: 536870912, owner_used: 230838272, retained_limit: 402653184, retained_used: 230838272, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 358687968 }
+TC154 ABI-2 C32 conversion probe: link reclaimed 11378688 retained bytes
+TC154 ABI-2 9/12 readonly-state
+TC154 ABI-2 compile readonly-state
+[DEBUG guest] phase=preprocess begin interval=5s timeout=Some(1200s)
+PP136 attempt: status=0 capacity=65536 output=1127 dispatched=8200000 dispatch_remaining=31991800000 semantic_work=8276 semantic_remaining=99991724 workspace_peak=186080
+[DEBUG guest] phase=preprocess scope-ended elapsed=0.599s timed_out=false
+[DEBUG guest] phase=tc154-abi2 begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=tc154-abi2 elapsed=5.000s scheduler_rounds=26308 module=readonly-state polls=26308 retries=0 state=executing process=ProcessKey { slot: 1, generation: 5 } reserved_work=Some(6734848) source_cursor=1127 source_length=1127 compiler_error=0 output_cursor=2840
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=370161687
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=6 state=Running pc=0x5d64 frames=6 locals=1847 result=None
+TC154 module complete: StorageUsage { owner_limit: 536870912, owner_used: 241967104, retained_limit: 402653184, retained_used: 241967104, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 369816800 }
+[DEBUG guest] phase=tc154-abi2 scope-ended elapsed=6.855s timed_out=false
+TC154 pre-link custody: StorageUsage { owner_limit: 536870912, owner_used: 241967104, retained_limit: 402653184, retained_used: 241967104, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 369816800 }
+[DEBUG guest] phase=link begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=link link_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG modules=5 input_bytes=[10784, 38392, 90728, 62248, 5224]
+[DEBUG guest] phase=link memory_policy=ANKA_LINKER_MEMORY_CONFIG profile=application selected=LinkerMemory { ram_bytes: 16777216, virtual_bytes: 8388608, placement_base: 65536, placement_bytes: 7340032, stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 946176, virtual_end: 1097728, publication_bytes: 0 }
+[DEBUG guest] phase=link terminal link_dispatches=17900000/4000000000 quantum=100000 scheduler_rounds=179 policy=ANKA_COMPILER_RUN_CONFIG modules=5 entry=main exit=0
+[DEBUG guest] phase=link scope-ended elapsed=1.179s timed_out=false
+[DEBUG guest] phase=application begin interval=5s timeout=Some(1200s)
+application trace handoff: retired=0 previous_capacity=0 selected_records=16384 next_transaction_id=0
+[DEBUG guest] phase=application scope-ended elapsed=0.000s timed_out=false
+TC154 ABI-2 readonly-state: ProtectionFault
+TC154 linked custody: StorageUsage { owner_limit: 536870912, owner_used: 250949632, retained_limit: 402653184, retained_used: 250949632, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 378799328 }
+TC154 reclaimed link: StorageUsage { owner_limit: 536870912, owner_used: 241967104, retained_limit: 402653184, retained_used: 241967104, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 369816800 }
+TC154 ABI-2 readonly-state: link reclaimed 8982528 retained bytes
+TC154 ABI-2 10/12 one-past-input
+TC154 ABI-2 compile one-past-input
+[DEBUG guest] phase=preprocess begin interval=5s timeout=Some(1200s)
+PP136 attempt: status=0 capacity=65536 output=1054 dispatched=8000000 dispatch_remaining=31992000000 semantic_work=7949 semantic_remaining=99992051 workspace_peak=183984
+[DEBUG guest] phase=preprocess scope-ended elapsed=0.576s timed_out=false
+[DEBUG guest] phase=tc154-abi2 begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=tc154-abi2 elapsed=5.000s scheduler_rounds=21501 module=one-past-input polls=21501 retries=0 state=executing process=ProcessKey { slot: 1, generation: 6 } reserved_work=Some(5504256) source_cursor=1041 source_length=1054 compiler_error=0 output_cursor=584
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=379611019
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=7 state=Running pc=0x5bb0 frames=19 locals=4646 result=None
+TC154 module complete: StorageUsage { owner_limit: 536870912, owner_used: 253091840, retained_limit: 402653184, retained_used: 253091840, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 380941536 }
+[DEBUG guest] phase=tc154-abi2 scope-ended elapsed=8.494s timed_out=false
+TC154 pre-link custody: StorageUsage { owner_limit: 536870912, owner_used: 253091840, retained_limit: 402653184, retained_used: 253091840, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 380941536 }
+[DEBUG guest] phase=link begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=link link_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG modules=5 input_bytes=[11312, 38392, 90728, 62248, 5224]
+[DEBUG guest] phase=link memory_policy=ANKA_LINKER_MEMORY_CONFIG profile=application selected=LinkerMemory { ram_bytes: 16777216, virtual_bytes: 8388608, placement_base: 65536, placement_bytes: 7340032, stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 950272, virtual_end: 1101824, publication_bytes: 0 }
+[DEBUG guest] phase=link terminal link_dispatches=17900000/4000000000 quantum=100000 scheduler_rounds=179 policy=ANKA_COMPILER_RUN_CONFIG modules=5 entry=main exit=0
+[DEBUG guest] phase=link scope-ended elapsed=1.201s timed_out=false
+[DEBUG guest] phase=application begin interval=5s timeout=Some(1200s)
+application trace handoff: retired=0 previous_capacity=0 selected_records=16384 next_transaction_id=0
+protected pointer fault: pc=0x8ec: pointer registry: Bounds
+Process 2 faulted: ControlFlowViolation obj=ObjectId(0) off=0x8ec kind=Fetch pc=0x8ec
+[DEBUG guest] phase=application scope-ended elapsed=0.001s timed_out=false
+TC154 ABI-2 one-past-input: ProtectionFault
+TC154 linked custody: StorageUsage { owner_limit: 536870912, owner_used: 262090752, retained_limit: 402653184, retained_used: 262090752, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 389940448 }
+TC154 reclaimed link: StorageUsage { owner_limit: 536870912, owner_used: 253091840, retained_limit: 402653184, retained_used: 253091840, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 380941536 }
+TC154 ABI-2 one-past-input: link reclaimed 8998912 retained bytes
+TC154 ABI-2 11/12 overlap-encode
+TC154 ABI-2 compile overlap-encode
+[DEBUG guest] phase=preprocess begin interval=5s timeout=Some(1200s)
+PP136 attempt: status=0 capacity=65536 output=1067 dispatched=8000000 dispatch_remaining=31992000000 semantic_work=8018 semantic_remaining=99991982 workspace_peak=184464
+[DEBUG guest] phase=preprocess scope-ended elapsed=0.596s timed_out=false
+[DEBUG guest] phase=tc154-abi2 begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=tc154-abi2 elapsed=5.000s scheduler_rounds=23865 module=overlap-encode polls=23865 retries=0 state=executing process=ProcessKey { slot: 1, generation: 7 } reserved_work=Some(6109440) source_cursor=1067 source_length=1067 compiler_error=0 output_cursor=2112
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=391073685
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=8 state=Running pc=0x5bd4 frames=6 locals=1847 result=None
+TC154 module complete: StorageUsage { owner_limit: 536870912, owner_used: 264220672, retained_limit: 402653184, retained_used: 264220672, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 392070368 }
+[DEBUG guest] phase=tc154-abi2 scope-ended elapsed=7.128s timed_out=false
+TC154 pre-link custody: StorageUsage { owner_limit: 536870912, owner_used: 264220672, retained_limit: 402653184, retained_used: 264220672, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 392070368 }
+[DEBUG guest] phase=link begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=link link_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG modules=5 input_bytes=[10496, 38392, 90728, 62248, 5224]
+[DEBUG guest] phase=link memory_policy=ANKA_LINKER_MEMORY_CONFIG profile=application selected=LinkerMemory { ram_bytes: 16777216, virtual_bytes: 8388608, placement_base: 65536, placement_bytes: 7340032, stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 946176, virtual_end: 1097728, publication_bytes: 0 }
+[DEBUG guest] phase=link terminal link_dispatches=17800000/4000000000 quantum=100000 scheduler_rounds=178 policy=ANKA_COMPILER_RUN_CONFIG modules=5 entry=main exit=0
+[DEBUG guest] phase=link scope-ended elapsed=1.180s timed_out=false
+[DEBUG guest] phase=application begin interval=5s timeout=Some(1200s)
+application trace handoff: retired=0 previous_capacity=0 selected_records=16384 next_transaction_id=0
+[DEBUG guest] phase=application scope-ended elapsed=0.002s timed_out=false
+TC154 ABI-2 overlap-encode: ProtectionFault
+TC154 linked custody: StorageUsage { owner_limit: 536870912, owner_used: 273195008, retained_limit: 402653184, retained_used: 273195008, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 401044704 }
+TC154 reclaimed link: StorageUsage { owner_limit: 536870912, owner_used: 264220672, retained_limit: 402653184, retained_used: 264220672, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 392070368 }
+TC154 ABI-2 overlap-encode: link reclaimed 8974336 retained bytes
+TC154 ABI-2 12/12 short-state
+TC154 ABI-2 compile short-state
+[DEBUG guest] phase=preprocess begin interval=5s timeout=Some(1200s)
+PP136 attempt: status=0 capacity=65536 output=1051 dispatched=7900000 dispatch_remaining=31992100000 semantic_work=7886 semantic_remaining=99992114 workspace_peak=182160
+[DEBUG guest] phase=preprocess scope-ended elapsed=0.583s timed_out=false
+[DEBUG guest] phase=tc154-abi2 begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=tc154-abi2 elapsed=5.000s scheduler_rounds=20928 module=short-state polls=20928 retries=0 state=executing process=ProcessKey { slot: 1, generation: 8 } reserved_work=Some(5357568) source_cursor=1051 source_length=1051 compiler_error=0 output_cursor=1216
+[DEBUG guest] phase=tc154-abi2 trace_retained=0 next_transaction_id=400413666
+[DEBUG guest] phase=tc154-abi2 slot=0 pid=0 state=Running pc=0x0 frames=0 locals=0 result=None
+[DEBUG guest] phase=tc154-abi2 slot=1 pid=9 state=Running pc=0x5da4 frames=5 locals=1820 result=None
+TC154 module complete: StorageUsage { owner_limit: 536870912, owner_used: 275345408, retained_limit: 402653184, retained_used: 275345408, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 403195104 }
+[DEBUG guest] phase=tc154-abi2 scope-ended elapsed=8.166s timed_out=false
+TC154 pre-link custody: StorageUsage { owner_limit: 536870912, owner_used: 275345408, retained_limit: 402653184, retained_used: 275345408, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 403195104 }
+[DEBUG guest] phase=link begin interval=5s timeout=Some(1200s)
+[DEBUG guest] phase=link link_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG modules=5 input_bytes=[10624, 38392, 90728, 62248, 5224]
+[DEBUG guest] phase=link memory_policy=ANKA_LINKER_MEMORY_CONFIG profile=application selected=LinkerMemory { ram_bytes: 16777216, virtual_bytes: 8388608, placement_base: 65536, placement_bytes: 7340032, stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 946176, virtual_end: 1097728, publication_bytes: 0 }
+[DEBUG guest] phase=link terminal link_dispatches=17900000/4000000000 quantum=100000 scheduler_rounds=179 policy=ANKA_COMPILER_RUN_CONFIG modules=5 entry=main exit=0
+[DEBUG guest] phase=link scope-ended elapsed=1.175s timed_out=false
+[DEBUG guest] phase=application begin interval=5s timeout=Some(1200s)
+application trace handoff: retired=0 previous_capacity=0 selected_records=16384 next_transaction_id=0
+[DEBUG guest] phase=application scope-ended elapsed=0.001s timed_out=false
+TC154 ABI-2 short-state: ProtectionFault
+TC154 linked custody: StorageUsage { owner_limit: 536870912, owner_used: 284323840, retained_limit: 402653184, retained_used: 284323840, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 412173536 }
+TC154 reclaimed link: StorageUsage { owner_limit: 536870912, owner_used: 275345408, retained_limit: 402653184, retained_used: 275345408, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 403195104 }
+TC154 ABI-2 short-state: link reclaimed 8978432 retained bytes
+TC154 ABI-2 continuation passed: complete-byte fixed point, positive control, four outstanding protected refusals and exact link cleanup
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2652 filtered out; finished in 915.98s
+
+[host watchdog] exit=0 elapsed=916.016s log=/Users/enginatik/git/cee/anka/target/uchar-acceptance/abi2-continuation.log
+st] phase=application scope-ended elapsed=0.001s timed_out=false
+TC154 ABI-2 short-state: ProtectionFault
+TC154 linked custody: StorageUsage { owner_limit: 536870912, owner_used: 284323840, retained_limit: 402653184, retained_used: 284323840, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 412173536 }
+TC154 reclaimed link: StorageUsage { owner_limit: 536870912, owner_used: 275345408, retained_limit: 402653184, retained_used: 275345408, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 403195104 }
+TC154 ABI-2 short-state: link reclaimed 8978432 retained bytes
+TC154 ABI-2 continuation passed: complete-byte fixed point, positive control, four outstanding protected refusals and exact link cleanup
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2652 filtered out; finished in 915.98s
+
+[host watchdog] exit=0 elapsed=916.016s log=/Users/enginatik/git/cee/anka/target/uchar-acceptance/abi2-continuation.log
+
+Selected TC154 checks passed: --abi2-continuation /Users/enginatik/git/cee/anka/target/uchar-acceptance/result-abi2-continuation.json
+Continuation evidence only; earlier Stage-3 and ABI-2 prefix must be accounted separately.
+Selected native C32 interface only; GNU replacement semantics and dependency builds not accepted.
+Kleis:anka enginatik$

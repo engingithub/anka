@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "nano-9.3-full-editor-utf8-anka-audit",
-  "anka_revision": "TC153 selected libintl declarations; NLS provider and complete dependency builds pending",
+  "anka_revision": "TC154 selected uchar/C32 interface; actual GNU replacement decisions, NLS provider and complete dependency builds pending",
   "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
   "configuration_status": "diagnostic partial configuration; production configure remains blocked",
   "configure_arguments": [
@@ -70,7 +70,8 @@
     "HAVE_STDARG_H": "userspace/include/stdarg.h",
     "HAVE_SYS_STAT_H": "userspace/include/sys/stat.h",
     "HAVE_STDINT_H": "userspace/include/stdint.h",
-    "HAVE_LIBINTL_H": "userspace/include/libintl.h"
+    "HAVE_LIBINTL_H": "userspace/include/libintl.h",
+    "HAVE_UCHAR_H": "userspace/include/uchar.h"
   },
   "absent_header_macros": [
     "HAVE_SYS_PARAM_H",

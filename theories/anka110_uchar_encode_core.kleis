@@ -1,0 +1,12 @@
+// Validate full unsigned carrier before any wchar_t conversion or narrowing.
+import "anka110_uchar_decode_core.kleis"
+data UCE = UCE(status : UCStatus, count : BitVec64, packed : BitVec64)
+define uc_encode(c : BitVec64, utf8 : Bool, initial : Bool, null_out : Bool) : UCE =
+ if ¬initial then UCE(UCBad,cf_u(0),cf_u(0))
+ else if null_out then UCE(UCComplete,cf_u(1),cf_u(0))
+ else if mx_encode_ok(c,cf_u(4),utf8) then UCE(UCComplete,sl_utf_count(c),sl_utf_word(c))
+ else UCE(UCBad,cf_u(0),cf_u(0))
+define uc_esize(e : UCE) = match e { UCE(s,n,w) => n }
+define uc_eword(e : UCE) = match e { UCE(s,n,w) => w }
+define uc_estatus(e : UCE) = match e { UCE(s,n,w) => s }
+define uc_ereturn(e : UCE) = if uc_estatus(e)=UCBad then UCValue(cf_max()) else UCValue(uc_esize(e))

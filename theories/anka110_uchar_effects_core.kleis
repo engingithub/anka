@@ -1,0 +1,40 @@
+// TC134 access checks are still required with either BA155 or legacy transport.
+import "anka110_uchar_encode_core.kleis"
+import "anka110_strings_memory_core.kleis"
+define uc_state_access(a : SMAccess) = sm_allowed(a,uc_state_bytes(),cf_no()) ∧ sm_allowed(a,uc_state_bytes(),cf_yes())
+define uc_input_access(a : SMAccess) = sm_allowed(a,cf_u(1),cf_no())
+define uc_output_access(a : SMAccess, n : BitVec64) = sm_allowed(a,n,cf_yes())
+data UCCommit = UCCommit(state_live : Bool, output_live : Bool,disjoint : Bool,current : Bool)
+define uc_commit_ok(k : UCCommit, publish : Bool) = match k {
+ UCCommit(s,o,d,c) => s ∧ c ∧ (¬publish ∨ (o ∧ d)) }
+data UCEffect = UCEffect(result : UCReturn,output_written : BitVec64,
+ output_value : BitVec64, state_reset : Bool, retain_state : Bool, encoding_errno : Bool)
+define uc_refusal(old : BitVec64) = UCEffect(UCNoReturn,cf_u(0),old,cf_no(),cf_no(),cf_no())
+// output_live is the full typed destination span check at commit; no partial
+// scalar write. State is reset on admitted EILSEQ, not on protection refusal.
+define uc_decode_effect(d : UCD, old : BitVec64, null_src : Bool, null_out : Bool,k : UCCommit) =
+ let publish=uc_completed(d) ∧ ¬null_src ∧ ¬null_out in
+ if uc_status(d)=UCFault ∨ ¬uc_commit_ok(k,publish) then uc_refusal(old)
+ else UCEffect(uc_return(d),if publish then uc_bytes(UC32) else cf_u(0),
+ if publish then uc_decoded(d) else old,uc_status(d)≠UCMore,
+ uc_status(d)=UCMore,uc_status(d)=UCBad)
+define uc_encode_effect(e : UCE,old : BitVec64,null_out : Bool,k : UCCommit) =
+ let publish=uc_estatus(e)=UCComplete ∧ ¬null_out in
+ if ¬uc_commit_ok(k,publish) then uc_refusal(old)
+ else UCEffect(uc_ereturn(e),if publish then uc_esize(e) else cf_u(0),
+ if publish then uc_eword(e) else old,cf_yes(),cf_no(),uc_estatus(e)=UCBad)
+// Explicit state may be shared sequentially when valid. Default state is not
+// shared across the wide or C32 interfaces or process incarnations.
+data UCStateSlot = UCExplicit | UCPrivateDecode32 | UCPrivateEncode32 | UCInvalidSlot
+define uc_slot(f : UCFunction, explicit : Bool) =
+ if ¬uc_selected(f) then UCInvalidSlot else if explicit then UCExplicit
+ else if f=UCDecode32 then UCPrivateDecode32 else UCPrivateEncode32
+define uc_private_owner(owner : BitVec(256),current : BitVec(256),live : Bool) =
+ live ∧ owner≠cf_id(0) ∧ owner=current
+// Derive the abstract per-byte admission from the predecessor span predicate;
+// the byte itself must be obtained under that current admission.
+define uc_protected_step(d : UCD,byte : BitVec64,n : BitVec64,utf8 : Bool,a : SMAccess) =
+ uc_step(d,byte,n,utf8,uc_input_access(a))
+define uc_span_commit(state : SMAccess,dest : SMAccess,width : BitVec64,
+ disjoint : Bool,current : Bool) =
+ UCCommit(uc_state_access(state),uc_output_access(dest,width),disjoint,current)

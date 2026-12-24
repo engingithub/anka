@@ -2,7 +2,11 @@
 
 The [development methodology](docs/DEVELOPMENT_METHODOLOGY.md) describes the
 post-nano standalone MCPUR and QEMU transition, separate from current
-architectural acceptance.
+architectural acceptance. The shared
+[Hardware Interface Completeness workstream](docs/HARDWARE_INTERFACE_COMPLETENESS.md)
+coordinates research in Anka-Cranelift with future canonical Kleis/ISA/Fabric
+acceptance in Anka and independent QEMU/FPGA conformance. It does not add
+a nano dependency or approve new privileged instructions.
 
 **Integrated TC146/NE147/SA148/SM149 acceptance (2026-12-22):** [developer laptop evidence](docs/SIGNAL_TERMINAL_ACCEPTANCE.md) confirms nine terminal tests, the protected C terminal callback (exit 42), all 15 SM149 and 14 NE147 focused tests, both storage preflights, exact compiler fixed point (770,520-byte AOM / 500,208-byte linked image; both guest paths exit 42), and the uniform ordinary Rust regression: **2,583 passed, zero failed, 50 ignored (3,039.10s)**. The trusted reference terminal remains distinct from physical terminal/curses and guest-built nano. Next: rerun the pinned dependency audit.
 

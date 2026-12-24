@@ -42,6 +42,15 @@ impl RebuildService {
         format!("polls={} retries={} {state}",job.polls,job.retries)
     }
 
+    /// Read the complete charged-usage vector without exposing the account token.
+    /// Order: owner total, retained, transient, global. Test evidence only.
+    pub(crate) fn storage_counts(&mut self,label:&str)->Result<[u64;4],String> {
+        let (_,account)=self.kernel.compiler_candidate_account().map_err(error)?;
+        let usage=self.kernel.fabric.scoped_pointers.storage_usage(account).map_err(error)?;
+        eprintln!("{label}: {usage:?}");
+        Ok([usage.owner_used,usage.retained_used,usage.transient_used,usage.global_used])
+    }
+
     /// Log read-only counters and return only the live transient byte count.
     /// Resolving the account may initialize it, so this requires mutable custody.
     pub(crate) fn storage_checkpoint(&mut self,label:&str)->Result<u64,String> {

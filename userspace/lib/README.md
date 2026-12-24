@@ -10,6 +10,7 @@ interfaces against Anka64's native protected facilities, not against host libc.
 | --- | --- |
 | [string.c](string.c) | Protected string and byte operations |
 | [ctype.c](ctype.c), [wctype.c](wctype.c), [locale.c](locale.c), [multibyte.c](multibyte.c), [unicode](unicode) | Character classes, selected locale and multibyte interfaces, generated Unicode tables |
+| [uchar.c](uchar.c) | TC154 C32 restartable conversion over TC142; [native and both protected guest paths accepted](../../docs/UCHAR_ACCEPTANCE.md) |
 | [errno.c](errno.c) | Protected error-state access |
 | [dirent.c](dirent.c) | Directory adapter |
 | [terminal.c](terminal.c) | SM149-provisioned terminal receipt polling, safe-point dispatch and selected scalar read |

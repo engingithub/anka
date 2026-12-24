@@ -1,0 +1,3960 @@
+{
+  "archives": {
+    "gettext": {
+      "archive_usage": {
+        "archive_bytes": 10721600,
+        "archive_members": 9346,
+        "expanded_regular_bytes": 247291870,
+        "regular_files": 9038
+      },
+      "filename": "gettext-1.0.tar.xz",
+      "files_scanned": 237,
+      "matches": [
+        {
+          "file": "gettext-runtime/intl/config.h.in",
+          "hits": [
+            {
+              "line": 707,
+              "tokens": [
+                "HAVE_UCHAR_H"
+              ]
+            },
+            {
+              "line": 2219,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "b6aa1f4a2380c105effcb5ff8df8628e2e70bbc03b795a511bf3b2154654fd6b",
+          "template": true
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32is-impl.h",
+          "hits": [
+            {
+              "line": 37,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 63,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 97,
+              "tokens": [
+                "char32_t"
+              ]
+            }
+          ],
+          "sha256": "9b30a4f3c706cfd99d3a0579be9ca7e88cb8cc9f0f987f67d7780dd705eba2d5",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32isalnum.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "f97c020e7ca3e912bc2a3d1e1356c6acb1e6b8d89234606eb337309e295ea801",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32isalpha.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "6435dfb78703b36e32b4b035a1ac259e47a295c8c4bb653f9a4616e89ecb4d75",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32isblank.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "8d2e1659ae3860b1f82983ca9dad2188640661793f8c666968c87d322a792d2b",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32iscntrl.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "ecbe866a434a008f5eadf713c7cfce4863feb7cd0037bfa18f07002d6d34b1c3",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32isdigit.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "fa17757d0fe6efacdf2e50b3d5de2f026baf57a2b0843ca4f7a64f1c9033ddf5",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32isgraph.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "4c2cede87fcb725651e6262892eb9b44f03fb529856b71472bd3c70e743c26e7",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32islower.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "72493c166e09a47a19b0afb3a33abfe15ac23ba15000613f314b11d9fea1d694",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32isprint.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "79bb495e68579c4347f461730286013ee488ae36cd865a8bfe31532a37a87ed7",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32ispunct.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "a15f1567ed532dc949a988ec54f28fdde13526b6fa3621666a93eff7bd0f3836",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32isspace.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "92a7a865dfe4cf60a7cc030f138835e5749236ba49f70c4f2248e14ca1a5ffca",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32isupper.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "e551c7023ff6077fc96f082f300d71609ae3257fa964838a172e20d75e511b10",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32isxdigit.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "3197ddd780a5fb01337ef2c21d2687739c875f5e800caee71f7351f4d6ea051f",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32to-impl.h",
+          "hits": [
+            {
+              "line": 33,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 59,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 95,
+              "tokens": [
+                "char32_t"
+              ]
+            }
+          ],
+          "sha256": "731c78162cd16bb9f25acff9b15b613d7f53bf281136e811e8c8c51f33eb40f7",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32tolower.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "f076e610a60768d71526b2a442dc66cb952f41f8ea3da4e0c7bb385d5fcbbf38",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/c32width.c",
+          "hits": [
+            {
+              "line": 23,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 43,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 47,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 64,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 95,
+              "tokens": [
+                "char32_t"
+              ]
+            }
+          ],
+          "sha256": "517d5da74865290efa1992e43ee1379f5dd25dfc9c668acec8f5f9cb4e6b2caa",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/mbchar.h",
+          "hits": [
+            {
+              "line": 153,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 174,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 249,
+              "tokens": [
+                "char32_t"
+              ]
+            }
+          ],
+          "sha256": "f020a3084c291dc8435415de979211e52384b333884fd1cf1cb4b0293ac16841",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/mbiterf.h",
+          "hits": [
+            {
+              "line": 85,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 107,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 139,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 140,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            }
+          ],
+          "sha256": "fbed4be5401ba0246609b9dad915c0da71cea5f23f4f8d15ac1aad52cf9a1aeb",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/mbrtoc32.c",
+          "hits": [
+            {
+              "line": 22,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 73,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 77,
+              "tokens": [
+                "char32_t",
+                "mbrtoc32",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 97,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 100,
+              "tokens": [
+                "char32_t",
+                "mbrtoc32",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 101,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 125,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 126,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 130,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            }
+          ],
+          "sha256": "dd1c33df3d79a19f6a921c978ed90faba57dd458313a70abeab25abd505895d4",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/mbrtowc.c",
+          "hits": [
+            {
+              "line": 61,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 65,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 82,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 104,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "f2c7f60e305a88d8ec54ff5510c1987e0a9d13f253dd2c8494e1a73c63893376",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/mbsinit.c",
+          "hits": [
+            {
+              "line": 41,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 44,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 54,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "61db625379c3f1f5bc11517b3ccd6a772c2c97c15ecd1046e3cb069c3f0adcfb",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/uchar.in.h",
+          "hits": [
+            {
+              "line": 31,
+              "tokens": [
+                "HAVE_UCHAR_H"
+              ]
+            },
+            {
+              "line": 41,
+              "tokens": [
+                "char16_t"
+              ]
+            },
+            {
+              "line": 42,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 86,
+              "tokens": [
+                "HAVE_UCHAR_H"
+              ]
+            },
+            {
+              "line": 91,
+              "tokens": [
+                "char8_t"
+              ]
+            },
+            {
+              "line": 96,
+              "tokens": [
+                "char8_t"
+              ]
+            },
+            {
+              "line": 100,
+              "tokens": [
+                "HAVE_UCHAR_H"
+              ]
+            },
+            {
+              "line": 106,
+              "tokens": [
+                "char16_t"
+              ]
+            },
+            {
+              "line": 111,
+              "tokens": [
+                "char16_t"
+              ]
+            },
+            {
+              "line": 115,
+              "tokens": [
+                "HAVE_UCHAR_H"
+              ]
+            },
+            {
+              "line": 123,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 128,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 151,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 153,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 154,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 160,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 182,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 201,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 220,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 239,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 258,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 277,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 296,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 315,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 334,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 353,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 372,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 391,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 413,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 432,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 454,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 457,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 467,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 469,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 475,
+              "tokens": [
+                "GNULIB_C32RTOMB"
+              ]
+            },
+            {
+              "line": 476,
+              "tokens": [
+                "REPLACE_C32RTOMB"
+              ]
+            },
+            {
+              "line": 478,
+              "tokens": [
+                "c32rtomb"
+              ]
+            },
+            {
+              "line": 479,
+              "tokens": [
+                "c32rtomb"
+              ]
+            },
+            {
+              "line": 481,
+              "tokens": [
+                "c32rtomb",
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 482,
+              "tokens": [
+                "c32rtomb",
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 484,
+              "tokens": [
+                "HAVE_C32RTOMB"
+              ]
+            },
+            {
+              "line": 485,
+              "tokens": [
+                "c32rtomb",
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 487,
+              "tokens": [
+                "c32rtomb",
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 490,
+              "tokens": [
+                "c32rtomb"
+              ]
+            },
+            {
+              "line": 494,
+              "tokens": [
+                "c32rtomb"
+              ]
+            },
+            {
+              "line": 502,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 505,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 506,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 517,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 518,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 522,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 523,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 530,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 533,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 544,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 545,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 549,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 550,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 557,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 560,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 562,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 570,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 574,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 581,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 584,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 594,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 597,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 606,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 627,
+              "tokens": [
+                "GNULIB_MBRTOC32"
+              ]
+            },
+            {
+              "line": 628,
+              "tokens": [
+                "REPLACE_MBRTOC32"
+              ]
+            },
+            {
+              "line": 630,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 631,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 633,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 634,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 635,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 636,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 638,
+              "tokens": [
+                "HAVE_MBRTOC32"
+              ]
+            },
+            {
+              "line": 639,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 640,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 642,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 643,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 646,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 650,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 661,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 662,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 664,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 665,
+              "tokens": [
+                "char16_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 666,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 667,
+              "tokens": [
+                "char16_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 670,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 671,
+              "tokens": [
+                "char16_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 673,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 674,
+              "tokens": [
+                "char16_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 677,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 681,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 689,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 692,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 693,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 704,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 705,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 709,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 710,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 717,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 720,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 731,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 732,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 736,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 737,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 744,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 747,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 749,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 757,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 761,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 773,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 785,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 811,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 845,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 857,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 883,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            }
+          ],
+          "sha256": "a41ee73600d0e7bb4c3b2d0992097f1eb29c61395c25af86843dc405be30dfec",
+          "template": true
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/vasnprintf.c",
+          "hits": [
+            {
+              "line": 370,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 519,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 541,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3416,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3444,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3487,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3513,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3567,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3604,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3652,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3728,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3752,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3850,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3884,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3950,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3964,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 4035,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 7486,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "bdcfcbce4facc722ae55375a1918ca12deddb6e79d04244efd905f651ffe7bce",
+          "template": false
+        },
+        {
+          "file": "gettext-runtime/intl/gnulib-lib/wchar.in.h",
+          "hits": [
+            {
+              "line": 376,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 377,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 380,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 382,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 439,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 575,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 578,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 588,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 595,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 609,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 612,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 617,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 621,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 642,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 644,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 648,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 651,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 674,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 679,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 685,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 691,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 714,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 719,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 725,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 731,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 752,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 754,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 758,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 761,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 784,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 789,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 795,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 801,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 825,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 831,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 838,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 845,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "62a29f0bf953d1583a3d3348d6c2210f379905fa137f29702cf83935009eae1d",
+          "template": true
+        }
+      ],
+      "prefixes": [
+        "gettext-runtime/intl/"
+      ],
+      "sha256": "71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7",
+      "token_file_counts": {
+        "GNULIB_C32RTOMB": {
+          "source": 0,
+          "template": 1
+        },
+        "GNULIB_MBRTOC32": {
+          "source": 0,
+          "template": 1
+        },
+        "HAVE_C32RTOMB": {
+          "source": 0,
+          "template": 1
+        },
+        "HAVE_MBRTOC32": {
+          "source": 0,
+          "template": 1
+        },
+        "HAVE_UCHAR_H": {
+          "source": 0,
+          "template": 2
+        },
+        "REPLACE_C32RTOMB": {
+          "source": 0,
+          "template": 1
+        },
+        "REPLACE_MBRTOC32": {
+          "source": 0,
+          "template": 1
+        },
+        "_GL_WCHAR_T_IS_UCS4": {
+          "source": 3,
+          "template": 1
+        },
+        "c32rtomb": {
+          "source": 0,
+          "template": 1
+        },
+        "char16_t": {
+          "source": 0,
+          "template": 1
+        },
+        "char32_t": {
+          "source": 6,
+          "template": 1
+        },
+        "char8_t": {
+          "source": 0,
+          "template": 1
+        },
+        "mbrtoc16": {
+          "source": 0,
+          "template": 1
+        },
+        "mbrtoc32": {
+          "source": 2,
+          "template": 1
+        },
+        "mbstate_t": {
+          "source": 5,
+          "template": 3
+        },
+        "uchar.h": {
+          "source": 17,
+          "template": 0
+        }
+      }
+    },
+    "libiconv": {
+      "archive_usage": {
+        "archive_bytes": 5895620,
+        "archive_members": 1122,
+        "expanded_regular_bytes": 22508518,
+        "regular_files": 1090
+      },
+      "filename": "libiconv-1.19.1.tar.gz",
+      "files_scanned": 290,
+      "matches": [
+        {
+          "file": "include/iconv.h.in",
+          "hits": [
+            {
+              "line": 117,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "eeecdd8d98e9a189201a99299e094e149ca14a246e90d848507d30815d4bf8e4",
+          "template": true
+        },
+        {
+          "file": "lib/config.h.in",
+          "hits": [
+            {
+              "line": 26,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "5d0f480329dbcb6c77bbb1406a95e2bd250912ac9dc0d37055d65289d209c50e",
+          "template": true
+        },
+        {
+          "file": "lib/iconv_open2.h",
+          "hits": [
+            {
+              "line": 89,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "f267ba8d42b89698ef0bc885b8ecfece06f58dc848ae2d471aeae9b4ad4884ca",
+          "template": false
+        },
+        {
+          "file": "lib/loop_wchar.h",
+          "hits": [
+            {
+              "line": 39,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 56,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 145,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 238,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 242,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 341,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 416,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "9df5a2034b469a9fea2c001d39c8c27cad4d2fabe359180ef9d11ae0a7be1309",
+          "template": false
+        }
+      ],
+      "prefixes": [
+        "lib/",
+        "include/"
+      ],
+      "sha256": "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab",
+      "token_file_counts": {
+        "mbstate_t": {
+          "source": 2,
+          "template": 2
+        }
+      }
+    },
+    "nano": {
+      "archive_usage": {
+        "archive_bytes": 1776496,
+        "archive_members": 821,
+        "expanded_regular_bytes": 15736520,
+        "regular_files": 807
+      },
+      "filename": "nano-9.3.tar.xz",
+      "files_scanned": 397,
+      "matches": [
+        {
+          "file": "lib/btoc32.c",
+          "hits": [
+            {
+              "line": 23,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 31,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 43,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 51,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 66,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 71,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 75,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 76,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            }
+          ],
+          "sha256": "19f6e6733d6000322dd356801d4f4e832007bac308be52120456c7003bcd09a2",
+          "template": false
+        },
+        {
+          "file": "lib/btowc.c",
+          "hits": [
+            {
+              "line": 37,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "5c9da163b4b17c59b7fe0d623f22dfab936cb21b92ce5eb3cf3390086006151c",
+          "template": false
+        },
+        {
+          "file": "lib/c32_apply_type_test.c",
+          "hits": [
+            {
+              "line": 23,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 28,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 34,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            }
+          ],
+          "sha256": "76b53c59763a40bd3b8459578ccdca1274ec72669ed8138636a26ca879ae0c9a",
+          "template": false
+        },
+        {
+          "file": "lib/c32_get_type_test.c",
+          "hits": [
+            {
+              "line": 23,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 28,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 34,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            }
+          ],
+          "sha256": "15c9f8294b0b64c8f9ea2a9840557681a0ce4b466b40f4f7f0f1a908677b369d",
+          "template": false
+        },
+        {
+          "file": "lib/c32is-impl.h",
+          "hits": [
+            {
+              "line": 37,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 63,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 97,
+              "tokens": [
+                "char32_t"
+              ]
+            }
+          ],
+          "sha256": "33af0df2adb6462ceeb983d181064afd10edc44fb406359febbcd90e90335c8c",
+          "template": false
+        },
+        {
+          "file": "lib/c32isalnum.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "f97c020e7ca3e912bc2a3d1e1356c6acb1e6b8d89234606eb337309e295ea801",
+          "template": false
+        },
+        {
+          "file": "lib/c32isalpha.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "6435dfb78703b36e32b4b035a1ac259e47a295c8c4bb653f9a4616e89ecb4d75",
+          "template": false
+        },
+        {
+          "file": "lib/c32isblank.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "8d2e1659ae3860b1f82983ca9dad2188640661793f8c666968c87d322a792d2b",
+          "template": false
+        },
+        {
+          "file": "lib/c32iscntrl.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "ecbe866a434a008f5eadf713c7cfce4863feb7cd0037bfa18f07002d6d34b1c3",
+          "template": false
+        },
+        {
+          "file": "lib/c32isdigit.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "fa17757d0fe6efacdf2e50b3d5de2f026baf57a2b0843ca4f7a64f1c9033ddf5",
+          "template": false
+        },
+        {
+          "file": "lib/c32isgraph.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "4c2cede87fcb725651e6262892eb9b44f03fb529856b71472bd3c70e743c26e7",
+          "template": false
+        },
+        {
+          "file": "lib/c32islower.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "72493c166e09a47a19b0afb3a33abfe15ac23ba15000613f314b11d9fea1d694",
+          "template": false
+        },
+        {
+          "file": "lib/c32isprint.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "79bb495e68579c4347f461730286013ee488ae36cd865a8bfe31532a37a87ed7",
+          "template": false
+        },
+        {
+          "file": "lib/c32ispunct.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "a15f1567ed532dc949a988ec54f28fdde13526b6fa3621666a93eff7bd0f3836",
+          "template": false
+        },
+        {
+          "file": "lib/c32isspace.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "92a7a865dfe4cf60a7cc030f138835e5749236ba49f70c4f2248e14ca1a5ffca",
+          "template": false
+        },
+        {
+          "file": "lib/c32isupper.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "e551c7023ff6077fc96f082f300d71609ae3257fa964838a172e20d75e511b10",
+          "template": false
+        },
+        {
+          "file": "lib/c32isxdigit.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "3197ddd780a5fb01337ef2c21d2687739c875f5e800caee71f7351f4d6ea051f",
+          "template": false
+        },
+        {
+          "file": "lib/c32rtomb.c",
+          "hits": [
+            {
+              "line": 22,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 37,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 45,
+              "tokens": [
+                "c32rtomb",
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 46,
+              "tokens": [
+                "c32rtomb"
+              ]
+            },
+            {
+              "line": 58,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 68,
+              "tokens": [
+                "c32rtomb"
+              ]
+            }
+          ],
+          "sha256": "3de3423a1d7672bc8c7e807de8f470ae85078e27c86b12a7b52fb913b108ef52",
+          "template": false
+        },
+        {
+          "file": "lib/c32to-impl.h",
+          "hits": [
+            {
+              "line": 33,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 80,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 95,
+              "tokens": [
+                "char32_t"
+              ]
+            }
+          ],
+          "sha256": "1e46199f64a5517bf7d5fc26206b831c22e969de29f18235d6d265751e135ef8",
+          "template": false
+        },
+        {
+          "file": "lib/c32tolower.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "f076e610a60768d71526b2a442dc66cb952f41f8ea3da4e0c7bb385d5fcbbf38",
+          "template": false
+        },
+        {
+          "file": "lib/c32toupper.c",
+          "hits": [
+            {
+              "line": 21,
+              "tokens": [
+                "uchar.h"
+              ]
+            }
+          ],
+          "sha256": "838e8c45ace378e37c5749f4f38ff6295587a0707df5e3f4618049ad875cdb70",
+          "template": false
+        },
+        {
+          "file": "lib/c32width.c",
+          "hits": [
+            {
+              "line": 23,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 43,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 47,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 64,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 95,
+              "tokens": [
+                "char32_t"
+              ]
+            }
+          ],
+          "sha256": "a256d38d1eb4478d0495fd85226e1897d79d7edad7cb102d297f9c62212cb5b5",
+          "template": false
+        },
+        {
+          "file": "lib/fnmatch.c",
+          "hits": [
+            {
+              "line": 39,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 59,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 60,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 270,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "4a71d08fa93d40156dbd3bd55918c6df6711beb5531614ac5a61ecc5c71868eb",
+          "template": false
+        },
+        {
+          "file": "lib/localeinfo.c",
+          "hits": [
+            {
+              "line": 31,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 42,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 43,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 44,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 99,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 100,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 101,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 148,
+              "tokens": [
+                "char32_t"
+              ]
+            }
+          ],
+          "sha256": "12144d49b6cf7202221acdaf4fb87ca51609c5e9be64bf979e1216ca2b22899d",
+          "template": false
+        },
+        {
+          "file": "lib/localeinfo.h",
+          "hits": [
+            {
+              "line": 20,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 61,
+              "tokens": [
+                "char32_t"
+              ]
+            }
+          ],
+          "sha256": "858803739911219022a1ae22a09a48dba123d46e33bc0383b50125b9c0295dbb",
+          "template": false
+        },
+        {
+          "file": "lib/mbchar.h",
+          "hits": [
+            {
+              "line": 153,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 174,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 249,
+              "tokens": [
+                "char32_t"
+              ]
+            }
+          ],
+          "sha256": "f020a3084c291dc8435415de979211e52384b333884fd1cf1cb4b0293ac16841",
+          "template": false
+        },
+        {
+          "file": "lib/mbiter-aux.c",
+          "hits": [
+            {
+              "line": 24,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 35,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 36,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 37,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            }
+          ],
+          "sha256": "e71ca682c7d35febb8c4a33e35509b71524502ac468662b8b5d9250e638a16db",
+          "template": false
+        },
+        {
+          "file": "lib/mbiterf.h",
+          "hits": [
+            {
+              "line": 85,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 108,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 142,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 143,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            }
+          ],
+          "sha256": "7c7e4c7e187042359bf0a859222e3023252898b2f172b19fb1c1e4e23fb5d58f",
+          "template": false
+        },
+        {
+          "file": "lib/mbrtoc32.c",
+          "hits": [
+            {
+              "line": 22,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 73,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 77,
+              "tokens": [
+                "char32_t",
+                "mbrtoc32",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 97,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 127,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 130,
+              "tokens": [
+                "char32_t",
+                "mbrtoc32",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 131,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 145,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 276,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 290,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 291,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 295,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            }
+          ],
+          "sha256": "17831b41354e1ff864678c794037c591f03708ce9284f5266d2c52c14cced14e",
+          "template": false
+        },
+        {
+          "file": "lib/mbrtowc.c",
+          "hits": [
+            {
+              "line": 61,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 65,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 111,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 138,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 301,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "306f2c5150b1ceb08fbfbaa340537494429ff5e31cd1a0e5788e78d85d242ae3",
+          "template": false
+        },
+        {
+          "file": "lib/mbsinit.c",
+          "hits": [
+            {
+              "line": 41,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 44,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 54,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "61db625379c3f1f5bc11517b3ccd6a772c2c97c15ecd1046e3cb069c3f0adcfb",
+          "template": false
+        },
+        {
+          "file": "lib/mbsrtoc32s-state.c",
+          "hits": [
+            {
+              "line": 23,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 24,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "031784f2914251ccdd8cc8c4655a18ec22f893978c637122eebb32178568f547",
+          "template": false
+        },
+        {
+          "file": "lib/mbsrtoc32s.c",
+          "hits": [
+            {
+              "line": 22,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 26,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 36,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 39,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 41,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 54,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 56,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 60,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "cb84668c1b5f6bea915ab0f0be126a3874b460152d2ef0d2e05f1efbd749ebcf",
+          "template": false
+        },
+        {
+          "file": "lib/mbsrtowcs-impl.h",
+          "hits": [
+            {
+              "line": 19,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 74,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "da14c05fd305fb67d74cc72672df3e1e2595729c6010dc8e8998bdf818d13da7",
+          "template": false
+        },
+        {
+          "file": "lib/mbsrtowcs-state.c",
+          "hits": [
+            {
+              "line": 23,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 24,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "f5939ca20605128da51572610b6f8e3ce925d0ddd80958aff6154040d876544f",
+          "template": false
+        },
+        {
+          "file": "lib/mbsrtowcs.c",
+          "hits": [
+            {
+              "line": 30,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "f159a52955ab3fb55986b6b98827c05b91fdfc11aaecdc0e1ec281d0f12e2cf9",
+          "template": false
+        },
+        {
+          "file": "lib/mbtowc-impl.h",
+          "hits": [
+            {
+              "line": 29,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "1ccd57eec14c5785c4560e74467d0347fc51b8216fbcb904d79e207fc8ba7e6a",
+          "template": false
+        },
+        {
+          "file": "lib/regcomp.c",
+          "hits": [
+            {
+              "line": 286,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 325,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 388,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 402,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "5ecede1fe82c36a470a7224dcc8601f948b156211921307915bc4ab0d86ac004",
+          "template": false
+        },
+        {
+          "file": "lib/regex_internal.c",
+          "hits": [
+            {
+              "line": 210,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 274,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 491,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 579,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 709,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 718,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 741,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "09636f42e4d43a7dcfef0cd5e5c2607751a6c3a3b1bc8a4b1043b6d11f8d3f28",
+          "template": false
+        },
+        {
+          "file": "lib/regex_internal.h",
+          "hits": [
+            {
+              "line": 127,
+              "tokens": [
+                "uchar.h"
+              ]
+            },
+            {
+              "line": 129,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 160,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 161,
+              "tokens": [
+                "c32rtomb"
+              ]
+            },
+            {
+              "line": 391,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "79403219994590bc17f99f3c4fdfea814ad08c58b9c689d1c2aedde8add7d0de",
+          "template": false
+        },
+        {
+          "file": "lib/uchar.in.h",
+          "hits": [
+            {
+              "line": 31,
+              "tokens": [
+                "HAVE_UCHAR_H"
+              ]
+            },
+            {
+              "line": 41,
+              "tokens": [
+                "char16_t"
+              ]
+            },
+            {
+              "line": 42,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 61,
+              "tokens": [
+                "HAVE_UCHAR_H"
+              ]
+            },
+            {
+              "line": 72,
+              "tokens": [
+                "HAVE_UCHAR_H"
+              ]
+            },
+            {
+              "line": 122,
+              "tokens": [
+                "HAVE_UCHAR_H"
+              ]
+            },
+            {
+              "line": 126,
+              "tokens": [
+                "char8_t"
+              ]
+            },
+            {
+              "line": 131,
+              "tokens": [
+                "char8_t"
+              ]
+            },
+            {
+              "line": 135,
+              "tokens": [
+                "HAVE_UCHAR_H"
+              ]
+            },
+            {
+              "line": 141,
+              "tokens": [
+                "char16_t"
+              ]
+            },
+            {
+              "line": 146,
+              "tokens": [
+                "char16_t"
+              ]
+            },
+            {
+              "line": 150,
+              "tokens": [
+                "HAVE_UCHAR_H"
+              ]
+            },
+            {
+              "line": 158,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 163,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 186,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 193,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 218,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 240,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 262,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 284,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 306,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 328,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 350,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 372,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 394,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 416,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 438,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 460,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 485,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 507,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 532,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 536,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 548,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 550,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 556,
+              "tokens": [
+                "GNULIB_C32RTOMB"
+              ]
+            },
+            {
+              "line": 557,
+              "tokens": [
+                "REPLACE_C32RTOMB"
+              ]
+            },
+            {
+              "line": 559,
+              "tokens": [
+                "c32rtomb"
+              ]
+            },
+            {
+              "line": 560,
+              "tokens": [
+                "c32rtomb"
+              ]
+            },
+            {
+              "line": 562,
+              "tokens": [
+                "c32rtomb",
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 563,
+              "tokens": [
+                "c32rtomb",
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 565,
+              "tokens": [
+                "HAVE_C32RTOMB"
+              ]
+            },
+            {
+              "line": 566,
+              "tokens": [
+                "c32rtomb",
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 568,
+              "tokens": [
+                "c32rtomb",
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 571,
+              "tokens": [
+                "c32rtomb"
+              ]
+            },
+            {
+              "line": 575,
+              "tokens": [
+                "c32rtomb"
+              ]
+            },
+            {
+              "line": 583,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 587,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 588,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 601,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 602,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 606,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 607,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 614,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 618,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 631,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 632,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 636,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 637,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 644,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 648,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 650,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 660,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 664,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 671,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 675,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 687,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 690,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 699,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 723,
+              "tokens": [
+                "GNULIB_MBRTOC32"
+              ]
+            },
+            {
+              "line": 724,
+              "tokens": [
+                "REPLACE_MBRTOC32"
+              ]
+            },
+            {
+              "line": 726,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 727,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 729,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 730,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 731,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 732,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 734,
+              "tokens": [
+                "HAVE_MBRTOC32"
+              ]
+            },
+            {
+              "line": 735,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 736,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 738,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 739,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 742,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 746,
+              "tokens": [
+                "mbrtoc32"
+              ]
+            },
+            {
+              "line": 757,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 758,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 760,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 761,
+              "tokens": [
+                "char16_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 762,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 763,
+              "tokens": [
+                "char16_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 766,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 767,
+              "tokens": [
+                "char16_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 769,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 770,
+              "tokens": [
+                "char16_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 773,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 777,
+              "tokens": [
+                "mbrtoc16"
+              ]
+            },
+            {
+              "line": 785,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 789,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 790,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 803,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 804,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 808,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 809,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 816,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 820,
+              "tokens": [
+                "char32_t",
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 833,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 834,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 838,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 839,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 846,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 850,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 852,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 862,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 866,
+              "tokens": [
+                "char32_t"
+              ]
+            },
+            {
+              "line": 878,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 890,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 919,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 956,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 968,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            },
+            {
+              "line": 997,
+              "tokens": [
+                "_GL_WCHAR_T_IS_UCS4"
+              ]
+            }
+          ],
+          "sha256": "7ce167fa3fec19ce67425254cf36043ddd2001fd219aefd6b9457141fab5afe5",
+          "template": true
+        },
+        {
+          "file": "lib/vasnprintf.c",
+          "hits": [
+            {
+              "line": 386,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 535,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 557,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3454,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3482,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3525,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3551,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3605,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3642,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3690,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3766,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3790,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3888,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3922,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 3988,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 4002,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 4073,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 7526,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "fd2669f6433870249329147144e2641592d5d3eb98647ec2b4b3add4b18a1f47",
+          "template": false
+        },
+        {
+          "file": "lib/wchar.in.h",
+          "hits": [
+            {
+              "line": 383,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 384,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 387,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 389,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 446,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 582,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 585,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 595,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 602,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 616,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 619,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 624,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 628,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 649,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 651,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 655,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 658,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 681,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 686,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 692,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 698,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 721,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 726,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 732,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 738,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 759,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 761,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 765,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 768,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 791,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 796,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 802,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 808,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 832,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 838,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 845,
+              "tokens": [
+                "mbstate_t"
+              ]
+            },
+            {
+              "line": 852,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "cd0ab4970b6f00ef0fed9f8731dd820182208a1fb80d0a9c665a952b3d90de06",
+          "template": true
+        },
+        {
+          "file": "lib/wcrtomb.c",
+          "hits": [
+            {
+              "line": 33,
+              "tokens": [
+                "mbstate_t"
+              ]
+            }
+          ],
+          "sha256": "6ed957b8e5f01a9bf9ffbb16f948700243eb0ace90f7f4314a740e7cdfb4576e",
+          "template": false
+        }
+      ],
+      "prefixes": [
+        "lib/",
+        "src/"
+      ],
+      "sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+      "token_file_counts": {
+        "GNULIB_C32RTOMB": {
+          "source": 0,
+          "template": 1
+        },
+        "GNULIB_MBRTOC32": {
+          "source": 0,
+          "template": 1
+        },
+        "HAVE_C32RTOMB": {
+          "source": 0,
+          "template": 1
+        },
+        "HAVE_MBRTOC32": {
+          "source": 0,
+          "template": 1
+        },
+        "HAVE_UCHAR_H": {
+          "source": 0,
+          "template": 1
+        },
+        "REPLACE_C32RTOMB": {
+          "source": 0,
+          "template": 1
+        },
+        "REPLACE_MBRTOC32": {
+          "source": 0,
+          "template": 1
+        },
+        "_GL_WCHAR_T_IS_UCS4": {
+          "source": 9,
+          "template": 1
+        },
+        "c32rtomb": {
+          "source": 2,
+          "template": 1
+        },
+        "char16_t": {
+          "source": 0,
+          "template": 1
+        },
+        "char32_t": {
+          "source": 14,
+          "template": 1
+        },
+        "char8_t": {
+          "source": 0,
+          "template": 1
+        },
+        "mbrtoc16": {
+          "source": 0,
+          "template": 1
+        },
+        "mbrtoc32": {
+          "source": 7,
+          "template": 1
+        },
+        "mbstate_t": {
+          "source": 21,
+          "template": 2
+        },
+        "uchar.h": {
+          "source": 28,
+          "template": 0
+        }
+      }
+    }
+  },
+  "limits": {
+    "abi_table_entries": 2048,
+    "abi_workspace_bytes": 2097152,
+    "archive_bytes": 67108864,
+    "archive_members": 50000,
+    "compiler_output_bytes": 1048576,
+    "compiler_source_bytes": 1048576,
+    "download_timeout_seconds": 30,
+    "expanded_bytes": 268435456,
+    "native_memory_bytes": 16777216,
+    "note": "Diagnostic transport reservations only. PP136 and compiler policies are independently selected from their existing configuration paths. All refusals remain visible; no clipping or retry with silently raised limits.",
+    "schema": 1,
+    "worker_timeout_seconds": 180
+  },
+  "lock_sha256": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa",
+  "nano_target": {
+    "features": {
+      "ENABLE_NLS": "1",
+      "ENABLE_UTF8": "1"
+    },
+    "sha256": "3021590931d451ae0a5127a631ccfd860e94377fcd94abcfec3e5858e44ba5a7"
+  },
+  "schema": 1,
+  "scope": "All .c/.h/.in.h C source and header template members in selected prefixes, lexical across branches; no configuration or build claim"
+}

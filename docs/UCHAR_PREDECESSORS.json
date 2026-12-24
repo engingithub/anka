@@ -1,0 +1,40 @@
+{
+  "note": "Historical formal-stage inputs; policy values and resource overrides are not frozen by these observations. Reconcile intended runtime refinements explicitly.",
+  "predecessors": {
+    "theories/anka110_character_classes_core.kleis": "9bf62b8f3115a66811edf006850f988a123e13976603c75bfbb71fa4b8410e5a",
+    "theories/anka110_checked_integer_add_core.kleis": "245a4ab6b53ebb535b421e66992d0b0ef4cde8b49a24e397787cce7763ddda3d",
+    "theories/anka110_checked_integer_types_core.kleis": "2d16a866bcf5c48cc85314419d4431b22b9ac28a9631d816a49a1aa10368dd2b",
+    "theories/anka110_compiler_foundations_core.kleis": "0d7a44194261262a5e7cc102bd0517f05d92cbc6df8c6b7e0218fbe08d5d766f",
+    "theories/anka110_integer_header_types_core.kleis": "06231fab39ea0016b79abd0d131d860982c2cbb2dc9a75c778aa5659dd6fc8e5",
+    "theories/anka110_multibyte_state_core.kleis": "f45cbb5b790845f8c7416abde7e8528e6bbf3c65c5384a8541035479313aafee",
+    "theories/anka110_preprocessing_core.kleis": "a20b1881cf025c9ef2f22a8cb3c711fbf87efdd17b1d865627252d9c408c59c5",
+    "theories/anka110_strings_bytes_core.kleis": "21731a361ffbb0297cc4dbce034f51c8aa254c1312d0d9df98a6a81b9770ab6b",
+    "theories/anka110_strings_core.kleis": "9132a364ee727848b5146cc9b2b3ed4dc843df4d87677f37fad487e4d63da91d",
+    "theories/anka110_strings_lifetime_core.kleis": "2a02c16ffef9570bcc04c18b5410ef939b611884d6072238ef95cd8ac1180ff8",
+    "theories/anka110_strings_literals_core.kleis": "3c6b930f62af3787560434fc26345d57ae52aeb6b2b36cd8692bec67fea5d1f5",
+    "theories/anka110_strings_memory_core.kleis": "f3cbd4ecac4b2a4c558c075deeca36668135531cc994efd23b82bca5577e8a4e",
+    "theories/anka110_strings_returns_core.kleis": "944ccf101d664eb6364031941ddbd2f86bb273e17e4e736b11584e02b9f48d87",
+    "theories/anka110_target_configuration_core.kleis": "008e7fcffeb0baa25e6e82e27b31527ead2f54d546c0724ec738644caca8d8c6",
+    "theories/anka110_target_types_core.kleis": "b89d5913442f434f8022bb3f98c9aa0848cd4ffe293385af7fb90cec1ea2c287",
+    "theories/anka110_types_core.kleis": "44c75f79076154976ee291b6cafba65dc230f829e4024dc6b4d0bfcdbb895279",
+    "theories/anka110_wide_character_core.kleis": "89e7901cf979196a8fe0b02869ac500e10bae172573c3a30083e3d19a96b2db3"
+  },
+  "source_observations_sha256": {
+    "config/nano-target.json": "3021590931d451ae0a5127a631ccfd860e94377fcd94abcfec3e5858e44ba5a7",
+    "config/target-headers.json": "75bf3f9971bf93972a18c429df736200e457dfc2ae1487ad30c695a5291faed3",
+    "config/unions-locale-contract.json": "caf7a6279a8632ddfdc1172c408fcc9aa91e2f7e7601cc61fed1bb70a84c2ec0",
+    "docs/NLS_DEPENDENCY_AUDIT.json": "5acecfcd31323eb8f85139c012120a86cd19b567d475372757e218cd100eb7bc",
+    "docs/UCHAR_SOURCE_INVENTORY.json": "e8500916cc5868a4f26cb2d2839fa59669a5626f06a54128c6fc8b978998215c",
+    "third_party/dependencies.lock.json": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa",
+    "userspace/include/anka/locale_types.h": "a2704190f0480aed289c8af5fb63a5001b5c1bed2db1c553e5d546e42eb469a0",
+    "userspace/include/errno.h": "aae139dc31ee9c05c928596d432b29088e857d3467d85b4ca4277ad3c652088d",
+    "userspace/include/locale.h": "1dbe239278798b6a045fbc056e5cd879e6b46bf18a6c5c5959f3e231e708a7c7",
+    "userspace/include/stdint.h": "f1688d305ade9cc062987734f57f598475dd7413ed1f4cfd193cecd0034fdac9",
+    "userspace/include/wchar.h": "9973c616927fdb8332b18491851e4e47b158b1b748444b8dc152a84239ca0cdb",
+    "userspace/lib/locale.c": "83bc6b8a97151692d0012d5e4ab2684cc0218333c0ac7f984384ad0d0c5216a4",
+    "userspace/lib/multibyte.c": "097882f9d871d9c5790d25aa26b1d91dbc4bd50dcc73006d80e821cd4768116b",
+    "userspace/system/compiler/ankacc2_abi2.c": "f91a998e21f79ca8c8ff80606245ad5cbf8440cf2b33747d5e195f2b7613aeb2",
+    "userspace/system/compiler/ankacc2_stage3.c": "b7686277be954ea378f844ca4bd52fc480ff2ced662a72f74de591bc7313e654"
+  },
+  "task": "TC154"
+}

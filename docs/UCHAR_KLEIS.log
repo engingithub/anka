@@ -1,0 +1,53 @@
+types: 37 positive / 37 hostile
+decode: 132 positive / 132 hostile
+encode: 45 positive / 45 hostile
+effects: 53 positive / 53 hostile
+configuration: 45 positive / 45 hostile
+resources: 30 positive / 30 hostile
+test_archive_pin_refused_before_scan (__main__.UChar.test_archive_pin_refused_before_scan) ... ok
+test_codec_oracle_utf8_prefix_boundaries (__main__.UChar.test_codec_oracle_utf8_prefix_boundaries) ... ok
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.UChar.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.UChar.test_generated_positive_hostile_pairs) ... types: 37 positive / 37 hostile
+decode: 132 positive / 132 hostile
+encode: 45 positive / 45 hostile
+effects: 53 positive / 53 hostile
+configuration: 45 positive / 45 hostile
+resources: 30 positive / 30 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.UChar.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.UChar.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.UChar.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.UChar.test_selector_exclusive_exact_and_default) ... ok
+test_source_inventory_lexical_controls (__main__.UChar.test_source_inventory_lexical_controls) ... ok
+test_source_observations_pinned (__main__.UChar.test_source_observations_pinned) ... ok
+test_timeout_configurable_and_runner_selection (__main__.UChar.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.528s
+
+OK
+TC154: checking anka110_uchar_types.kleis (37 witnesses)
+PASS: anka110_uchar_types.kleis: 37 positive witnesses
+TC154: checking anka110_uchar_types_false_witnesses.kleis (37 witnesses)
+PASS: anka110_uchar_types_false_witnesses.kleis: 37/37 explicitly disproved
+TC154: checking anka110_uchar_decode.kleis (132 witnesses)
+PASS: anka110_uchar_decode.kleis: 132 positive witnesses
+TC154: checking anka110_uchar_decode_false_witnesses.kleis (132 witnesses)
+PASS: anka110_uchar_decode_false_witnesses.kleis: 132/132 explicitly disproved
+TC154: checking anka110_uchar_encode.kleis (45 witnesses)
+PASS: anka110_uchar_encode.kleis: 45 positive witnesses
+TC154: checking anka110_uchar_encode_false_witnesses.kleis (45 witnesses)
+PASS: anka110_uchar_encode_false_witnesses.kleis: 45/45 explicitly disproved
+TC154: checking anka110_uchar_effects.kleis (53 witnesses)
+PASS: anka110_uchar_effects.kleis: 53 positive witnesses
+TC154: checking anka110_uchar_effects_false_witnesses.kleis (53 witnesses)
+PASS: anka110_uchar_effects_false_witnesses.kleis: 53/53 explicitly disproved
+TC154: checking anka110_uchar_configuration.kleis (45 witnesses)
+PASS: anka110_uchar_configuration.kleis: 45 positive witnesses
+TC154: checking anka110_uchar_configuration_false_witnesses.kleis (45 witnesses)
+PASS: anka110_uchar_configuration_false_witnesses.kleis: 45/45 explicitly disproved
+TC154: checking anka110_uchar_resources.kleis (30 witnesses)
+PASS: anka110_uchar_resources.kleis: 30 positive witnesses
+TC154: checking anka110_uchar_resources_false_witnesses.kleis (30 witnesses)
+PASS: anka110_uchar_resources_false_witnesses.kleis: 30/30 explicitly disproved
+TC154 formal checks passed; target header, compiler linkage, actual protected conversions and pinned dependency acceptance are separate.

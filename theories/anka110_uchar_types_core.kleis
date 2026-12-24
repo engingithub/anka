@@ -1,0 +1,18 @@
+// TC154 selected uchar.h surface. Canonical integer aliases, not new widths.
+import "anka110_integer_header_types_core.kleis"
+import "anka110_wide_character_core.kleis"
+data UCType = UC8 | UC16 | UC32
+define uc_type(c : UCType) : IHType = match c {
+ UC8 => ih_type(IHLeast(cf_u(8),cf_yes())) |
+ UC16 => ih_type(IHLeast(cf_u(16),cf_yes())) |
+ UC32 => ih_type(IHLeast(cf_u(32),cf_yes())) }
+define uc_bytes(c : UCType) : BitVec64 = match uc_type(c) {
+ IHKind(k) => td_bytes(k) | IHUnavailable => cf_u(0) }
+define uc_scalar(c : BitVec64) = wx_scalar(c)
+define uc_state_bytes() = cf_u(64)
+define uc_state_align() = cf_u(8)
+data UCFunction = UCDecode32 | UCEncode32 | UCDecode16 | UCEncode16 | UCDecode8 | UCEncode8
+define uc_selected(f : UCFunction) = f=UCDecode32 ∨ f=UCEncode32
+// Signed wchar_t and unsigned char32_t share geometry, not pointer type identity.
+// An adapter publishes a converted scalar; it cannot reinterpret the destination.
+define uc_wide_alias(k : TDIntKind) = IHKind(k)=uc_type(UC32)

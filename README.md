@@ -94,6 +94,16 @@ focused laptop checks, complete-byte fixed point, both guest paths and broad
 integration regression pass (2,595 passed, 0 failed, 55 ignored).
 Measured performance comparison remains separate.
 No ISA change or replacement for the next dependency task.
+[TC154 selected Unicode character interface](docs/UCHAR_ACCEPTANCE.md)
+is accepted through both compiler paths: 342 positive / 342 hostile
+disproved formal witnesses, unchanged TC142 revalidation, 68 native
+checks, twice-confirmed exact compiler fixed point, both positive probes
+and all eleven protection refusals per path across two laptop runs.
+The corrected continuation reclaimed all five linked results exactly
+without increasing limits. No full-regression rerun was required. The
+[fresh audit](docs/UCHAR_DEPENDENCY_AUDIT.md) advances GNU regex past
+uchar.h to its selected PP136 workspace bound; 26 units now emit
+matching AOMs, preserving all 25 previously accepted artifacts.
 [Change-impact-based acceptance](docs/DEVELOPMENT_METHODOLOGY.md#change-impact-based-testing-effective-2026-12-23)
 uses focused gates for isolated changes and full regression at broad-impact
 and integration checkpoints, without relaxing exact compiler convergence.

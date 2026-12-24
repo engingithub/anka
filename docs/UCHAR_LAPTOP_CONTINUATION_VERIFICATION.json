@@ -1,0 +1,239 @@
+{
+  "task": "TC154",
+  "date": "2026-12-24",
+  "scope": "developer-reported focused ABI-2 continuation; cumulative acceptance with original partial run, not a single full guest rerun",
+  "source_archive": "Archive(20261224-180945).zip",
+  "source_archive_sha256": "24597df39d524e78cccd48d2ac0c8c546126c6c9bac5f104abb9cc1e8d2ef00b",
+  "raw_uploaded_log_sha256": "fdc6b510347212ed5d59fa1c5da9338f81888abf26a8f5f76ca5f0182d84d75b",
+  "uploaded_log_zip_sha256": "6d7fb03b9ac4698d6ab4982e65a9382bc69239c0aaeca051faffad87db4e44c6",
+  "log_sha256": "7e10d219eca8faa0a2694328e04d589fdd9676797cba4e09ce25b0f54a02ce6f",
+  "log_normalization": "Only trailing ASCII space, tab and CR removed from each LF-delimited line; repeated runner tail preserved.",
+  "native_source_identities_matched": 2048,
+  "repair_native_verification_sha256": "18ddf8987b640b1279e01319a619f5485413c54a3f9492969dd02ed2967132c9",
+  "original_partial_verification_sha256": "38f3e69920907e505f28b8ffff6f01b8c310bb4131307761af24a011d1b14e34",
+  "original_partial_aggregate_passed": false,
+  "reported_fixed_point": {
+    "passed": true,
+    "aom_bytes": 780504,
+    "image_bytes": 509056
+  },
+  "reported_storage_preflight_passed": true,
+  "continuation_cases": {
+    "C32 conversion probe": {
+      "outcome": "Exited(42)",
+      "before_link": {
+        "owner_limit": 536870912,
+        "owner_used": 230838272,
+        "retained_limit": 402653184,
+        "retained_used": 230838272,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 358687968
+      },
+      "linked": {
+        "owner_limit": 536870912,
+        "owner_used": 242216960,
+        "retained_limit": 402653184,
+        "retained_used": 242216960,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 370066656
+      },
+      "after_cleanup": {
+        "owner_limit": 536870912,
+        "owner_used": 230838272,
+        "retained_limit": 402653184,
+        "retained_used": 230838272,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 358687968
+      },
+      "retained_bytes_reclaimed": 11378688
+    },
+    "readonly-state": {
+      "outcome": "ProtectionFault",
+      "before_link": {
+        "owner_limit": 536870912,
+        "owner_used": 241967104,
+        "retained_limit": 402653184,
+        "retained_used": 241967104,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 369816800
+      },
+      "linked": {
+        "owner_limit": 536870912,
+        "owner_used": 250949632,
+        "retained_limit": 402653184,
+        "retained_used": 250949632,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 378799328
+      },
+      "after_cleanup": {
+        "owner_limit": 536870912,
+        "owner_used": 241967104,
+        "retained_limit": 402653184,
+        "retained_used": 241967104,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 369816800
+      },
+      "retained_bytes_reclaimed": 8982528
+    },
+    "one-past-input": {
+      "outcome": "ProtectionFault",
+      "before_link": {
+        "owner_limit": 536870912,
+        "owner_used": 253091840,
+        "retained_limit": 402653184,
+        "retained_used": 253091840,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 380941536
+      },
+      "linked": {
+        "owner_limit": 536870912,
+        "owner_used": 262090752,
+        "retained_limit": 402653184,
+        "retained_used": 262090752,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 389940448
+      },
+      "after_cleanup": {
+        "owner_limit": 536870912,
+        "owner_used": 253091840,
+        "retained_limit": 402653184,
+        "retained_used": 253091840,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 380941536
+      },
+      "retained_bytes_reclaimed": 8998912
+    },
+    "overlap-encode": {
+      "outcome": "ProtectionFault",
+      "before_link": {
+        "owner_limit": 536870912,
+        "owner_used": 264220672,
+        "retained_limit": 402653184,
+        "retained_used": 264220672,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 392070368
+      },
+      "linked": {
+        "owner_limit": 536870912,
+        "owner_used": 273195008,
+        "retained_limit": 402653184,
+        "retained_used": 273195008,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 401044704
+      },
+      "after_cleanup": {
+        "owner_limit": 536870912,
+        "owner_used": 264220672,
+        "retained_limit": 402653184,
+        "retained_used": 264220672,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 392070368
+      },
+      "retained_bytes_reclaimed": 8974336
+    },
+    "short-state": {
+      "outcome": "ProtectionFault",
+      "before_link": {
+        "owner_limit": 536870912,
+        "owner_used": 275345408,
+        "retained_limit": 402653184,
+        "retained_used": 275345408,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 403195104
+      },
+      "linked": {
+        "owner_limit": 536870912,
+        "owner_used": 284323840,
+        "retained_limit": 402653184,
+        "retained_used": 284323840,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 412173536
+      },
+      "after_cleanup": {
+        "owner_limit": 536870912,
+        "owner_used": 275345408,
+        "retained_limit": 402653184,
+        "retained_used": 275345408,
+        "transient_limit": 268435456,
+        "transient_used": 0,
+        "global_limit": 1073741824,
+        "global_used": 403195104
+      },
+      "retained_bytes_reclaimed": 8978432
+    }
+  },
+  "total_retained_bytes_reclaimed": 47312896,
+  "max_observed_continuation_linked_retained_bytes": 284323840,
+  "reported_continuation": {
+    "passed": true,
+    "test_elapsed_secs": 915.98,
+    "watchdog_elapsed_secs": 916.016,
+    "watchdog_exit": 0
+  },
+  "cumulative_guest_outcomes": {
+    "Stage-3": {
+      "C32 conversion probe": "Exited(42)",
+      "input-cell": "ProtectionFault",
+      "output-cell": "ProtectionFault",
+      "short-scalar": "ProtectionFault",
+      "short-encode": "ProtectionFault",
+      "readonly-encode": "ProtectionFault",
+      "stale-input": "ProtectionFault",
+      "overlap-state": "ProtectionFault",
+      "readonly-state": "ProtectionFault",
+      "one-past-input": "ProtectionFault",
+      "overlap-encode": "ProtectionFault",
+      "short-state": "ProtectionFault"
+    },
+    "ABI-2": {
+      "C32 conversion probe": "Exited(42)",
+      "input-cell": "ProtectionFault",
+      "output-cell": "ProtectionFault",
+      "short-scalar": "ProtectionFault",
+      "short-encode": "ProtectionFault",
+      "readonly-encode": "ProtectionFault",
+      "stale-input": "ProtectionFault",
+      "overlap-state": "ProtectionFault",
+      "readonly-state": "ProtectionFault",
+      "one-past-input": "ProtectionFault",
+      "overlap-encode": "ProtectionFault",
+      "short-state": "ProtectionFault"
+    }
+  },
+  "cumulative_selected_c32_runtime_accepted": true,
+  "corrected_full_guest_selection_rerun": false,
+  "full_regression_rerun": false,
+  "remote_rust_compile_or_test": false,
+  "resource_policy_increase": false,
+  "gnu_replacement_ready": false,
+  "full_dependency_build_ready": false,
+  "nano_accepted": false
+}

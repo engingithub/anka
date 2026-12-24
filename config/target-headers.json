@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "anka_port_revision": 6,
+  "anka_port_revision": 7,
   "name": "anka-th141-target-header-profile",
   "abi": {
     "char_bytes": 1,
@@ -113,6 +113,14 @@
       "state": "present",
       "style": "presence",
       "provider": "userspace/include/sys/types.h",
+      "value": "1"
+    },
+    {
+      "name": "HAVE_UCHAR_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/uchar.h",
       "value": "1"
     },
     {

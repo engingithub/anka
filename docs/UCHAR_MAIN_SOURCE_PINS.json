@@ -1,0 +1,17 @@
+{
+  "ref": "engingithub/anka main",
+  "note": "Selected baseline Git blob identities verified against GitHub main after combined TC153/BA155 merge; not a whole-tree commit claim",
+  "git_blob_sha1": {
+    "README.md": "48b66169427856697f7a968497ab673cc4912a0f",
+    "docs/ACCEPTANCE.md": "448490cf942f593754094803c1335679f2b0e786",
+    "docs/NANO_GAPS.md": "35d3b1ba8edda029ad0d899d45f6e159426e2cc3",
+    "docs/NANO_MILESTONE_ROADMAP.md": "c55a32d7c6a470c2b25f86be521bbe0267b4b731",
+    "docs/REGEX_DEPENDENCIES.md": "543ac8c6cfc531c0cad95ef211f11386a18f3f45",
+    "docs/BYTE_ACCESS_LAPTOP_FULL_REGRESSION.json": "65188e0678e1cb1fccbc7a0a7be826d524d41f3c",
+    "userspace/include/anka/locale_types.h": "7de680953d967090e6b0e0ac1d11f3fc665013c8",
+    "userspace/lib/multibyte.c": "a6ac46b6cca86701109e1a608ff29e0ad0d7f103",
+    "theories/anka110_multibyte_state_core.kleis": "c86ff73a296b3e5050255e3f9c5f6539e7a4d588",
+    "theories/anka110_integer_header_types_core.kleis": "e41e5df756595f3a2fbdbc2301f20c4fb83734dc",
+    "scripts/check-anka109-gates.py": "c52f750e4f8cf5f9525443ae8dc50f002d66f602"
+  }
+}

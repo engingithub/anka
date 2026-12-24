@@ -14,6 +14,14 @@ that result until QEMU, standalone boot, a guest kernel or FPGA is ready.
 The [nano roadmap](NANO_MILESTONE_ROADMAP.md) remains authoritative for
 that docket.
 
+The shared [Hardware Interface Completeness workstream (HI01–HI07)](HARDWARE_INTERFACE_COMPLETENESS.md)
+was agreed on 2026-12-24. HI01 and HI02 may proceed as source-pinned
+research in Anka-Cranelift in parallel, without changing Anka or blocking
+nano. Reconcile that inventory after nano before accepting new
+architectural contracts. K4L.3b remains experimental until the required
+interfaces and semantics are established; native kernel launch is
+subsequent work.
+
 Starting with the Rust reference made it possible to develop the machine,
 authority model, operating-system services and compiler together without
 having to solve a second emulator and guest bootstrapping problem first.
@@ -69,6 +77,13 @@ that all SH obligations already hold. A future gate must review them against
 the then-current Anka architecture and formalize their refinement before
 editing MCPUR. Exact API signatures, resource policies and failure handling
 are separate design decisions.
+
+The HI01–HI07 workstream provides the shared cross-repository sequence.
+The following MCPUR stages remain implementation/evidence subdivisions,
+not a conflicting roadmap: HI01–HI03 cover MCPUR-01, HI04 covers
+MCPUR-02–04, HI05 covers MCPUR-05–07, and HI06/HI07 cover independent
+QEMU and FPGA conformance. Research inventory/classification can begin
+before nano; authoritative architecture implementation remains post-nano.
 
 | Stage (post-nano) | Evidence required before moving on |
 | --- | --- |

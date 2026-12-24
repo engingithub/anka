@@ -1,0 +1,115 @@
+{
+  "task": "TC154",
+  "scope": "developer-reported partial guest execution; not a passing aggregate",
+  "log_sha256": "6062a38257d0841123d6b50481ddfd822ceed5ef2ab118f11aaecbf9a308ae3f",
+  "uploaded_source_archive": "Archive(20261224-173148).zip",
+  "uploaded_source_archive_sha256": "e2ff262da40e97973c98c0825e0a6b41c1ae0c643c0f85d7bb83c691fbbcfd41",
+  "original_native_source_files_verified_against_uploaded_archive": 2047,
+  "original_native_verification_sha256": "a125b0ff10423c986036711d34269bfcf0663bda35c25f843f826e83c0ac787d",
+  "original_runtime_source_pins_sha256": "58da9f09edb1fa129b95f19eef539302bb37011224c97e8110a5527cb94c1fea",
+  "fixed_point": {
+    "reported_pass": true,
+    "aom_bytes": 780504,
+    "image_bytes": 509056
+  },
+  "reported_storage_preflight_pass": true,
+  "completed": {
+    "Stage-3": {
+      "C32 conversion probe": "Exited(42)",
+      "input-cell": "ProtectionFault",
+      "output-cell": "ProtectionFault",
+      "short-scalar": "ProtectionFault",
+      "short-encode": "ProtectionFault",
+      "readonly-encode": "ProtectionFault",
+      "stale-input": "ProtectionFault",
+      "overlap-state": "ProtectionFault",
+      "readonly-state": "ProtectionFault",
+      "one-past-input": "ProtectionFault",
+      "overlap-encode": "ProtectionFault",
+      "short-state": "ProtectionFault"
+    },
+    "ABI-2": {
+      "C32 conversion probe": "Exited(42)",
+      "input-cell": "ProtectionFault",
+      "output-cell": "ProtectionFault",
+      "short-scalar": "ProtectionFault",
+      "short-encode": "ProtectionFault",
+      "readonly-encode": "ProtectionFault",
+      "stale-input": "ProtectionFault",
+      "overlap-state": "ProtectionFault"
+    }
+  },
+  "pending_abi2": [
+    "readonly-state",
+    "one-past-input",
+    "overlap-encode",
+    "short-state"
+  ],
+  "failure": {
+    "phase": "ABI-2 link readonly-state",
+    "resource": "RetainedBytes",
+    "request_bytes": 2097152,
+    "retained_used": 401035264,
+    "retained_remaining": 1617920,
+    "retained_limit": 402653184,
+    "global_remaining": 544856864,
+    "owner_remaining": 135835648,
+    "watchdog_exit": 101,
+    "elapsed_secs": 1003.35
+  },
+  "projection": {
+    "note": "Historical observed charge model, not a guarantee or policy; upper estimate using maximum measured app and link deltas, assumes exact link refund and comparable fixture geometry. Real acceptance verifies each refund under selected profile.",
+    "retained_after_four_libraries": 219353088,
+    "observed_app_module_deltas": [
+      11485184,
+      11128832,
+      11128832,
+      11124736,
+      11161600,
+      11124736,
+      11128832,
+      11124736,
+      11128832
+    ],
+    "observed_link_deltas": [
+      11378688,
+      8990720,
+      8990720,
+      8986624,
+      9101312,
+      8970240,
+      8994816,
+      8986624
+    ],
+    "max_app_delta": 11485184,
+    "max_link_delta": 11378688,
+    "estimated_full_retained_peak": 368553984,
+    "selected_retained_limit": 402653184,
+    "estimated_retained_headroom": 34099200,
+    "max_observed_preflight_transient_request": 146988157,
+    "conservative_combined_peak": 515542141,
+    "selected_owner_limit": 536870912
+  },
+  "aggregate_passed": false,
+  "continuation_passed": false,
+  "repair_source_changes": {
+    "src/anka64/userspace_rebuild/uchar_tests.rs": {
+      "prior_sha256": "98cf3245d279def78ff557e0a85827ca6522d179dea818b779c9c06a8e841e63",
+      "corrected_sha256": "ef0d6840e78f06a364ce90ed4077a270024074cab9cfaa3986de2e5d68461009"
+    },
+    "src/anka64/os/compiler_retry/service/storage_checks.rs": {
+      "prior_sha256": "5f43ea2c5d66cdb84a1cf482d31ad13c7894556e27edbdfa1eee0e1f488d7519",
+      "corrected_sha256": "27e1866613752c2dc95035cf9a450535552e3f16335c0235e0a6026ba7927566"
+    },
+    "scripts/anka_uchar_runtime.py": {
+      "prior_sha256": "cba816a2fb986fd6499512678c49d4b7cca128ebd39591b9218d88e00bc5e933",
+      "corrected_sha256": "f46b501e5bcab21bed390ec6889817d5b810a5c36aebc67f12673636be0d98e9"
+    },
+    "scripts/test_anka110_uchar_storage_repair.py": {
+      "prior_sha256": null,
+      "corrected_sha256": "eb4430fd2a7c92deef1ed68cf8e74542348777970c2a4f9bab13f730e87362ee"
+    }
+  },
+  "raw_uploaded_log_sha256": "b90f85372cb550ca95a60b8c0a37aa9699efe0fb5595cf3a82209a5ec43c0c5f",
+  "log_normalization": "Only trailing ASCII space, tab and CR removed from each LF-delimited line; uploaded original preserved separately."
+}
