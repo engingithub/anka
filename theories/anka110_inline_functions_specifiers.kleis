@@ -1,0 +1,422 @@
+// Generated TC157 witnesses. Do not edit.
+import "anka110_inline_functions_specifiers_core.kleis"
+
+example "TC157-specifiers-None-0-0-Inline" {
+    assert(inl_step(IFSpecs(IFNone,ca_no(),ca_no()),IFSpInline)=IFSpecs(IFNone,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-None-0-0-Static" {
+    assert(inl_step(IFSpecs(IFNone,ca_no(),ca_no()),IFSpStatic)=IFSpecs(IFStatic,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-None-0-0-Extern" {
+    assert(inl_step(IFSpecs(IFNone,ca_no(),ca_no()),IFSpExtern)=IFSpecs(IFExtern,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-None-0-0-Other" {
+    assert(inl_step(IFSpecs(IFNone,ca_no(),ca_no()),IFSpOther)=IFSpecs(IFOther,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-None-0-1-Inline" {
+    assert(inl_step(IFSpecs(IFNone,ca_no(),ca_yes()),IFSpInline)=IFSpecs(IFNone,ca_yes(),ca_yes()))
+}
+
+example "TC157-specifiers-None-0-1-Static" {
+    assert(inl_step(IFSpecs(IFNone,ca_no(),ca_yes()),IFSpStatic)=IFSpecs(IFStatic,ca_no(),ca_yes()))
+}
+
+example "TC157-specifiers-None-0-1-Extern" {
+    assert(inl_step(IFSpecs(IFNone,ca_no(),ca_yes()),IFSpExtern)=IFSpecs(IFExtern,ca_no(),ca_yes()))
+}
+
+example "TC157-specifiers-None-0-1-Other" {
+    assert(inl_step(IFSpecs(IFNone,ca_no(),ca_yes()),IFSpOther)=IFSpecs(IFOther,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-None-1-0-Inline" {
+    assert(inl_step(IFSpecs(IFNone,ca_yes(),ca_no()),IFSpInline)=IFSpecs(IFNone,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-None-1-0-Static" {
+    assert(inl_step(IFSpecs(IFNone,ca_yes(),ca_no()),IFSpStatic)=IFSpecs(IFStatic,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-None-1-0-Extern" {
+    assert(inl_step(IFSpecs(IFNone,ca_yes(),ca_no()),IFSpExtern)=IFSpecs(IFExtern,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-None-1-0-Other" {
+    assert(inl_step(IFSpecs(IFNone,ca_yes(),ca_no()),IFSpOther)=IFSpecs(IFOther,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-None-1-1-Inline" {
+    assert(inl_step(IFSpecs(IFNone,ca_yes(),ca_yes()),IFSpInline)=IFSpecs(IFNone,ca_yes(),ca_yes()))
+}
+
+example "TC157-specifiers-None-1-1-Static" {
+    assert(inl_step(IFSpecs(IFNone,ca_yes(),ca_yes()),IFSpStatic)=IFSpecs(IFStatic,ca_yes(),ca_yes()))
+}
+
+example "TC157-specifiers-None-1-1-Extern" {
+    assert(inl_step(IFSpecs(IFNone,ca_yes(),ca_yes()),IFSpExtern)=IFSpecs(IFExtern,ca_yes(),ca_yes()))
+}
+
+example "TC157-specifiers-None-1-1-Other" {
+    assert(inl_step(IFSpecs(IFNone,ca_yes(),ca_yes()),IFSpOther)=IFSpecs(IFOther,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Static-0-0-Inline" {
+    assert(inl_step(IFSpecs(IFStatic,ca_no(),ca_no()),IFSpInline)=IFSpecs(IFStatic,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Static-0-0-Static" {
+    assert(inl_step(IFSpecs(IFStatic,ca_no(),ca_no()),IFSpStatic)=IFSpecs(IFStatic,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Static-0-0-Extern" {
+    assert(inl_step(IFSpecs(IFStatic,ca_no(),ca_no()),IFSpExtern)=IFSpecs(IFExtern,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Static-0-0-Other" {
+    assert(inl_step(IFSpecs(IFStatic,ca_no(),ca_no()),IFSpOther)=IFSpecs(IFOther,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Static-0-1-Inline" {
+    assert(inl_step(IFSpecs(IFStatic,ca_no(),ca_yes()),IFSpInline)=IFSpecs(IFStatic,ca_yes(),ca_yes()))
+}
+
+example "TC157-specifiers-Static-0-1-Static" {
+    assert(inl_step(IFSpecs(IFStatic,ca_no(),ca_yes()),IFSpStatic)=IFSpecs(IFStatic,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Static-0-1-Extern" {
+    assert(inl_step(IFSpecs(IFStatic,ca_no(),ca_yes()),IFSpExtern)=IFSpecs(IFExtern,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Static-0-1-Other" {
+    assert(inl_step(IFSpecs(IFStatic,ca_no(),ca_yes()),IFSpOther)=IFSpecs(IFOther,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Static-1-0-Inline" {
+    assert(inl_step(IFSpecs(IFStatic,ca_yes(),ca_no()),IFSpInline)=IFSpecs(IFStatic,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Static-1-0-Static" {
+    assert(inl_step(IFSpecs(IFStatic,ca_yes(),ca_no()),IFSpStatic)=IFSpecs(IFStatic,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Static-1-0-Extern" {
+    assert(inl_step(IFSpecs(IFStatic,ca_yes(),ca_no()),IFSpExtern)=IFSpecs(IFExtern,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Static-1-0-Other" {
+    assert(inl_step(IFSpecs(IFStatic,ca_yes(),ca_no()),IFSpOther)=IFSpecs(IFOther,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Static-1-1-Inline" {
+    assert(inl_step(IFSpecs(IFStatic,ca_yes(),ca_yes()),IFSpInline)=IFSpecs(IFStatic,ca_yes(),ca_yes()))
+}
+
+example "TC157-specifiers-Static-1-1-Static" {
+    assert(inl_step(IFSpecs(IFStatic,ca_yes(),ca_yes()),IFSpStatic)=IFSpecs(IFStatic,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Static-1-1-Extern" {
+    assert(inl_step(IFSpecs(IFStatic,ca_yes(),ca_yes()),IFSpExtern)=IFSpecs(IFExtern,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Static-1-1-Other" {
+    assert(inl_step(IFSpecs(IFStatic,ca_yes(),ca_yes()),IFSpOther)=IFSpecs(IFOther,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-0-0-Inline" {
+    assert(inl_step(IFSpecs(IFExtern,ca_no(),ca_no()),IFSpInline)=IFSpecs(IFExtern,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-0-0-Static" {
+    assert(inl_step(IFSpecs(IFExtern,ca_no(),ca_no()),IFSpStatic)=IFSpecs(IFStatic,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-0-0-Extern" {
+    assert(inl_step(IFSpecs(IFExtern,ca_no(),ca_no()),IFSpExtern)=IFSpecs(IFExtern,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-0-0-Other" {
+    assert(inl_step(IFSpecs(IFExtern,ca_no(),ca_no()),IFSpOther)=IFSpecs(IFOther,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-0-1-Inline" {
+    assert(inl_step(IFSpecs(IFExtern,ca_no(),ca_yes()),IFSpInline)=IFSpecs(IFExtern,ca_yes(),ca_yes()))
+}
+
+example "TC157-specifiers-Extern-0-1-Static" {
+    assert(inl_step(IFSpecs(IFExtern,ca_no(),ca_yes()),IFSpStatic)=IFSpecs(IFStatic,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-0-1-Extern" {
+    assert(inl_step(IFSpecs(IFExtern,ca_no(),ca_yes()),IFSpExtern)=IFSpecs(IFExtern,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-0-1-Other" {
+    assert(inl_step(IFSpecs(IFExtern,ca_no(),ca_yes()),IFSpOther)=IFSpecs(IFOther,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-1-0-Inline" {
+    assert(inl_step(IFSpecs(IFExtern,ca_yes(),ca_no()),IFSpInline)=IFSpecs(IFExtern,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-1-0-Static" {
+    assert(inl_step(IFSpecs(IFExtern,ca_yes(),ca_no()),IFSpStatic)=IFSpecs(IFStatic,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-1-0-Extern" {
+    assert(inl_step(IFSpecs(IFExtern,ca_yes(),ca_no()),IFSpExtern)=IFSpecs(IFExtern,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-1-0-Other" {
+    assert(inl_step(IFSpecs(IFExtern,ca_yes(),ca_no()),IFSpOther)=IFSpecs(IFOther,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-1-1-Inline" {
+    assert(inl_step(IFSpecs(IFExtern,ca_yes(),ca_yes()),IFSpInline)=IFSpecs(IFExtern,ca_yes(),ca_yes()))
+}
+
+example "TC157-specifiers-Extern-1-1-Static" {
+    assert(inl_step(IFSpecs(IFExtern,ca_yes(),ca_yes()),IFSpStatic)=IFSpecs(IFStatic,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-1-1-Extern" {
+    assert(inl_step(IFSpecs(IFExtern,ca_yes(),ca_yes()),IFSpExtern)=IFSpecs(IFExtern,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Extern-1-1-Other" {
+    assert(inl_step(IFSpecs(IFExtern,ca_yes(),ca_yes()),IFSpOther)=IFSpecs(IFOther,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Other-0-0-Inline" {
+    assert(inl_step(IFSpecs(IFOther,ca_no(),ca_no()),IFSpInline)=IFSpecs(IFOther,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Other-0-0-Static" {
+    assert(inl_step(IFSpecs(IFOther,ca_no(),ca_no()),IFSpStatic)=IFSpecs(IFStatic,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Other-0-0-Extern" {
+    assert(inl_step(IFSpecs(IFOther,ca_no(),ca_no()),IFSpExtern)=IFSpecs(IFExtern,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Other-0-0-Other" {
+    assert(inl_step(IFSpecs(IFOther,ca_no(),ca_no()),IFSpOther)=IFSpecs(IFOther,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Other-0-1-Inline" {
+    assert(inl_step(IFSpecs(IFOther,ca_no(),ca_yes()),IFSpInline)=IFSpecs(IFOther,ca_yes(),ca_yes()))
+}
+
+example "TC157-specifiers-Other-0-1-Static" {
+    assert(inl_step(IFSpecs(IFOther,ca_no(),ca_yes()),IFSpStatic)=IFSpecs(IFStatic,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Other-0-1-Extern" {
+    assert(inl_step(IFSpecs(IFOther,ca_no(),ca_yes()),IFSpExtern)=IFSpecs(IFExtern,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Other-0-1-Other" {
+    assert(inl_step(IFSpecs(IFOther,ca_no(),ca_yes()),IFSpOther)=IFSpecs(IFOther,ca_no(),ca_no()))
+}
+
+example "TC157-specifiers-Other-1-0-Inline" {
+    assert(inl_step(IFSpecs(IFOther,ca_yes(),ca_no()),IFSpInline)=IFSpecs(IFOther,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Other-1-0-Static" {
+    assert(inl_step(IFSpecs(IFOther,ca_yes(),ca_no()),IFSpStatic)=IFSpecs(IFStatic,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Other-1-0-Extern" {
+    assert(inl_step(IFSpecs(IFOther,ca_yes(),ca_no()),IFSpExtern)=IFSpecs(IFExtern,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Other-1-0-Other" {
+    assert(inl_step(IFSpecs(IFOther,ca_yes(),ca_no()),IFSpOther)=IFSpecs(IFOther,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Other-1-1-Inline" {
+    assert(inl_step(IFSpecs(IFOther,ca_yes(),ca_yes()),IFSpInline)=IFSpecs(IFOther,ca_yes(),ca_yes()))
+}
+
+example "TC157-specifiers-Other-1-1-Static" {
+    assert(inl_step(IFSpecs(IFOther,ca_yes(),ca_yes()),IFSpStatic)=IFSpecs(IFStatic,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Other-1-1-Extern" {
+    assert(inl_step(IFSpecs(IFOther,ca_yes(),ca_yes()),IFSpExtern)=IFSpecs(IFExtern,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-Other-1-1-Other" {
+    assert(inl_step(IFSpecs(IFOther,ca_yes(),ca_yes()),IFSpOther)=IFSpecs(IFOther,ca_yes(),ca_no()))
+}
+
+example "TC157-specifiers-surface-Function-False" {
+    assert(inl_surface(IFSpecs(IFNone,ca_yes(),ca_yes()),IFFunction,ca_no(),ca_yes()))
+}
+
+example "TC157-specifiers-surface-Function-True" {
+    assert(¬(inl_surface(IFSpecs(IFNone,ca_yes(),ca_yes()),IFFunction,ca_yes(),ca_yes())))
+}
+
+example "TC157-specifiers-surface-Object-False" {
+    assert(¬(inl_surface(IFSpecs(IFNone,ca_yes(),ca_yes()),IFObject,ca_no(),ca_yes())))
+}
+
+example "TC157-specifiers-surface-Object-True" {
+    assert(¬(inl_surface(IFSpecs(IFNone,ca_yes(),ca_yes()),IFObject,ca_yes(),ca_yes())))
+}
+
+example "TC157-specifiers-surface-Typedef-False" {
+    assert(¬(inl_surface(IFSpecs(IFNone,ca_yes(),ca_yes()),IFTypedef,ca_no(),ca_yes())))
+}
+
+example "TC157-specifiers-surface-Typedef-True" {
+    assert(¬(inl_surface(IFSpecs(IFNone,ca_yes(),ca_yes()),IFTypedef,ca_yes(),ca_yes())))
+}
+
+example "TC157-specifiers-surface-Parameter-False" {
+    assert(¬(inl_surface(IFSpecs(IFNone,ca_yes(),ca_yes()),IFParameter,ca_no(),ca_yes())))
+}
+
+example "TC157-specifiers-surface-Parameter-True" {
+    assert(¬(inl_surface(IFSpecs(IFNone,ca_yes(),ca_yes()),IFParameter,ca_yes(),ca_yes())))
+}
+
+example "TC157-specifiers-surface-Member-False" {
+    assert(¬(inl_surface(IFSpecs(IFNone,ca_yes(),ca_yes()),IFMember,ca_no(),ca_yes())))
+}
+
+example "TC157-specifiers-surface-Member-True" {
+    assert(¬(inl_surface(IFSpecs(IFNone,ca_yes(),ca_yes()),IFMember,ca_yes(),ca_yes())))
+}
+
+example "TC157-specifiers-ordinary-main" {
+    assert(inl_surface(IFSpecs(IFNone,ca_no(),ca_yes()),IFFunction,ca_yes(),ca_yes()))
+}
+
+example "TC157-specifiers-grammar-refused" {
+    assert(¬(inl_surface(IFSpecs(IFNone,ca_yes(),ca_yes()),IFFunction,ca_no(),ca_no())))
+}
+
+example "TC157-specifiers-decl-None-False-False" {
+    assert(inl_function_decl(IFSpecs(IFNone,ca_yes(),ca_yes()),ca_no(),ca_no(),ca_no(),ca_yes()))
+}
+
+example "TC157-specifiers-decl-None-False-True" {
+    assert(¬(inl_function_decl(IFSpecs(IFNone,ca_yes(),ca_yes()),ca_no(),ca_yes(),ca_no(),ca_yes())))
+}
+
+example "TC157-specifiers-decl-None-True-False" {
+    assert(inl_function_decl(IFSpecs(IFNone,ca_yes(),ca_yes()),ca_yes(),ca_no(),ca_no(),ca_yes()))
+}
+
+example "TC157-specifiers-decl-None-True-True" {
+    assert(inl_function_decl(IFSpecs(IFNone,ca_yes(),ca_yes()),ca_yes(),ca_yes(),ca_no(),ca_yes()))
+}
+
+example "TC157-specifiers-decl-Static-False-False" {
+    assert(¬(inl_function_decl(IFSpecs(IFStatic,ca_yes(),ca_yes()),ca_no(),ca_no(),ca_no(),ca_yes())))
+}
+
+example "TC157-specifiers-decl-Static-False-True" {
+    assert(¬(inl_function_decl(IFSpecs(IFStatic,ca_yes(),ca_yes()),ca_no(),ca_yes(),ca_no(),ca_yes())))
+}
+
+example "TC157-specifiers-decl-Static-True-False" {
+    assert(inl_function_decl(IFSpecs(IFStatic,ca_yes(),ca_yes()),ca_yes(),ca_no(),ca_no(),ca_yes()))
+}
+
+example "TC157-specifiers-decl-Static-True-True" {
+    assert(inl_function_decl(IFSpecs(IFStatic,ca_yes(),ca_yes()),ca_yes(),ca_yes(),ca_no(),ca_yes()))
+}
+
+example "TC157-specifiers-decl-Extern-False-False" {
+    assert(inl_function_decl(IFSpecs(IFExtern,ca_yes(),ca_yes()),ca_no(),ca_no(),ca_no(),ca_yes()))
+}
+
+example "TC157-specifiers-decl-Extern-False-True" {
+    assert(¬(inl_function_decl(IFSpecs(IFExtern,ca_yes(),ca_yes()),ca_no(),ca_yes(),ca_no(),ca_yes())))
+}
+
+example "TC157-specifiers-decl-Extern-True-False" {
+    assert(inl_function_decl(IFSpecs(IFExtern,ca_yes(),ca_yes()),ca_yes(),ca_no(),ca_no(),ca_yes()))
+}
+
+example "TC157-specifiers-decl-Extern-True-True" {
+    assert(inl_function_decl(IFSpecs(IFExtern,ca_yes(),ca_yes()),ca_yes(),ca_yes(),ca_no(),ca_yes()))
+}
+
+example "TC157-specifiers-link-Unbound-None" {
+    assert(inl_link(IFUnbound,IFNone)=IFExternal)
+}
+
+example "TC157-specifiers-link-Unbound-Static" {
+    assert(inl_link(IFUnbound,IFStatic)=IFInternal)
+}
+
+example "TC157-specifiers-link-Unbound-Extern" {
+    assert(inl_link(IFUnbound,IFExtern)=IFExternal)
+}
+
+example "TC157-specifiers-link-Unbound-Other" {
+    assert(inl_link(IFUnbound,IFOther)=IFConflict)
+}
+
+example "TC157-specifiers-link-Internal-None" {
+    assert(inl_link(IFInternal,IFNone)=IFInternal)
+}
+
+example "TC157-specifiers-link-Internal-Static" {
+    assert(inl_link(IFInternal,IFStatic)=IFInternal)
+}
+
+example "TC157-specifiers-link-Internal-Extern" {
+    assert(inl_link(IFInternal,IFExtern)=IFInternal)
+}
+
+example "TC157-specifiers-link-Internal-Other" {
+    assert(inl_link(IFInternal,IFOther)=IFConflict)
+}
+
+example "TC157-specifiers-link-External-None" {
+    assert(inl_link(IFExternal,IFNone)=IFExternal)
+}
+
+example "TC157-specifiers-link-External-Static" {
+    assert(inl_link(IFExternal,IFStatic)=IFConflict)
+}
+
+example "TC157-specifiers-link-External-Extern" {
+    assert(inl_link(IFExternal,IFExtern)=IFExternal)
+}
+
+example "TC157-specifiers-link-External-Other" {
+    assert(inl_link(IFExternal,IFOther)=IFConflict)
+}
+
+example "TC157-specifiers-link-Conflict-None" {
+    assert(inl_link(IFConflict,IFNone)=IFConflict)
+}
+
+example "TC157-specifiers-link-Conflict-Static" {
+    assert(inl_link(IFConflict,IFStatic)=IFConflict)
+}
+
+example "TC157-specifiers-link-Conflict-Extern" {
+    assert(inl_link(IFConflict,IFExtern)=IFConflict)
+}
+
+example "TC157-specifiers-link-Conflict-Other" {
+    assert(inl_link(IFConflict,IFOther)=IFConflict)
+}
+
+example "TC157-specifiers-order-independent" {
+    assert(inl_step(inl_step(inl_empty_specs(),IFSpInline),IFSpStatic)=inl_step(inl_step(inl_empty_specs(),IFSpStatic),IFSpInline))
+}

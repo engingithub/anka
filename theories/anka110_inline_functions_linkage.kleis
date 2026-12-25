@@ -1,0 +1,174 @@
+// Generated TC157 witnesses. Do not edit.
+import "anka110_inline_functions_linkage_core.kleis"
+
+example "TC157-linkage-inline-inline" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-inline-external" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFResolved(ca_u(2),ca_u(7)))
+}
+
+example "TC157-linkage-inline-decl" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-inline-unused-inline" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-inline-internal" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-inline-used-decl" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_yes(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-external-inline" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no())),ca_yes())=IFResolved(ca_u(1),ca_u(7)))
+}
+
+example "TC157-linkage-external-external" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-external-decl" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),ca_yes())=IFResolved(ca_u(1),ca_u(7)))
+}
+
+example "TC157-linkage-external-unused-inline" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFResolved(ca_u(1),ca_u(7)))
+}
+
+example "TC157-linkage-external-internal" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-external-used-decl" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_yes(),ca_no(),ca_no())),ca_yes())=IFResolved(ca_u(1),ca_u(7)))
+}
+
+example "TC157-linkage-decl-inline" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-decl-external" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFResolved(ca_u(2),ca_u(7)))
+}
+
+example "TC157-linkage-decl-decl" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),ca_yes())=IFUnused)
+}
+
+example "TC157-linkage-decl-unused-inline" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFUnused)
+}
+
+example "TC157-linkage-decl-internal" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-decl-used-decl" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_yes(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-unused-inline-inline" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-unused-inline-external" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFResolved(ca_u(2),ca_u(7)))
+}
+
+example "TC157-linkage-unused-inline-decl" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),ca_yes())=IFUnused)
+}
+
+example "TC157-linkage-unused-inline-unused-inline" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFUnused)
+}
+
+example "TC157-linkage-unused-inline-internal" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-unused-inline-used-decl" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_yes(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-internal-inline" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-internal-external" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-internal-decl" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-internal-unused-inline" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-internal-internal" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-internal-used-decl" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_yes(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-used-decl-inline" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_yes(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-used-decl-external" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_yes(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFResolved(ca_u(2),ca_u(7)))
+}
+
+example "TC157-linkage-used-decl-decl" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_yes(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-used-decl-unused-inline" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_yes(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-used-decl-internal" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_yes(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-used-decl-used-decl" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_yes(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_no(),ca_no(),ca_yes(),ca_no(),ca_yes(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-noncanonical-tu-order" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-duplicate-tu" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-wrong-symbol" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(8),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-wrong-signature" {
+    assert(inl_resolve(inl_external(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDUInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-incomplete-set" {
+    assert(inl_resolve(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no())),ca_no())=IFLinkRejected)
+}
+
+example "TC157-linkage-missing-body" {
+    assert(inl_resolve(inl_external(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no())),ca_yes())=IFLinkRejected)
+}
+
+example "TC157-linkage-empty-unused" {
+    assert(inl_resolve(inl_program(ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid))),ca_yes())=IFUnused)
+}

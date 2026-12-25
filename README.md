@@ -107,14 +107,22 @@ matching AOMs, preserving all 25 previously accepted artifacts.
 The [PP136 diagnostic investigation](docs/PP136_WORKSPACE_INVESTIGATION.md)
 uses explicitly selected larger resource envelopes to reach a scalar
 bit-field in the complete GNU regex translation unit.
+
+[TC157 inline functions](docs/INLINE_FUNCTIONS.md) passed the formal gate and
+[full laptop regression](docs/INLINE_FUNCTIONS_RUNTIME.md). Stage-3 and ABI-2
+completed 13 guest cases through the protected toolchain. The compiler produced
+identical AOM and linked image bytes across both generations. The ordinary
+Rust suite recorded **2,601 passed, 0 failed and 59 ignored**. TC144 call
+checks and configurable resource limits remain in effect.
+
 [TC156 protected scalar bit-fields](docs/BIT_FIELDS.md) has passed formal
 and [corrected protected guest acceptance](docs/BIT_FIELDS_CORRECTED_LAPTOP_VERIFICATION.json)
 through both AnkaCC paths, with exact compiler convergence (811,408-byte AOM /
 532,008-byte image). The canonical ATY1 correction resolves the previously
 failing TC144 mutation test; all nine focused Rust tests pass. The earlier
-full regression reported 2,599 passed, one failed and 58 ignored. Repeat
-full regression at the next integration checkpoint; the fresh pinned
-dependency audit remains open. Integer/pointer representations and
+full regression reported 2,599 passed, one failed and 58 ignored. The
+subsequent TC157 run passed. The [post-TC156 audit](docs/POST_TC156_DEPENDENCY_AUDIT.md)
+reached `static inline` in GNU regex. A fresh audit with TC157 is pending. Integer/pointer representations and
 configured resource limits are unchanged.
 [Change-impact-based acceptance](docs/DEVELOPMENT_METHODOLOGY.md#change-impact-based-testing-effective-2026-12-23)
 uses focused gates for isolated changes and full regression at broad-impact

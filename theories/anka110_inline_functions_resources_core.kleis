@@ -1,0 +1,17 @@
+import "anka110_calls_resources_core.kleis"
+import "anka110_calls_publication_core.kleis"
+// Limits are selected by policy. Counters are prospective, nonwrapping and
+// atomic. Source/work already spent is not refunded on retirement.
+data IFCounts = IFCounts(declarations : BitVec64,symbols : BitVec64,bodies : BitVec64,bytes : BitVec64,work : BitVec64)
+define inl_fits(a : IFCounts,b : IFCounts,l : IFCounts) = match a {
+ IFCounts(d,s,f,m,w) => match b { IFCounts(dd,ds,df,dm,dw) => match l {
+ IFCounts(ld,ls,lf,lm,lw) => (dd=ca_u(0) ∧ ds=ca_u(0) ∧ df=ca_u(0) ∧ dm=ca_u(0) ∨ dw≠ca_u(0)) ∧ ca_add(d,dd,ld) ∧ ca_add(s,ds,ls) ∧ ca_add(f,df,lf) ∧
+ ca_add(m,dm,lm) ∧ ca_add(w,dw,lw) ∧ ca_host(lm) } } }
+define inl_reserve(a : IFCounts,b : IFCounts,l : IFCounts,policy_ok : Bool) =
+ if policy_ok ∧ inl_fits(a,b,l) then match a {
+ IFCounts(d,s,f,m,w) => match b { IFCounts(dd,ds,df,dm,dw) =>
+ IFCounts(bvadd(d,dd),bvadd(s,ds),bvadd(f,df),bvadd(m,dm),bvadd(w,dw)) } } else a
+define inl_retire(a : IFCounts,b : IFCounts,authenticated : Bool) = match a {
+ IFCounts(d,s,f,m,w) => match b { IFCounts(dd,ds,df,dm,dw) =>
+ if authenticated ∧ dw=ca_u(0) ∧ bvule(dd,d) ∧ bvule(ds,s) ∧ bvule(df,f) ∧ bvule(dm,m)
+ then IFCounts(bvsub(d,dd),bvsub(s,ds),bvsub(f,df),bvsub(m,dm),w) else a } }

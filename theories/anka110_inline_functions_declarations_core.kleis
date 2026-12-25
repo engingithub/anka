@@ -1,0 +1,30 @@
+import "anka110_inline_functions_specifiers_core.kleis"
+data IFDecl = IFDecl(unit : BitVec64,name : BitVec64,sig : CASignature,spec : IFSpecs,file_scope : Bool,body : Bool,main_entry : Bool,grammar_ok : Bool,mutable_static_thread : Bool,internal_reference : Bool,visible : IFLinkage)
+data IFTU = IFTU(unit : BitVec64,name : BitVec64,sig : CASignature,link : IFLinkage,any_inline : Bool,all_file_inline : Bool,seen_file : Bool,body : Bool,used : Bool,mutable_static_thread : Bool,internal_reference : Bool) | IFInvalidTU
+data IFBody = IFRejected | IFNoBody | IFInternalBody | IFInlineOnly | IFExternalBody
+define inl_tu(u : BitVec64,n : BitVec64,s : CASignature) =
+ if u=ca_u(0) ∨ n=ca_u(0) then IFInvalidTU
+ else IFTU(u,n,s,IFUnbound,ca_no(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no(),ca_no())
+define inl_declare(t : IFTU,d : IFDecl,limit : BitVec64) = match t {
+ IFInvalidTU => IFInvalidTU |
+ IFTU(u,n,s,l,i,a,f,b,r,m,h) => match d {
+ IFDecl(du,dn,ds,k,df,db,main,grammar,dm,dh,visible) =>
+ if u=du ∧ n=dn ∧ ca_compatible(s,ds) ∧ ca_signature(ds,limit) ∧
+ inl_function_decl(k,df,db,main,grammar) ∧ ¬(b ∧ db) ∧ (db ∨ (¬dm ∧ ¬dh)) ∧
+ (visible=IFUnbound ∨ visible=l) ∧ inl_link(visible,inl_storage(k))≠IFConflict ∧
+ (l=IFUnbound ∨ inl_link(visible,inl_storage(k))=l)
+ then IFTU(u,n,s,inl_link(visible,inl_storage(k)),i ∨ inl_seen(k),
+ a ∧ (¬df ∨ (inl_seen(k) ∧ inl_storage(k)≠IFExtern)),f ∨ df,b ∨ db,r,m ∨ dm,h ∨ dh)
+ else IFInvalidTU } }
+define inl_use(t : IFTU) = match t { IFInvalidTU => IFInvalidTU |
+ IFTU(u,n,s,l,i,a,f,b,r,m,h) => IFTU(u,n,s,l,i,a,f,b,ca_yes(),m,h) }
+// Finalize only after all declarations in the translation unit are seen.
+// An ordinary or extern file declaration can change the final body class.
+define inl_finish(t : IFTU) = match t {
+ IFInvalidTU => IFRejected |
+ IFTU(u,n,s,l,i,a,f,b,r,m,h) =>
+ if l=IFUnbound ∨ l=IFConflict ∨ (b ∧ ¬f) then IFRejected
+ else if l=IFInternal then (if b then IFInternalBody else if r then IFRejected else IFNoBody)
+ else if ¬b then (if i then IFRejected else IFNoBody)
+ else if a ∧ f then (if m ∨ h then IFRejected else IFInlineOnly)
+ else IFExternalBody }

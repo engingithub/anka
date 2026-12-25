@@ -1,0 +1,42 @@
+{
+  "historical_source_observations_sha256": {
+    "config/preprocessing.conf": "ea06454604e61d94e18cb63e509cbff891fbf7e72a091718bfdb7b1e0a35d304",
+    "scripts/anka_regex_audit.py": "9a7cfcaa5efb9650462984395febee55f9a4cd17fd12ccdc37ada72bad389b5d",
+    "src/anka64/calls.rs": "e0e2c9b21eb71f0c5eb55a258a9ee4aeee82cd74905650d2026252b108ff6a12",
+    "src/anka64/compiler_adapter/interfaces.rs": "b756120515e69ccf4b97ba366f5145b8dc4f97946f6ba4fc72ec45c45be56c01",
+    "third_party/gnu-regex/build.json": "4b77be82a003bd9ac3a12bfec12ca7008d29dc74a6e02e26c9df6ae9f49f1b99",
+    "userspace/system/compiler/ankacc2_abi2.c": "9f8d0cf8ec1b93fb583255ef0f890aa0cfec06d47f6004861663e760f0d0c0e0",
+    "userspace/system/compiler/ankacc2_stage3.c": "6a158d5012a2c48cc4a8c3c240ad7e06e486ff094d9a411261304b69c279f420",
+    "userspace/system/compiler/ankald.c": "048a977fad2d401fdae482ad45b18cb05f06dc19664cc6c7480a537795db23a0",
+    "userspace/system/compiler/ankapp.c": "9c7a367836c9908863bec6968e23218e4aaf512022ca6b04cd0aaba1e8a740bf"
+  },
+  "immutable_evidence_sha256": {
+    "config/regex-audit.json": "68d8efd99b0754db4c828c6ee18a3a20f2b76b5ee413f0d7c867a332203cd17e",
+    "docs/BIT_FIELDS_CORRECTED_LAPTOP_VERIFICATION.json": "b71688b56e40edc39a39611cc8a29ca9fa89a6fe780ddd84b78d27f40d9e3b0d",
+    "docs/CALLS_ACCEPTANCE.md": "9e134369e20ca9bb5dd94cf2fd34db6cef0b030f1ad9f1069e204f1468c78ec0",
+    "docs/INLINE_FUNCTIONS_SOURCE_INVENTORY.json": "66d3d1d42d288d0d6f97f3237958fa73ee966c843fea402ce0bc0d076baf46a9",
+    "docs/POST_TC156_DEPENDENCY_AUDIT.json": "622804734bb6f140361131a7628f91b4a6c53e5e4c4f3ea07c111aaf7502dcfb",
+    "docs/POST_TC156_DEPENDENCY_AUDIT.md": "027b8208be73adda23a0305fe333d6712201d94af348955db77a46e439d7b7e1",
+    "docs/POST_TC156_DEPENDENCY_AUDIT_INLINE_CONTROLS.json": "04c3d726bc3a2550609a04b0a5709438c8a2770828e5262177eaa1272b416b70",
+    "docs/POST_TC156_DEPENDENCY_AUDIT_PROVENANCE.json": "6985842b28c7ba728def1d8973428061051c6b8f0963227584613d4f4094d2d0",
+    "docs/pp136-workspace/diagnostic-compiler-run.conf": "3624e34b51e84da85c96bca0a3432c9b61ab6e72edba95568df404c99cad45bc",
+    "third_party/dependencies.lock.json": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa"
+  },
+  "predecessors": {
+    "theories/anka110_calls_core.kleis": "e478be76628435e8c42790218e54e1fa6433c781a3aea00742d6f9b8724df604",
+    "theories/anka110_calls_publication_core.kleis": "eb61501f922ab630df41e95fef847e456c52dce5d3e833ddcaa9dea3ff0460c7",
+    "theories/anka110_calls_resources_core.kleis": "28f1e7b8f9aff659b9537e2821371b6a654e3018c12c4346ea02593dbb4297f4",
+    "theories/anka110_calls_signatures_core.kleis": "b7226be6029808186ac123c93126ff2f4525d8da5bf1c10e517590cb4536de02",
+    "theories/anka110_calls_storage_core.kleis": "7bcb176af86009aa6c775f1ec325716f7a1e2bd35d6b91d9b5f499a8b55fc07f",
+    "theories/anka110_calls_targets_core.kleis": "595eaf14039121da0abdcdb14504de0511a9666e2eb11f1a49716142597df576",
+    "theories/anka110_compact_core.kleis": "b49130feb52dc9da00fe7ef376f943b937d9376b7c6e47cc516747c84dfe8b0b",
+    "theories/anka110_compact_fixed_point_core.kleis": "528223994bd768353897d9e99a20b2c16c82372a491d9c51d1a21ac6698a83cd",
+    "theories/anka110_compact_layout_core.kleis": "b8a958529a69592cc3673ed044afbcc763854dcf619f366da4929b9d02e5c9cb",
+    "theories/anka110_compact_linking_core.kleis": "5bef4692ad2ba916efe5964fc5f9b9e83aad7783c0aea34e2620516e61d2ce3d",
+    "theories/anka110_compact_metadata_core.kleis": "d1c35e5400b0b29326ee64285321a43b20307a1714430f3fea4e711bdeb12f86",
+    "theories/anka110_compiler_foundations_core.kleis": "0d7a44194261262a5e7cc102bd0517f05d92cbc6df8c6b7e0218fbe08d5d766f",
+    "theories/anka110_types_core.kleis": "44c75f79076154976ee291b6cafba65dc230f829e4024dc6b4d0bfcdbb895279"
+  },
+  "schema": 1,
+  "source_basis": "Reconstructed accepted TC156 source; last audit observed main b6cd2dab8d24041c29aa500c12d6acc95a7e803a; post-TC156 audit overlay applied. No Git checkout or Rust build."
+}

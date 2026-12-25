@@ -1,0 +1,24 @@
+import "anka110_inline_functions_declarations_core.kleis"
+data IFProgram = IFProgram(name : BitVec64,sig : CASignature,last_unit : BitVec64,provider : BitVec64,used : Bool) | IFInvalidProgram
+data IFResolution = IFLinkRejected | IFUnused | IFResolved(unit : BitVec64,name : BitVec64)
+define inl_program(n : BitVec64,s : CASignature) =
+ if n=ca_u(0) then IFInvalidProgram else IFProgram(n,s,ca_u(0),ca_u(0),ca_no())
+// Canonical sorted, unique TU inventory: linker must normalize authorized
+// input order first. Strict monotone IDs reject duplicate groups.
+define inl_external(p : IFProgram,t : IFTU) = match p {
+ IFInvalidProgram => IFInvalidProgram |
+ IFProgram(n,s,us,provider,used) => match t {
+ IFInvalidTU => IFInvalidProgram |
+ IFTU(u,tn,ts,l,i,a,f,b,r,m,h) =>
+ if u≠ca_u(0) ∧ tn=n ∧ ca_compatible(s,ts) ∧ l=IFExternal ∧ bvult(us,u) ∧
+ inl_finish(t)≠IFRejected ∧ (inl_finish(t)≠IFExternalBody ∨ provider=ca_u(0))
+ then IFProgram(n,s,u,if inl_finish(t)=IFExternalBody then u else provider,used ∨ r)
+ else IFInvalidProgram } }
+// closed means the authorized linker received the complete declared input
+// set for this name; missing/uncertain inventory is not evidence of closure.
+define inl_resolve(p : IFProgram,closed : Bool) = match p {
+ IFInvalidProgram => IFLinkRejected |
+ IFProgram(n,s,us,provider,used) =>
+ if ¬closed then IFLinkRejected else
+ if provider≠ca_u(0) then IFResolved(provider,n) else
+ if used then IFLinkRejected else IFUnused }

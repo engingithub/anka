@@ -20,6 +20,9 @@ pub const AOM_SECTION_RODATA: u64 = 2;
 pub const AOM_BINDING_EXPORT: u64 = 1;
 pub const AOM_BINDING_IMPORT: u64 = 2;
 pub const AOM_SYMBOL_FUNCTION: u64 = 1;
+/// Signature-only external function. Uses the existing undefined/import
+/// record and ATY1 function signature, with no entry or relocation authority.
+pub const AOM_SYMBOL_FUNCTION_DECLARATION: u64 = 3;
 pub const AOM_RELOC_CALL_PC22: u64 = 1;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -55,7 +58,11 @@ impl AomSymbol {
     }
 
     pub fn is_import(&self) -> bool {
-        self.binding == AOM_BINDING_IMPORT
+        self.binding == AOM_BINDING_IMPORT && !self.is_function_declaration()
+    }
+
+    pub fn is_function_declaration(&self) -> bool {
+        self.kind == AOM_SYMBOL_FUNCTION_DECLARATION
     }
 }
 
@@ -259,7 +266,9 @@ impl AomModule {
             let size = read_u64(bytes, base + 104)?;
             let return_type = read_u64(bytes, base + 112)?;
             let argc = read_u64(bytes, base + 120)?;
-            if (kind != AOM_SYMBOL_FUNCTION && kind!=AOM_SYMBOL_DATA) || !public_type(return_type)
+            if !matches!(kind, AOM_SYMBOL_FUNCTION | AOM_SYMBOL_DATA | AOM_SYMBOL_FUNCTION_DECLARATION)
+                || (kind==AOM_SYMBOL_FUNCTION_DECLARATION && (binding!=AOM_BINDING_IMPORT || interface.is_empty()))
+                || !public_type(return_type)
                 || (kind==AOM_SYMBOL_DATA && (argc!=0 || return_type<1000)) {
                 return Err(AomError::BadSymbol);
             }
@@ -271,7 +280,7 @@ impl AomModule {
                     }
                 }
                 AOM_BINDING_IMPORT => {
-                    if section != AOM_SECTION_UNDEFINED || value != 0 || (kind==AOM_SYMBOL_DATA && size!=0) || (kind==AOM_SYMBOL_FUNCTION && (size>1 || (size==1 && argc==0))) {
+                    if section != AOM_SECTION_UNDEFINED || value != 0 || (kind==AOM_SYMBOL_DATA && size!=0) || (kind!=AOM_SYMBOL_DATA && (size>1 || (size==1 && argc==0))) {
                         return Err(AomError::BadSymbol);
                     }
                 }

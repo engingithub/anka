@@ -1,0 +1,150 @@
+{
+  "archives": {
+    "gettext": {
+      "sha256": "71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7",
+      "usage": {
+        "archive_bytes": 10721600,
+        "archive_members": 9346,
+        "expanded_regular_bytes": 247291870,
+        "regular_files": 9038
+      }
+    },
+    "libiconv": {
+      "sha256": "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab",
+      "usage": {
+        "archive_bytes": 5895620,
+        "archive_members": 1122,
+        "expanded_regular_bytes": 22508518,
+        "regular_files": 1090
+      }
+    },
+    "nano": {
+      "sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+      "usage": {
+        "archive_bytes": 1776496,
+        "archive_members": 821,
+        "expanded_regular_bytes": 15736520,
+        "regular_files": 807
+      }
+    }
+  },
+  "audit_sha256": "622804734bb6f140361131a7628f91b4a6c53e5e4c4f3ea07c111aaf7502dcfb",
+  "control_sha256": "04c3d726bc3a2550609a04b0a5709438c8a2770828e5262177eaa1272b416b70",
+  "limits": {
+    "abi_table_entries": 2048,
+    "abi_workspace_bytes": 2097152,
+    "archive_bytes": 67108864,
+    "archive_members": 50000,
+    "compiler_output_bytes": 1048576,
+    "compiler_source_bytes": 1048576,
+    "download_timeout_seconds": 30,
+    "expanded_bytes": 268435456,
+    "native_memory_bytes": 16777216,
+    "note": "Diagnostic transport reservations only. PP136 and compiler policies are independently selected from their existing configuration paths. All refusals remain visible; no clipping or retry with silently raised limits.",
+    "schema": 1,
+    "worker_timeout_seconds": 180
+  },
+  "lock_sha256": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa",
+  "schema": 1,
+  "scope": "Exact previously reached PP136/Stage-3/ABI-2 first-diagnostic sites; not an exhaustive inline-token inventory or a new compiler audit",
+  "sites": [
+    {
+      "cursor": 13626,
+      "line": 76,
+      "member": "gettext-runtime/intl/l10nflist.c",
+      "member_sha256": "bb2b66f6ff5773b4583e97cf07c1cc565539f9e138c5fc01b9a736b833a501fb",
+      "package": "gnu-gettext",
+      "preprocessed_sha256": "b082af46c1104d594bc270db71a1fb32c3b675ecc9b03b741a22b94608ed8794",
+      "status": [
+        10,
+        10
+      ],
+      "text": "static inline int",
+      "unit": "gettext-runtime/intl/l10nflist.c"
+    },
+    {
+      "cursor": 50323,
+      "line": 109,
+      "member": "lib/malloc/dynarray.h",
+      "member_sha256": "395c055e9c682debdc643651d342ef371de4b5461aa0e6ec599962466b247587",
+      "package": "gnu-regex",
+      "preprocessed_sha256": "38190d6db6dfa5307576b2f06c19ba3b0330ea9875ae35b3fcf0214ca7859c12",
+      "status": [
+        10,
+        10
+      ],
+      "text": "static inline size_t",
+      "unit": "lib/regex.c"
+    },
+    {
+      "cursor": 23044,
+      "line": 109,
+      "member": "lib/malloc/dynarray.h",
+      "member_sha256": "395c055e9c682debdc643651d342ef371de4b5461aa0e6ec599962466b247587",
+      "package": "gnu-regex",
+      "preprocessed_sha256": "247da3552a0d817749d2c3ac1ca588e7677414c509da3dac82dc786e6b2fd6cd",
+      "status": [
+        10,
+        10
+      ],
+      "text": "static inline size_t",
+      "unit": "lib/malloc/dynarray_at_failure.c"
+    },
+    {
+      "cursor": 23014,
+      "line": 109,
+      "member": "lib/malloc/dynarray.h",
+      "member_sha256": "395c055e9c682debdc643651d342ef371de4b5461aa0e6ec599962466b247587",
+      "package": "gnu-regex",
+      "preprocessed_sha256": "49b8504eaee13e87c50fa69eda720b09316dd9ad91bf8af892e4c71c4975177b",
+      "status": [
+        10,
+        10
+      ],
+      "text": "static inline size_t",
+      "unit": "lib/malloc/dynarray_emplace_enlarge.c"
+    },
+    {
+      "cursor": 23013,
+      "line": 109,
+      "member": "lib/malloc/dynarray.h",
+      "member_sha256": "395c055e9c682debdc643651d342ef371de4b5461aa0e6ec599962466b247587",
+      "package": "gnu-regex",
+      "preprocessed_sha256": "2f9e10a4e56eacbf8178ae49ac7b5960c9bf21c14f9eea1052eddd1c898103e0",
+      "status": [
+        10,
+        10
+      ],
+      "text": "static inline size_t",
+      "unit": "lib/malloc/dynarray_finalize.c"
+    },
+    {
+      "cursor": 22975,
+      "line": 109,
+      "member": "lib/malloc/dynarray.h",
+      "member_sha256": "395c055e9c682debdc643651d342ef371de4b5461aa0e6ec599962466b247587",
+      "package": "gnu-regex",
+      "preprocessed_sha256": "899c912cc929348005de9c61613c4825a830c139911df68a113917fd6609e095",
+      "status": [
+        10,
+        10
+      ],
+      "text": "static inline size_t",
+      "unit": "lib/malloc/dynarray_resize.c"
+    },
+    {
+      "cursor": 22998,
+      "line": 109,
+      "member": "lib/malloc/dynarray.h",
+      "member_sha256": "395c055e9c682debdc643651d342ef371de4b5461aa0e6ec599962466b247587",
+      "package": "gnu-regex",
+      "preprocessed_sha256": "f4edbcf09a70de55c615fe7583c23903fbf1d84c23ad6dc398f2200afdc912c3",
+      "status": [
+        10,
+        10
+      ],
+      "text": "static inline size_t",
+      "unit": "lib/malloc/dynarray_resize_clear.c"
+    }
+  ]
+}

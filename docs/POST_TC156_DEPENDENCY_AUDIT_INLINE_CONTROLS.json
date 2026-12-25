@@ -1,0 +1,822 @@
+{
+  "source": "pinned lib/malloc/dynarray.h:109-113 and current stddef.h typedef",
+  "full_unit_sha256": "38190d6db6dfa5307576b2f06c19ba3b0330ea9875ae35b3fcf0214ca7859c12",
+  "full_unit_repreprocess_matches": true,
+  "cursor": 50323,
+  "line": "static inline size_t",
+  "column": 14,
+  "context": "t count);\n\n\nstruct dynarray_header\n{\n  size_t used;\n  size_t allocated;\n  void *array;\n};\n\n                                                                    \n                   \nstatic inline size_t\n__dynarray_error_marker (void)\n{\n  return -1;\n}\n\n                                                     \n                           \nstatic inline bool\n__dynarray_error (struct dynarray_header *list)\n{\n  return list->allocated == __dynarray_",
+  "following_bytes": " size_t\n__dynarray_error_marker (void)\n{\n  return -1;\n}\n\n   ",
+  "controls": {
+    "source_derived_static_inline": {
+      "source": "typedef unsigned long size_t;\nstatic inline size_t\n__dynarray_error_marker (void)\n{\n  return -1;\n}\nint main(){return __dynarray_error_marker()!=0;}\n",
+      "source_sha256": "5bf1c65975f9d39dbca0f2a109f015e81e2e4cd302b0696aa8654fffafedaa35",
+      "preprocessed_sha256": "5bf1c65975f9d39dbca0f2a109f015e81e2e4cd302b0696aa8654fffafedaa35",
+      "preprocessing_status": 0,
+      "compiler": {
+        "stage3": {
+          "status": 10,
+          "cursor": 43,
+          "emitted": false,
+          "artifact_bytes": 0,
+          "artifact_sha256": null,
+          "compile_seconds": 7.739499778836034e-05,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2171036,
+            "source_envelope_bytes": 156,
+            "abi_source_backing_bytes": 160,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 112,
+            "scratch_tail_final_offset": 1048512,
+            "call_validation_steps": 0,
+            "control_work_steps": 0,
+            "control_depth_peak": 0,
+            "expression_depth_peak": 1
+          },
+          "category": "compiler_diagnostic",
+          "site": {
+            "offset": 43,
+            "line": 2,
+            "text": "static inline size_t"
+          },
+          "at_end_of_input": false,
+          "origin": {
+            "member": "source_derived_static_inline.c",
+            "physical_offset": 44,
+            "physical_line": 2,
+            "presumed_line": 2,
+            "presumed_name": "source_derived_static_inline.c",
+            "physical_site": {
+              "offset": 44,
+              "line": 2,
+              "text": "static inline size_t"
+            }
+          }
+        },
+        "abi2": {
+          "status": 10,
+          "cursor": 43,
+          "emitted": false,
+          "artifact_bytes": 0,
+          "artifact_sha256": null,
+          "compile_seconds": 0.00036311799703980796,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            43,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "diagnostic_error": 10,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2171036,
+            "source_envelope_bytes": 156,
+            "abi_source_backing_bytes": 160,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 112,
+            "scratch_tail_final_offset": 1048512,
+            "call_validation_steps": 0,
+            "control_work_steps": 0,
+            "control_depth_peak": 0,
+            "expression_depth_peak": 1
+          },
+          "category": "compiler_diagnostic",
+          "site": {
+            "offset": 43,
+            "line": 2,
+            "text": "static inline size_t"
+          },
+          "at_end_of_input": false,
+          "origin": {
+            "member": "source_derived_static_inline.c",
+            "physical_offset": 44,
+            "physical_line": 2,
+            "presumed_line": 2,
+            "presumed_name": "source_derived_static_inline.c",
+            "physical_site": {
+              "offset": 44,
+              "line": 2,
+              "text": "static inline size_t"
+            }
+          }
+        }
+      }
+    },
+    "source_derived_static_only": {
+      "source": "typedef unsigned long size_t;\nstatic size_t\n__dynarray_error_marker (void)\n{\n  return -1;\n}\nint main(){return __dynarray_error_marker()!=0;}\n",
+      "source_sha256": "fe3fd4a2076a031e60863bf11370d7682907a3dcbcfe21b1b340066c200f6ce7",
+      "preprocessed_sha256": "fe3fd4a2076a031e60863bf11370d7682907a3dcbcfe21b1b340066c200f6ce7",
+      "preprocessing_status": 0,
+      "compiler": {
+        "stage3": {
+          "status": 0,
+          "cursor": 141,
+          "emitted": true,
+          "artifact_bytes": 6032,
+          "artifact_sha256": "b74dd16bc033fb0c9e4511317a8d68d2ce09af6d78aefe08a0cbad3453a9fe12",
+          "compile_seconds": 0.00012149999747634865,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2171029,
+            "source_envelope_bytes": 149,
+            "abi_source_backing_bytes": 152,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 6032,
+            "scratch_tail_final_offset": 1048328,
+            "call_validation_steps": 4,
+            "control_work_steps": 13,
+            "control_depth_peak": 1,
+            "expression_depth_peak": 2
+          },
+          "category": "accepted_native_diagnostic",
+          "site": {
+            "offset": 141,
+            "line": 8,
+            "text": ""
+          },
+          "at_end_of_input": true,
+          "origin": null
+        },
+        "abi2": {
+          "status": 0,
+          "cursor": 141,
+          "emitted": true,
+          "artifact_bytes": 6032,
+          "artifact_sha256": "b74dd16bc033fb0c9e4511317a8d68d2ce09af6d78aefe08a0cbad3453a9fe12",
+          "compile_seconds": 0.0002097709984809626,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6032,
+            141,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "diagnostic_error": 0,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2171029,
+            "source_envelope_bytes": 149,
+            "abi_source_backing_bytes": 152,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 6032,
+            "scratch_tail_final_offset": 1048328,
+            "call_validation_steps": 4,
+            "control_work_steps": 13,
+            "control_depth_peak": 1,
+            "expression_depth_peak": 2
+          },
+          "category": "accepted_native_diagnostic",
+          "site": {
+            "offset": 141,
+            "line": 8,
+            "text": ""
+          },
+          "at_end_of_input": true,
+          "origin": null
+        }
+      }
+    },
+    "ordinary_static": {
+      "source": "static int f(int x){return x;}int main(){return f(42);}\n",
+      "source_sha256": "713173ab3496c6c7482a69df1f748897a773379f052e0bf75ce40b3e8d4b5911",
+      "preprocessed_sha256": "713173ab3496c6c7482a69df1f748897a773379f052e0bf75ce40b3e8d4b5911",
+      "preprocessing_status": 0,
+      "compiler": {
+        "stage3": {
+          "status": 0,
+          "cursor": 56,
+          "emitted": true,
+          "artifact_bytes": 6472,
+          "artifact_sha256": "44386d200406d809534f74779158835ea5bd8604f7ab7531e4675a98a917e0fc",
+          "compile_seconds": 0.0003294480011390988,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2170944,
+            "source_envelope_bytes": 64,
+            "abi_source_backing_bytes": 64,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 6472,
+            "scratch_tail_final_offset": 1048144,
+            "call_validation_steps": 3,
+            "control_work_steps": 13,
+            "control_depth_peak": 1,
+            "expression_depth_peak": 2
+          },
+          "category": "accepted_native_diagnostic",
+          "site": {
+            "offset": 56,
+            "line": 2,
+            "text": ""
+          },
+          "at_end_of_input": true,
+          "origin": null
+        },
+        "abi2": {
+          "status": 0,
+          "cursor": 56,
+          "emitted": true,
+          "artifact_bytes": 6472,
+          "artifact_sha256": "44386d200406d809534f74779158835ea5bd8604f7ab7531e4675a98a917e0fc",
+          "compile_seconds": 0.0003636679975898005,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6472,
+            56,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "diagnostic_error": 0,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2170944,
+            "source_envelope_bytes": 64,
+            "abi_source_backing_bytes": 64,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 6472,
+            "scratch_tail_final_offset": 1048144,
+            "call_validation_steps": 3,
+            "control_work_steps": 13,
+            "control_depth_peak": 1,
+            "expression_depth_peak": 2
+          },
+          "category": "accepted_native_diagnostic",
+          "site": {
+            "offset": 56,
+            "line": 2,
+            "text": ""
+          },
+          "at_end_of_input": true,
+          "origin": null
+        }
+      }
+    },
+    "static_inline": {
+      "source": "static inline int f(int x){return x;}int main(){return f(42);}\n",
+      "source_sha256": "c1237cdba38655b950792ffa45138445bc965e21c66a63320fa839da614224ce",
+      "preprocessed_sha256": "c1237cdba38655b950792ffa45138445bc965e21c66a63320fa839da614224ce",
+      "preprocessing_status": 0,
+      "compiler": {
+        "stage3": {
+          "status": 10,
+          "cursor": 13,
+          "emitted": false,
+          "artifact_bytes": 0,
+          "artifact_sha256": null,
+          "compile_seconds": 6.035999831510708e-05,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2170951,
+            "source_envelope_bytes": 71,
+            "abi_source_backing_bytes": 72,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 112,
+            "scratch_tail_final_offset": 1048576,
+            "call_validation_steps": 0,
+            "control_work_steps": 0,
+            "control_depth_peak": 0,
+            "expression_depth_peak": 0
+          },
+          "category": "compiler_diagnostic",
+          "site": {
+            "offset": 13,
+            "line": 1,
+            "text": "static inline int f(int x){return x;}int main(){return f(42);}"
+          },
+          "at_end_of_input": false,
+          "origin": {
+            "member": "static_inline.c",
+            "physical_offset": 14,
+            "physical_line": 1,
+            "presumed_line": 1,
+            "presumed_name": "static_inline.c",
+            "physical_site": {
+              "offset": 14,
+              "line": 1,
+              "text": "static inline int f(int x){return x;}int main(){return f(42);}"
+            }
+          }
+        },
+        "abi2": {
+          "status": 10,
+          "cursor": 13,
+          "emitted": false,
+          "artifact_bytes": 0,
+          "artifact_sha256": null,
+          "compile_seconds": 0.00012570599938044325,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            13,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "diagnostic_error": 10,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2170951,
+            "source_envelope_bytes": 71,
+            "abi_source_backing_bytes": 72,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 112,
+            "scratch_tail_final_offset": 1048576,
+            "call_validation_steps": 0,
+            "control_work_steps": 0,
+            "control_depth_peak": 0,
+            "expression_depth_peak": 0
+          },
+          "category": "compiler_diagnostic",
+          "site": {
+            "offset": 13,
+            "line": 1,
+            "text": "static inline int f(int x){return x;}int main(){return f(42);}"
+          },
+          "at_end_of_input": false,
+          "origin": {
+            "member": "static_inline.c",
+            "physical_offset": 14,
+            "physical_line": 1,
+            "presumed_line": 1,
+            "presumed_name": "static_inline.c",
+            "physical_site": {
+              "offset": 14,
+              "line": 1,
+              "text": "static inline int f(int x){return x;}int main(){return f(42);}"
+            }
+          }
+        }
+      }
+    },
+    "external_inline": {
+      "source": "inline int f(int x){return x;}int main(){return f(42);}\n",
+      "source_sha256": "d527176aad56cadbd72b1ab6671426516baf145b30a4d7aae7222434ace38f90",
+      "preprocessed_sha256": "d527176aad56cadbd72b1ab6671426516baf145b30a4d7aae7222434ace38f90",
+      "preprocessing_status": 0,
+      "compiler": {
+        "stage3": {
+          "status": 10,
+          "cursor": 6,
+          "emitted": false,
+          "artifact_bytes": 0,
+          "artifact_sha256": null,
+          "compile_seconds": 1.5031997463665903e-05,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2170944,
+            "source_envelope_bytes": 64,
+            "abi_source_backing_bytes": 64,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 112,
+            "scratch_tail_final_offset": 1048576,
+            "call_validation_steps": 0,
+            "control_work_steps": 0,
+            "control_depth_peak": 0,
+            "expression_depth_peak": 0
+          },
+          "category": "compiler_diagnostic",
+          "site": {
+            "offset": 6,
+            "line": 1,
+            "text": "inline int f(int x){return x;}int main(){return f(42);}"
+          },
+          "at_end_of_input": false,
+          "origin": {
+            "member": "external_inline.c",
+            "physical_offset": 7,
+            "physical_line": 1,
+            "presumed_line": 1,
+            "presumed_name": "external_inline.c",
+            "physical_site": {
+              "offset": 7,
+              "line": 1,
+              "text": "inline int f(int x){return x;}int main(){return f(42);}"
+            }
+          }
+        },
+        "abi2": {
+          "status": 10,
+          "cursor": 6,
+          "emitted": false,
+          "artifact_bytes": 0,
+          "artifact_sha256": null,
+          "compile_seconds": 0.00040431899833492935,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "diagnostic_error": 10,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2170944,
+            "source_envelope_bytes": 64,
+            "abi_source_backing_bytes": 64,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 112,
+            "scratch_tail_final_offset": 1048576,
+            "call_validation_steps": 0,
+            "control_work_steps": 0,
+            "control_depth_peak": 0,
+            "expression_depth_peak": 0
+          },
+          "category": "compiler_diagnostic",
+          "site": {
+            "offset": 6,
+            "line": 1,
+            "text": "inline int f(int x){return x;}int main(){return f(42);}"
+          },
+          "at_end_of_input": false,
+          "origin": {
+            "member": "external_inline.c",
+            "physical_offset": 7,
+            "physical_line": 1,
+            "presumed_line": 1,
+            "presumed_name": "external_inline.c",
+            "physical_site": {
+              "offset": 7,
+              "line": 1,
+              "text": "inline int f(int x){return x;}int main(){return f(42);}"
+            }
+          }
+        }
+      }
+    },
+    "ordinary_external": {
+      "source": "int f(int x){return x;}int main(){return f(42);}\n",
+      "source_sha256": "5158bb2caa90aa7b4933ee1ed0f70660e30599909cb9cc466b635cf481b7863b",
+      "preprocessed_sha256": "5158bb2caa90aa7b4933ee1ed0f70660e30599909cb9cc466b635cf481b7863b",
+      "preprocessing_status": 0,
+      "compiler": {
+        "stage3": {
+          "status": 0,
+          "cursor": 49,
+          "emitted": true,
+          "artifact_bytes": 6472,
+          "artifact_sha256": "f48dd85918cbf806541090b7d5e677c260e63de81a2d058c37ff56c1c000f9ad",
+          "compile_seconds": 0.00018647600154508837,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2170937,
+            "source_envelope_bytes": 57,
+            "abi_source_backing_bytes": 64,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 6472,
+            "scratch_tail_final_offset": 1048144,
+            "call_validation_steps": 3,
+            "control_work_steps": 13,
+            "control_depth_peak": 1,
+            "expression_depth_peak": 2
+          },
+          "category": "accepted_native_diagnostic",
+          "site": {
+            "offset": 49,
+            "line": 2,
+            "text": ""
+          },
+          "at_end_of_input": true,
+          "origin": null
+        },
+        "abi2": {
+          "status": 0,
+          "cursor": 49,
+          "emitted": true,
+          "artifact_bytes": 6472,
+          "artifact_sha256": "f48dd85918cbf806541090b7d5e677c260e63de81a2d058c37ff56c1c000f9ad",
+          "compile_seconds": 0.00036594199991668575,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6472,
+            49,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "diagnostic_error": 0,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2170937,
+            "source_envelope_bytes": 57,
+            "abi_source_backing_bytes": 64,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 6472,
+            "scratch_tail_final_offset": 1048144,
+            "call_validation_steps": 3,
+            "control_work_steps": 13,
+            "control_depth_peak": 1,
+            "expression_depth_peak": 2
+          },
+          "category": "accepted_native_diagnostic",
+          "site": {
+            "offset": 49,
+            "line": 2,
+            "text": ""
+          },
+          "at_end_of_input": true,
+          "origin": null
+        }
+      }
+    },
+    "static_inline_reordered": {
+      "source": "inline static int f(int x){return x;}int main(){return f(42);}\n",
+      "source_sha256": "614be2915f55638da6a48445f0939f226301d8c18cc25b8fc44559a0462ae9a5",
+      "preprocessed_sha256": "614be2915f55638da6a48445f0939f226301d8c18cc25b8fc44559a0462ae9a5",
+      "preprocessing_status": 0,
+      "compiler": {
+        "stage3": {
+          "status": 10,
+          "cursor": 6,
+          "emitted": false,
+          "artifact_bytes": 0,
+          "artifact_sha256": null,
+          "compile_seconds": 1.2559001334011555e-05,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2170951,
+            "source_envelope_bytes": 71,
+            "abi_source_backing_bytes": 72,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 112,
+            "scratch_tail_final_offset": 1048576,
+            "call_validation_steps": 0,
+            "control_work_steps": 0,
+            "control_depth_peak": 0,
+            "expression_depth_peak": 0
+          },
+          "category": "compiler_diagnostic",
+          "site": {
+            "offset": 6,
+            "line": 1,
+            "text": "inline static int f(int x){return x;}int main(){return f(42);}"
+          },
+          "at_end_of_input": false,
+          "origin": {
+            "member": "static_inline_reordered.c",
+            "physical_offset": 7,
+            "physical_line": 1,
+            "presumed_line": 1,
+            "presumed_name": "static_inline_reordered.c",
+            "physical_site": {
+              "offset": 7,
+              "line": 1,
+              "text": "inline static int f(int x){return x;}int main(){return f(42);}"
+            }
+          }
+        },
+        "abi2": {
+          "status": 10,
+          "cursor": 6,
+          "emitted": false,
+          "artifact_bytes": 0,
+          "artifact_sha256": null,
+          "compile_seconds": 0.0001012800021271687,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "diagnostic_error": 10,
+          "resources": {
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "output_capacity_bytes": 1048576,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_source_base": 2170880,
+            "stage3_transport_end_bytes": 2170951,
+            "source_envelope_bytes": 71,
+            "abi_source_backing_bytes": 72,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "abi_output_guard_bytes": 64,
+            "output_front_final_bytes": 112,
+            "scratch_tail_final_offset": 1048576,
+            "call_validation_steps": 0,
+            "control_work_steps": 0,
+            "control_depth_peak": 0,
+            "expression_depth_peak": 0
+          },
+          "category": "compiler_diagnostic",
+          "site": {
+            "offset": 6,
+            "line": 1,
+            "text": "inline static int f(int x){return x;}int main(){return f(42);}"
+          },
+          "at_end_of_input": false,
+          "origin": {
+            "member": "static_inline_reordered.c",
+            "physical_offset": 7,
+            "physical_line": 1,
+            "presumed_line": 1,
+            "presumed_name": "static_inline_reordered.c",
+            "physical_site": {
+              "offset": 7,
+              "line": 1,
+              "text": "inline static int f(int x){return x;}int main(){return f(42);}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "note": "Native emission only; no guest run; no modified GNU full unit compiled."
+}

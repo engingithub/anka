@@ -1,0 +1,29 @@
+// TC157: inline is a function specifier, not a call mode or storage class.
+import "anka110_calls_signatures_core.kleis"
+data IFStorage = IFNone | IFStatic | IFExtern | IFOther
+data IFSpecifier = IFSpInline | IFSpStatic | IFSpExtern | IFSpOther
+data IFSpecs = IFSpecs(storage : IFStorage,inline_seen : Bool,valid : Bool)
+data IFDeclKind = IFFunction | IFObject | IFTypedef | IFParameter | IFMember
+define inl_empty_specs() = IFSpecs(IFNone,ca_no(),ca_yes())
+define inl_storage(s : IFSpecs) = match s { IFSpecs(k,i,v) => k }
+define inl_seen(s : IFSpecs) = match s { IFSpecs(k,i,v) => i }
+define inl_specs_ok(s : IFSpecs) = match s { IFSpecs(k,i,v) => v }
+define inl_step(s : IFSpecs,t : IFSpecifier) = match s { IFSpecs(k,i,v) =>
+ match t {
+ IFSpInline => IFSpecs(k,ca_yes(),v) |
+ IFSpStatic => IFSpecs(IFStatic,i,v ∧ k=IFNone) |
+ IFSpExtern => IFSpecs(IFExtern,i,v ∧ k=IFNone) |
+ IFSpOther => IFSpecs(IFOther,i,ca_no()) } }
+// Existing grammar/type checks are independent premises; only function
+// declarations enter the linkage accumulator.
+define inl_surface(s : IFSpecs,k : IFDeclKind,main_entry : Bool,grammar_ok : Bool) =
+ grammar_ok ∧ inl_specs_ok(s) ∧ (inl_seen(s) → (k=IFFunction ∧ ¬main_entry))
+define inl_function_decl(s : IFSpecs,file_scope : Bool,body : Bool,main_entry : Bool,grammar_ok : Bool) =
+ inl_surface(s,IFFunction,main_entry,grammar_ok) ∧ inl_storage(s)≠IFOther ∧
+ (body → file_scope) ∧ (¬file_scope → inl_storage(s)≠IFStatic)
+data IFLinkage = IFUnbound | IFInternal | IFExternal | IFConflict
+// prior is the resolved visible declaration's linkage, not a textual match.
+define inl_link(prior : IFLinkage,k : IFStorage) =
+ if prior=IFConflict ∨ k=IFOther then IFConflict
+ else if k=IFStatic then (if prior=IFExternal then IFConflict else IFInternal)
+ else if prior=IFInternal then IFInternal else IFExternal

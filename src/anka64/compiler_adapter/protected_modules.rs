@@ -223,6 +223,9 @@ impl RebuildArtifactStore {
         }
         let mut dependencies = Vec::with_capacity(epochs.len());
         for (position, &epoch) in epochs.iter().enumerate() {
+            if epochs[..position].contains(&epoch) {
+                return Err(CompilerAdapterError::InvalidModuleDependency);
+            }
             let (receipt, bytes) = self.current_module(epoch)?;
             dependencies.push(FrozenDependency { position, receipt: receipt.clone(), bytes: bytes.to_vec() });
         }
@@ -283,6 +286,9 @@ impl RebuildArtifactStore {
         }
         let mut modules = Vec::with_capacity(request.dependencies.len());
         for (position, dependency) in request.dependencies.iter().enumerate() {
+            if request.dependencies[..position].iter().any(|p| p.receipt.epoch == dependency.receipt.epoch) {
+                return Err(CompilerAdapterError::InvalidModuleDependency);
+            }
             let (receipt, bytes) = self.current_module(dependency.receipt.epoch)?;
             if dependency.position != position || receipt != &dependency.receipt
                 || bytes != dependency.bytes || receipt.linker_image != request.linker {

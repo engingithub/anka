@@ -1,0 +1,262 @@
+// Generated TC157 witnesses. Do not edit.
+import "anka110_inline_functions_identity_core.kleis"
+
+example "TC157-identity-ordinary-static-same-key" {
+    assert(inl_bind_local(IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_no(),ca_no(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no()))=IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)))
+}
+
+example "TC157-identity-static-inline-same-key" {
+    assert(inl_bind_local(IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no()))=IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)))
+}
+
+example "TC157-identity-other-unit-different-key" {
+    assert(inl_bind_local(IFTU(ca_u(2),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no()))=IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)))
+}
+
+example "TC157-identity-internal-no-body" {
+    assert(inl_bind_local(IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFInternal,ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no(),ca_no()))=IFNoBinding)
+}
+
+example "TC157-identity-inline-only-not-local" {
+    assert(inl_bind_local(IFTU(ca_u(1),ca_u(7),CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAVoid,ca_u(0),CAVoid)),IFExternal,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_no(),ca_no()))=IFNoBinding)
+}
+
+example "TC157-identity-external-provider" {
+    assert(inl_bind_global(IFResolved(ca_u(3),ca_u(7)))=IFBinding(IFGlobal(ca_u(7)),ca_u(3)))
+}
+
+example "TC157-identity-no-global-6" {
+    assert(inl_bind_global(IFUnused)=IFNoBinding)
+}
+
+example "TC157-identity-no-global-7" {
+    assert(inl_bind_global(IFLinkRejected)=IFNoBinding)
+}
+
+example "TC157-identity-no-global-8" {
+    assert(inl_bind_global(IFResolved(ca_u(0),ca_u(7)))=IFNoBinding)
+}
+
+example "TC157-identity-direct-local-1-IFLocal(ca_u(1),ca_u(7))" {
+    assert(inl_direct(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(1),IFLocal(ca_u(1),ca_u(7))))
+}
+
+example "TC157-identity-direct-local-1-IFLocal(ca_u(2),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(1),IFLocal(ca_u(2),ca_u(7)))))
+}
+
+example "TC157-identity-direct-local-1-IFGlobal(ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(1),IFGlobal(ca_u(7)))))
+}
+
+example "TC157-identity-direct-local-2-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(2),IFLocal(ca_u(1),ca_u(7)))))
+}
+
+example "TC157-identity-direct-local-2-IFLocal(ca_u(2),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(2),IFLocal(ca_u(2),ca_u(7)))))
+}
+
+example "TC157-identity-direct-local-2-IFGlobal(ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(2),IFGlobal(ca_u(7)))))
+}
+
+example "TC157-identity-direct-local-3-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(3),IFLocal(ca_u(1),ca_u(7)))))
+}
+
+example "TC157-identity-direct-local-3-IFLocal(ca_u(2),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(3),IFLocal(ca_u(2),ca_u(7)))))
+}
+
+example "TC157-identity-direct-local-3-IFGlobal(ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(3),IFGlobal(ca_u(7)))))
+}
+
+example "TC157-identity-direct-otherlocal-1-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),ca_u(1),IFLocal(ca_u(1),ca_u(7)))))
+}
+
+example "TC157-identity-direct-otherlocal-1-IFLocal(ca_u(2),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),ca_u(1),IFLocal(ca_u(2),ca_u(7)))))
+}
+
+example "TC157-identity-direct-otherlocal-1-IFGlobal(ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),ca_u(1),IFGlobal(ca_u(7)))))
+}
+
+example "TC157-identity-direct-otherlocal-2-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),ca_u(2),IFLocal(ca_u(1),ca_u(7)))))
+}
+
+example "TC157-identity-direct-otherlocal-2-IFLocal(ca_u(2),ca_u(7))" {
+    assert(inl_direct(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),ca_u(2),IFLocal(ca_u(2),ca_u(7))))
+}
+
+example "TC157-identity-direct-otherlocal-2-IFGlobal(ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),ca_u(2),IFGlobal(ca_u(7)))))
+}
+
+example "TC157-identity-direct-otherlocal-3-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),ca_u(3),IFLocal(ca_u(1),ca_u(7)))))
+}
+
+example "TC157-identity-direct-otherlocal-3-IFLocal(ca_u(2),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),ca_u(3),IFLocal(ca_u(2),ca_u(7)))))
+}
+
+example "TC157-identity-direct-otherlocal-3-IFGlobal(ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),ca_u(3),IFGlobal(ca_u(7)))))
+}
+
+example "TC157-identity-direct-global-1-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),ca_u(1),IFLocal(ca_u(1),ca_u(7)))))
+}
+
+example "TC157-identity-direct-global-1-IFLocal(ca_u(2),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),ca_u(1),IFLocal(ca_u(2),ca_u(7)))))
+}
+
+example "TC157-identity-direct-global-1-IFGlobal(ca_u(7))" {
+    assert(inl_direct(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),ca_u(1),IFGlobal(ca_u(7))))
+}
+
+example "TC157-identity-direct-global-2-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),ca_u(2),IFLocal(ca_u(1),ca_u(7)))))
+}
+
+example "TC157-identity-direct-global-2-IFLocal(ca_u(2),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),ca_u(2),IFLocal(ca_u(2),ca_u(7)))))
+}
+
+example "TC157-identity-direct-global-2-IFGlobal(ca_u(7))" {
+    assert(inl_direct(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),ca_u(2),IFGlobal(ca_u(7))))
+}
+
+example "TC157-identity-direct-global-3-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),ca_u(3),IFLocal(ca_u(1),ca_u(7)))))
+}
+
+example "TC157-identity-direct-global-3-IFLocal(ca_u(2),ca_u(7))" {
+    assert(¬(inl_direct(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),ca_u(3),IFLocal(ca_u(2),ca_u(7)))))
+}
+
+example "TC157-identity-direct-global-3-IFGlobal(ca_u(7))" {
+    assert(inl_direct(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),ca_u(3),IFGlobal(ca_u(7))))
+}
+
+example "TC157-identity-direct-none-1-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct(IFNoBinding,ca_u(1),IFLocal(ca_u(1),ca_u(7)))))
+}
+
+example "TC157-identity-direct-none-1-IFLocal(ca_u(2),ca_u(7))" {
+    assert(¬(inl_direct(IFNoBinding,ca_u(1),IFLocal(ca_u(2),ca_u(7)))))
+}
+
+example "TC157-identity-direct-none-1-IFGlobal(ca_u(7))" {
+    assert(¬(inl_direct(IFNoBinding,ca_u(1),IFGlobal(ca_u(7)))))
+}
+
+example "TC157-identity-direct-none-2-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct(IFNoBinding,ca_u(2),IFLocal(ca_u(1),ca_u(7)))))
+}
+
+example "TC157-identity-direct-none-2-IFLocal(ca_u(2),ca_u(7))" {
+    assert(¬(inl_direct(IFNoBinding,ca_u(2),IFLocal(ca_u(2),ca_u(7)))))
+}
+
+example "TC157-identity-direct-none-2-IFGlobal(ca_u(7))" {
+    assert(¬(inl_direct(IFNoBinding,ca_u(2),IFGlobal(ca_u(7)))))
+}
+
+example "TC157-identity-direct-none-3-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct(IFNoBinding,ca_u(3),IFLocal(ca_u(1),ca_u(7)))))
+}
+
+example "TC157-identity-direct-none-3-IFLocal(ca_u(2),ca_u(7))" {
+    assert(¬(inl_direct(IFNoBinding,ca_u(3),IFLocal(ca_u(2),ca_u(7)))))
+}
+
+example "TC157-identity-direct-none-3-IFGlobal(ca_u(7))" {
+    assert(¬(inl_direct(IFNoBinding,ca_u(3),IFGlobal(ca_u(7)))))
+}
+
+example "TC157-identity-equality-45" {
+    assert(inl_same_binding(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1))))
+}
+
+example "TC157-identity-equality-46" {
+    assert(¬(inl_same_binding(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)))))
+}
+
+example "TC157-identity-equality-47" {
+    assert(¬(inl_same_binding(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),IFBinding(IFGlobal(ca_u(7)),ca_u(3)))))
+}
+
+example "TC157-identity-equality-48" {
+    assert(¬(inl_same_binding(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),IFNoBinding)))
+}
+
+example "TC157-identity-equality-49" {
+    assert(¬(inl_same_binding(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)))))
+}
+
+example "TC157-identity-equality-50" {
+    assert(inl_same_binding(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2))))
+}
+
+example "TC157-identity-equality-51" {
+    assert(¬(inl_same_binding(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),IFBinding(IFGlobal(ca_u(7)),ca_u(3)))))
+}
+
+example "TC157-identity-equality-52" {
+    assert(¬(inl_same_binding(IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),IFNoBinding)))
+}
+
+example "TC157-identity-equality-53" {
+    assert(¬(inl_same_binding(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)))))
+}
+
+example "TC157-identity-equality-54" {
+    assert(¬(inl_same_binding(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)))))
+}
+
+example "TC157-identity-equality-55" {
+    assert(inl_same_binding(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),IFBinding(IFGlobal(ca_u(7)),ca_u(3))))
+}
+
+example "TC157-identity-equality-56" {
+    assert(¬(inl_same_binding(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),IFNoBinding)))
+}
+
+example "TC157-identity-equality-57" {
+    assert(¬(inl_same_binding(IFNoBinding,IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)))))
+}
+
+example "TC157-identity-equality-58" {
+    assert(¬(inl_same_binding(IFNoBinding,IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)))))
+}
+
+example "TC157-identity-equality-59" {
+    assert(¬(inl_same_binding(IFNoBinding,IFBinding(IFGlobal(ca_u(7)),ca_u(3)))))
+}
+
+example "TC157-identity-equality-60" {
+    assert(¬(inl_same_binding(IFNoBinding,IFNoBinding)))
+}
+
+example "TC157-identity-malformed-binding-61" {
+    assert(¬(inl_same_binding(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(2)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(2)))))
+}
+
+example "TC157-identity-malformed-binding-62" {
+    assert(¬(inl_same_binding(IFBinding(IFGlobal(ca_u(7)),ca_u(0)),IFBinding(IFGlobal(ca_u(7)),ca_u(0)))))
+}
+
+example "TC157-identity-malformed-binding-63" {
+    assert(¬(inl_same_binding(IFBinding(IFNoKey,ca_u(1)),IFBinding(IFNoKey,ca_u(1)))))
+}
+
+example "TC157-identity-malformed-binding-64" {
+    assert(¬(inl_same_binding(IFBinding(IFLocal(ca_u(0),ca_u(7)),ca_u(0)),IFBinding(IFLocal(ca_u(0),ca_u(7)),ca_u(0)))))
+}

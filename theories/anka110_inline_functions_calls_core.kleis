@@ -1,0 +1,15 @@
+import "anka110_inline_functions_identity_core.kleis"
+import "anka110_calls_targets_core.kleis"
+// Binding/key selection is not authority. Canonical entry metadata is
+// provided by the validated linker/admission path, never fabricated by C.
+data IFTarget = IFTarget(binding : IFBinding,object : BitVec64,generation : BitVec64,entry : BitVec64,signature : BitVec64,code_bytes : BitVec64,context : BitVec64,domain : BitVec64)
+define inl_target(c : CAControl,v : CAValue,t : IFTarget,b : IFBinding,metadata_ok : Bool,route_ok : Bool,current : Bool,execute : Bool,declared_entry : Bool,packet : Bool,reserved : Bool,limit : BitVec64) = match t {
+ IFTarget(binding,o,g,e,s,bytes,ctx,dom) =>
+ if metadata_ok ∧ route_ok ∧ inl_same_binding(binding,b)
+ then ca_invoke(c,v,o,g,e,s,bytes,ctx,dom,current,execute,declared_entry,packet,reserved,limit) else c }
+// Textual direct lookup requires visibility. Transported protected pointers
+// are not subject to lexical TU visibility; the TC144 invocation is identical.
+define inl_direct_call(c : CAControl,v : CAValue,t : IFTarget,b : IFBinding,requester : BitVec64,k : IFKey,metadata_ok : Bool,current : Bool,execute : Bool,declared_entry : Bool,packet : Bool,reserved : Bool,limit : BitVec64) =
+ inl_target(c,v,t,b,metadata_ok,inl_direct(b,requester,k),current,execute,declared_entry,packet,reserved,limit)
+define inl_indirect_call(c : CAControl,v : CAValue,t : IFTarget,b : IFBinding,metadata_ok : Bool,current : Bool,execute : Bool,declared_entry : Bool,packet : Bool,reserved : Bool,limit : BitVec64) =
+ inl_target(c,v,t,b,metadata_ok,ca_yes(),current,execute,declared_entry,packet,reserved,limit)

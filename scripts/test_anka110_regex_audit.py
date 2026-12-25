@@ -132,7 +132,9 @@ class NativeTransportChecks(unittest.TestCase):
                                 ('int f(int a,int b,int c,int d,int e){return a;}int main(){return f(42,0,0,0,0);}\n',True),
                                 ('int f(int a){return a;}int main(){int (*p)(int)=f;return p(42);}\n',True),
                                 ('int f(char *fmt,...);int main(){return 0;}\n',True),
-                                ('struct S{unsigned flag:1;};int main(){return 0;}\n',False)]:
+                                ('struct S{unsigned flag:1;};int main(){return 0;}\n',True),
+                                ('struct S{unsigned flag:1;};int main(){struct S s={1};return s.flag;}\n',True),
+                                ('struct S{unsigned flag:65;};int main(){return 0;}\n',False)]:
             result=self.compilers.compile(source)
             self.assertEqual(result['stage3']['status'],result['abi2']['status'])
             if control:self.assertEqual(result['stage3']['status'],0)
@@ -142,6 +144,7 @@ class NativeTransportChecks(unittest.TestCase):
                 self.assertGreater(row['cursor'],0)
                 self.assertEqual(row['artifact_bytes']>0,row['emitted'])
                 if row['emitted']:self.assertEqual(len(row['artifact_sha256']),64)
+            if control:self.assertEqual(result['stage3']['artifact_sha256'],result['abi2']['artifact_sha256'])
 
     def test_output_capacity_request_is_not_a_language_failure(self):
         source=(ROOT/'src/anka64/os/compiler_retry/fixtures/producer_tables.c').read_bytes()

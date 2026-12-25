@@ -1,0 +1,237 @@
+{
+  "task": "post-TC156 pinned GNU audit",
+  "date": "2026-12-24",
+  "main_commit_observed": "b6cd2dab8d24041c29aa500c12d6acc95a7e803a",
+  "source_basis": "Previous uploaded TC156 repository archive plus exact delivered regression correction and accepted documentation; not a full Git checkout. GitHub blob identities independently verified for the listed files. Raw diagnostic records are preserved.",
+  "verified_main_blob_sha1": {
+    "userspace/system/compiler/ankacc2_stage3.c": "901dcea681ebb654c0af58776ee8f7762df1ff09",
+    "userspace/system/compiler/ankacc2_abi2.c": "e285c26123b62157a0f56b28f24b3a0e32c8b33f",
+    "userspace/system/compiler/ankald.c": "82987a6e9c6aec7594e479b3c111b593ff17b622",
+    "userspace/system/compiler/ankapp.c": "c38ec32f9c7a0f7c6f0625b96e443687c21bd728",
+    "scripts/audit-anka110-regex.py": "cfe56aa90751f218107c62f4f15b7a037e6b2838",
+    "scripts/anka_regex_audit.py": "4366f4534cf3b89f0239712c9b6fa0bfca9789ba",
+    "scripts/anka_preprocessing_native.py": "5c5ce9369491ca169c4fe06e4695b6363640afcb",
+    "third_party/dependencies.lock.json": "351aedc864e575b07e7f84d8d72d4f56b630c7e2",
+    "third_party/gnu-regex/build.json": "fc93485e1a37f05c3aa3af2737896f4da1d33b27",
+    "config/preprocessing.conf": "aed4571799b49dc78b69c3d16808d8bc9ca9dd10",
+    "config/regex-audit.json": "dca0863ade1451d856c82e4c42024efed87a9aee",
+    "docs/pp136-workspace/diagnostic-compiler-run.conf": "34438b6baa96044c5984c8451f411d6026a131ee",
+    "docs/BIT_FIELDS_RUNTIME_SOURCE_PINS.json": "c5941e277062d7cbd3a2b45574c4147abfb95f1f",
+    "docs/BIT_FIELDS_CORRECTED_LAPTOP_VERIFICATION.json": "5b934d1d69728d390c84db882909a6d4c0f5ff1b"
+  },
+  "audit_source_sha256_count": 301,
+  "source_hashes_stable_during_audit": true,
+  "prior_audit": "docs/UCHAR_DEPENDENCY_AUDIT.json",
+  "prior_sha256": "0ba18b5793ab792f17f0c258624787ff816fdee0abe06bc4210bd171a3faef92",
+  "prior_source_changes": {
+    "scripts/anka_uchar_runtime.py": {
+      "prior": "cba816a2fb986fd6499512678c49d4b7cca128ebd39591b9218d88e00bc5e933",
+      "current": "f46b501e5bcab21bed390ec6889817d5b810a5c36aebc67f12673636be0d98e9"
+    },
+    "scripts/check-anka109-gates.py": {
+      "prior": "fb28135344c6ebcc9c79134b36c06dced1c91a7137af9be13fbadf16a3f63c21",
+      "current": "575dc9b2161fc4839763cc2fde4126412e8116d6c8819997c99df66ca0b9d8d4"
+    },
+    "userspace/system/compiler/ankacc2_abi2.c": {
+      "prior": "f91a998e21f79ca8c8ff80606245ad5cbf8440cf2b33747d5e195f2b7613aeb2",
+      "current": "9f8d0cf8ec1b93fb583255ef0f890aa0cfec06d47f6004861663e760f0d0c0e0"
+    },
+    "userspace/system/compiler/ankacc2_stage3.c": {
+      "prior": "b7686277be954ea378f844ca4bd52fc480ff2ced662a72f74de591bc7313e654",
+      "current": "6a158d5012a2c48cc4a8c3c240ad7e06e486ff094d9a411261304b69c279f420"
+    },
+    "userspace/system/compiler/ankald.c": {
+      "prior": "8c9d3a19aa390af1f56ca8a06b870294b4068698aa13000263effe298b23b36c",
+      "current": "048a977fad2d401fdae482ad45b18cb05f06dc19664cc6c7480a537795db23a0"
+    }
+  },
+  "added_audit_sources": [
+    "config/bit-fields-acceptance.json",
+    "scripts/anka_bit_fields_runtime.py",
+    "scripts/audit-anka110-bit-field-sources.py",
+    "scripts/audit-anka110-pp136-workspace.py",
+    "scripts/generate-anka110-bit-fields.py",
+    "scripts/test_anka110_bit_fields.py",
+    "scripts/test_anka110_bit_fields_compiler.py",
+    "scripts/test_anka110_uchar_storage_repair.py"
+  ],
+  "raw_audit_sha256": "622804734bb6f140361131a7628f91b4a6c53e5e4c4f3ea07c111aaf7502dcfb",
+  "inline_controls_sha256": "04c3d726bc3a2550609a04b0a5709438c8a2770828e5262177eaa1272b416b70",
+  "archives": {
+    "gettext": "71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7",
+    "libiconv": "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab",
+    "nano": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d"
+  },
+  "unchanged_accepted_aoms": [
+    {
+      "package": "gnu-gettext",
+      "file": "gettext-runtime/intl/gnulib-lib/free.c",
+      "aom_sha256": "0abd7644642e26a95b372a148326225e89172f5372bca595bce4d6979521502d",
+      "bytes": 6608
+    },
+    {
+      "package": "gnu-gettext",
+      "file": "gettext-runtime/intl/gnulib-lib/iswblank.c",
+      "aom_sha256": "ae8ab048e168bd4397f6b306d51130944f5c2119db374c5027bbaf67d6af18e6",
+      "bytes": 3648
+    },
+    {
+      "package": "gnu-gettext",
+      "file": "gettext-runtime/intl/gnulib-lib/iswdigit.c",
+      "aom_sha256": "c40c492388da6f8d36bf29e4eef9d1008dd2faf682d46c23a1d34b97ba3b591b",
+      "bytes": 3648
+    },
+    {
+      "package": "gnu-gettext",
+      "file": "gettext-runtime/intl/gnulib-lib/iswpunct.c",
+      "aom_sha256": "4cd3565c6d282db675762707990913b58b234726665e34b4c52585cc78d9df57",
+      "bytes": 3744
+    },
+    {
+      "package": "gnu-gettext",
+      "file": "gettext-runtime/intl/gnulib-lib/iswxdigit.c",
+      "aom_sha256": "34743c3212a68df7ad8001ac186ce2ca1adcfa2c042419386f72a13fd68897c5",
+      "bytes": 4024
+    },
+    {
+      "package": "gnu-gettext",
+      "file": "gettext-runtime/intl/gnulib-lib/mbrtowc.c",
+      "aom_sha256": "1beeaa32644ad7a2e4022ba5960bf2b55b459841673db0b033ce536d57de5e23",
+      "bytes": 10320
+    },
+    {
+      "package": "gnu-gettext",
+      "file": "gettext-runtime/intl/gnulib-lib/wmemcpy.c",
+      "aom_sha256": "e9b9fc0e2263c54087b7848fd62d942de361d18601e1231273291dd278383914",
+      "bytes": 5232
+    },
+    {
+      "package": "gnu-gettext",
+      "file": "gettext-runtime/intl/gnulib-lib/wmemset.c",
+      "aom_sha256": "02696c4b562d9cd8713ae1e5b0dfd0f1b036df599f562542a44500c7be1c1ca4",
+      "bytes": 4976
+    },
+    {
+      "package": "gnu-gettext",
+      "file": "gettext-runtime/intl/hash-string.c",
+      "aom_sha256": "1a91ccc79eac61fc42364e4adfc7f31a4c71aa5e645e7a627997b01fe2bf2260",
+      "bytes": 5088
+    },
+    {
+      "package": "gnu-regex",
+      "file": "lib/c32rtomb.c",
+      "aom_sha256": "8404164378c58ea9d29d30b7a0b43b04e59e4fc1e321bb6f720413c5b1fe70c0",
+      "bytes": 11160
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/alnum.c",
+      "aom_sha256": "a9fc3048921337893fa75a246687d61a5d2c9aed15db9dec66f867d8bd9c159a",
+      "bytes": 24608
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/alpha.c",
+      "aom_sha256": "d0a4816b886d19c59022f76eff439cfbac8eec1f6ce4cda068a51994f7988ed3",
+      "bytes": 24608
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/blank.c",
+      "aom_sha256": "afb60949625d19089d8824a0fd4313bc53c213c72f2a0af3962786e284ac7792",
+      "bytes": 13128
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/cntrl.c",
+      "aom_sha256": "b1065df036079ee384f114352d9e40fe03cb84863848c4338bb527273dbe794d",
+      "bytes": 12872
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/digit.c",
+      "aom_sha256": "342a7454355066214df7f9049a76956b9d1576f3c72f7cc1c4da6e098e1decce",
+      "bytes": 12744
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/graph.c",
+      "aom_sha256": "4acc0528a6fa1781076a476b793ae5636ffaabd264c13ebc0fd790a657d8528a",
+      "bytes": 26376
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/lower.c",
+      "aom_sha256": "e619ac8eea058957832f0fd014a822ef60d5132af7bb4338197b564ceaf94e76",
+      "bytes": 15760
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/print.c",
+      "aom_sha256": "2c2f52993787957f0f25b866b523a2cc79a92e359d901d74429eb8d47cf4e095",
+      "bytes": 26376
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/punct.c",
+      "aom_sha256": "8aa8f710a9facc0d87fb939ef5143c8bf7caaf0dd7ff70faff54a924bf8a883a",
+      "bytes": 23816
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/space.c",
+      "aom_sha256": "a0f57014acb3f399698636b2f036373850a755e303ec4805625388a114a62928",
+      "bytes": 13128
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/tolower.c",
+      "aom_sha256": "d05aa484f48ceb1d45a6e96c96de98126916b93754c8827e4a7251bfb1eb348e",
+      "bytes": 51040
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/toupper.c",
+      "aom_sha256": "438fef9f88dbba7540d035bb44151128598e01d08ed14a3ae6373f47ecc03fdb",
+      "bytes": 58208
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/upper.c",
+      "aom_sha256": "d96d19ba22c42b69b39f25c70fc781b92bd2dfe08eccc5e804b751659bc9bdd1",
+      "bytes": 15632
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/width.c",
+      "aom_sha256": "a52cbaf890c54877ef6b9ffb37b67deb2eb93b6c310384dcce1613e3b8223f7a",
+      "bytes": 19440
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/width2.c",
+      "aom_sha256": "daac152af8b55547e090fcbc13fbef016acb7e944b9f8680dde7d193ded7baec",
+      "bytes": 17312
+    },
+    {
+      "package": "gnu-unicode",
+      "file": "userspace/lib/unicode/xdigit.c",
+      "aom_sha256": "5fe07d38b59953f898f51a51c0132915e22f550e2afe3b04d3282a0a61d08774",
+      "bytes": 12744
+    }
+  ],
+  "audit_test_followup": {
+    "path": "scripts/test_anka110_regex_audit.py",
+    "before_sha256": "419a9bbf3a41c6973d909b9eddb580284e29e43c4963849e794fe9d51b49e606",
+    "after_sha256": "b8920476915df1e3ccbed9afebaec33645ef27e5fd0b0878ff538b31c9849dd9",
+    "before_tests_passed": 16,
+    "before_tests_failed": 1,
+    "after_tests_passed": 17,
+    "after_tests_failed": 0,
+    "change_scope": "Valid TC156 bit-field now positive; add actual field-access positive, invalid width negative and exact accepted AOM equality. No diagnostic adapter, production code, formal source, historical pin or policy change. Raw audit ran before the test-only update; no audit rerun claimed."
+  },
+  "native_only": true,
+  "rust_compile_or_tests_run_remotely": false,
+  "guest_or_library_build_accepted": false,
+  "native_log_sha256": "076bf45821f5e3b4d03eac2f71f9e6e785f28292daa4a5d8c036e8ffb4b04f89"
+}

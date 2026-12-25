@@ -1,0 +1,102 @@
+// Generated TC157 witnesses. Do not edit.
+import "anka110_inline_functions_calls_core.kleis"
+
+example "TC157-calls-transported-protected-pointer" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(4),ca_u(44),ca_u(2))))
+}
+
+example "TC157-calls-metadata-denied" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_no(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-current-denied" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-execute-denied" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-entry-denied" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-packet-denied" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-reserved-denied" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-kind-7" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CAPlain(ca_u(4)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-kind-8" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CANull(ca_u(2)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-kind-9" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CADataValue(ca_u(7),bvconst(1,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-object-mismatch" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(10),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-generation-mismatch" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(2),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-entry-mismatch" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(5),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-signature-mismatch" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(3),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-context-mismatch" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(12),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-domain-mismatch" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(13)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-binding-mismatch" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(2),ca_u(7)),ca_u(2)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-canonical-global" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFGlobal(ca_u(7)),ca_u(3)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(4),ca_u(44),ca_u(2))))
+}
+
+example "TC157-calls-alternate-provider-refused" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFGlobal(ca_u(7)),ca_u(3)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFGlobal(ca_u(7)),ca_u(2)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-exclusive-depth" {
+    assert(¬(inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(2))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-direct-1-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(1),IFLocal(ca_u(1),ca_u(7)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(4),ca_u(44),ca_u(2))))
+}
+
+example "TC157-calls-direct-2-IFLocal(ca_u(1),ca_u(7))" {
+    assert(¬(inl_direct_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(2),IFLocal(ca_u(1),ca_u(7)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-direct-1-IFLocal(ca_u(2),ca_u(7))" {
+    assert(¬(inl_direct_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(1),IFLocal(ca_u(2),ca_u(7)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-direct-1-IFGlobal(ca_u(7))" {
+    assert(¬(inl_direct_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(1),IFGlobal(ca_u(7)),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=CAControl(ca_u(40),ca_u(99),ca_u(1))))
+}
+
+example "TC157-calls-tc144-no-privilege-shortcut" {
+    assert(¬(∀ current : Bool . inl_indirect_call(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),IFTarget(IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12)),IFBinding(IFLocal(ca_u(1),ca_u(7)),ca_u(1)),ca_yes(),current,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))=ca_invoke(CAControl(ca_u(40),ca_u(99),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),current,ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(4))))
+}

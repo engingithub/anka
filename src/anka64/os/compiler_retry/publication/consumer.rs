@@ -102,10 +102,10 @@ impl Kernel {
         let linker=first.inputs.get(4).ok_or(CompilerLinkError::Binding)?;
         if linker.bytes.is_empty() {return Err(CompilerLinkError::Binding);}
         let linker_len=linker.bytes.len();
-        // Allocation-free preflight over current Kernel records. Position is
-        // retained exactly, including any duplicates; linker closure decides
-        // whether duplicated definitions are valid rather than deduplicating.
-        for &epoch in epochs {
+        // Each authorized publication contributes one TU. Check identities
+        // before any staging charge. Distinct TUs can have identical bytes.
+        for (position, &epoch) in epochs.iter().enumerate() {
+            if epochs[..position].contains(&epoch) {return Err(CompilerLinkError::Binding);}
             let r=self.compiler_publication_receipt(epoch).ok_or(CompilerLinkError::Binding)?;
             if r.role!=RebuildAdmissionRole::RelocatableModule || r.abi!=2
                 || r.source_offset!=0 || r.permissions!=Permissions::READ

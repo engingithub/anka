@@ -513,3 +513,4 @@ mod unions_locale_tests;
 #[cfg(test)] mod byte_access_tests;
 
 #[cfg(test)] mod bit_fields_tests;
+#[cfg(test)] mod inline_functions_tests;

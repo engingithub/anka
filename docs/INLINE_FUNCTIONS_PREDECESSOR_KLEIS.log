@@ -1,0 +1,16 @@
+PASS: anka110_calls_signatures.kleis: 41 positive witnesses
+PASS: anka110_calls_signatures_false_witnesses.kleis: 41/41 explicitly disproved
+PASS: anka110_calls_layout.kleis: 25 positive witnesses
+PASS: anka110_calls_layout_false_witnesses.kleis: 25/25 explicitly disproved
+PASS: anka110_calls_storage.kleis: 29 positive witnesses
+PASS: anka110_calls_storage_false_witnesses.kleis: 29/29 explicitly disproved
+PASS: anka110_calls_targets.kleis: 29 positive witnesses
+PASS: anka110_calls_targets_false_witnesses.kleis: 29/29 explicitly disproved
+PASS: anka110_calls_variadics.kleis: 29 positive witnesses
+PASS: anka110_calls_variadics_false_witnesses.kleis: 29/29 explicitly disproved
+PASS: anka110_calls_resources.kleis: 37 positive witnesses
+PASS: anka110_calls_resources_false_witnesses.kleis: 37/37 explicitly disproved
+PASS: anka110_calls_metadata.kleis: 27 positive witnesses
+PASS: anka110_calls_metadata_false_witnesses.kleis: 27/27 explicitly disproved
+PASS: anka110_calls_publication.kleis: 19 positive witnesses
+PASS: anka110_calls_publication_false_witnesses.kleis: 19/19 explicitly disproved

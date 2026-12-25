@@ -226,13 +226,13 @@ word tc_sealed(void){return sealed;}
         # BT121 table base; backwards frame/literal records use its far end.
         # Keep these independent regions disjoint just as the real loader does.
         structures=structures or (1048576,131056,65536,2048,64)
-        words=header(256,4096,structures=structures,counts=counts)
+        policy=compiler_policy()
+        words=header(policy['bootstrap_functions'],policy['bootstrap_fixups'],structures=structures,counts=counts)
         tables_at=max(BASE,(73728+capacity+4095)&~4095)
         for i in (5,6,7):words[i]+=tables_at-BASE
         self.lib.tc_put(73216,tables_at)
         for i,v in enumerate(words):self.lib.tc_put(tables_at+8*i,v)
         self.lib.tc_put(68480,2 if protected else 0)
-        policy=compiler_policy()
         selected=int(policy["application_source_bytes"]) if source_limit is None else source_limit
         source_at=max(8*BASE,(tables_at+max(words[2],int(policy["bootstrap_table_bytes"]))+4095)&~4095)
         if selected<=0 or len(s)>selected or source_at+8+selected>self.backing_bytes:

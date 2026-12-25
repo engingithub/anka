@@ -338,7 +338,8 @@ impl<'a> TypeEvidence<'a> {
             work.take(1)?;
             let f=self.function(i as u64);
             let len=f[..64].iter().position(|&b|b==0).ok_or(TypeError::Name)?;
-            if &f[..len]!=s.name.as_bytes() || word(f,64)?&3!=s.binding || (word(f,64)?>>2)!=if s.kind==1{s.size}else{0}
+            let variadic = if s.kind==crate::anka64::aom::AOM_SYMBOL_DATA {0} else {s.size};
+            if &f[..len]!=s.name.as_bytes() || word(f,64)?&3!=s.binding || (word(f,64)?>>2)!=variadic
                 || word(f,72)?!=s.parameter_types.len() as u64 {return Err(TypeError::Signature);}
             for p in 0..=s.parameter_types.len() {
                 work.take(1)?;
@@ -671,20 +672,36 @@ pub(crate) fn validate_link_modules(modules: &[&crate::anka64::aom::AomModule]) 
                 }
             }
         }
-        for (si,s) in modules[i].symbols.iter().enumerate().filter(|(_,s)|s.is_import()) {
+        // A non-providing, unused inline body has type evidence but no call
+        // target. Compare it to every public peer, even without a provider.
+        // A real import still requires exactly one compatible definition.
+        for (si,s) in modules[i].symbols.iter().enumerate()
+            .filter(|(_,s)|s.is_import() || s.is_function_declaration()) {
+            let declaration=s.is_function_declaration();
             let mut found=false;
             for (j,peer) in modules.iter().enumerate() {
-                for (sj,t) in peer.symbols.iter().enumerate().filter(|(_,t)|t.is_export()) {
+                if i==j {continue;}
+                for (sj,t) in peer.symbols.iter().enumerate() {
                     work.take(1)?;
+                    if !t.is_export() && !(declaration && (t.is_import() || t.is_function_declaration())) {continue;}
                     if s.name!=t.name {continue;}
-                    if found {return Err(TypeError::Duplicate);}found=true;
-                    if s.kind!=t.kind || s.return_type!=t.return_type || s.parameter_types!=t.parameter_types {return Err(TypeError::Signature);}
+                    if t.is_export() {
+                        if found {return Err(TypeError::Duplicate);}
+                        found=true;
+                    }
+                    let data=crate::anka64::aom::AOM_SYMBOL_DATA;
+                    if (s.kind==data)!=(t.kind==data) || (s.kind!=data && s.size!=t.size)
+                        || s.return_type!=t.return_type || s.parameter_types!=t.parameter_types {
+                        return Err(TypeError::Signature);
+                    }
                     if let (Some(a),Some(b))=(&views[i],&views[j]) {
                         if !a.same_function(si,b,sj,&mut work)? {return Err(TypeError::Signature);}
+                    } else if declaration {
+                        return Err(TypeError::Signature);
                     }
                 }
             }
-            if !found {return Err(TypeError::Unresolved);}
+            if !declaration && !found {return Err(TypeError::Unresolved);}
         }
     }
     Ok(())

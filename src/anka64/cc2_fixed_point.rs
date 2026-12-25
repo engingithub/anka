@@ -26,6 +26,7 @@ pub enum Cc2FixedPointError {
     Link { generation: u8, error: AnkaldError },
     Publish { generation: u8, error: AnkaldPublishError },
     PublicationIdentityChanged,
+    ObjectMismatch { first_byte_difference: usize, lengths: (usize, usize) },
     ArtifactMismatch {
         first_byte_difference: Option<usize>,
         cc2_1_geometry: (u64, u64, u64, usize),
@@ -124,6 +125,13 @@ pub fn witness_cc2_fixed_point(
         .map_err(|error| Cc2FixedPointError::Publish { generation: 2, error })?;
     verify_publication(&fabric, &placement, first.key, &cc2_1)?;
     verify_publication(&fabric, &placement, second.key, &cc2_2)?;
+    if aom_1 != aom_2 {
+        let first_byte_difference = aom_1.iter().zip(&aom_2)
+            .position(|(a,b)| a != b).unwrap_or_else(|| aom_1.len().min(aom_2.len()));
+        return Err(Cc2FixedPointError::ObjectMismatch {
+            first_byte_difference, lengths: (aom_1.len(), aom_2.len()),
+        });
+    }
     if !linked_compilers_identical(&cc2_1, &cc2_2) {
         let first_byte_difference = cc2_1.bytes.iter().zip(&cc2_2.bytes)
             .position(|(a, b)| a != b)
@@ -206,6 +214,7 @@ mod tests {
 impl Cc2FixedPointWitness {
     pub(crate) fn application_tools(&self) -> Result<(&AnkaldLinkedImage, &CompiledCImage, &CompiledCImage), Cc2FixedPointError> {
         if (self.cc2_1_key, self.cc2_2_key) != self.original_keys
+            || self.aom_1 != self.aom_2
             || !linked_compilers_identical(&self.cc2_1, &self.compiler_identity)
             || !linked_compilers_identical(&self.cc2_2, &self.compiler_identity) {
             return Err(Cc2FixedPointError::PublicationIdentityChanged);

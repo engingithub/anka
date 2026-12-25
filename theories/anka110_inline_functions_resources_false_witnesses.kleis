@@ -1,0 +1,182 @@
+// Generated TC157 witnesses. Do not edit.
+import "anka110_inline_functions_resources_core.kleis"
+
+example "TC157-resources-quota-0--1" {
+    assert(¬(¬(inl_fits(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(2),ca_u(4),ca_u(2),ca_u(160),ca_u(11))))))
+}
+
+example "TC157-resources-atomic-0--1" {
+    assert(¬(inl_reserve(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(2),ca_u(4),ca_u(2),ca_u(160),ca_u(11)),ca_yes())=IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9))))
+}
+
+example "TC157-resources-quota-0-0" {
+    assert(¬(inl_fits(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11)))))
+}
+
+example "TC157-resources-atomic-0-0" {
+    assert(¬(inl_reserve(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11)),ca_yes())=IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11))))
+}
+
+example "TC157-resources-quota-0-1" {
+    assert(¬(inl_fits(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(4),ca_u(4),ca_u(2),ca_u(160),ca_u(11)))))
+}
+
+example "TC157-resources-atomic-0-1" {
+    assert(¬(inl_reserve(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(4),ca_u(4),ca_u(2),ca_u(160),ca_u(11)),ca_yes())=IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11))))
+}
+
+example "TC157-resources-quota-1--1" {
+    assert(¬(¬(inl_fits(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(3),ca_u(2),ca_u(160),ca_u(11))))))
+}
+
+example "TC157-resources-atomic-1--1" {
+    assert(¬(inl_reserve(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(3),ca_u(2),ca_u(160),ca_u(11)),ca_yes())=IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9))))
+}
+
+example "TC157-resources-quota-1-1" {
+    assert(¬(inl_fits(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(5),ca_u(2),ca_u(160),ca_u(11)))))
+}
+
+example "TC157-resources-atomic-1-1" {
+    assert(¬(inl_reserve(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(5),ca_u(2),ca_u(160),ca_u(11)),ca_yes())=IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11))))
+}
+
+example "TC157-resources-quota-2--1" {
+    assert(¬(¬(inl_fits(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(1),ca_u(160),ca_u(11))))))
+}
+
+example "TC157-resources-atomic-2--1" {
+    assert(¬(inl_reserve(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(1),ca_u(160),ca_u(11)),ca_yes())=IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9))))
+}
+
+example "TC157-resources-quota-2-1" {
+    assert(¬(inl_fits(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(3),ca_u(160),ca_u(11)))))
+}
+
+example "TC157-resources-atomic-2-1" {
+    assert(¬(inl_reserve(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(3),ca_u(160),ca_u(11)),ca_yes())=IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11))))
+}
+
+example "TC157-resources-quota-3--1" {
+    assert(¬(¬(inl_fits(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(159),ca_u(11))))))
+}
+
+example "TC157-resources-atomic-3--1" {
+    assert(¬(inl_reserve(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(159),ca_u(11)),ca_yes())=IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9))))
+}
+
+example "TC157-resources-quota-3-1" {
+    assert(¬(inl_fits(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(161),ca_u(11)))))
+}
+
+example "TC157-resources-atomic-3-1" {
+    assert(¬(inl_reserve(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(161),ca_u(11)),ca_yes())=IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11))))
+}
+
+example "TC157-resources-quota-4--1" {
+    assert(¬(¬(inl_fits(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(10))))))
+}
+
+example "TC157-resources-atomic-4--1" {
+    assert(¬(inl_reserve(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(10)),ca_yes())=IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9))))
+}
+
+example "TC157-resources-quota-4-1" {
+    assert(¬(inl_fits(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(12)))))
+}
+
+example "TC157-resources-atomic-4-1" {
+    assert(¬(inl_reserve(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(12)),ca_yes())=IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11))))
+}
+
+example "TC157-resources-policy-unbound" {
+    assert(¬(inl_reserve(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(2)),IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11)),ca_no())=IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9))))
+}
+
+example "TC157-resources-work-must-be-charged" {
+    assert(¬(¬(inl_fits(IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(9)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(0)),IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11))))))
+}
+
+example "TC157-resources-work-wrap" {
+    assert(¬(¬(inl_fits(IFCounts(ca_u(0),ca_u(0),ca_u(0),ca_u(0),ca_u(18446744073709551615)),IFCounts(ca_u(0),ca_u(0),ca_u(0),ca_u(0),ca_u(1)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(1),ca_u(18446744073709551615))))))
+}
+
+example "TC157-resources-byte-representation" {
+    assert(¬(¬(inl_fits(IFCounts(ca_u(0),ca_u(0),ca_u(0),ca_u(0),ca_u(0)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(1),ca_u(1)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(9223372036854775808),ca_u(1))))))
+}
+
+example "TC157-resources-retire-live-only" {
+    assert(¬(inl_retire(IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(0)),ca_yes())=IFCounts(ca_u(2),ca_u(3),ca_u(1),ca_u(128),ca_u(11))))
+}
+
+example "TC157-resources-retire-refused-27" {
+    assert(¬(inl_retire(IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(1)),ca_yes())=IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11))))
+}
+
+example "TC157-resources-retire-refused-28" {
+    assert(¬(inl_retire(IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11)),IFCounts(ca_u(10),ca_u(1),ca_u(1),ca_u(32),ca_u(0)),ca_yes())=IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11))))
+}
+
+example "TC157-resources-retire-refused-29" {
+    assert(¬(inl_retire(IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11)),IFCounts(ca_u(1),ca_u(1),ca_u(1),ca_u(32),ca_u(0)),ca_no())=IFCounts(ca_u(3),ca_u(4),ca_u(2),ca_u(160),ca_u(11))))
+}
+
+example "TC157-resources-publication-none" {
+    assert(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "TC157-resources-publication-bytes" {
+    assert(¬(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(8)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "TC157-resources-publication-length" {
+    assert(¬(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(25),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "TC157-resources-publication-epoch" {
+    assert(¬(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(3),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "TC157-resources-publication-format" {
+    assert(¬(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(143),ca_yes(),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "TC157-resources-publication-policy" {
+    assert(¬(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_no(),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "TC157-resources-publication-validation" {
+    assert(¬(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_no(),ca_yes(),ca_yes()))))
+}
+
+example "TC157-resources-publication-authority" {
+    assert(¬(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_no(),ca_yes()))))
+}
+
+example "TC157-resources-publication-quota" {
+    assert(¬(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_no()))))
+}
+
+example "TC157-resources-fixed-point-none" {
+    assert(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "TC157-resources-fixed-point-bytes" {
+    assert(¬(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(8)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "TC157-resources-fixed-point-first" {
+    assert(¬(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_no(),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "TC157-resources-fixed-point-second" {
+    assert(¬(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_no(),ca_yes(),ca_yes()))))
+}
+
+example "TC157-resources-fixed-point-lineage" {
+    assert(¬(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_no(),ca_yes()))))
+}
+
+example "TC157-resources-fixed-point-abi" {
+    assert(¬(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_no()))))
+}

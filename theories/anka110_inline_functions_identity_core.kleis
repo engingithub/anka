@@ -1,0 +1,20 @@
+import "anka110_inline_functions_linkage_core.kleis"
+data IFKey = IFLocal(unit : BitVec64,name : BitVec64) | IFGlobal(name : BitVec64) | IFNoKey
+data IFBinding = IFBinding(key : IFKey,provider : BitVec64) | IFNoBinding
+define inl_bind_local(t : IFTU) = match t { IFInvalidTU => IFNoBinding |
+ IFTU(u,n,s,l,i,a,f,b,r,m,h) =>
+ if inl_finish(t)=IFInternalBody then IFBinding(IFLocal(u,n),u) else IFNoBinding }
+define inl_bind_global(r : IFResolution) = match r {
+ IFResolved(u,n) => if u≠ca_u(0) ∧ n≠ca_u(0) then IFBinding(IFGlobal(n),u) else IFNoBinding |
+ IFUnused => IFNoBinding | IFLinkRejected => IFNoBinding }
+define inl_direct(b : IFBinding,requester : BitVec64,k : IFKey) = match b {
+ IFNoBinding => ca_no() | IFBinding(key,p) => match key {
+ IFLocal(u,n) => requester=u ∧ k=key ∧ p=u ∧ u≠ca_u(0) ∧ n≠ca_u(0) |
+ IFGlobal(n) => k=key ∧ n≠ca_u(0) ∧ p≠ca_u(0) ∧ requester≠ca_u(0) |
+ IFNoKey => ca_no() } }
+define inl_binding_valid(b : IFBinding) = match b {
+ IFNoBinding => ca_no() | IFBinding(key,p) => match key {
+ IFLocal(u,n) => u≠ca_u(0) ∧ n≠ca_u(0) ∧ p=u |
+ IFGlobal(n) => n≠ca_u(0) ∧ p≠ca_u(0) |
+ IFNoKey => ca_no() } }
+define inl_same_binding(a : IFBinding,b : IFBinding) = inl_binding_valid(a) ∧ a=b
