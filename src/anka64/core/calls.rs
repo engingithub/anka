@@ -106,7 +106,16 @@ impl Anka64Core {
             let pointer=pointer_type(r);
             let value=match *location {
                 Location::Register(lane)=>if pointer{Value::Pointer(self.authenticated_pointer(fabric,lane)?)}else{
-                    if self.pointer_pairs[lane as usize/2].is_some(){return Err(control());}Value::Scalar(self.r[lane as usize])
+                    let i=lane as usize;
+                    if self.pointer_pairs[i/2].is_some(){return Err(control());}
+                    let kind=u64::from_le_bytes(r[..8].try_into().unwrap());
+                    if kind==19 {
+                        if i>=7 || self.pointer_pairs[(i+1)/2].is_some(){return Err(control());}
+                        Value::Wide(self.r[i],self.r[i+1])
+                    }else{
+                        if (kind==16 && self.r[i]>u16::MAX as u64) || (kind==17 && self.r[i]>u32::MAX as u64){return Err(control());}
+                        Value::Scalar(self.r[i])
+                    }
                 },
                 Location::Packet(offset)=>{
                     let base=packet.ok_or_else(control)?;
@@ -216,7 +225,12 @@ impl Anka64Core {
         self.install_call_value(fabric,rd,value)
     }
     fn install_call_value(&mut self,fabric:&Fabric,rd:u8,value:Value)->Result<(),PointerMachineError>{
-        match value {Value::Scalar(v)=>{self.write_register(rd as usize,v);Ok(())},Value::Pointer(p)=>{
+        match value {Value::Wide(lo,hi)=>{
+            if rd>=12{return Err(control());}
+            self.write_register(rd as usize,lo);
+            self.write_register(rd as usize+1,hi);
+            Ok(())
+        },Value::Scalar(v)=>{self.write_register(rd as usize,v);Ok(())},Value::Pointer(p)=>{
             if let Some(p)=p{self.check_application_pointer(fabric,p)?;}self.install_pointer(rd,p)
         }}
     }

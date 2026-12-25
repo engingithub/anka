@@ -1361,3 +1361,7 @@ mod bootstrap_tables_tests;
 #[cfg(test)]
 #[path = "dev_compiler/seed_source_tests.rs"]
 mod seed_source_tests;
+
+#[cfg(test)]
+#[path = "dev_compiler/fp03_tests.rs"]
+mod fp03_tests;

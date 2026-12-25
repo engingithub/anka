@@ -59,7 +59,21 @@ if(x<value){return 0-1;}
 return x&((0-1)-(a-1));
 }
 
+int fpword(int t){return (16<=t)&(t<=21);}
+int fpnumber(int t){return ((6<=t)&(t<=9))|(t==11)|(t==12)|fpword(t);}
+int fpvalid(int q){
+int rt=*(q+112);int n=*(q+120);int i=0;int lane=0;int usefp=fpword(rt);
+int hasfloat=(16<=rt)&(rt<=19);int ok=(rt==3)|fpnumber(rt);
+while(i<n){
+int t=*(q+128+i*8);usefp=usefp|fpword(t);hasfloat=hasfloat|((16<=t)&(t<=19));
+if(t==1007){lane=((lane+1)&(0-2))+2;}
+else{ok=ok&fpnumber(t);lane=lane+1+(t==19);}
+i=i+1;}
+if(usefp==0){return 1;}
+return ok&hasfloat&(lane<=8)&(*(q+104)==0)&(*(q+80)==1);}
+
 int pubtype(int t){
+if(fpword(t)){return 1;}
 if(t<0){return 0;}
 int scale=1000;
 while(scale<=(t>>1)){scale=scale<<1;}
@@ -100,7 +114,7 @@ int teq(int a,int b,int n){int i=0;while(i<n){if(rb(a+i)!=rb(b+i)){return 0;}i=i
 int tname(int a){if(firstc(rb(a))==0){return 0;}int i=1;while((i<64)&(rb(a+i)!=0)){if(restc(rb(a+i))==0){return 0;}i=i+1;}if(i==64){return 0;}while(i<64){if(rb(a+i)!=0){return 0;}i=i+1;}return 1;}
 int tfind(int b,int tag){int h=tbase(b);int d=h+40;int i=0;while(i<*(h+24)){if(teq(d,tag,64)==1){return d;}d=d+112+*(d+88)*176;i=i+1;}return 0;}
 int tfuns(int b){int h=tbase(b);int d=h+40;int i=0;while(i<*(h+24)){d=d+112+*(d+88)*176;i=i+1;}return d;}
-int trefok(int b,int r){int kind=*r;int depth=*(r+8);if((kind<1)|(14<kind)|(depth<0)|(63<depth)){return 0;}if(kind==4){if(tdname(r+16)==0){return 0;}if(tfind(b,r+16)==0){return 0;}}else{int i=0;while(i<64){if(rb(r+16+i)!=0){return 0;}i=i+1;}}if(depth<31){if((*(r+80)>>(2*(depth+1)))!=0){return 0;}if(*(r+88)!=0){return 0;}}
+int trefok(int b,int r){int kind=*r;int depth=*(r+8);if((kind<1)|((14<kind)&((fpword(kind)==0)|(depth!=0)))|(depth<0)|(63<depth)){return 0;}if(kind==4){if(tdname(r+16)==0){return 0;}if(tfind(b,r+16)==0){return 0;}}else{int i=0;while(i<64){if(rb(r+16+i)!=0){return 0;}i=i+1;}}if(depth<31){if((*(r+80)>>(2*(depth+1)))!=0){return 0;}if(*(r+88)!=0){return 0;}}
 if((31<=depth)&(depth<63)){if((*(r+88)>>(2*(depth-31)))!=0){return 0;}}
 return 1;}
 int tproduct(int a,int b,int limit){if((a<0)|(b<0)|(limit<0)){return 0-1;}int total=0;while(b!=0){if((b&1)!=0){if(limit-total<a){return 0-1;}total=total+a;}b=b>>1;if(b!=0){if(limit-a<a){return 0-1;}a=a+a;}}return total;}
@@ -310,6 +324,7 @@ if((sec!=0)|(val!=0)|((kind==2)&(size!=0))|((kind==1)&((size<0)|(1<size)|((size=
 }
 p=0;
 while(p<ac){int pt=*(q+128+p*8);if((pt==3)|((pubtype(pt)==0)&(tbase(b)==b+*(b+24)))){return 0;}p=p+1;}
+if(fpvalid(q)==0){return 0;}
 while(p<8){if(*(q+128+p*8)!=0){return 0;}p=p+1;}
 int t=s+1;
 while(t<sc){

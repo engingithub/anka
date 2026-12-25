@@ -113,9 +113,46 @@ fn aligned(value: u64, alignment: u64) -> bool {
     alignment != 0 && alignment.is_power_of_two() && value % alignment == 0
 }
 
+/// FP01 v1 logical scalar tags. The tag for binary128 occupies one
+/// signature position and two ordinary registers, even at odd indices.
+pub fn soft_float_registers(result: u64, args: &[u64]) -> Option<Vec<u8>> {
+    if args.len() > 8
+        || !matches!(result, 3 | 6..=9 | 11..=12 | 16..=21)
+        || !std::iter::once(&result)
+            .chain(args)
+            .any(|&t| matches!(t, 16..=19))
+    {
+        return None;
+    }
+    fp_argument_registers(args)
+}
+
+pub(crate) fn fp_argument_registers(args:&[u64]) -> Option<Vec<u8>> {
+    if args.len()>8 {return None;}
+    let mut lane = 0;
+    let mut regs = Vec::with_capacity(args.len());
+    for &tag in args {
+        let words = match tag {
+            1007 => {
+                lane = (lane + 1) & !1;
+                2
+            } // protected unsigned char *
+            19 => 2,
+            6..=9 | 11..=12 | 16..=18 | 20..=21 => 1,
+            _ => return None,
+        };
+        regs.push(lane);
+        lane += words;
+        if lane > 8 {
+            return None;
+        }
+    }
+    Some(regs)
+}
+
 fn portable_public_type(type_tag: u64) -> bool {
     // Untrusted AOM tags must not control an unbounded subtraction loop.
-    matches!(type_tag % 1000, 1 | 2 | 3 | 5..=14) && type_tag/1000<=63
+    matches!(type_tag,16..=21) || matches!(type_tag % 1000, 1 | 2 | 3 | 5..=14) && type_tag/1000<=63
 }
 
 fn checked_range(offset: u64, size: u64, total: u64) -> Result<std::ops::Range<usize>, AomError> {
@@ -294,6 +331,11 @@ impl AomModule {
                     return Err(AomError::BadSymbol);
                 }
                 parameter_types.push(parameter_type);
+            }
+            if std::iter::once(&return_type).chain(&parameter_types).any(|&t| matches!(t,16..=21))
+                && (size != 0 || kind != AOM_SYMBOL_FUNCTION
+                    || soft_float_registers(return_type,&parameter_types).is_none()) {
+                return Err(AomError::BadSymbol);
             }
             for p in checked_params..AOM_INLINE_PARAMETERS {
                 if read_u64(bytes, base + 128 + p * 8)? != 0 {

@@ -17,6 +17,18 @@ impl ArgumentLayout {
     pub fn new(arguments:&[TypeRef],fixed:usize,policy:CompilerRunConfig)->Result<Self,FrameError>{
         if arguments.len()>policy.call_arguments || fixed>arguments.len(){return Err(FrameError::Capacity);}
         let mut locations=Vec::new();locations.try_reserve_exact(arguments.len()).map_err(|_|FrameError::Capacity)?;
+        if arguments.iter().any(|r| matches!(word(r,0), Ok(16..=21))) {
+            if fixed!=arguments.len() || arguments.len()>8 {return Err(FrameError::Manifest);}
+            let tags=arguments.iter().map(|r| {
+                let kind=word(r,0)?;
+                match word(r,8)? {
+                    0=>Ok(kind), 1 if kind==7=>Ok(1007), _=>Err(FrameError::Manifest)
+                }
+            }).collect::<Result<Vec<_>,_>>()?;
+            let regs=super::aom::fp_argument_registers(&tags).ok_or(FrameError::Manifest)?;
+            locations.extend(regs.into_iter().map(Location::Register));
+            return Ok(Self{locations,packet_bytes:0});
+        }
         let(mut lane,mut bytes,mut spill)=(0usize,0usize,false);
         for (i,r) in arguments.iter().enumerate(){
             let pair=pointer_type(r);let lanes=if pair{2}else{1};
@@ -149,6 +161,11 @@ impl CallMetadata {
                 if site.kind==0{
                     if !matches!(insn.desc.semantics,Sem::Call|Sem::PointerCall){return Err(FrameError::Manifest);}
                     let (signature,variadic)=types.callable_signature(&site.expected,&mut work).map_err(|_|FrameError::Manifest)?;
+                    if signature.iter().any(|r| matches!(word(r,0), Ok(16..=21))) {
+                        if variadic || insn.desc.semantics!=Sem::Call || signature.len()>9 {return Err(FrameError::Manifest);}
+                        let tags=signature.iter().map(|r| Ok(word(r,0)?+1000*word(r,8)?)).collect::<Result<Vec<_>,FrameError>>()?;
+                        super::aom::soft_float_registers(tags[0],&tags[1..]).ok_or(FrameError::Manifest)?;
+                    }
                     let fixed=signature.len()-1;
                     if site.arguments.len()<fixed||(!variadic&&site.arguments.len()!=fixed){return Err(FrameError::Manifest);}
                     for (a,b) in site.arguments.iter().zip(&signature[1..]){
@@ -206,7 +223,7 @@ impl CallMetadata {
 
 use super::scoped_pointers::{ScopedPointer,heap::AllocationOwner};
 #[derive(Clone,Copy,Debug)]
-pub(crate) enum Value {Scalar(u64),Pointer(Option<ScopedPointer>)}
+pub(crate) enum Value {Scalar(u64),Wide(u64,u64),Pointer(Option<ScopedPointer>)}
 #[derive(Clone,Debug)]
 pub(crate) struct Invocation {
     pub depth:usize,pub lease:u64,pub module:usize,pub site:Option<u64>,

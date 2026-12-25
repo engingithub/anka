@@ -712,7 +712,14 @@ return 1;}
 int q17(int d){if((65535<<16)<=d){q3(16);return 0;}return d+65536;}
 int q18(int d){d=qtbare(d);if(((1<<28)<d)&(d<((1<<28)+65536))){return 0;}return 65536<=d;}
 int q19(int d){return qtbare(d)-65536;}
-int q20(int g,int m){int at=qtlookup(g,m,0);if(at!=0){if((*(at+24)==1)){return *(at+32);}}return 0;}
+int q20(int g,int m){int at=qtlookup(g,m,0);
+if(2<=*68480){
+if(m==8){if((q0(g+0)==95)&(q0(g+1)==70)&(q0(g+2)==108)&(q0(g+3)==111)&(q0(g+4)==97)&(q0(g+5)==116)&(q0(g+6)==49)&(q0(g+7)==54)){return 16;}}
+if(m==5){if((q0(g+0)==102)&(q0(g+1)==108)&(q0(g+2)==111)&(q0(g+3)==97)&(q0(g+4)==116)){return 17;}}
+if(m==6){if((q0(g+0)==100)&(q0(g+1)==111)&(q0(g+2)==117)&(q0(g+3)==98)&(q0(g+4)==108)&(q0(g+5)==101)){return 18;}}
+if(m==9){if((q0(g+0)==95)&(q0(g+1)==70)&(q0(g+2)==108)&(q0(g+3)==111)&(q0(g+4)==97)&(q0(g+5)==116)&(q0(g+6)==49)&(q0(g+7)==50)&(q0(g+8)==56)){return 19;}}
+}
+if(at!=0){if((*(at+24)==1)){return *(at+32);}}return 0;}
 int q21(int g,int m,int d){return qtbind((g<<8)|m,1,d);}
 int q22(int g,int m){int at=qtlookup(g,m,1);if(at!=0){if(*(at+24)==4){return *(at+32);}}return 0-1;}
 int q23(int g,int m,int kind){int tag=qtlookup(g,m,1);int i=*49272;int at=0;
@@ -721,6 +728,7 @@ if(qsdir(17)<=i){q3(8);return 0-1;}at=qsdir(16)+i*48;*at=g;*(at+8)=m;*(at+16)=*4
 *(at+24)=0;*(at+32)=0;*(at+40)=1|(kind<<34);*49272=i+1;if(m!=0){qtbind((g<<8)|m,(4+kind*3),i);}return i;}
 int q24(int d){
 d=qtbare(d);if(qtint(d)==1){int bits=qtbits(d);if(bits<=8){return 1;}if(bits==16){return 2;}return 8;}
+if((16<=d)&(d<=19)){return 2<<(d-16);}
 
 if(((4096<<16)<d)&(d<(4097<<16))){return d-(4096<<16);}
 int ar=0;
@@ -746,6 +754,7 @@ return ar;
 }
 int q25(int d){
 d=qtbare(d);if(qtint(d)==1){int bits=qtbits(d);if(bits<=8){return 1;}if(bits==16){return 2;}return 8;}
+if((16<=d)&(d<=19)){return 2<<(d-16);}
 
 if(((4096<<16)<d)&(d<(4097<<16))){return 1;}
 int x=0;
@@ -950,13 +959,15 @@ int q61(int reg,int d,int slot){
 qtregconvert(reg,d);
 q35(q32(45,8,0,slot));
 if(q18(d)==1){q35(q32(41,reg,8,0));}
-else{q35(q33(43,reg,8,0)+qtwidth(d));}
+else{q35(q33(43,reg,8,0)+qtwidth(d));
+if(qtbare(d)==19){q35(q32(22,12,0,8));q35(q33(39,8,8,12));q35(q33(43,reg+1,8,0)+3);}}
 return 0;}
 int q62(int reg,int d,int slot){
 
 q35(q32(45,8,0,slot));
 if(q18(d)==1){q35(q32(40,reg,8,0));}
-else{q35(q33(42,reg,8,0)+qtwidth(d));}
+else{q35(q33(42,reg,8,0)+qtwidth(d));
+if(qtbare(d)==19){q35(q32(22,12,0,8));q35(q33(39,8,8,12));q35(q33(42,reg+1,8,0)+3);}}
 qtregconvert(reg,d);
 return 0;}
 int q38(int g,int m){
@@ -1162,10 +1173,10 @@ if(qaarray(d)==1){if(2<=*68480){qsgview(0,q24(d));}return q17(qaelem(d));}
 if((qctype(d)!=0)&(q18(d)==0)){return q17(d);}
 if((((packed>>33)&1))==0){return d;}
 if((100<=qtbare(d))&(qtbare(d)<4196)){return d;}
-if((qtint(d)==0)&(q18(d)==0)){q3(9);return 0;}
+if((qtint(d)==0)&(q18(d)==0)&((qtbare(d)<16)|(19<qtbare(d)))){q3(9);return 0;}
 if(2<=*68480){
 if(q18(d)==1){q35(q32(40,4,4,0));}
-else{q35(q33(42,4,4,0)+qtwidth(d));}
+else{if(qtbare(d)==19){q35(q32(22,12,0,8));q35(q33(39,8,4,12));q35(q33(42,4,4,0)+3);q35(q33(42,5,8,0)+3);}else{q35(q33(42,4,4,0)+qtwidth(d));}}
 }else{q35(q32(qtrawop(d,0),4,4,0));}
 qcfaccess(((packed>>48)&65535),0);qubool(d);qtconvert(d);return qtbare(d);
 }
@@ -2202,7 +2213,7 @@ i=i+1;}
 p=p+1;}
 return i;}
 int q57(int d){int tag=qttag(d);int depth=qtdepth(d);if(63<depth){return 0;}
-if((tag==3)|(qtint(tag)==1)){return 1;}if((depth!=0)&(100<=tag)&(tag<4196)){return 1;}return 0;}
+if((depth==0)&(16<=tag)&(tag<=19)){return 1;}if((tag==3)|(qtint(tag)==1)){return 1;}if((depth!=0)&(100<=tag)&(tag<4196)){return 1;}return 0;}
 int qsgwire(int d){int tag=qttag(d);if((100<=tag)&(tag<4196)){tag=4;}return qtdepth(d)*1000+tag;}
 int q58(int fi){
 int c6=0;
@@ -2570,7 +2581,7 @@ int qtcommon(int a,int b){int rank=0;int u=0;a=qtpromote(a);b=qtpromote(b);
 rank=qtrank(a);if(rank<qtrank(b)){rank=qtrank(b);}u=qtunsigned(a)|qtunsigned(b);
 if(rank==3){if(u==1){return 10;}return 1;}return 11+(rank-4)*2+u;
 }
-int qtwidth(int d){int n=q24(d);if(n==1){return 0;}if(n==2){return 1;}return 3;}
+int qtwidth(int d){int n=q24(d);if(n==4){return 2;}if(n==1){return 0;}if(n==2){return 1;}return 3;}
 int qtconvert(int d){
 int n=0;int jump=0;
 if(qtint(d)==0){return 0;}
@@ -3113,7 +3124,7 @@ qcfpatch(stop,*49224);qcfleave(*69720,(*(*69720)),4);qcfjump(yes);qcfpatch(end,*
 if((j==16)|(qtstart()==1)){return qtlocal(j==16);}
 if(j==9){q14();return 0;}
 if(j==2){q14();if(*49344==3){if(*49184!=9){q3(9);return 0;}q35(q32(22,0,0,0));}
-else{type=q47(0);if(q42(*49344,type)==0){q3(9);return 0;}qtconvert(*49344);if((2<=*68480)&(q18(*49344)==1)){q35(q33(38,0,4,0));}else{q35(q33(10,0,4,0));}}
+else{type=q47(0);if(q42(*49344,type)==0){q3(9);return 0;}qtconvert(*49344);if((2<=*68480)&(q18(*49344)==1)){q35(q33(38,0,4,0));}else{q35(q33(10,0,4,0));if(qtbare(*49344)==19){q35(q33(10,1,5,0));}}}
 qcfexpect(9);q49(0);return 1;
 }
 if(j==24){q14();qcfexpect(5);qcfcondition();qcfexpect(6);q35(q32(21,0,4,0));stop=qcfbranch(0);
@@ -3523,9 +3534,10 @@ qtconvert(d);node=qtalloc(40);if(node==0){return 0;}*(node+8)=d;
 if(2<=*68480){slot=q60(d,1);q61(4,d,slot);}else{q35(q32(17,15,15,8));q35(q32(33,4,15,0));}
 *(node+16)=slot;
 if(q18(d)==1){lane=q16(lane,2);}
-if((count>=fixed)|(8<lane+1+q18(d))){spill=1;}
+if((count>=fixed)|(8<lane+1+q18(d)+(qtbare(d)==19))){spill=1;}
+if((16<=qtbare(d))&(qtbare(d)<=19)&((spill!=0)|(variadic!=0)|(fi<0))){q3(12);return 0;}
 if(spill==1){bytes=q16(bytes,8+8*q18(d));*(node+24)=bytes;*(node+32)=1;bytes=bytes+8+8*q18(d);}
-else{*(node+24)=lane;lane=lane+1+q18(d);}
+else{*(node+24)=lane;lane=lane+1+q18(d)+(qtbare(d)==19);}
 if(tail==0){head=node;}else{*tail=node;}tail=node;count=count+1;
 if(*49184==10){q14();if(*49184==6){q3(12);return 0;}}else{if(*49184!=6){q3(12);return 0;}}
 }
@@ -3545,7 +3557,7 @@ if(packet<0){q35(q32(22,10,0,0));q35(q32(22,11,0,0));}else{q35(q32(45,10,0,packe
 pc=*49224;if(fi<0){q35(49<<26);}else{c6=qsdir(0)+fi*80;q35(50<<26);if((*(c6+24)==1)&(( *(c6+72)&64)==0)){q36(pc,*(c6+16));}else{q41(pc,fi);}}
 if(2<=*68480){*69864=count;*69872=packet;qcallsite(pc,type,head);}
 else{if(count!=0){q35(q32(16,15,15,count*8));}}
-d=qfnarg(type,0);if((2<=*68480)&(q18(d)==1)){q35(q33(38,4,0,0));}else{q35(q33(10,4,0,0));}return d;}
+d=qfnarg(type,0);if((2<=*68480)&(q18(d)==1)){q35(q33(38,4,0,0));}else{q35(q33(10,4,0,0));if(qtbare(d)==19){q35(q33(10,5,1,0));}}return d;}
 
 int qcmemit(int codebytes,int symbols){
 int start=*49224;int at=0;int f=0;int rec=0;int entries=0;int site=0;int args=0;int types=0;

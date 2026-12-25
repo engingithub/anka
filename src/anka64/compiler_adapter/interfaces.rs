@@ -130,7 +130,7 @@ impl<'a> TypeEvidence<'a> {
         work.take(1)?;
         if raw.len()!=REF_BYTES{return Err(TypeError::Bounds);}
         let r = Ref { raw };
-        if !(1..=14).contains(&r.kind()) || r.depth() > 63 { return Err(TypeError::Type); }
+        if (!(1..=14).contains(&r.kind()) && !(r.depth()==0 && matches!(r.kind(),16..=21))) || r.depth() > 63 { return Err(TypeError::Type); }
         if r.kind() == 4 {
             if !type_name(r.tag()) || self.find(r.tag(), work)?.is_none() { return Err(TypeError::Type); }
         } else if r.tag().iter().any(|&b| b != 0) { return Err(TypeError::Type); }
@@ -321,7 +321,7 @@ impl<'a> TypeEvidence<'a> {
                     return Err(TypeError::Signature); // no by-value struct ABI
                 }
                 if p > 0 {
-                    lane = if r.depth() > 0 { ((lane+1)&!1)+2 } else { lane+1 };
+                    lane = if r.depth() > 0 { ((lane+1)&!1)+2 } else { lane+1+usize::from(r.kind()==19) };
                     // Overflow is transported by the checked argument packet.
                 }
             }

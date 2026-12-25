@@ -49,7 +49,7 @@ def main():
     args = parser.parse_args()
     docs = Path(__file__).resolve().parents[1] / "docs"
     if args.mirror:
-        for name in ("Floating-point-roadmap.md", "FP01-soft-float-abi.md", "FP01-vectors.json"):
+        for name in ("Floating-point-roadmap.md", "FP01-soft-float-abi.md", "FP01-vectors.json", "FP03-runtime-imports.md"):
             if (docs / name).read_bytes() != (args.mirror / name).read_bytes():
                 raise ValueError(f"mirror differs for {name}")
     vectors = json.loads((docs / "FP01-vectors.json").read_text())
