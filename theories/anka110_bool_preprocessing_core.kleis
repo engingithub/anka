@@ -1,0 +1,22 @@
+// TC158. These are preprocessing decisions, before C expression typing.
+import "anka110_bool_tokens_core.kleis"
+import "anka110_preprocessing_expressions_core.kleis"
+import "anka110_preprocessing_conditionals_core.kleis"
+// For a remaining identifier after macro expansion, only true becomes one.
+// A replacement expression has already been parsed under PP136.
+data BKOperand = BKRemaining(word : BKWord) | BKReplacement(value : PPInt) | BKDefined(bound : Bool)
+define bk_pp_value(x : BKOperand) = match x {
+ BKRemaining(t) => PPInt(if t=BKTrue then pp_u(1) else pp_u(0),pp_no(),t≠BKInvalid) |
+ BKReplacement(v) => v |
+ BKDefined(b) => pp_bool(b) }
+define bk_if(parent : Bool,x : BKOperand,syntax_ok : Bool,tokens_ok : Bool,generated_defined : Bool) =
+ let v=bk_pp_value(x) in
+ let ok=pp_condition_admit(syntax_ok,tokens_ok,generated_defined,v) in
+ pp_if(parent,ok ∧ pp_truth(v),ok)
+// An unexpanded defined operand is queried in the macro table. Being a C
+// keyword does not create a macro. An ordinary rescan precedes keyword use.
+define bk_rescan(original : BKWord,replacement : BKWord,expanded : Bool,valid : Bool) =
+ if ¬valid ∨ original=BKInvalid then BKInvalid else if expanded then replacement else original
+// C23 stdbool.h compatibility surface, for an initially clean macro table.
+define bk_header(marker_one : Bool,defines_bool : Bool,defines_true : Bool,defines_false : Bool) =
+ marker_one ∧ ¬defines_bool ∧ ¬defines_true ∧ ¬defines_false

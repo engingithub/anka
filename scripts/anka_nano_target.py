@@ -18,7 +18,7 @@ def load_profile(path):
         raise ValueError('disabled feature selection changed; review required')
     if p['predefines'] != {'HAVE_CONFIG_H': '1', 'ANKA_NANO_CONFIGURATION_AUDIT': '1'}:
         raise ValueError('explicit configuration audit predefines required')
-    allowed = {'HAVE_UCHAR_H':'userspace/include/uchar.h','HAVE_LIBINTL_H':'userspace/include/libintl.h','HAVE_STDINT_H':'userspace/include/stdint.h','HAVE_STDIO_H':'userspace/include/stdio.h','HAVE_STDARG_H':'userspace/include/stdarg.h',
+    allowed = {'HAVE_STDBOOL_H':'userspace/include/stdbool.h','HAVE_UCHAR_H':'userspace/include/uchar.h','HAVE_LIBINTL_H':'userspace/include/libintl.h','HAVE_STDINT_H':'userspace/include/stdint.h','HAVE_STDIO_H':'userspace/include/stdio.h','HAVE_STDARG_H':'userspace/include/stdarg.h',
                'HAVE_STDLIB_H': 'userspace/include/stdlib.h',
                'HAVE_STRING_H': 'userspace/include/string.h',
                'HAVE_STRINGS_H': 'userspace/include/strings.h',

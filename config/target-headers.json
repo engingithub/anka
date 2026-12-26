@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "anka_port_revision": 7,
+  "anka_port_revision": 8,
   "name": "anka-th141-target-header-profile",
   "abi": {
     "char_bytes": 1,
@@ -73,6 +73,14 @@
       "state": "present",
       "style": "presence",
       "provider": "userspace/include/stdarg.h",
+      "value": "1"
+    },
+    {
+      "name": "HAVE_STDBOOL_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/stdbool.h",
       "value": "1"
     },
     {

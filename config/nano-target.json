@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "nano-9.3-full-editor-utf8-anka-audit",
-  "anka_revision": "TC154 selected uchar/C32 interface; actual GNU replacement decisions, NLS provider and complete dependency builds pending",
+  "anka_revision": "TC158 C23 Boolean keywords and stdbool.h, TC154 selected uchar/C32 interface, actual GNU replacement decisions, NLS provider and complete dependency builds pending",
   "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
   "configuration_status": "diagnostic partial configuration; production configure remains blocked",
   "configure_arguments": [
@@ -58,6 +58,7 @@
     "HAVE_STRINGS_H": "userspace/include/strings.h",
     "HAVE_DIRENT_H": "userspace/include/dirent.h",
     "HAVE_ERRNO_H": "userspace/include/errno.h",
+    "HAVE_STDBOOL_H": "userspace/include/stdbool.h",
     "HAVE_STDDEF_H": "userspace/include/stddef.h",
     "HAVE_SYS_TYPES_H": "userspace/include/sys/types.h",
     "HAVE_LIMITS_H": "userspace/include/limits.h",

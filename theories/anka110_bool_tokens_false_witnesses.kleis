@@ -1,0 +1,226 @@
+// Generated TC158 witnesses. Edit the generator.
+import "anka110_bool_tokens_core.kleis"
+
+example "TC158-tokens-bool" {
+    assert(¬(bk_token(PPWord(pp_u(1819242338)),pp_u(4),pp_yes(),pp_yes())=BKBool))
+}
+
+example "TC158-tokens-bool-nonidentifier" {
+    assert(¬(bk_token(PPWord(pp_u(1819242338)),pp_u(4),pp_no(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-bool-partial" {
+    assert(¬(bk_token(PPWord(pp_u(1819242338)),pp_u(4),pp_yes(),pp_no())=BKInvalid))
+}
+
+example "TC158-tokens-bool-identifier-prefix" {
+    assert(¬(bk_token(PPWord(pp_u(216567607138)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-bool-identifier-suffix" {
+    assert(¬(bk_token(PPWord(pp_u(465726038648)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-bool-short" {
+    assert(¬(bk_token(PPWord(pp_u(7303010)),pp_u(3),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-bool-case" {
+    assert(¬(bk_token(PPWord(pp_u(1280266050)),pp_u(4),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-bool-mutate-0" {
+    assert(¬(bk_token(PPWord(pp_u(1819242362)),pp_u(4),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-bool-mutate-1" {
+    assert(¬(bk_token(PPWord(pp_u(1819245154)),pp_u(4),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-bool-mutate-2" {
+    assert(¬(bk_token(PPWord(pp_u(1819963234)),pp_u(4),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-bool-mutate-3" {
+    assert(¬(bk_token(PPWord(pp_u(2054123362)),pp_u(4),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-bool-reserved" {
+    assert(¬(¬(bk_name(BKBool,pp_yes()))))
+}
+
+example "TC158-tokens-_Bool" {
+    assert(¬(bk_token(PPWord(pp_u(465726030431)),pp_u(5),pp_yes(),pp_yes())=BKLegacy))
+}
+
+example "TC158-tokens-_Bool-nonidentifier" {
+    assert(¬(bk_token(PPWord(pp_u(465726030431)),pp_u(5),pp_no(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-_Bool-partial" {
+    assert(¬(bk_token(PPWord(pp_u(465726030431)),pp_u(5),pp_yes(),pp_no())=BKInvalid))
+}
+
+example "TC158-tokens-_Bool-identifier-prefix" {
+    assert(¬(bk_token(PPWord(pp_u(55441307419231)),pp_u(6),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-_Bool-identifier-suffix" {
+    assert(¬(bk_token(PPWord(pp_u(119225863790456)),pp_u(6),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-_Bool-short" {
+    assert(¬(bk_token(PPWord(pp_u(1869562463)),pp_u(4),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-_Bool-case" {
+    assert(¬(bk_token(PPWord(pp_u(327748117087)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-_Bool-mutate-0" {
+    assert(¬(bk_token(PPWord(pp_u(465726030458)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-_Bool-mutate-1" {
+    assert(¬(bk_token(PPWord(pp_u(465726044767)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-_Bool-mutate-2" {
+    assert(¬(bk_token(PPWord(pp_u(465726751327)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-_Bool-mutate-3" {
+    assert(¬(bk_token(PPWord(pp_u(465910579807)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-_Bool-mutate-4" {
+    assert(¬(bk_token(PPWord(pp_u(525855572575)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-_Bool-reserved" {
+    assert(¬(¬(bk_name(BKLegacy,pp_yes()))))
+}
+
+example "TC158-tokens-true" {
+    assert(¬(bk_token(PPWord(pp_u(1702195828)),pp_u(4),pp_yes(),pp_yes())=BKTrue))
+}
+
+example "TC158-tokens-true-nonidentifier" {
+    assert(¬(bk_token(PPWord(pp_u(1702195828)),pp_u(4),pp_no(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-true-partial" {
+    assert(¬(bk_token(PPWord(pp_u(1702195828)),pp_u(4),pp_yes(),pp_no())=BKInvalid))
+}
+
+example "TC158-tokens-true-identifier-prefix" {
+    assert(¬(bk_token(PPWord(pp_u(216450560628)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-true-identifier-suffix" {
+    assert(¬(bk_token(PPWord(pp_u(435762132088)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-true-short" {
+    assert(¬(bk_token(PPWord(pp_u(7697012)),pp_u(3),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-true-case" {
+    assert(¬(bk_token(PPWord(pp_u(1163219540)),pp_u(4),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-true-mutate-0" {
+    assert(¬(bk_token(PPWord(pp_u(1702195834)),pp_u(4),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-true-mutate-1" {
+    assert(¬(bk_token(PPWord(pp_u(1702197876)),pp_u(4),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-true-mutate-2" {
+    assert(¬(bk_token(PPWord(pp_u(1702523508)),pp_u(4),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-true-mutate-3" {
+    assert(¬(bk_token(PPWord(pp_u(2054517364)),pp_u(4),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-true-reserved" {
+    assert(¬(¬(bk_name(BKTrue,pp_yes()))))
+}
+
+example "TC158-tokens-false" {
+    assert(¬(bk_token(PPWord(pp_u(435728179558)),pp_u(5),pp_yes(),pp_yes())=BKFalse))
+}
+
+example "TC158-tokens-false-nonidentifier" {
+    assert(¬(bk_token(PPWord(pp_u(435728179558)),pp_u(5),pp_no(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-false-partial" {
+    assert(¬(bk_token(PPWord(pp_u(435728179558)),pp_u(5),pp_yes(),pp_no())=BKInvalid))
+}
+
+example "TC158-tokens-false-identifier-prefix" {
+    assert(¬(bk_token(PPWord(pp_u(55411309568358)),pp_u(6),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-false-identifier-suffix" {
+    assert(¬(bk_token(PPWord(pp_u(111546413966968)),pp_u(6),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-false-short" {
+    assert(¬(bk_token(PPWord(pp_u(1936482662)),pp_u(4),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-false-case" {
+    assert(¬(bk_token(PPWord(pp_u(297750249798)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-false-mutate-0" {
+    assert(¬(bk_token(PPWord(pp_u(435728179578)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-false-mutate-1" {
+    assert(¬(bk_token(PPWord(pp_u(435728185958)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-false-mutate-2" {
+    assert(¬(bk_token(PPWord(pp_u(435729097062)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-false-mutate-3" {
+    assert(¬(bk_token(PPWord(pp_u(435845620070)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-false-mutate-4" {
+    assert(¬(bk_token(PPWord(pp_u(525922492774)),pp_u(5),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-false-reserved" {
+    assert(¬(¬(bk_name(BKFalse,pp_yes()))))
+}
+
+example "TC158-tokens-zero-length" {
+    assert(¬(bk_token(PPWord(pp_u(0)),pp_u(0),pp_yes(),pp_yes())=BKInvalid))
+}
+
+example "TC158-tokens-fixture-overrun" {
+    assert(¬(bk_token(PPWord(pp_u(1702195828)),pp_u(9),pp_yes(),pp_yes())=BKInvalid))
+}
+
+example "TC158-tokens-long-identifier" {
+    assert(¬(bk_token(PPSnapshot(pp_u(17)),pp_u(256),pp_yes(),pp_yes())=BKOther))
+}
+
+example "TC158-tokens-ordinary" {
+    assert(¬(bk_name(BKOther,pp_yes())))
+}
+
+example "TC158-tokens-other-reserved" {
+    assert(¬(¬(bk_name(BKOther,pp_no()))))
+}
+
+example "TC158-tokens-invalid-name" {
+    assert(¬(¬(bk_name(BKInvalid,pp_yes()))))
+}

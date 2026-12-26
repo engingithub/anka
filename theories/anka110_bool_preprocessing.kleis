@@ -1,0 +1,342 @@
+// Generated TC158 witnesses. Edit the generator.
+import "anka110_bool_preprocessing_core.kleis"
+
+example "TC158-preprocessing-remaining-True" {
+    assert(bk_pp_value(BKRemaining(BKTrue))=PPInt(pp_u(1),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-remaining-False" {
+    assert(bk_pp_value(BKRemaining(BKFalse))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-remaining-Bool" {
+    assert(bk_pp_value(BKRemaining(BKBool))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-remaining-Legacy" {
+    assert(bk_pp_value(BKRemaining(BKLegacy))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-remaining-Other" {
+    assert(bk_pp_value(BKRemaining(BKOther))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-remaining-Invalid" {
+    assert(bk_pp_value(BKRemaining(BKInvalid))=PPInt(pp_u(0),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-defined-False" {
+    assert(bk_pp_value(BKDefined(pp_no()))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-defined-True" {
+    assert(bk_pp_value(BKDefined(pp_yes()))=PPInt(pp_u(1),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-rescan-True-False-False" {
+    assert(bk_rescan(BKTrue,BKFalse,pp_no(),pp_yes())=BKTrue)
+}
+
+example "TC158-preprocessing-rescan-True-False-True" {
+    assert(bk_rescan(BKTrue,BKFalse,pp_yes(),pp_yes())=BKFalse)
+}
+
+example "TC158-preprocessing-rescan-True-True-False" {
+    assert(bk_rescan(BKTrue,BKTrue,pp_no(),pp_yes())=BKTrue)
+}
+
+example "TC158-preprocessing-rescan-True-True-True" {
+    assert(bk_rescan(BKTrue,BKTrue,pp_yes(),pp_yes())=BKTrue)
+}
+
+example "TC158-preprocessing-rescan-True-Other-False" {
+    assert(bk_rescan(BKTrue,BKOther,pp_no(),pp_yes())=BKTrue)
+}
+
+example "TC158-preprocessing-rescan-True-Other-True" {
+    assert(bk_rescan(BKTrue,BKOther,pp_yes(),pp_yes())=BKOther)
+}
+
+example "TC158-preprocessing-rescan-True-Invalid-False" {
+    assert(bk_rescan(BKTrue,BKInvalid,pp_no(),pp_yes())=BKTrue)
+}
+
+example "TC158-preprocessing-rescan-True-Invalid-True" {
+    assert(bk_rescan(BKTrue,BKInvalid,pp_yes(),pp_yes())=BKInvalid)
+}
+
+example "TC158-preprocessing-rescan-False-False-False" {
+    assert(bk_rescan(BKFalse,BKFalse,pp_no(),pp_yes())=BKFalse)
+}
+
+example "TC158-preprocessing-rescan-False-False-True" {
+    assert(bk_rescan(BKFalse,BKFalse,pp_yes(),pp_yes())=BKFalse)
+}
+
+example "TC158-preprocessing-rescan-False-True-False" {
+    assert(bk_rescan(BKFalse,BKTrue,pp_no(),pp_yes())=BKFalse)
+}
+
+example "TC158-preprocessing-rescan-False-True-True" {
+    assert(bk_rescan(BKFalse,BKTrue,pp_yes(),pp_yes())=BKTrue)
+}
+
+example "TC158-preprocessing-rescan-False-Other-False" {
+    assert(bk_rescan(BKFalse,BKOther,pp_no(),pp_yes())=BKFalse)
+}
+
+example "TC158-preprocessing-rescan-False-Other-True" {
+    assert(bk_rescan(BKFalse,BKOther,pp_yes(),pp_yes())=BKOther)
+}
+
+example "TC158-preprocessing-rescan-False-Invalid-False" {
+    assert(bk_rescan(BKFalse,BKInvalid,pp_no(),pp_yes())=BKFalse)
+}
+
+example "TC158-preprocessing-rescan-False-Invalid-True" {
+    assert(bk_rescan(BKFalse,BKInvalid,pp_yes(),pp_yes())=BKInvalid)
+}
+
+example "TC158-preprocessing-bad-paste" {
+    assert(bk_rescan(BKOther,BKTrue,pp_yes(),pp_no())=BKInvalid)
+}
+
+example "TC158-preprocessing-expanded-zero" {
+    assert(bk_pp_value(BKReplacement(PPInt(pp_u(0),pp_no(),pp_yes())))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-expanded-numeric" {
+    assert(bk_pp_value(BKReplacement(PPInt(pp_u(42),pp_no(),pp_yes())))=PPInt(pp_u(42),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-expanded-true" {
+    assert(bk_pp_value(BKRemaining(bk_rescan(BKOther,BKTrue,pp_yes(),pp_yes())))=PPInt(pp_u(1),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-True-0000" {
+    assert(bk_if(pp_no(),BKRemaining(BKTrue),pp_no(),pp_no(),pp_no())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-True-0001" {
+    assert(bk_if(pp_no(),BKRemaining(BKTrue),pp_no(),pp_no(),pp_yes())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-True-0010" {
+    assert(bk_if(pp_no(),BKRemaining(BKTrue),pp_no(),pp_yes(),pp_no())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-True-0011" {
+    assert(bk_if(pp_no(),BKRemaining(BKTrue),pp_no(),pp_yes(),pp_yes())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-True-0100" {
+    assert(bk_if(pp_no(),BKRemaining(BKTrue),pp_yes(),pp_no(),pp_no())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-True-0101" {
+    assert(bk_if(pp_no(),BKRemaining(BKTrue),pp_yes(),pp_no(),pp_yes())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-True-0110" {
+    assert(bk_if(pp_no(),BKRemaining(BKTrue),pp_yes(),pp_yes(),pp_no())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-True-0111" {
+    assert(bk_if(pp_no(),BKRemaining(BKTrue),pp_yes(),pp_yes(),pp_yes())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-True-1000" {
+    assert(bk_if(pp_yes(),BKRemaining(BKTrue),pp_no(),pp_no(),pp_no())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-True-1001" {
+    assert(bk_if(pp_yes(),BKRemaining(BKTrue),pp_no(),pp_no(),pp_yes())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-True-1010" {
+    assert(bk_if(pp_yes(),BKRemaining(BKTrue),pp_no(),pp_yes(),pp_no())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-True-1011" {
+    assert(bk_if(pp_yes(),BKRemaining(BKTrue),pp_no(),pp_yes(),pp_yes())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-True-1100" {
+    assert(bk_if(pp_yes(),BKRemaining(BKTrue),pp_yes(),pp_no(),pp_no())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-True-1101" {
+    assert(bk_if(pp_yes(),BKRemaining(BKTrue),pp_yes(),pp_no(),pp_yes())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-True-1110" {
+    assert(bk_if(pp_yes(),BKRemaining(BKTrue),pp_yes(),pp_yes(),pp_no())=PPBranch(pp_yes(),pp_yes(),pp_yes(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-True-1111" {
+    assert(bk_if(pp_yes(),BKRemaining(BKTrue),pp_yes(),pp_yes(),pp_yes())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-False-0000" {
+    assert(bk_if(pp_no(),BKRemaining(BKFalse),pp_no(),pp_no(),pp_no())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-False-0001" {
+    assert(bk_if(pp_no(),BKRemaining(BKFalse),pp_no(),pp_no(),pp_yes())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-False-0010" {
+    assert(bk_if(pp_no(),BKRemaining(BKFalse),pp_no(),pp_yes(),pp_no())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-False-0011" {
+    assert(bk_if(pp_no(),BKRemaining(BKFalse),pp_no(),pp_yes(),pp_yes())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-False-0100" {
+    assert(bk_if(pp_no(),BKRemaining(BKFalse),pp_yes(),pp_no(),pp_no())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-False-0101" {
+    assert(bk_if(pp_no(),BKRemaining(BKFalse),pp_yes(),pp_no(),pp_yes())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-False-0110" {
+    assert(bk_if(pp_no(),BKRemaining(BKFalse),pp_yes(),pp_yes(),pp_no())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-False-0111" {
+    assert(bk_if(pp_no(),BKRemaining(BKFalse),pp_yes(),pp_yes(),pp_yes())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-False-1000" {
+    assert(bk_if(pp_yes(),BKRemaining(BKFalse),pp_no(),pp_no(),pp_no())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-False-1001" {
+    assert(bk_if(pp_yes(),BKRemaining(BKFalse),pp_no(),pp_no(),pp_yes())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-False-1010" {
+    assert(bk_if(pp_yes(),BKRemaining(BKFalse),pp_no(),pp_yes(),pp_no())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-False-1011" {
+    assert(bk_if(pp_yes(),BKRemaining(BKFalse),pp_no(),pp_yes(),pp_yes())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-False-1100" {
+    assert(bk_if(pp_yes(),BKRemaining(BKFalse),pp_yes(),pp_no(),pp_no())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-False-1101" {
+    assert(bk_if(pp_yes(),BKRemaining(BKFalse),pp_yes(),pp_no(),pp_yes())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-branch-False-1110" {
+    assert(bk_if(pp_yes(),BKRemaining(BKFalse),pp_yes(),pp_yes(),pp_no())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-branch-False-1111" {
+    assert(bk_if(pp_yes(),BKRemaining(BKFalse),pp_yes(),pp_yes(),pp_yes())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-bytes-true" {
+    assert(bk_pp_value(BKRemaining(bk_token(PPWord(pp_u(1702195828)),pp_u(4),pp_yes(),pp_yes())))=PPInt(pp_u(1),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-bytes-false" {
+    assert(bk_pp_value(BKRemaining(bk_token(PPWord(pp_u(435728179558)),pp_u(5),pp_yes(),pp_yes())))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-bytes-bool" {
+    assert(bk_pp_value(BKRemaining(bk_token(PPWord(pp_u(1819242338)),pp_u(4),pp_yes(),pp_yes())))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-bytes-_Bool" {
+    assert(bk_pp_value(BKRemaining(bk_token(PPWord(pp_u(465726030431)),pp_u(5),pp_yes(),pp_yes())))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-bytes-true2" {
+    assert(bk_pp_value(BKRemaining(bk_token(PPWord(pp_u(216450560628)),pp_u(5),pp_yes(),pp_yes())))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-true-or-fault" {
+    assert(pp_or(bk_pp_value(BKRemaining(BKTrue)),pp_divide(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(pp_u(0),pp_no(),pp_yes()),pp_no()))=PPInt(pp_u(1),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-false-and-fault" {
+    assert(pp_and(bk_pp_value(BKRemaining(BKFalse)),pp_divide(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(pp_u(0),pp_no(),pp_yes()),pp_no()))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "TC158-preprocessing-true-and-fault" {
+    assert(¬(pp_ok(pp_and(bk_pp_value(BKRemaining(BKTrue)),pp_divide(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(pp_u(0),pp_no(),pp_yes()),pp_no())))))
+}
+
+example "TC158-preprocessing-false-or-fault" {
+    assert(¬(pp_ok(pp_or(bk_pp_value(BKRemaining(BKFalse)),pp_divide(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(pp_u(0),pp_no(),pp_yes()),pp_no())))))
+}
+
+example "TC158-preprocessing-header-0000" {
+    assert(¬(bk_header(pp_no(),pp_no(),pp_no(),pp_no())))
+}
+
+example "TC158-preprocessing-header-0001" {
+    assert(¬(bk_header(pp_no(),pp_no(),pp_no(),pp_yes())))
+}
+
+example "TC158-preprocessing-header-0010" {
+    assert(¬(bk_header(pp_no(),pp_no(),pp_yes(),pp_no())))
+}
+
+example "TC158-preprocessing-header-0011" {
+    assert(¬(bk_header(pp_no(),pp_no(),pp_yes(),pp_yes())))
+}
+
+example "TC158-preprocessing-header-0100" {
+    assert(¬(bk_header(pp_no(),pp_yes(),pp_no(),pp_no())))
+}
+
+example "TC158-preprocessing-header-0101" {
+    assert(¬(bk_header(pp_no(),pp_yes(),pp_no(),pp_yes())))
+}
+
+example "TC158-preprocessing-header-0110" {
+    assert(¬(bk_header(pp_no(),pp_yes(),pp_yes(),pp_no())))
+}
+
+example "TC158-preprocessing-header-0111" {
+    assert(¬(bk_header(pp_no(),pp_yes(),pp_yes(),pp_yes())))
+}
+
+example "TC158-preprocessing-header-1000" {
+    assert(bk_header(pp_yes(),pp_no(),pp_no(),pp_no()))
+}
+
+example "TC158-preprocessing-header-1001" {
+    assert(¬(bk_header(pp_yes(),pp_no(),pp_no(),pp_yes())))
+}
+
+example "TC158-preprocessing-header-1010" {
+    assert(¬(bk_header(pp_yes(),pp_no(),pp_yes(),pp_no())))
+}
+
+example "TC158-preprocessing-header-1011" {
+    assert(¬(bk_header(pp_yes(),pp_no(),pp_yes(),pp_yes())))
+}
+
+example "TC158-preprocessing-header-1100" {
+    assert(¬(bk_header(pp_yes(),pp_yes(),pp_no(),pp_no())))
+}
+
+example "TC158-preprocessing-header-1101" {
+    assert(¬(bk_header(pp_yes(),pp_yes(),pp_no(),pp_yes())))
+}
+
+example "TC158-preprocessing-header-1110" {
+    assert(¬(bk_header(pp_yes(),pp_yes(),pp_yes(),pp_no())))
+}
+
+example "TC158-preprocessing-header-1111" {
+    assert(¬(bk_header(pp_yes(),pp_yes(),pp_yes(),pp_yes())))
+}

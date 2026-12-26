@@ -1,0 +1,16 @@
+// TC158. Normalize both spellings to the existing TC137 integer identity.
+import "anka110_bool_tokens_core.kleis"
+import "anka110_types_arithmetic_core.kleis"
+data BKType = BKNoType | BKType(value : TDType)
+// Exactly one base specifier. Other covers sign, rank, complex or another base.
+// cv is the folded qualifier mask. Context validity is independently checked.
+define bk_decl(t : BKWord,bases : BitVec64,other_spec : Bool,cv : BitVec64,context_ok : Bool) =
+ if bk_type_word(t) ∧ bases=cf_u(1) ∧ ¬other_spec ∧ td_qualifiers(cv) ∧ context_ok
+ then BKType(td_qualify(TDInteger(TDBool),cv)) else BKNoType
+define bk_literal(t : BKWord) =
+ TDExpression(TDBool,if t=BKTrue then cf_u(1) else cf_u(0),bk_constant(t))
+data BKUse = BKValue | BKIce | BKSize | BKAddress | BKAssign | BKIncrement | BKTypeUse | BKDeclareName
+define bk_use(t : BKWord,u : BKUse) =
+ (bk_constant(t) ∧ (u=BKValue ∨ u=BKIce ∨ u=BKSize)) ∨ (bk_type_word(t) ∧ u=BKTypeUse)
+define bk_literal_null(t : BKWord) = match bk_literal(t) {
+ TDExpression(k,v,ok) => ok ∧ td_null_constant(k,v,bk_use(t,BKIce)) }

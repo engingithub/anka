@@ -1633,6 +1633,9 @@ int expression(int prec,int eval,int depth){
                         if(kw(t,10)==1){
                             return bad(11);
                         }
+                        if(*(t+16)==4){
+                            value=(ch(t,0)==116)&(ch(t,1)==114)&(ch(t,2)==117)&(ch(t,3)==101);
+                        }
                         set(80,nx(t));
                     }
                     else{

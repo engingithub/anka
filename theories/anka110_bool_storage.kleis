@@ -1,0 +1,386 @@
+// Generated TC158 witnesses. Edit the generator.
+import "anka110_bool_storage_core.kleis"
+
+example "TC158-storage-read-0-0" {
+    assert(bk_read(BKCell(cf_u(0),cf_no()),cf_yes(),cf_yes(),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-read-0-1" {
+    assert(bk_read(BKCell(cf_u(0),cf_yes()),cf_yes(),cf_yes(),cf_yes())=TDExpression(TDBool,cf_u(0),cf_yes()))
+}
+
+example "TC158-storage-read-1-0" {
+    assert(bk_read(BKCell(cf_u(1),cf_no()),cf_yes(),cf_yes(),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-read-1-1" {
+    assert(bk_read(BKCell(cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes())=TDExpression(TDBool,cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-read-2-0" {
+    assert(bk_read(BKCell(cf_u(2),cf_no()),cf_yes(),cf_yes(),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-read-2-1" {
+    assert(bk_read(BKCell(cf_u(2),cf_yes()),cf_yes(),cf_yes(),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-read-255-0" {
+    assert(bk_read(BKCell(cf_u(255),cf_no()),cf_yes(),cf_yes(),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-read-255-1" {
+    assert(bk_read(BKCell(cf_u(255),cf_yes()),cf_yes(),cf_yes(),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-guard-read-000" {
+    assert(bk_read(BKCell(cf_u(1),cf_yes()),cf_no(),cf_no(),cf_no())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-guard-store-000-0" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_no(),cf_no(),cf_u(0))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-000-1" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_no(),cf_no(),cf_u(1))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-000-2" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_no(),cf_no(),cf_u(2))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-000-3" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_no(),cf_no(),cf_u(3))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-000-4" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_no(),cf_no(),cf_u(4))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-read-001" {
+    assert(bk_read(BKCell(cf_u(1),cf_yes()),cf_no(),cf_no(),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-guard-store-001-0" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_no(),cf_yes(),cf_u(0))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-001-1" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_no(),cf_yes(),cf_u(1))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-001-2" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_no(),cf_yes(),cf_u(2))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-001-3" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_no(),cf_yes(),cf_u(3))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-001-4" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_no(),cf_yes(),cf_u(4))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-read-010" {
+    assert(bk_read(BKCell(cf_u(1),cf_yes()),cf_no(),cf_yes(),cf_no())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-guard-store-010-0" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_yes(),cf_no(),cf_u(0))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-010-1" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_yes(),cf_no(),cf_u(1))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-010-2" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_yes(),cf_no(),cf_u(2))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-010-3" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_yes(),cf_no(),cf_u(3))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-010-4" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_yes(),cf_no(),cf_u(4))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-read-011" {
+    assert(bk_read(BKCell(cf_u(1),cf_yes()),cf_no(),cf_yes(),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-guard-store-011-0" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_yes(),cf_yes(),cf_u(0))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-011-1" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_yes(),cf_yes(),cf_u(1))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-011-2" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_yes(),cf_yes(),cf_u(2))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-011-3" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_yes(),cf_yes(),cf_u(3))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-011-4" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_no(),cf_yes(),cf_yes(),cf_u(4))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-read-100" {
+    assert(bk_read(BKCell(cf_u(1),cf_yes()),cf_yes(),cf_no(),cf_no())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-guard-store-100-0" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_no(),cf_no(),cf_u(0))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-100-1" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_no(),cf_no(),cf_u(1))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-100-2" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_no(),cf_no(),cf_u(2))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-100-3" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_no(),cf_no(),cf_u(3))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-100-4" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_no(),cf_no(),cf_u(4))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-read-101" {
+    assert(bk_read(BKCell(cf_u(1),cf_yes()),cf_yes(),cf_no(),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-guard-store-101-0" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_no(),cf_yes(),cf_u(0))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-101-1" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_no(),cf_yes(),cf_u(1))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-101-2" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_no(),cf_yes(),cf_u(2))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-101-3" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_no(),cf_yes(),cf_u(3))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-101-4" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_no(),cf_yes(),cf_u(4))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-read-110" {
+    assert(bk_read(BKCell(cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_no())=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-storage-guard-store-110-0" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_no(),cf_u(0))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-110-1" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_no(),cf_u(1))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-110-2" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_no(),cf_u(2))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-110-3" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_no(),cf_u(3))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-110-4" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_no(),cf_u(4))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-read-111" {
+    assert(bk_read(BKCell(cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes())=TDExpression(TDBool,cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-guard-store-111-0" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_yes(),cf_u(0))=BKCell(cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-guard-store-111-1" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_yes(),cf_u(1))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-111-2" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_yes(),cf_u(2))=BKCell(cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-guard-store-111-3" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_yes(),cf_u(3))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-guard-store-111-4" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-failed-rhs" {
+    assert(bk_store(BKCell(cf_u(7),cf_no()),TDExpression(TDBool,cf_u(0),cf_no()),cf_yes(),cf_yes(),cf_yes(),cf_u(0))=BKCell(cf_u(7),cf_no()))
+}
+
+example "TC158-storage-assign-false" {
+    assert(bk_store(BKCell(cf_u(1),cf_yes()),bk_literal(BKFalse),cf_yes(),cf_yes(),cf_yes(),cf_u(0))=BKCell(cf_u(0),cf_yes()))
+}
+
+example "TC158-storage-width-0-0" {
+    assert(bf_width_ok(TDInteger(TDBool),TDExpression(TDInt,cf_u(0),cf_yes()),cf_yes(),cf_no()))
+}
+
+example "TC158-storage-width-0-1" {
+    assert(¬(bf_width_ok(TDInteger(TDBool),TDExpression(TDInt,cf_u(0),cf_yes()),cf_yes(),cf_yes())))
+}
+
+example "TC158-storage-width-1-0" {
+    assert(bf_width_ok(TDInteger(TDBool),TDExpression(TDInt,cf_u(1),cf_yes()),cf_yes(),cf_no()))
+}
+
+example "TC158-storage-width-1-1" {
+    assert(bf_width_ok(TDInteger(TDBool),TDExpression(TDInt,cf_u(1),cf_yes()),cf_yes(),cf_yes()))
+}
+
+example "TC158-storage-width-2-0" {
+    assert(¬(bf_width_ok(TDInteger(TDBool),TDExpression(TDInt,cf_u(2),cf_yes()),cf_yes(),cf_no())))
+}
+
+example "TC158-storage-width-2-1" {
+    assert(¬(bf_width_ok(TDInteger(TDBool),TDExpression(TDInt,cf_u(2),cf_yes()),cf_yes(),cf_yes())))
+}
+
+example "TC158-storage-width-8-0" {
+    assert(¬(bf_width_ok(TDInteger(TDBool),TDExpression(TDInt,cf_u(8),cf_yes()),cf_yes(),cf_no())))
+}
+
+example "TC158-storage-width-8-1" {
+    assert(¬(bf_width_ok(TDInteger(TDBool),TDExpression(TDInt,cf_u(8),cf_yes()),cf_yes(),cf_yes())))
+}
+
+example "TC158-storage-field-store-0-0" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(0),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(1)))
+}
+
+example "TC158-storage-field-promote-0-0" {
+    assert(bf_read(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),bk_field_put(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(0),cf_yes()),cf_yes(),cf_yes(),cf_yes()))=TDExpression(TDInt,cf_u(0),cf_yes()))
+}
+
+example "TC158-storage-field-store-0-1" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(171),cf_u(1)))
+}
+
+example "TC158-storage-field-promote-0-1" {
+    assert(bf_read(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),bk_field_put(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-field-store-0-2" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(2),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(171),cf_u(1)))
+}
+
+example "TC158-storage-field-promote-0-2" {
+    assert(bf_read(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),bk_field_put(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(2),cf_yes()),cf_yes(),cf_yes(),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-field-store-0-256" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(171),cf_u(1)))
+}
+
+example "TC158-storage-field-promote-0-256" {
+    assert(bf_read(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),bk_field_put(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-field-store-3-0" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(3),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(0),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(162),cf_u(8)))
+}
+
+example "TC158-storage-field-promote-3-0" {
+    assert(bf_read(BFField(TDBool,cf_u(0),cf_u(3),cf_u(1),cf_u(0),cf_yes()),bk_field_put(BFField(TDBool,cf_u(0),cf_u(3),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(0),cf_yes()),cf_yes(),cf_yes(),cf_yes()))=TDExpression(TDInt,cf_u(0),cf_yes()))
+}
+
+example "TC158-storage-field-store-3-1" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(3),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(8)))
+}
+
+example "TC158-storage-field-promote-3-1" {
+    assert(bf_read(BFField(TDBool,cf_u(0),cf_u(3),cf_u(1),cf_u(0),cf_yes()),bk_field_put(BFField(TDBool,cf_u(0),cf_u(3),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-field-store-3-2" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(3),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(2),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(8)))
+}
+
+example "TC158-storage-field-promote-3-2" {
+    assert(bf_read(BFField(TDBool,cf_u(0),cf_u(3),cf_u(1),cf_u(0),cf_yes()),bk_field_put(BFField(TDBool,cf_u(0),cf_u(3),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(2),cf_yes()),cf_yes(),cf_yes(),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-field-store-3-256" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(3),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(8)))
+}
+
+example "TC158-storage-field-promote-3-256" {
+    assert(bf_read(BFField(TDBool,cf_u(0),cf_u(3),cf_u(1),cf_u(0),cf_yes()),bk_field_put(BFField(TDBool,cf_u(0),cf_u(3),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-field-store-7-0" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(7),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(0),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(42),cf_u(128)))
+}
+
+example "TC158-storage-field-promote-7-0" {
+    assert(bf_read(BFField(TDBool,cf_u(0),cf_u(7),cf_u(1),cf_u(0),cf_yes()),bk_field_put(BFField(TDBool,cf_u(0),cf_u(7),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(0),cf_yes()),cf_yes(),cf_yes(),cf_yes()))=TDExpression(TDInt,cf_u(0),cf_yes()))
+}
+
+example "TC158-storage-field-store-7-1" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(7),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(128)))
+}
+
+example "TC158-storage-field-promote-7-1" {
+    assert(bf_read(BFField(TDBool,cf_u(0),cf_u(7),cf_u(1),cf_u(0),cf_yes()),bk_field_put(BFField(TDBool,cf_u(0),cf_u(7),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-field-store-7-2" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(7),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(2),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(128)))
+}
+
+example "TC158-storage-field-promote-7-2" {
+    assert(bf_read(BFField(TDBool,cf_u(0),cf_u(7),cf_u(1),cf_u(0),cf_yes()),bk_field_put(BFField(TDBool,cf_u(0),cf_u(7),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(2),cf_yes()),cf_yes(),cf_yes(),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-field-store-7-256" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(7),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(128)))
+}
+
+example "TC158-storage-field-promote-7-256" {
+    assert(bf_read(BFField(TDBool,cf_u(0),cf_u(7),cf_u(1),cf_u(0),cf_yes()),bk_field_put(BFField(TDBool,cf_u(0),cf_u(7),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDInt,cf_u(256),cf_yes()),cf_yes(),cf_yes(),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+example "TC158-storage-field-denied-TDBool-81011" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(8),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDBool,cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(0)))
+}
+
+example "TC158-storage-field-denied-TDBool-02011" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(0),cf_u(2),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDBool,cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(0)))
+}
+
+example "TC158-storage-field-denied-TDBool-01111" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(1),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDBool,cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(0)))
+}
+
+example "TC158-storage-field-denied-TDBool-01001" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_no()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDBool,cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(0)))
+}
+
+example "TC158-storage-field-denied-TDInt-01011" {
+    assert(bk_field_put(BFField(TDInt,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDBool,cf_u(1),cf_yes()),cf_yes(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(0)))
+}
+
+example "TC158-storage-field-denied-TDBool-01010" {
+    assert(bk_field_put(BFField(TDBool,cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_yes()),BFWord(cf_u(170),cf_u(0)),TDExpression(TDBool,cf_u(1),cf_yes()),cf_no(),cf_yes(),cf_yes())=BFWord(cf_u(170),cf_u(0)))
+}

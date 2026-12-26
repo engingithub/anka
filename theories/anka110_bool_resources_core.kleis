@@ -1,0 +1,19 @@
+// TC158. Accounting dimensions are selected independently. No fixed
+// source, token, workspace or work ceilings are introduced by recognition.
+import "anka110_inline_functions_resources_core.kleis"
+data BKCounts = BKCounts(source : BitVec64,tokens : BitVec64,live : BitVec64,work : BitVec64)
+define bk_fits(a : BKCounts,d : BKCounts,p : BKCounts,bound : Bool) = match a {
+ BKCounts(s,t,m,w) => match d { BKCounts(ds,dt,dm,dw) => match p {
+ BKCounts(ls,lt,lm,lw) => bound ∧ ca_host(ls) ∧ ca_host(lt) ∧ ca_host(lm) ∧ ca_host(lw) ∧
+ dw≠ca_u(0) ∧ ca_add(s,ds,ls) ∧ ca_add(t,dt,lt) ∧ ca_add(m,dm,lm) ∧ ca_add(w,dw,lw) } } }
+define bk_charge(a : BKCounts,d : BKCounts,p : BKCounts,bound : Bool) =
+ if bk_fits(a,d,p,bound) then match a {
+ BKCounts(s,t,m,w) => match d { BKCounts(ds,dt,dm,dw) =>
+ BKCounts(bvadd(s,ds),bvadd(t,dt),bvadd(m,dm),bvadd(w,dw)) } } else a
+// exact is trusted authentication of ownership, extent and unspent receipt.
+define bk_release(a : BKCounts,bytes : BitVec64,exact : Bool) = match a {
+ BKCounts(s,t,m,w) => if exact ∧ bvule(bytes,m) then BKCounts(s,t,bvsub(m,bytes),w) else a }
+// Both the canonical object and the linked compiler must agree byte for byte.
+define bk_converged(a : CEBytes,b : CEBytes,n : BitVec64,m : BitVec64,x : CEArtifact,y : CEArtifact,i : CEInputs,j : CEInputs,first : Bool,second : Bool,lineage : Bool,abi : Bool) =
+ ca_host(n) ∧ n≠ca_u(0) ∧ n=m ∧ ce_bytes_equal(a,b,n) ∧
+ ca_exact_fixed_point(x,y,i,j,first,second,lineage,abi)

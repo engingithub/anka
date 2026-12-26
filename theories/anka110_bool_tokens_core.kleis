@@ -1,0 +1,20 @@
+// TC158. PP136 supplies the whole, maximal token after splicing and rescan.
+// PPWord is a small fixture. PPSnapshot supports arbitrary admitted lengths.
+import "anka110_preprocessing_core.kleis"
+data BKWord = BKBool | BKLegacy | BKTrue | BKFalse | BKOther | BKInvalid
+define bk_four(s : PPBytes,a : BitVec64,b : BitVec64,c : BitVec64,d : BitVec64) =
+ pp_byte(s,pp_u(0))=a ∧ pp_byte(s,pp_u(1))=b ∧ pp_byte(s,pp_u(2))=c ∧ pp_byte(s,pp_u(3))=d
+define bk_token(s : PPBytes,n : BitVec64,identifier : Bool,complete : Bool) =
+ if ¬complete ∨ n=pp_u(0) ∨ ¬pp_extent(s,n) then BKInvalid
+ else if ¬identifier then BKOther
+ else if n=pp_u(4) then
+   (if bk_four(s,pp_u(98),pp_u(111),pp_u(111),pp_u(108)) then BKBool
+    else if bk_four(s,pp_u(116),pp_u(114),pp_u(117),pp_u(101)) then BKTrue else BKOther)
+ else if n=pp_u(5) then
+   (if bk_four(s,pp_u(95),pp_u(66),pp_u(111),pp_u(111)) ∧ pp_byte(s,pp_u(4))=pp_u(108) then BKLegacy
+    else if bk_four(s,pp_u(102),pp_u(97),pp_u(108),pp_u(115)) ∧ pp_byte(s,pp_u(4))=pp_u(101) then BKFalse else BKOther)
+ else BKOther
+define bk_type_word(t : BKWord) = t=BKBool ∨ t=BKLegacy
+define bk_constant(t : BKWord) = t=BKTrue ∨ t=BKFalse
+// Other words still need the ordinary identifier and reserved-name checks.
+define bk_name(t : BKWord,ordinary_ok : Bool) = t=BKOther ∧ ordinary_ok

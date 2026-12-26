@@ -1,0 +1,430 @@
+// Generated TC158 witnesses. Edit the generator.
+import "anka110_bool_surface_core.kleis"
+
+example "TC158-surface-bytes-true" {
+    assert(bk_literal(bk_token(PPWord(pp_u(1702195828)),pp_u(4),pp_yes(),pp_yes()))=TDExpression(TDBool,cf_u(1),cf_yes()))
+}
+
+example "TC158-surface-bytes-false" {
+    assert(bk_literal(bk_token(PPWord(pp_u(435728179558)),pp_u(5),pp_yes(),pp_yes()))=TDExpression(TDBool,cf_u(0),cf_yes()))
+}
+
+example "TC158-surface-bytes-bool" {
+    assert(bk_decl(bk_token(PPWord(pp_u(1819242338)),pp_u(4),pp_yes(),pp_yes()),cf_u(1),cf_no(),cf_u(0),cf_yes())=BKType(TDInteger(TDBool)))
+}
+
+example "TC158-surface-bytes-_Bool" {
+    assert(bk_decl(bk_token(PPWord(pp_u(465726030431)),pp_u(5),pp_yes(),pp_yes()),cf_u(1),cf_no(),cf_u(0),cf_yes())=BKType(TDInteger(TDBool)))
+}
+
+example "TC158-surface-Bool-Value" {
+    assert(¬(bk_use(BKBool,BKValue)))
+}
+
+example "TC158-surface-Bool-Ice" {
+    assert(¬(bk_use(BKBool,BKIce)))
+}
+
+example "TC158-surface-Bool-Size" {
+    assert(¬(bk_use(BKBool,BKSize)))
+}
+
+example "TC158-surface-Bool-Address" {
+    assert(¬(bk_use(BKBool,BKAddress)))
+}
+
+example "TC158-surface-Bool-Assign" {
+    assert(¬(bk_use(BKBool,BKAssign)))
+}
+
+example "TC158-surface-Bool-Increment" {
+    assert(¬(bk_use(BKBool,BKIncrement)))
+}
+
+example "TC158-surface-Bool-TypeUse" {
+    assert(bk_use(BKBool,BKTypeUse))
+}
+
+example "TC158-surface-Bool-DeclareName" {
+    assert(¬(bk_use(BKBool,BKDeclareName)))
+}
+
+example "TC158-surface-Bool-typed" {
+    assert(bk_literal(BKBool)=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-surface-Bool-null" {
+    assert(¬(bk_literal_null(BKBool)))
+}
+
+example "TC158-surface-Bool-cv-0" {
+    assert(bk_decl(BKBool,cf_u(1),cf_no(),cf_u(0),cf_yes())=BKType(TDInteger(TDBool)))
+}
+
+example "TC158-surface-Bool-cv-1" {
+    assert(bk_decl(BKBool,cf_u(1),cf_no(),cf_u(1),cf_yes())=BKType(TDQualified(TDInteger(TDBool),cf_u(1))))
+}
+
+example "TC158-surface-Bool-cv-2" {
+    assert(bk_decl(BKBool,cf_u(1),cf_no(),cf_u(2),cf_yes())=BKType(TDQualified(TDInteger(TDBool),cf_u(2))))
+}
+
+example "TC158-surface-Bool-cv-3" {
+    assert(bk_decl(BKBool,cf_u(1),cf_no(),cf_u(3),cf_yes())=BKType(TDQualified(TDInteger(TDBool),cf_u(3))))
+}
+
+example "TC158-surface-Bool-cv-4" {
+    assert(bk_decl(BKBool,cf_u(1),cf_no(),cf_u(4),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Legacy-Value" {
+    assert(¬(bk_use(BKLegacy,BKValue)))
+}
+
+example "TC158-surface-Legacy-Ice" {
+    assert(¬(bk_use(BKLegacy,BKIce)))
+}
+
+example "TC158-surface-Legacy-Size" {
+    assert(¬(bk_use(BKLegacy,BKSize)))
+}
+
+example "TC158-surface-Legacy-Address" {
+    assert(¬(bk_use(BKLegacy,BKAddress)))
+}
+
+example "TC158-surface-Legacy-Assign" {
+    assert(¬(bk_use(BKLegacy,BKAssign)))
+}
+
+example "TC158-surface-Legacy-Increment" {
+    assert(¬(bk_use(BKLegacy,BKIncrement)))
+}
+
+example "TC158-surface-Legacy-TypeUse" {
+    assert(bk_use(BKLegacy,BKTypeUse))
+}
+
+example "TC158-surface-Legacy-DeclareName" {
+    assert(¬(bk_use(BKLegacy,BKDeclareName)))
+}
+
+example "TC158-surface-Legacy-typed" {
+    assert(bk_literal(BKLegacy)=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-surface-Legacy-null" {
+    assert(¬(bk_literal_null(BKLegacy)))
+}
+
+example "TC158-surface-Legacy-cv-0" {
+    assert(bk_decl(BKLegacy,cf_u(1),cf_no(),cf_u(0),cf_yes())=BKType(TDInteger(TDBool)))
+}
+
+example "TC158-surface-Legacy-cv-1" {
+    assert(bk_decl(BKLegacy,cf_u(1),cf_no(),cf_u(1),cf_yes())=BKType(TDQualified(TDInteger(TDBool),cf_u(1))))
+}
+
+example "TC158-surface-Legacy-cv-2" {
+    assert(bk_decl(BKLegacy,cf_u(1),cf_no(),cf_u(2),cf_yes())=BKType(TDQualified(TDInteger(TDBool),cf_u(2))))
+}
+
+example "TC158-surface-Legacy-cv-3" {
+    assert(bk_decl(BKLegacy,cf_u(1),cf_no(),cf_u(3),cf_yes())=BKType(TDQualified(TDInteger(TDBool),cf_u(3))))
+}
+
+example "TC158-surface-Legacy-cv-4" {
+    assert(bk_decl(BKLegacy,cf_u(1),cf_no(),cf_u(4),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-True-Value" {
+    assert(bk_use(BKTrue,BKValue))
+}
+
+example "TC158-surface-True-Ice" {
+    assert(bk_use(BKTrue,BKIce))
+}
+
+example "TC158-surface-True-Size" {
+    assert(bk_use(BKTrue,BKSize))
+}
+
+example "TC158-surface-True-Address" {
+    assert(¬(bk_use(BKTrue,BKAddress)))
+}
+
+example "TC158-surface-True-Assign" {
+    assert(¬(bk_use(BKTrue,BKAssign)))
+}
+
+example "TC158-surface-True-Increment" {
+    assert(¬(bk_use(BKTrue,BKIncrement)))
+}
+
+example "TC158-surface-True-TypeUse" {
+    assert(¬(bk_use(BKTrue,BKTypeUse)))
+}
+
+example "TC158-surface-True-DeclareName" {
+    assert(¬(bk_use(BKTrue,BKDeclareName)))
+}
+
+example "TC158-surface-True-typed" {
+    assert(bk_literal(BKTrue)=TDExpression(TDBool,cf_u(1),cf_yes()))
+}
+
+example "TC158-surface-True-null" {
+    assert(¬(bk_literal_null(BKTrue)))
+}
+
+example "TC158-surface-True-cv-0" {
+    assert(bk_decl(BKTrue,cf_u(1),cf_no(),cf_u(0),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-True-cv-1" {
+    assert(bk_decl(BKTrue,cf_u(1),cf_no(),cf_u(1),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-True-cv-2" {
+    assert(bk_decl(BKTrue,cf_u(1),cf_no(),cf_u(2),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-True-cv-3" {
+    assert(bk_decl(BKTrue,cf_u(1),cf_no(),cf_u(3),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-True-cv-4" {
+    assert(bk_decl(BKTrue,cf_u(1),cf_no(),cf_u(4),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-False-Value" {
+    assert(bk_use(BKFalse,BKValue))
+}
+
+example "TC158-surface-False-Ice" {
+    assert(bk_use(BKFalse,BKIce))
+}
+
+example "TC158-surface-False-Size" {
+    assert(bk_use(BKFalse,BKSize))
+}
+
+example "TC158-surface-False-Address" {
+    assert(¬(bk_use(BKFalse,BKAddress)))
+}
+
+example "TC158-surface-False-Assign" {
+    assert(¬(bk_use(BKFalse,BKAssign)))
+}
+
+example "TC158-surface-False-Increment" {
+    assert(¬(bk_use(BKFalse,BKIncrement)))
+}
+
+example "TC158-surface-False-TypeUse" {
+    assert(¬(bk_use(BKFalse,BKTypeUse)))
+}
+
+example "TC158-surface-False-DeclareName" {
+    assert(¬(bk_use(BKFalse,BKDeclareName)))
+}
+
+example "TC158-surface-False-typed" {
+    assert(bk_literal(BKFalse)=TDExpression(TDBool,cf_u(0),cf_yes()))
+}
+
+example "TC158-surface-False-null" {
+    assert(bk_literal_null(BKFalse))
+}
+
+example "TC158-surface-False-cv-0" {
+    assert(bk_decl(BKFalse,cf_u(1),cf_no(),cf_u(0),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-False-cv-1" {
+    assert(bk_decl(BKFalse,cf_u(1),cf_no(),cf_u(1),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-False-cv-2" {
+    assert(bk_decl(BKFalse,cf_u(1),cf_no(),cf_u(2),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-False-cv-3" {
+    assert(bk_decl(BKFalse,cf_u(1),cf_no(),cf_u(3),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-False-cv-4" {
+    assert(bk_decl(BKFalse,cf_u(1),cf_no(),cf_u(4),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Other-Value" {
+    assert(¬(bk_use(BKOther,BKValue)))
+}
+
+example "TC158-surface-Other-Ice" {
+    assert(¬(bk_use(BKOther,BKIce)))
+}
+
+example "TC158-surface-Other-Size" {
+    assert(¬(bk_use(BKOther,BKSize)))
+}
+
+example "TC158-surface-Other-Address" {
+    assert(¬(bk_use(BKOther,BKAddress)))
+}
+
+example "TC158-surface-Other-Assign" {
+    assert(¬(bk_use(BKOther,BKAssign)))
+}
+
+example "TC158-surface-Other-Increment" {
+    assert(¬(bk_use(BKOther,BKIncrement)))
+}
+
+example "TC158-surface-Other-TypeUse" {
+    assert(¬(bk_use(BKOther,BKTypeUse)))
+}
+
+example "TC158-surface-Other-DeclareName" {
+    assert(¬(bk_use(BKOther,BKDeclareName)))
+}
+
+example "TC158-surface-Other-typed" {
+    assert(bk_literal(BKOther)=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-surface-Other-null" {
+    assert(¬(bk_literal_null(BKOther)))
+}
+
+example "TC158-surface-Other-cv-0" {
+    assert(bk_decl(BKOther,cf_u(1),cf_no(),cf_u(0),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Other-cv-1" {
+    assert(bk_decl(BKOther,cf_u(1),cf_no(),cf_u(1),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Other-cv-2" {
+    assert(bk_decl(BKOther,cf_u(1),cf_no(),cf_u(2),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Other-cv-3" {
+    assert(bk_decl(BKOther,cf_u(1),cf_no(),cf_u(3),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Other-cv-4" {
+    assert(bk_decl(BKOther,cf_u(1),cf_no(),cf_u(4),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Invalid-Value" {
+    assert(¬(bk_use(BKInvalid,BKValue)))
+}
+
+example "TC158-surface-Invalid-Ice" {
+    assert(¬(bk_use(BKInvalid,BKIce)))
+}
+
+example "TC158-surface-Invalid-Size" {
+    assert(¬(bk_use(BKInvalid,BKSize)))
+}
+
+example "TC158-surface-Invalid-Address" {
+    assert(¬(bk_use(BKInvalid,BKAddress)))
+}
+
+example "TC158-surface-Invalid-Assign" {
+    assert(¬(bk_use(BKInvalid,BKAssign)))
+}
+
+example "TC158-surface-Invalid-Increment" {
+    assert(¬(bk_use(BKInvalid,BKIncrement)))
+}
+
+example "TC158-surface-Invalid-TypeUse" {
+    assert(¬(bk_use(BKInvalid,BKTypeUse)))
+}
+
+example "TC158-surface-Invalid-DeclareName" {
+    assert(¬(bk_use(BKInvalid,BKDeclareName)))
+}
+
+example "TC158-surface-Invalid-typed" {
+    assert(bk_literal(BKInvalid)=TDExpression(TDBool,cf_u(0),cf_no()))
+}
+
+example "TC158-surface-Invalid-null" {
+    assert(¬(bk_literal_null(BKInvalid)))
+}
+
+example "TC158-surface-Invalid-cv-0" {
+    assert(bk_decl(BKInvalid,cf_u(1),cf_no(),cf_u(0),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Invalid-cv-1" {
+    assert(bk_decl(BKInvalid,cf_u(1),cf_no(),cf_u(1),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Invalid-cv-2" {
+    assert(bk_decl(BKInvalid,cf_u(1),cf_no(),cf_u(2),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Invalid-cv-3" {
+    assert(bk_decl(BKInvalid,cf_u(1),cf_no(),cf_u(3),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Invalid-cv-4" {
+    assert(bk_decl(BKInvalid,cf_u(1),cf_no(),cf_u(4),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Bool-specifiers-001" {
+    assert(bk_decl(BKBool,cf_u(0),cf_no(),cf_u(0),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Bool-specifiers-201" {
+    assert(bk_decl(BKBool,cf_u(2),cf_no(),cf_u(0),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Bool-specifiers-111" {
+    assert(bk_decl(BKBool,cf_u(1),cf_yes(),cf_u(0),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Bool-specifiers-100" {
+    assert(bk_decl(BKBool,cf_u(1),cf_no(),cf_u(0),cf_no())=BKNoType)
+}
+
+example "TC158-surface-Legacy-specifiers-001" {
+    assert(bk_decl(BKLegacy,cf_u(0),cf_no(),cf_u(0),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Legacy-specifiers-201" {
+    assert(bk_decl(BKLegacy,cf_u(2),cf_no(),cf_u(0),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Legacy-specifiers-111" {
+    assert(bk_decl(BKLegacy,cf_u(1),cf_yes(),cf_u(0),cf_yes())=BKNoType)
+}
+
+example "TC158-surface-Legacy-specifiers-100" {
+    assert(bk_decl(BKLegacy,cf_u(1),cf_no(),cf_u(0),cf_no())=BKNoType)
+}
+
+example "TC158-surface-width" {
+    assert(td_width(TDBool)=cf_u(1))
+}
+
+example "TC158-surface-bytes" {
+    assert(td_bytes(TDBool)=cf_u(1))
+}
+
+example "TC158-surface-rank" {
+    assert(td_rank(TDBool)=cf_u(0))
+}
+
+example "TC158-surface-alias" {
+    assert(td_alias(TDInteger(TDBool))=TDInteger(TDBool))
+}
+
+example "TC158-surface-runtime-zero-not-ice" {
+    assert(¬(td_null_constant(TDBool,cf_u(0),cf_no())))
+}

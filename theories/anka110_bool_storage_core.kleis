@@ -1,0 +1,17 @@
+// TC158. Authenticated one-byte scalar access. A noncanonical object
+// representation must not be silently normalized as an integer assignment.
+import "anka110_bool_values_core.kleis"
+import "anka110_bit_fields_values_core.kleis"
+data BKCell = BKCell(bits : BitVec64,initialized : Bool)
+define bk_read(c : BKCell,readable : Bool,current : Bool,plain : Bool) = match c {
+ BKCell(v,i) => if readable ∧ current ∧ plain ∧ i ∧ td_value(TDBool,v)
+ then TDExpression(TDBool,v,cf_yes()) else bk_bad() }
+define bk_store_ok(x : TDExpression,writable : Bool,current : Bool,plain : Bool,cv : BitVec64) =
+ writable ∧ current ∧ plain ∧ td_qualifiers(cv) ∧ bvand(cv,cf_u(1))=cf_u(0) ∧ td_expr_ok(x)
+define bk_store(c : BKCell,x : TDExpression,writable : Bool,current : Bool,plain : Bool,cv : BitVec64) =
+ if bk_store_ok(x,writable,current,plain,cv) then match bk_int(x) {
+ TDExpression(k,v,ok) => BKCell(v,cf_yes()) } else c
+// Guard the masked update independently of conversion and field geometry.
+define bk_field_put(f : BFField,c : BFWord,x : TDExpression,writable : Bool,current : Bool,plain : Bool) =
+ match f { BFField(k,o,s,w,q,n) =>
+ if k=TDBool ∧ bk_store_ok(x,writable,current,plain,q) then bf_put(f,c,x) else c }

@@ -1,0 +1,322 @@
+// Generated TC158 witnesses. Edit the generator.
+import "anka110_bool_values_core.kleis"
+
+example "TC158-values-TDInt-0" {
+    assert(¬(bk_int(TDExpression(TDInt,cf_u(0),cf_yes()))=TDExpression(TDBool,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-TDUInt-0" {
+    assert(¬(bk_int(TDExpression(TDUInt,cf_u(0),cf_yes()))=TDExpression(TDBool,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-TDInt-1" {
+    assert(¬(bk_int(TDExpression(TDInt,cf_u(1),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDUInt-1" {
+    assert(¬(bk_int(TDExpression(TDUInt,cf_u(1),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDInt-2" {
+    assert(¬(bk_int(TDExpression(TDInt,cf_u(2),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDUInt-2" {
+    assert(¬(bk_int(TDExpression(TDUInt,cf_u(2),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDInt-3" {
+    assert(¬(bk_int(TDExpression(TDInt,cf_u(3),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDUInt-3" {
+    assert(¬(bk_int(TDExpression(TDUInt,cf_u(3),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDInt-128" {
+    assert(¬(bk_int(TDExpression(TDInt,cf_u(128),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDUInt-128" {
+    assert(¬(bk_int(TDExpression(TDUInt,cf_u(128),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDInt-256" {
+    assert(¬(bk_int(TDExpression(TDInt,cf_u(256),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDUInt-256" {
+    assert(¬(bk_int(TDExpression(TDUInt,cf_u(256),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDInt-65536" {
+    assert(¬(bk_int(TDExpression(TDInt,cf_u(65536),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDUInt-65536" {
+    assert(¬(bk_int(TDExpression(TDUInt,cf_u(65536),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDInt-4294967296" {
+    assert(¬(bk_int(TDExpression(TDInt,cf_u(4294967296),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDUInt-4294967296" {
+    assert(¬(bk_int(TDExpression(TDUInt,cf_u(4294967296),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDInt-9223372036854775808" {
+    assert(¬(bk_int(TDExpression(TDInt,cf_u(9223372036854775808),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDUInt-9223372036854775808" {
+    assert(¬(bk_int(TDExpression(TDUInt,cf_u(9223372036854775808),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDInt-18446744073709551614" {
+    assert(¬(bk_int(TDExpression(TDInt,cf_u(18446744073709551614),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDUInt-18446744073709551614" {
+    assert(¬(bk_int(TDExpression(TDUInt,cf_u(18446744073709551614),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDInt-18446744073709551615" {
+    assert(¬(bk_int(TDExpression(TDInt,cf_u(18446744073709551615),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDUInt-18446744073709551615" {
+    assert(¬(bk_int(TDExpression(TDUInt,cf_u(18446744073709551615),cf_yes()))=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-noncanonical-input" {
+    assert(¬(bk_int(TDExpression(TDBool,cf_u(2),cf_yes()))=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-invalid-source" {
+    assert(¬(bk_int(TDExpression(TDInt,cf_u(1),cf_no()))=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-full-width" {
+    assert(¬(∀ x : BitVec64 . td_repr(TDBool,x)=(if x=cf_u(0) then cf_u(0) else cf_u(1))))
+}
+
+example "TC158-values-idempotent" {
+    assert(¬(∀ x : BitVec64 . td_repr(TDBool,td_repr(TDBool,x))=td_repr(TDBool,x)))
+}
+
+example "TC158-values-promotion" {
+    assert(¬(td_promote(TDBool)=TDInt))
+}
+
+example "TC158-values-not-0" {
+    assert(¬(td_unary(TDNot,bk_literal(BKFalse))=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-plus-0" {
+    assert(¬(td_unary(TDPlus,bk_literal(BKFalse))=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-TDAdd-00" {
+    assert(¬(td_binary(TDAdd,bk_literal(BKFalse),bk_literal(BKFalse))=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-TDEqual-00" {
+    assert(¬(td_binary(TDEqual,bk_literal(BKFalse),bk_literal(BKFalse))=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDLess-00" {
+    assert(¬(td_binary(TDLess,bk_literal(BKFalse),bk_literal(BKFalse))=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-TDXor-00" {
+    assert(¬(td_binary(TDXor,bk_literal(BKFalse),bk_literal(BKFalse))=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-logical-000" {
+    assert(¬(bk_logic(bk_literal(BKFalse),bk_literal(BKFalse),cf_no(),cf_yes())=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-logical-100" {
+    assert(¬(bk_logic(bk_literal(BKFalse),bk_literal(BKFalse),cf_yes(),cf_yes())=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-TDAdd-01" {
+    assert(¬(td_binary(TDAdd,bk_literal(BKFalse),bk_literal(BKTrue))=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDEqual-01" {
+    assert(¬(td_binary(TDEqual,bk_literal(BKFalse),bk_literal(BKTrue))=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-TDLess-01" {
+    assert(¬(td_binary(TDLess,bk_literal(BKFalse),bk_literal(BKTrue))=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDXor-01" {
+    assert(¬(td_binary(TDXor,bk_literal(BKFalse),bk_literal(BKTrue))=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-logical-001" {
+    assert(¬(bk_logic(bk_literal(BKFalse),bk_literal(BKTrue),cf_no(),cf_yes())=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-logical-101" {
+    assert(¬(bk_logic(bk_literal(BKFalse),bk_literal(BKTrue),cf_yes(),cf_yes())=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-not-1" {
+    assert(¬(td_unary(TDNot,bk_literal(BKTrue))=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-plus-1" {
+    assert(¬(td_unary(TDPlus,bk_literal(BKTrue))=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDAdd-10" {
+    assert(¬(td_binary(TDAdd,bk_literal(BKTrue),bk_literal(BKFalse))=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDEqual-10" {
+    assert(¬(td_binary(TDEqual,bk_literal(BKTrue),bk_literal(BKFalse))=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-TDLess-10" {
+    assert(¬(td_binary(TDLess,bk_literal(BKTrue),bk_literal(BKFalse))=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-TDXor-10" {
+    assert(¬(td_binary(TDXor,bk_literal(BKTrue),bk_literal(BKFalse))=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-logical-010" {
+    assert(¬(bk_logic(bk_literal(BKTrue),bk_literal(BKFalse),cf_no(),cf_yes())=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-logical-110" {
+    assert(¬(bk_logic(bk_literal(BKTrue),bk_literal(BKFalse),cf_yes(),cf_yes())=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-TDAdd-11" {
+    assert(¬(td_binary(TDAdd,bk_literal(BKTrue),bk_literal(BKTrue))=TDExpression(TDInt,cf_u(2),cf_yes())))
+}
+
+example "TC158-values-TDEqual-11" {
+    assert(¬(td_binary(TDEqual,bk_literal(BKTrue),bk_literal(BKTrue))=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-TDLess-11" {
+    assert(¬(td_binary(TDLess,bk_literal(BKTrue),bk_literal(BKTrue))=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-TDXor-11" {
+    assert(¬(td_binary(TDXor,bk_literal(BKTrue),bk_literal(BKTrue))=TDExpression(TDInt,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-logical-011" {
+    assert(¬(bk_logic(bk_literal(BKTrue),bk_literal(BKTrue),cf_no(),cf_yes())=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-logical-111" {
+    assert(¬(bk_logic(bk_literal(BKTrue),bk_literal(BKTrue),cf_yes(),cf_yes())=TDExpression(TDInt,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-rhs-fault-00" {
+    assert(¬(¬(td_expr_ok(bk_logic(TDExpression(TDBool,cf_u(0),cf_yes()),TDExpression(TDBool,cf_u(0),cf_no()),cf_no(),cf_yes())))))
+}
+
+example "TC158-values-rhs-fault-01" {
+    assert(¬(td_expr_ok(bk_logic(TDExpression(TDBool,cf_u(0),cf_yes()),TDExpression(TDBool,cf_u(0),cf_no()),cf_yes(),cf_yes()))))
+}
+
+example "TC158-values-rhs-fault-10" {
+    assert(¬(td_expr_ok(bk_logic(TDExpression(TDBool,cf_u(1),cf_yes()),TDExpression(TDBool,cf_u(0),cf_no()),cf_no(),cf_yes()))))
+}
+
+example "TC158-values-rhs-fault-11" {
+    assert(¬(¬(td_expr_ok(bk_logic(TDExpression(TDBool,cf_u(1),cf_yes()),TDExpression(TDBool,cf_u(0),cf_no()),cf_yes(),cf_yes())))))
+}
+
+example "TC158-values-untyped-skipped-operand" {
+    assert(¬(¬(td_expr_ok(bk_logic(TDExpression(TDBool,cf_u(0),cf_yes()),TDExpression(TDBool,cf_u(1),cf_yes()),cf_yes(),cf_no())))))
+}
+
+example "TC158-values-pointer-data-0" {
+    assert(¬(bk_pointer(CADataValue(cf_u(7),bvconst(1,32),cf_u(0),cf_u(0),cf_u(8),cf_u(0)),cf_no())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-data-1" {
+    assert(¬(bk_pointer(CADataValue(cf_u(7),bvconst(1,32),cf_u(0),cf_u(0),cf_u(8),cf_u(0)),cf_yes())=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-pointer-one-past-0" {
+    assert(¬(bk_pointer(CADataValue(cf_u(7),bvconst(1,32),cf_u(8),cf_u(0),cf_u(8),cf_u(0)),cf_no())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-one-past-1" {
+    assert(¬(bk_pointer(CADataValue(cf_u(7),bvconst(1,32),cf_u(8),cf_u(0),cf_u(8),cf_u(0)),cf_yes())=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-pointer-outside-0" {
+    assert(¬(bk_pointer(CADataValue(cf_u(7),bvconst(1,32),cf_u(9),cf_u(0),cf_u(8),cf_u(0)),cf_no())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-outside-1" {
+    assert(¬(bk_pointer(CADataValue(cf_u(7),bvconst(1,32),cf_u(9),cf_u(0),cf_u(8),cf_u(0)),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-zero-generation-0" {
+    assert(¬(bk_pointer(CADataValue(cf_u(7),bvconst(0,32),cf_u(0),cf_u(0),cf_u(8),cf_u(0)),cf_no())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-zero-generation-1" {
+    assert(¬(bk_pointer(CADataValue(cf_u(7),bvconst(0,32),cf_u(0),cf_u(0),cf_u(8),cf_u(0)),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-code-0" {
+    assert(¬(bk_pointer(CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),cf_no())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-code-1" {
+    assert(¬(bk_pointer(CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),cf_yes())=TDExpression(TDBool,cf_u(1),cf_yes())))
+}
+
+example "TC158-values-pointer-plain-0" {
+    assert(¬(bk_pointer(CAPlain(cf_u(1)),cf_no())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-plain-1" {
+    assert(¬(bk_pointer(CAPlain(cf_u(1)),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-raw-zero-0" {
+    assert(¬(bk_pointer(CAPlain(cf_u(0)),cf_no())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-raw-zero-1" {
+    assert(¬(bk_pointer(CAPlain(cf_u(0)),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-null-data-0" {
+    assert(¬(bk_pointer(CANull(cf_u(1)),cf_no())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-null-data-1" {
+    assert(¬(bk_pointer(CANull(cf_u(1)),cf_yes())=TDExpression(TDBool,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-pointer-null-code-0" {
+    assert(¬(bk_pointer(CANull(cf_u(2)),cf_no())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-null-code-1" {
+    assert(¬(bk_pointer(CANull(cf_u(2)),cf_yes())=TDExpression(TDBool,cf_u(0),cf_yes())))
+}
+
+example "TC158-values-pointer-bad-kind-0" {
+    assert(¬(bk_pointer(CANull(cf_u(3)),cf_no())=TDExpression(TDBool,cf_u(0),cf_no())))
+}
+
+example "TC158-values-pointer-bad-kind-1" {
+    assert(¬(bk_pointer(CANull(cf_u(3)),cf_yes())=TDExpression(TDBool,cf_u(0),cf_no())))
+}

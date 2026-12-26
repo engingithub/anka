@@ -1,0 +1,21 @@
+// TC158. Checked scalar conversion uses the complete typed source value.
+import "anka110_bool_surface_core.kleis"
+import "anka110_calls_storage_core.kleis"
+define bk_bad() = TDExpression(TDBool,cf_u(0),cf_no())
+define bk_int(x : TDExpression) = match x { TDExpression(k,v,ok) =>
+ if td_expr_ok(x) then td_expr(TDBool,td_convert(k,TDBool,v)) else bk_bad() }
+// Evidence authenticates the kind, source type, generation, lifetime, view
+// and domain. Truth testing neither dereferences nor invokes the target.
+define bk_pointer(v : CAValue,valid : Bool) =
+ if ¬valid then bk_bad() else match v {
+ CANull(k) => if k=ca_u(1) ∨ k=ca_u(2) then td_expr(TDBool,cf_u(0)) else bk_bad() |
+ CADataValue(s,g,p,l,h,u) => if g≠bvconst(0,32) ∧ bvule(l,p) ∧ bvule(p,h)
+   then td_expr(TDBool,cf_u(1)) else bk_bad() |
+ CACodeValue(o,g,e,s,c,d) => if o≠ca_u(0) ∧ g≠ca_u(0) ∧ s≠ca_u(0)
+   then td_expr(TDBool,cf_u(1)) else bk_bad() |
+ CAPlain(b) => bk_bad() }
+// Both operands must type check. Only a selected right operand can fault.
+define bk_logic(left : TDExpression,right : TDExpression,is_and : Bool,typed : Bool) =
+ let a=td_as_pp(left,TDInt) in let b=td_as_pp(right,TDInt) in
+ if typed then td_from_pp(if is_and then pp_and(a,b) else pp_or(a,b),TDInt)
+ else TDExpression(TDInt,cf_u(0),cf_no())

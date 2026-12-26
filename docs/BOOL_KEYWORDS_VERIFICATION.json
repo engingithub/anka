@@ -1,0 +1,255 @@
+{
+  "scope": "TC158 C23 bool, true and false. Formal verification only.",
+  "source": "User-supplied laptop terminal transcript. Extracted run logs omit shell prompts and result paths and abbreviate the home directory. Original result ZIPs and executable identities were not inspected.",
+  "transcript_sha256": "3e7612446d3959ec7f18f145b2d6e3ccfd8286c6ee1148c08f77c09240f8284c",
+  "compiler_runtime_tested": false,
+  "exact_fixed_point_retested": false,
+  "runs": [
+    {
+      "checkout_head": "73905b569b4e97b76294a789f015c686fb0fd9e1",
+      "mode": "--only-bool",
+      "reported_result_zip": "20261225-073650-bjdqgI.zip",
+      "log": "BOOL_KEYWORDS_KLEIS.log",
+      "log_sha256": "97a584e4fede94e1fba14ea2bab7a520d251b2f06e90a631efd896e788627884",
+      "python_tests_passed": 7,
+      "timeout_seconds_per_file": 900,
+      "reported_result": "TC158 formal checks passed.",
+      "totals": {
+        "positive": 539,
+        "explicitly_disproved": 539
+      },
+      "groups": {
+        "TC158": {
+          "anka110_bool_tokens": {
+            "positive": 56,
+            "explicitly_disproved": 56
+          },
+          "anka110_bool_preprocessing": {
+            "positive": 85,
+            "explicitly_disproved": 85
+          },
+          "anka110_bool_surface": {
+            "positive": 107,
+            "explicitly_disproved": 107
+          },
+          "anka110_bool_values": {
+            "positive": 80,
+            "explicitly_disproved": 80
+          },
+          "anka110_bool_storage": {
+            "positive": 96,
+            "explicitly_disproved": 96
+          },
+          "anka110_bool_calls": {
+            "positive": 58,
+            "explicitly_disproved": 58
+          },
+          "anka110_bool_resources": {
+            "positive": 57,
+            "explicitly_disproved": 57
+          }
+        }
+      }
+    },
+    {
+      "checkout_head": "73905b569b4e97b76294a789f015c686fb0fd9e1",
+      "mode": "--with-predecessors",
+      "reported_result_zip": "20261225-073832-BBnYLC.zip",
+      "log": "BOOL_KEYWORDS_PREDECESSOR_KLEIS.log",
+      "log_sha256": "a02d641858e7a71043f88008c6e6127f6e34f8ea267bef740b0caab544fb6afd",
+      "python_tests_passed": 7,
+      "timeout_seconds_per_file": 900,
+      "reported_result": "TC158 formal checks passed.",
+      "totals": {
+        "positive": 2108,
+        "explicitly_disproved": 2108
+      },
+      "groups": {
+        "TC158": {
+          "anka110_bool_tokens": {
+            "positive": 56,
+            "explicitly_disproved": 56
+          },
+          "anka110_bool_preprocessing": {
+            "positive": 85,
+            "explicitly_disproved": 85
+          },
+          "anka110_bool_surface": {
+            "positive": 107,
+            "explicitly_disproved": 107
+          },
+          "anka110_bool_values": {
+            "positive": 80,
+            "explicitly_disproved": 80
+          },
+          "anka110_bool_storage": {
+            "positive": 96,
+            "explicitly_disproved": 96
+          },
+          "anka110_bool_calls": {
+            "positive": 58,
+            "explicitly_disproved": 58
+          },
+          "anka110_bool_resources": {
+            "positive": 57,
+            "explicitly_disproved": 57
+          }
+        },
+        "preprocessing": {
+          "anka110_preprocessing_continuations": {
+            "positive": 29,
+            "explicitly_disproved": 29
+          },
+          "anka110_preprocessing_conditionals": {
+            "positive": 29,
+            "explicitly_disproved": 29
+          },
+          "anka110_preprocessing_expressions": {
+            "positive": 42,
+            "explicitly_disproved": 42
+          },
+          "anka110_preprocessing_macros": {
+            "positive": 39,
+            "explicitly_disproved": 39
+          },
+          "anka110_preprocessing_operators": {
+            "positive": 23,
+            "explicitly_disproved": 23
+          },
+          "anka110_preprocessing_headers": {
+            "positive": 33,
+            "explicitly_disproved": 33
+          },
+          "anka110_preprocessing_resources": {
+            "positive": 40,
+            "explicitly_disproved": 40
+          }
+        },
+        "types": {
+          "anka110_types_model": {
+            "positive": 35,
+            "explicitly_disproved": 35
+          },
+          "anka110_types_declarations": {
+            "positive": 71,
+            "explicitly_disproved": 71
+          },
+          "anka110_types_literals": {
+            "positive": 57,
+            "explicitly_disproved": 57
+          },
+          "anka110_types_conversions": {
+            "positive": 35,
+            "explicitly_disproved": 35
+          },
+          "anka110_types_arithmetic": {
+            "positive": 45,
+            "explicitly_disproved": 45
+          },
+          "anka110_compiler_source_limits": {
+            "positive": 43,
+            "explicitly_disproved": 43
+          },
+          "anka110_compiler_source_transport": {
+            "positive": 52,
+            "explicitly_disproved": 52
+          }
+        },
+        "calls": {
+          "anka110_calls_signatures": {
+            "positive": 41,
+            "explicitly_disproved": 41
+          },
+          "anka110_calls_layout": {
+            "positive": 25,
+            "explicitly_disproved": 25
+          },
+          "anka110_calls_storage": {
+            "positive": 29,
+            "explicitly_disproved": 29
+          },
+          "anka110_calls_targets": {
+            "positive": 29,
+            "explicitly_disproved": 29
+          },
+          "anka110_calls_variadics": {
+            "positive": 29,
+            "explicitly_disproved": 29
+          },
+          "anka110_calls_resources": {
+            "positive": 37,
+            "explicitly_disproved": 37
+          },
+          "anka110_calls_metadata": {
+            "positive": 27,
+            "explicitly_disproved": 27
+          },
+          "anka110_calls_publication": {
+            "positive": 19,
+            "explicitly_disproved": 19
+          }
+        },
+        "bit-fields": {
+          "anka110_bit_fields_types": {
+            "positive": 97,
+            "explicitly_disproved": 97
+          },
+          "anka110_bit_fields_layout": {
+            "positive": 123,
+            "explicitly_disproved": 123
+          },
+          "anka110_bit_fields_values": {
+            "positive": 44,
+            "explicitly_disproved": 44
+          },
+          "anka110_bit_fields_access": {
+            "positive": 53,
+            "explicitly_disproved": 53
+          },
+          "anka110_bit_fields_effects": {
+            "positive": 10,
+            "explicitly_disproved": 10
+          },
+          "anka110_bit_fields_aggregates": {
+            "positive": 32,
+            "explicitly_disproved": 32
+          },
+          "anka110_bit_fields_metadata": {
+            "positive": 22,
+            "explicitly_disproved": 22
+          },
+          "anka110_bit_fields_resources": {
+            "positive": 28,
+            "explicitly_disproved": 28
+          }
+        },
+        "inline-functions": {
+          "anka110_inline_functions_specifiers": {
+            "positive": 105,
+            "explicitly_disproved": 105
+          },
+          "anka110_inline_functions_declarations": {
+            "positive": 68,
+            "explicitly_disproved": 68
+          },
+          "anka110_inline_functions_linkage": {
+            "positive": 43,
+            "explicitly_disproved": 43
+          },
+          "anka110_inline_functions_identity": {
+            "positive": 65,
+            "explicitly_disproved": 65
+          },
+          "anka110_inline_functions_calls": {
+            "positive": 25,
+            "explicitly_disproved": 25
+          },
+          "anka110_inline_functions_resources": {
+            "positive": 45,
+            "explicitly_disproved": 45
+          }
+        }
+      }
+    }
+  ]
+}

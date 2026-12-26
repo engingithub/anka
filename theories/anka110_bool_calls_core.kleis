@@ -1,0 +1,18 @@
+// TC158. Canonical TC144 signatures and TC157 linkage. No keyword
+// carries target authority or grants a different calling convention.
+import "anka110_bool_surface_core.kleis"
+import "anka110_inline_functions_calls_core.kleis"
+import "anka110_calls_variadics_core.kleis"
+define bk_result(t : BKWord,s : CASignature) = match s {
+ CASignature(r,n,v,p) => bk_type_word(t) ∧ r=CAInteger(TDBool) }
+define bk_body(t : BKWord,tu : IFTU) = match tu {
+ IFInvalidTU => IFRejected |
+ IFTU(u,n,s,l,i,a,f,b,r,m,h) => if bk_result(t,s) then inl_finish(tu) else IFRejected }
+define bk_argument(x : TDExpression,tail : Bool,claimed : CAType) = match x {
+ TDExpression(k,v,ok) => k=TDBool ∧ td_expr_ok(x) ∧
+ claimed=(if tail then ca_promote(CAInteger(k)) else CAInteger(k)) }
+// The structural signature, target key and metadata binding all come from
+// protected admission. Only TC157/TC144 may authorize a transfer.
+define bk_call(c : CAControl,v : CAValue,t : IFTarget,b : IFBinding,expected : CASignature,actual : CASignature,metadata : Bool,current : Bool,execute : Bool,entry_ok : Bool,packet : Bool,reserved : Bool,limit : BitVec64) =
+ inl_indirect_call(c,v,t,b,metadata ∧ bk_result(BKBool,expected) ∧ ca_compatible(expected,actual),
+ current,execute,entry_ok,packet,reserved,limit)

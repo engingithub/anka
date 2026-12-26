@@ -5,6 +5,30 @@ use crate::anka64::compiler_adapter::interfaces::TypeWork;
 use crate::anka64::pointer_frames::FrameError;
 fn control()->PointerMachineError{PointerMachineError::Frame(FrameError::Control)}
 fn capacity()->PointerMachineError{PointerMachineError::Frame(FrameError::Capacity)}
+// TC158. Both spellings use the TC137 scalar kind. Validate the whole
+// transport word before admitting the snapshot, including spilled arguments.
+fn canonical_bool_argument(ty: &TypeRef, value: Value) -> bool {
+    if pointer_type(ty) || ty[..8] != 5u64.to_le_bytes() {
+        return true;
+    }
+    matches!(value, Value::Scalar(0 | 1))
+}
+
+#[test]
+fn tc158_boolean_argument_words() {
+    let mut ty: TypeRef = [0; crate::anka64::compiler_adapter::interfaces::REF_BYTES];
+    ty[..8].copy_from_slice(&5u64.to_le_bytes());
+    for bits in [0, 1, 2, 255, 256, 1 << 63, u64::MAX] {
+        assert_eq!(canonical_bool_argument(&ty, Value::Scalar(bits)), bits < 2);
+    }
+    assert!(!canonical_bool_argument(&ty, Value::Pointer(None)));
+    ty[8..16].copy_from_slice(&1u64.to_le_bytes());
+    assert!(canonical_bool_argument(&ty, Value::Pointer(None)));
+    ty[8..16].fill(0);
+    ty[..8].copy_from_slice(&1u64.to_le_bytes());
+    assert!(canonical_bool_argument(&ty, Value::Scalar(256)));
+}
+
 impl Anka64Core {
     /// The kernel has already selected and sealed this exact exit launcher.
     /// Startup receives no user-selected packet and accepts only a zero-argument,
@@ -135,7 +159,9 @@ impl Anka64Core {
                         Value::Scalar(u64::from_le_bytes(bytes[..].try_into().unwrap()))
                     }
                 },
-            };values.push(value);
+            };
+            if !canonical_bool_argument(r, value) { return Err(control()); }
+            values.push(value);
         }Ok(values)
     }
     fn validate_callable_values(&self,fabric:&Fabric,module:usize,types:&[TypeRef],values:&[Value])->Result<(),PointerMachineError>{

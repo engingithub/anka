@@ -1,0 +1,157 @@
+TC158 checkout $HOME/git/cee/anka 73905b569b4e97b76294a789f015c686fb0fd9e1 mode --with-predecessors
+Installed 0 files. Already present: 28
+tokens: 56 positive / 56 hostile
+preprocessing: 85 positive / 85 hostile
+surface: 107 positive / 107 hostile
+values: 80 positive / 80 hostile
+storage: 96 positive / 96 hostile
+calls: 58 positive / 58 hostile
+resources: 57 positive / 57 hostile
+TC158 inventory: 539 positive / 539 hostile
+test_exact_import_closure (__main__.BoolKeywords) ... ok
+test_exact_pairs (__main__.BoolKeywords) ... ok
+test_no_new_assumptions (__main__.BoolKeywords) ... ok
+test_pinned_sites (__main__.BoolKeywords) ... ok
+test_selector_and_deadline (__main__.BoolKeywords) ... ok
+test_uncertain_or_missing_evidence_refused (__main__.BoolKeywords) ... ok
+test_word_bytes_independent_of_generator (__main__.BoolKeywords) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.086s
+
+OK
+Running Kleis with --kleis $HOME/.cargo/bin/kleis --timeout 900 --kleis-root $HOME/git/cee/kleis
+TC158: checking anka110_bool_tokens.kleis (56 witnesses)
+PASS: anka110_bool_tokens.kleis: 56 positive witnesses
+TC158: checking anka110_bool_tokens_false_witnesses.kleis (56 witnesses)
+PASS: anka110_bool_tokens_false_witnesses.kleis: 56/56 explicitly disproved
+TC158: checking anka110_bool_preprocessing.kleis (85 witnesses)
+PASS: anka110_bool_preprocessing.kleis: 85 positive witnesses
+TC158: checking anka110_bool_preprocessing_false_witnesses.kleis (85 witnesses)
+PASS: anka110_bool_preprocessing_false_witnesses.kleis: 85/85 explicitly disproved
+TC158: checking anka110_bool_surface.kleis (107 witnesses)
+PASS: anka110_bool_surface.kleis: 107 positive witnesses
+TC158: checking anka110_bool_surface_false_witnesses.kleis (107 witnesses)
+PASS: anka110_bool_surface_false_witnesses.kleis: 107/107 explicitly disproved
+TC158: checking anka110_bool_values.kleis (80 witnesses)
+PASS: anka110_bool_values.kleis: 80 positive witnesses
+TC158: checking anka110_bool_values_false_witnesses.kleis (80 witnesses)
+PASS: anka110_bool_values_false_witnesses.kleis: 80/80 explicitly disproved
+TC158: checking anka110_bool_storage.kleis (96 witnesses)
+PASS: anka110_bool_storage.kleis: 96 positive witnesses
+TC158: checking anka110_bool_storage_false_witnesses.kleis (96 witnesses)
+PASS: anka110_bool_storage_false_witnesses.kleis: 96/96 explicitly disproved
+TC158: checking anka110_bool_calls.kleis (58 witnesses)
+PASS: anka110_bool_calls.kleis: 58 positive witnesses
+TC158: checking anka110_bool_calls_false_witnesses.kleis (58 witnesses)
+PASS: anka110_bool_calls_false_witnesses.kleis: 58/58 explicitly disproved
+TC158: checking anka110_bool_resources.kleis (57 witnesses)
+PASS: anka110_bool_resources.kleis: 57 positive witnesses
+TC158: checking anka110_bool_resources_false_witnesses.kleis (57 witnesses)
+PASS: anka110_bool_resources_false_witnesses.kleis: 57/57 explicitly disproved
+Replaying preprocessing
+PASS: anka110_preprocessing_continuations.kleis: 29 positive witnesses
+PASS: anka110_preprocessing_continuations_false_witnesses.kleis: 29/29 explicitly disproved
+PASS: anka110_preprocessing_conditionals.kleis: 29 positive witnesses
+PASS: anka110_preprocessing_conditionals_false_witnesses.kleis: 29/29 explicitly disproved
+PASS: anka110_preprocessing_expressions.kleis: 42 positive witnesses
+PASS: anka110_preprocessing_expressions_false_witnesses.kleis: 42/42 explicitly disproved
+PASS: anka110_preprocessing_macros.kleis: 39 positive witnesses
+PASS: anka110_preprocessing_macros_false_witnesses.kleis: 39/39 explicitly disproved
+PASS: anka110_preprocessing_operators.kleis: 23 positive witnesses
+PASS: anka110_preprocessing_operators_false_witnesses.kleis: 23/23 explicitly disproved
+PASS: anka110_preprocessing_headers.kleis: 33 positive witnesses
+PASS: anka110_preprocessing_headers_false_witnesses.kleis: 33/33 explicitly disproved
+PASS: anka110_preprocessing_resources.kleis: 40 positive witnesses
+PASS: anka110_preprocessing_resources_false_witnesses.kleis: 40/40 explicitly disproved
+Replaying types
+PASS: anka110_types_model.kleis: 35 positive witnesses
+PASS: anka110_types_model_false_witnesses.kleis: 35/35 explicitly disproved
+PASS: anka110_types_declarations.kleis: 71 positive witnesses
+PASS: anka110_types_declarations_false_witnesses.kleis: 71/71 explicitly disproved
+PASS: anka110_types_literals.kleis: 57 positive witnesses
+PASS: anka110_types_literals_false_witnesses.kleis: 57/57 explicitly disproved
+PASS: anka110_types_conversions.kleis: 35 positive witnesses
+PASS: anka110_types_conversions_false_witnesses.kleis: 35/35 explicitly disproved
+PASS: anka110_types_arithmetic.kleis: 45 positive witnesses
+PASS: anka110_types_arithmetic_false_witnesses.kleis: 45/45 explicitly disproved
+PASS: anka110_compiler_source_limits.kleis: 43 positive witnesses
+PASS: anka110_compiler_source_limits_false_witnesses.kleis: 43/43 explicitly disproved
+PASS: anka110_compiler_source_transport.kleis: 52 positive witnesses
+PASS: anka110_compiler_source_transport_false_witnesses.kleis: 52/52 explicitly disproved
+Replaying calls
+PASS: anka110_calls_signatures.kleis: 41 positive witnesses
+PASS: anka110_calls_signatures_false_witnesses.kleis: 41/41 explicitly disproved
+PASS: anka110_calls_layout.kleis: 25 positive witnesses
+PASS: anka110_calls_layout_false_witnesses.kleis: 25/25 explicitly disproved
+PASS: anka110_calls_storage.kleis: 29 positive witnesses
+PASS: anka110_calls_storage_false_witnesses.kleis: 29/29 explicitly disproved
+PASS: anka110_calls_targets.kleis: 29 positive witnesses
+PASS: anka110_calls_targets_false_witnesses.kleis: 29/29 explicitly disproved
+PASS: anka110_calls_variadics.kleis: 29 positive witnesses
+PASS: anka110_calls_variadics_false_witnesses.kleis: 29/29 explicitly disproved
+PASS: anka110_calls_resources.kleis: 37 positive witnesses
+PASS: anka110_calls_resources_false_witnesses.kleis: 37/37 explicitly disproved
+PASS: anka110_calls_metadata.kleis: 27 positive witnesses
+PASS: anka110_calls_metadata_false_witnesses.kleis: 27/27 explicitly disproved
+PASS: anka110_calls_publication.kleis: 19 positive witnesses
+PASS: anka110_calls_publication_false_witnesses.kleis: 19/19 explicitly disproved
+Replaying bit-fields
+TC156: checking anka110_bit_fields_types.kleis (97 witnesses)
+PASS: anka110_bit_fields_types.kleis: 97 positive witnesses
+TC156: checking anka110_bit_fields_types_false_witnesses.kleis (97 witnesses)
+PASS: anka110_bit_fields_types_false_witnesses.kleis: 97/97 explicitly disproved
+TC156: checking anka110_bit_fields_layout.kleis (123 witnesses)
+PASS: anka110_bit_fields_layout.kleis: 123 positive witnesses
+TC156: checking anka110_bit_fields_layout_false_witnesses.kleis (123 witnesses)
+PASS: anka110_bit_fields_layout_false_witnesses.kleis: 123/123 explicitly disproved
+TC156: checking anka110_bit_fields_values.kleis (44 witnesses)
+PASS: anka110_bit_fields_values.kleis: 44 positive witnesses
+TC156: checking anka110_bit_fields_values_false_witnesses.kleis (44 witnesses)
+PASS: anka110_bit_fields_values_false_witnesses.kleis: 44/44 explicitly disproved
+TC156: checking anka110_bit_fields_access.kleis (53 witnesses)
+PASS: anka110_bit_fields_access.kleis: 53 positive witnesses
+TC156: checking anka110_bit_fields_access_false_witnesses.kleis (53 witnesses)
+PASS: anka110_bit_fields_access_false_witnesses.kleis: 53/53 explicitly disproved
+TC156: checking anka110_bit_fields_effects.kleis (10 witnesses)
+PASS: anka110_bit_fields_effects.kleis: 10 positive witnesses
+TC156: checking anka110_bit_fields_effects_false_witnesses.kleis (10 witnesses)
+PASS: anka110_bit_fields_effects_false_witnesses.kleis: 10/10 explicitly disproved
+TC156: checking anka110_bit_fields_aggregates.kleis (32 witnesses)
+PASS: anka110_bit_fields_aggregates.kleis: 32 positive witnesses
+TC156: checking anka110_bit_fields_aggregates_false_witnesses.kleis (32 witnesses)
+PASS: anka110_bit_fields_aggregates_false_witnesses.kleis: 32/32 explicitly disproved
+TC156: checking anka110_bit_fields_metadata.kleis (22 witnesses)
+PASS: anka110_bit_fields_metadata.kleis: 22 positive witnesses
+TC156: checking anka110_bit_fields_metadata_false_witnesses.kleis (22 witnesses)
+PASS: anka110_bit_fields_metadata_false_witnesses.kleis: 22/22 explicitly disproved
+TC156: checking anka110_bit_fields_resources.kleis (28 witnesses)
+PASS: anka110_bit_fields_resources.kleis: 28 positive witnesses
+TC156: checking anka110_bit_fields_resources_false_witnesses.kleis (28 witnesses)
+PASS: anka110_bit_fields_resources_false_witnesses.kleis: 28/28 explicitly disproved
+Replaying inline-functions
+TC157: checking anka110_inline_functions_specifiers.kleis (105 witnesses)
+PASS: anka110_inline_functions_specifiers.kleis: 105 positive witnesses
+TC157: checking anka110_inline_functions_specifiers_false_witnesses.kleis (105 witnesses)
+PASS: anka110_inline_functions_specifiers_false_witnesses.kleis: 105/105 explicitly disproved
+TC157: checking anka110_inline_functions_declarations.kleis (68 witnesses)
+PASS: anka110_inline_functions_declarations.kleis: 68 positive witnesses
+TC157: checking anka110_inline_functions_declarations_false_witnesses.kleis (68 witnesses)
+PASS: anka110_inline_functions_declarations_false_witnesses.kleis: 68/68 explicitly disproved
+TC157: checking anka110_inline_functions_linkage.kleis (43 witnesses)
+PASS: anka110_inline_functions_linkage.kleis: 43 positive witnesses
+TC157: checking anka110_inline_functions_linkage_false_witnesses.kleis (43 witnesses)
+PASS: anka110_inline_functions_linkage_false_witnesses.kleis: 43/43 explicitly disproved
+TC157: checking anka110_inline_functions_identity.kleis (65 witnesses)
+PASS: anka110_inline_functions_identity.kleis: 65 positive witnesses
+TC157: checking anka110_inline_functions_identity_false_witnesses.kleis (65 witnesses)
+PASS: anka110_inline_functions_identity_false_witnesses.kleis: 65/65 explicitly disproved
+TC157: checking anka110_inline_functions_calls.kleis (25 witnesses)
+PASS: anka110_inline_functions_calls.kleis: 25 positive witnesses
+TC157: checking anka110_inline_functions_calls_false_witnesses.kleis (25 witnesses)
+PASS: anka110_inline_functions_calls_false_witnesses.kleis: 25/25 explicitly disproved
+TC157: checking anka110_inline_functions_resources.kleis (45 witnesses)
+PASS: anka110_inline_functions_resources.kleis: 45 positive witnesses
+TC157: checking anka110_inline_functions_resources_false_witnesses.kleis (45 witnesses)
+PASS: anka110_inline_functions_resources_false_witnesses.kleis: 45/45 explicitly disproved
+TC158 formal checks passed.

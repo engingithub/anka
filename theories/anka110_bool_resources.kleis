@@ -1,0 +1,230 @@
+// Generated TC158 witnesses. Edit the generator.
+import "anka110_bool_resources_core.kleis"
+
+example "TC158-resources-source-fits--1" {
+    assert(¬(bk_fits(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(104),cf_u(13),cf_u(40),cf_u(67)),cf_yes())))
+}
+
+example "TC158-resources-source-charge--1" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(104),cf_u(13),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-source-fits-0" {
+    assert(bk_fits(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes()))
+}
+
+example "TC158-resources-source-charge-0" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)))
+}
+
+example "TC158-resources-source-fits-1" {
+    assert(bk_fits(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(106),cf_u(13),cf_u(40),cf_u(67)),cf_yes()))
+}
+
+example "TC158-resources-source-charge-1" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(106),cf_u(13),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)))
+}
+
+example "TC158-resources-source-wrap" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(18446744073709551615),cf_u(13),cf_u(40),cf_u(67)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-source-host" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(18446744073709551615),cf_u(13),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-tokens-fits--1" {
+    assert(¬(bk_fits(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(12),cf_u(40),cf_u(67)),cf_yes())))
+}
+
+example "TC158-resources-tokens-charge--1" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(12),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-tokens-fits-0" {
+    assert(bk_fits(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes()))
+}
+
+example "TC158-resources-tokens-charge-0" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)))
+}
+
+example "TC158-resources-tokens-fits-1" {
+    assert(bk_fits(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(14),cf_u(40),cf_u(67)),cf_yes()))
+}
+
+example "TC158-resources-tokens-charge-1" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(14),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)))
+}
+
+example "TC158-resources-tokens-wrap" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(105),cf_u(18446744073709551615),cf_u(40),cf_u(67)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-tokens-host" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(18446744073709551615),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-live-fits--1" {
+    assert(¬(bk_fits(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(39),cf_u(67)),cf_yes())))
+}
+
+example "TC158-resources-live-charge--1" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(39),cf_u(67)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-live-fits-0" {
+    assert(bk_fits(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes()))
+}
+
+example "TC158-resources-live-charge-0" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)))
+}
+
+example "TC158-resources-live-fits-1" {
+    assert(bk_fits(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(41),cf_u(67)),cf_yes()))
+}
+
+example "TC158-resources-live-charge-1" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(41),cf_u(67)),cf_yes())=BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)))
+}
+
+example "TC158-resources-live-wrap" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(105),cf_u(13),cf_u(18446744073709551615),cf_u(67)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-live-host" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(18446744073709551615),cf_u(67)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-work-fits--1" {
+    assert(¬(bk_fits(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(66)),cf_yes())))
+}
+
+example "TC158-resources-work-charge--1" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(66)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-work-fits-0" {
+    assert(bk_fits(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes()))
+}
+
+example "TC158-resources-work-charge-0" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)))
+}
+
+example "TC158-resources-work-fits-1" {
+    assert(bk_fits(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(68)),cf_yes()))
+}
+
+example "TC158-resources-work-charge-1" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(68)),cf_yes())=BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)))
+}
+
+example "TC158-resources-work-wrap" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(18446744073709551615)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-work-host" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(18446744073709551615)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-no-work" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(1),cf_u(1),cf_u(1),cf_u(0)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-policy" {
+    assert(bk_charge(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),BKCounts(cf_u(5),cf_u(1),cf_u(8),cf_u(3)),BKCounts(cf_u(105),cf_u(13),cf_u(40),cf_u(67)),cf_no())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-retire-0-1" {
+    assert(bk_release(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),cf_u(0),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-retire-8-1" {
+    assert(bk_release(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),cf_u(8),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(24),cf_u(64)))
+}
+
+example "TC158-resources-retire-32-1" {
+    assert(bk_release(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),cf_u(32),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(0),cf_u(64)))
+}
+
+example "TC158-resources-retire-33-1" {
+    assert(bk_release(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),cf_u(33),cf_yes())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-retire-8-0" {
+    assert(bk_release(BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)),cf_u(8),cf_no())=BKCounts(cf_u(100),cf_u(12),cf_u(32),cf_u(64)))
+}
+
+example "TC158-resources-convergence" {
+    assert(bk_converged(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC158-resources-deny-object" {
+    assert(¬(bk_converged(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(8)),cf_u(24),cf_u(24),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC158-resources-deny-size" {
+    assert(¬(bk_converged(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(23),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC158-resources-deny-linked" {
+    assert(¬(bk_converged(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(8)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC158-resources-deny-entry" {
+    assert(¬(bk_converged(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(0),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC158-resources-deny-policy-identity" {
+    assert(¬(bk_converged(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(3),cf_u(143)),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC158-resources-deny-first" {
+    assert(¬(bk_converged(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC158-resources-deny-second" {
+    assert(¬(bk_converged(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "TC158-resources-deny-lineage" {
+    assert(¬(bk_converged(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cf_yes(),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "TC158-resources-deny-abi" {
+    assert(¬(bk_converged(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "TC158-resources-publish" {
+    assert(ca_publish(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),cf_u(2),cf_u(2),cf_u(144),cf_u(144),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC158-resources-publish-deny-byte" {
+    assert(¬(ca_publish(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(8)),cf_u(24),cf_u(24),cf_u(2),cf_u(2),cf_u(144),cf_u(144),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC158-resources-publish-deny-epoch" {
+    assert(¬(ca_publish(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),cf_u(2),cf_u(3),cf_u(144),cf_u(144),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC158-resources-publish-deny-format" {
+    assert(¬(ca_publish(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),cf_u(2),cf_u(2),cf_u(144),cf_u(143),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC158-resources-publish-deny-policy" {
+    assert(¬(ca_publish(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),cf_u(2),cf_u(2),cf_u(144),cf_u(144),cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC158-resources-publish-deny-validation" {
+    assert(¬(ca_publish(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),cf_u(2),cf_u(2),cf_u(144),cf_u(144),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "TC158-resources-publish-deny-authority" {
+    assert(¬(ca_publish(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),cf_u(2),cf_u(2),cf_u(144),cf_u(144),cf_yes(),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "TC158-resources-publish-deny-reservation" {
+    assert(¬(ca_publish(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),cf_u(2),cf_u(2),cf_u(144),cf_u(144),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}

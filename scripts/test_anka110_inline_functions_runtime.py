@@ -19,7 +19,10 @@ PROFILES = ("stage3", "abi2")
 CONTROL = ("control_depth", "expression_depth", "case_labels", "control_fixups", "control_work")
 
 
-class InlineRuntime(unittest.TestCase):
+class CompilerRuntime(unittest.TestCase):
+    guest = GUEST
+    suite = "TC157"
+
     @classmethod
     def setUpClass(cls):
         cls.policy = selected()
@@ -35,11 +38,14 @@ class InlineRuntime(unittest.TestCase):
         cls.entry, cls.abi, cls.pp = tools.entry, tools.abi, Engine()
         cls.addClassCleanup(cls.pp.close)
         cls.abi.lib.set_structures(*cls.structures)
-        print("TC157 selected compiler policy", cls.policy, "structures", cls.structures, flush=True)
+        print(cls.suite, "selected compiler policy", cls.policy, "structures", cls.structures, flush=True)
+
+    def preprocess(self, source):
+        return self.pp.run(source, root="main.c", bindings=[])
 
     def emit(self, source, path, reject=False):
         self.assertTrue(source.endswith(b"\n"))
-        pp = self.pp.run(source, root="main.c", bindings=[])
+        pp = self.preprocess(source)
         self.assertEqual(pp.status, 0, (pp, source))
         cap = self.policy["application_output_bytes"]
         if path == "abi2":
@@ -66,8 +72,8 @@ class InlineRuntime(unittest.TestCase):
         self.assertEqual(bool(image), not reject)
         return status, image
 
-    def test_exact_guest_members(self):
-        raw = GUEST.read_text().split("const CASES:", 1)[1].split("\n];", 1)[0]
+    def check_guest_members(self):
+        raw = self.guest.read_text().split("const CASES:", 1)[1].split("\n];", 1)[0]
         rows = re.findall(r'\("([^"]+)", (\w+), &\[\s*(.*?)\s*\]\),', raw, re.S)
         self.assertGreater(len(rows), 0)
         self.assertEqual(len(rows), raw.count('("'))
@@ -82,6 +88,10 @@ class InlineRuntime(unittest.TestCase):
                         continue
                     for order in (modules, modules[::-1]):
                         self.link(order, expected == "LinkReject")
+
+class InlineRuntime(CompilerRuntime):
+    def test_exact_guest_members(self):
+        self.check_guest_members()
 
     def test_declaration_folds(self):
         for path in PROFILES:
