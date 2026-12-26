@@ -2,7 +2,7 @@
 
 The [Kleis gate](BOOL_KEYWORDS.md) passed on the developer laptop. The first
 full regression reported 2,602 passes, one TC127 failure and 60 ignored tests.
-The correction below awaits laptop verification.
+The TC127 correction passed the full laptop regression on 2026-12-25.
 
 ## Implementation
 
@@ -44,6 +44,13 @@ folding and clear the marker when a binary operator consumes its operands.
 The original TC127 rejection case also runs in the TC158 protected guest suite.
 
 ## Laptop acceptance
+
+`bash scripts/check-anka110-bool-runtime.sh --full-regression` passed.
+The Rust library suite recorded 2,605 passes, zero failures and 61 ignored
+tests in 2,928.16 seconds. This includes the previously failing
+`p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address`.
+The local run directory is
+`target/bool-runtime-acceptance/20261225-185550-23986/`.
 
 For a focused rerun, use `bash scripts/check-anka110-bool-runtime.sh --tc127`.
 It runs the TC127 native rejection test, the TC158 native pointer cases and
