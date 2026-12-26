@@ -2403,6 +2403,9 @@ int mapend(int r){
 }
 int builtin(int t){
     if(t==0){return 0;}
+    if((tk(t)==256)&(*(t+16)==19)){
+        if((ch(t,0)==95)&(ch(t,1)==95)&(ch(t,2)==65)&(ch(t,3)==78)&(ch(t,4)==75)&(ch(t,5)==65)&(ch(t,6)==95)&(ch(t,7)==67)&(ch(t,8)==50)&(ch(t,9)==51)&(ch(t,10)==95)&(ch(t,11)==83)&(ch(t,12)==69)&(ch(t,13)==65)&(ch(t,14)==82)&(ch(t,15)==67)&(ch(t,16)==72)&(ch(t,17)==95)&(ch(t,18)==95)){return 3;}
+    }
     if((tk(t)!=256)|(*(t+16)!=8)){return 0;}
     if((ch(t,0)!=95)|(ch(t,1)!=95)|(ch(t,6)!=95)|(ch(t,7)!=95)){return 0;}
     if((ch(t,2)==76)&(ch(t,3)==73)&(ch(t,4)==78)&(ch(t,5)==69)){return 1;}
@@ -2416,6 +2419,12 @@ int builtinvalue(int t){
     int n=0;
     int kind=257;
     int i=0;
+    if(which==3){
+        p=take(1);
+        if(p==0){return t;}
+        wb(p,49);n=1;
+    }
+    else{
     if(which==1){
         int v=*(t+96);
         if(v<=0){bad(27);return t;}
@@ -2451,6 +2460,7 @@ int builtinvalue(int t){
             i=i+1;
         }
         wb(p+n,34);n=n+1;
+    }
     }
     int result=node(p,n,kind);
     if(result==0){return t;}

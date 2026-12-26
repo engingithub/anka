@@ -698,6 +698,19 @@ pub(crate) fn validate_link_modules(modules: &[&crate::anka64::aom::AomModule]) 
                         if !a.same_function(si,b,sj,&mut work)? {return Err(TypeError::Signature);}
                     } else if declaration {
                         return Err(TypeError::Signature);
+                    } else if let Some((typed, index)) = views[i].as_ref().map(|v| (v, si))
+                        .or_else(|| views[j].as_ref().map(|v| (v, sj)))
+                    {
+                        // TC159. A primitive peer cannot attest either qualifier word.
+                        // Mirror ankald's mixed-interface check, including return types.
+                        let signature = typed.function(index as u64);
+                        for part in 0..=word(signature, 72)? as usize {
+                            work.take(1)?;
+                            let at = 80 + part * REF_BYTES;
+                            if word(signature, at + 80)? != 0 || word(signature, at + 88)? != 0 {
+                                return Err(TypeError::Signature);
+                            }
+                        }
                     }
                 }
             }

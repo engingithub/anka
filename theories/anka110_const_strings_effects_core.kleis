@@ -1,0 +1,30 @@
+// TC159. Preserve the TC134 effects on actual observed spans.
+// No early authorization for subsequent bytes. Move uses the source snapshot.
+import "anka110_byte_access_copy_core.kleis"
+import "anka110_strings_calls_core.kleis"
+import "anka110_const_strings_interfaces_core.kleis"
+// A bare name=value argument is a Kleis record field. Supply the overlap
+// flag positionally and reject every operation outside this pair.
+define csi_copy(f : CSIFunction,src : SMAccess,dst : SMAccess,n : BitVec64,custody : Bool) : Bool =
+ if f=CSICopy then ba_copy_entry(src,dst,n,st_no(),custody)
+ else if f=CSIMove then ba_copy_entry(src,dst,n,st_yes(),custody)
+ else st_no()
+define csi_copy_result(f : CSIFunction,src : SMAccess,dst : SMAccess,n : BitVec64,
+ source : SBBytes,before : SBBytes,after : SBBytes,completed : BitVec64,custody : Bool) : SRReturn =
+ if csi_copy(f,src,dst,n,custody) ∧ n=completed ∧ ba_copy_effect(src,dst,source,before,after,n,completed)
+ then SRPointer(sm_view(dst)) else SRFault
+define csi_fill(f : CSIFunction,dst : SMAccess,before : SBBytes,after : SBBytes,n : BitVec64,
+ byte : BitVec64,done : BitVec64,ordered : Bool,custody : Bool) =
+ (f=CSISet ∨ f=CSIExplicit) ∧ n=done ∧ bvule(n,st_limit()) ∧
+ sm_set(dst,before,after,n,byte,custody) ∧ (f≠CSIExplicit ∨ ba_explicit(n,done,ordered))
+// State is transported in a tagged pointer cell. Never byte-copy char **.
+define csi_resume(s : TKState,id : STIdentity,e : BitVec64,p : BitVec64,c : BitVec64,
+ slot : BitVec64,tagged : Bool,writable : Bool,live : Bool) =
+ writable ∧ ¬st_readonly(tk_source(s)) ∧ tk_resume(s,id,e,p,c,slot,tagged,live)
+define csi_duplicate(src : SMAccess,fresh : STView,id : STIdentity,capacity : BitVec64,
+ length : BitVec64,reads : BitVec64,p : BitVec64,c : BitVec64,observed : Bool,
+ allocated : Bool,charged : Bool,initialized : Bool,auth : Bool,live : Bool) =
+ sd_result(sm_view(src),fresh,id,capacity,capacity,p,c,
+ observed ∧ sm_allowed(src,reads,st_no()) ∧ bvule(length,reads) ∧
+ st_literal_fits(length,st_limit()) ∧ capacity=bvadd(length,st_u(1)),
+ allocated,charged,initialized,auth,live)

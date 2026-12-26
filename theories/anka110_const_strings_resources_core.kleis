@@ -1,0 +1,23 @@
+// TC159. Unsigned C counts are distinct from policy, signed
+// transport and physical extents. A refusal cannot reserve partial capacity.
+import "anka110_bool_resources_core.kleis"
+define csi_room(n : BitVec64,extra : BitVec64,limit : BitVec64) =
+ bvule(n,limit) ∧ bvule(extra,bvsub(limit,n))
+define csi_transport(n : BitVec64,extra : BitVec64,limit : BitVec64) =
+ ca_host(limit) ∧ csi_room(n,extra,limit)
+data CSIMeter = CSIMeter(reads : BitVec64,writes : BitVec64,live : BitVec64,work : BitVec64)
+define csi_fits(a : CSIMeter,d : CSIMeter,p : CSIMeter,bound : Bool) =
+ match a { CSIMeter(r,w,l,t) => match d { CSIMeter(dr,dw,dl,dt) => match p { CSIMeter(m,n,q,h) =>
+ bound ∧ dt≠cf_u(0) ∧ csi_room(r,dr,m) ∧ csi_room(w,dw,n) ∧
+ csi_transport(l,dl,q) ∧ csi_room(t,dt,h) } } }
+define csi_charge(a : CSIMeter,d : CSIMeter,p : CSIMeter,bound : Bool) =
+ if csi_fits(a,d,p,bound) then match a { CSIMeter(r,w,l,t) => match d {
+ CSIMeter(dr,dw,dl,dt) => CSIMeter(bvadd(r,dr),bvadd(w,dw),bvadd(l,dl),bvadd(t,dt)) } } else a
+define csi_retire(a : CSIMeter,n : BitVec64,owner : Bool,unspent : Bool,quiescent : Bool) =
+ match a { CSIMeter(r,w,l,t) =>
+ if owner ∧ unspent ∧ quiescent ∧ bvule(n,l) then CSIMeter(r,w,bvsub(l,n),t) else a }
+// Successful replay compares BOTH object bytes and the linked image. No
+// acceptance for equal status, size or digest alone.
+define csi_replay(a : CEBytes,b : CEBytes,n : BitVec64,m : BitVec64,x : CEArtifact,y : CEArtifact,
+ i : CEInputs,j : CEInputs,first : Bool,second : Bool,lineage : Bool,abi : Bool,contracts : Bool) =
+ contracts ∧ bk_converged(a,b,n,m,x,y,i,j,first,second,lineage,abi)

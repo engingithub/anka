@@ -1,0 +1,826 @@
+// Generated TC159 witnesses. Edit the generator.
+import "anka110_const_strings_records_core.kleis"
+
+example "TC159-records-frame-0-0-0-0" {
+    assert(¬(csi_record_fits(st_u(0),st_u(0),st_u(0),st_u(0))))
+}
+
+example "TC159-records-frame-0-0-0-1" {
+    assert(¬(csi_record_fits(st_u(0),st_u(0),st_u(0),st_u(1))))
+}
+
+example "TC159-records-frame-0-0-16-15" {
+    assert(¬(¬(csi_record_fits(st_u(0),st_u(0),st_u(16),st_u(15)))))
+}
+
+example "TC159-records-frame-0-0-16-16" {
+    assert(¬(csi_record_fits(st_u(0),st_u(0),st_u(16),st_u(16))))
+}
+
+example "TC159-records-frame-0-0-16-17" {
+    assert(¬(csi_record_fits(st_u(0),st_u(0),st_u(16),st_u(17))))
+}
+
+example "TC159-records-frame-24-1-0-47" {
+    assert(¬(¬(csi_record_fits(st_u(24),st_u(1),st_u(0),st_u(47)))))
+}
+
+example "TC159-records-frame-24-1-0-48" {
+    assert(¬(csi_record_fits(st_u(24),st_u(1),st_u(0),st_u(48))))
+}
+
+example "TC159-records-frame-24-1-0-49" {
+    assert(¬(csi_record_fits(st_u(24),st_u(1),st_u(0),st_u(49))))
+}
+
+example "TC159-records-frame-24-1-16-63" {
+    assert(¬(¬(csi_record_fits(st_u(24),st_u(1),st_u(16),st_u(63)))))
+}
+
+example "TC159-records-frame-24-1-16-64" {
+    assert(¬(csi_record_fits(st_u(24),st_u(1),st_u(16),st_u(64))))
+}
+
+example "TC159-records-frame-24-1-16-65" {
+    assert(¬(csi_record_fits(st_u(24),st_u(1),st_u(16),st_u(65))))
+}
+
+example "TC159-records-frame-48-1-0-63" {
+    assert(¬(¬(csi_record_fits(st_u(48),st_u(1),st_u(0),st_u(63)))))
+}
+
+example "TC159-records-frame-48-1-0-64" {
+    assert(¬(csi_record_fits(st_u(48),st_u(1),st_u(0),st_u(64))))
+}
+
+example "TC159-records-frame-48-1-0-65" {
+    assert(¬(csi_record_fits(st_u(48),st_u(1),st_u(0),st_u(65))))
+}
+
+example "TC159-records-frame-48-1-16-79" {
+    assert(¬(¬(csi_record_fits(st_u(48),st_u(1),st_u(16),st_u(79)))))
+}
+
+example "TC159-records-frame-48-1-16-80" {
+    assert(¬(csi_record_fits(st_u(48),st_u(1),st_u(16),st_u(80))))
+}
+
+example "TC159-records-frame-48-1-16-81" {
+    assert(¬(csi_record_fits(st_u(48),st_u(1),st_u(16),st_u(81))))
+}
+
+example "TC159-records-frame-56-1-0-79" {
+    assert(¬(¬(csi_record_fits(st_u(56),st_u(1),st_u(0),st_u(79)))))
+}
+
+example "TC159-records-frame-56-1-0-80" {
+    assert(¬(csi_record_fits(st_u(56),st_u(1),st_u(0),st_u(80))))
+}
+
+example "TC159-records-frame-56-1-0-81" {
+    assert(¬(csi_record_fits(st_u(56),st_u(1),st_u(0),st_u(81))))
+}
+
+example "TC159-records-frame-56-1-16-95" {
+    assert(¬(¬(csi_record_fits(st_u(56),st_u(1),st_u(16),st_u(95)))))
+}
+
+example "TC159-records-frame-56-1-16-96" {
+    assert(¬(csi_record_fits(st_u(56),st_u(1),st_u(16),st_u(96))))
+}
+
+example "TC159-records-frame-56-1-16-97" {
+    assert(¬(csi_record_fits(st_u(56),st_u(1),st_u(16),st_u(97))))
+}
+
+example "TC159-records-frame-72-1-0-95" {
+    assert(¬(¬(csi_record_fits(st_u(72),st_u(1),st_u(0),st_u(95)))))
+}
+
+example "TC159-records-frame-72-1-0-96" {
+    assert(¬(csi_record_fits(st_u(72),st_u(1),st_u(0),st_u(96))))
+}
+
+example "TC159-records-frame-72-1-0-97" {
+    assert(¬(csi_record_fits(st_u(72),st_u(1),st_u(0),st_u(97))))
+}
+
+example "TC159-records-frame-72-1-16-111" {
+    assert(¬(¬(csi_record_fits(st_u(72),st_u(1),st_u(16),st_u(111)))))
+}
+
+example "TC159-records-frame-72-1-16-112" {
+    assert(¬(csi_record_fits(st_u(72),st_u(1),st_u(16),st_u(112))))
+}
+
+example "TC159-records-frame-72-1-16-113" {
+    assert(¬(csi_record_fits(st_u(72),st_u(1),st_u(16),st_u(113))))
+}
+
+example "TC159-records-frame-17-2-0-63" {
+    assert(¬(¬(csi_record_fits(st_u(17),st_u(2),st_u(0),st_u(63)))))
+}
+
+example "TC159-records-frame-17-2-0-64" {
+    assert(¬(csi_record_fits(st_u(17),st_u(2),st_u(0),st_u(64))))
+}
+
+example "TC159-records-frame-17-2-0-65" {
+    assert(¬(csi_record_fits(st_u(17),st_u(2),st_u(0),st_u(65))))
+}
+
+example "TC159-records-frame-17-2-16-79" {
+    assert(¬(¬(csi_record_fits(st_u(17),st_u(2),st_u(16),st_u(79)))))
+}
+
+example "TC159-records-frame-17-2-16-80" {
+    assert(¬(csi_record_fits(st_u(17),st_u(2),st_u(16),st_u(80))))
+}
+
+example "TC159-records-frame-17-2-16-81" {
+    assert(¬(csi_record_fits(st_u(17),st_u(2),st_u(16),st_u(81))))
+}
+
+example "TC159-records-frame-16-2-0-47" {
+    assert(¬(¬(csi_record_fits(st_u(16),st_u(2),st_u(0),st_u(47)))))
+}
+
+example "TC159-records-frame-16-2-0-48" {
+    assert(¬(csi_record_fits(st_u(16),st_u(2),st_u(0),st_u(48))))
+}
+
+example "TC159-records-frame-16-2-0-49" {
+    assert(¬(csi_record_fits(st_u(16),st_u(2),st_u(0),st_u(49))))
+}
+
+example "TC159-records-frame-16-2-16-63" {
+    assert(¬(¬(csi_record_fits(st_u(16),st_u(2),st_u(16),st_u(63)))))
+}
+
+example "TC159-records-frame-16-2-16-64" {
+    assert(¬(csi_record_fits(st_u(16),st_u(2),st_u(16),st_u(64))))
+}
+
+example "TC159-records-frame-16-2-16-65" {
+    assert(¬(csi_record_fits(st_u(16),st_u(2),st_u(16),st_u(65))))
+}
+
+example "TC159-records-frame-8-1-0-31" {
+    assert(¬(¬(csi_record_fits(st_u(8),st_u(1),st_u(0),st_u(31)))))
+}
+
+example "TC159-records-frame-8-1-0-32" {
+    assert(¬(csi_record_fits(st_u(8),st_u(1),st_u(0),st_u(32))))
+}
+
+example "TC159-records-frame-8-1-0-33" {
+    assert(¬(csi_record_fits(st_u(8),st_u(1),st_u(0),st_u(33))))
+}
+
+example "TC159-records-frame-8-1-16-47" {
+    assert(¬(¬(csi_record_fits(st_u(8),st_u(1),st_u(16),st_u(47)))))
+}
+
+example "TC159-records-frame-8-1-16-48" {
+    assert(¬(csi_record_fits(st_u(8),st_u(1),st_u(16),st_u(48))))
+}
+
+example "TC159-records-frame-8-1-16-49" {
+    assert(¬(csi_record_fits(st_u(8),st_u(1),st_u(16),st_u(49))))
+}
+
+example "TC159-records-frame-refuse-0" {
+    assert(¬(¬(csi_record_fits(st_u(9223372036854775807),st_u(1),st_u(0),st_u(9223372036854775807)))))
+}
+
+example "TC159-records-frame-refuse-1" {
+    assert(¬(¬(csi_record_fits(st_u(18446744073709551615),st_u(1),st_u(0),st_u(128)))))
+}
+
+example "TC159-records-frame-refuse-2" {
+    assert(¬(¬(csi_record_fits(st_u(8),st_u(1),st_u(18446744073709551615),st_u(128)))))
+}
+
+example "TC159-records-frame-refuse-3" {
+    assert(¬(¬(csi_record_fits(st_u(16),st_u(18446744073709551615),st_u(0),st_u(128)))))
+}
+
+example "TC159-records-frame-refuse-4" {
+    assert(¬(¬(csi_record_fits(st_u(8),st_u(2),st_u(0),st_u(128)))))
+}
+
+example "TC159-records-frame-refuse-5" {
+    assert(¬(¬(csi_record_fits(st_u(56),st_u(1),st_u(0),st_u(9223372036854775808)))))
+}
+
+example "TC159-records-frame-refuse-6" {
+    assert(¬(¬(csi_record_fits(st_u(0),st_u(1),st_u(0),st_u(16)))))
+}
+
+example "TC159-records-frame-refuse-7" {
+    assert(¬(¬(csi_record_fits(st_u(16),st_u(1),st_u(9223372036854775792),st_u(9223372036854775807)))))
+}
+
+example "TC159-records-cell-0" {
+    assert(¬(csi_cell(st_u(56),st_u(1),st_u(0),st_u(64),st_u(80))))
+}
+
+example "TC159-records-cell-1" {
+    assert(¬(csi_cell(st_u(48),st_u(1),st_u(0),st_u(48),st_u(64))))
+}
+
+example "TC159-records-cell-2" {
+    assert(¬(csi_cell(st_u(24),st_u(1),st_u(0),st_u(32),st_u(48))))
+}
+
+example "TC159-records-cell-3" {
+    assert(¬(¬(csi_cell(st_u(56),st_u(1),st_u(0),st_u(56),st_u(80)))))
+}
+
+example "TC159-records-cell-4" {
+    assert(¬(¬(csi_cell(st_u(56),st_u(1),st_u(0),st_u(64),st_u(79)))))
+}
+
+example "TC159-records-cell-5" {
+    assert(¬(¬(csi_cell(st_u(56),st_u(1),st_u(1),st_u(80),st_u(96)))))
+}
+
+example "TC159-records-cell-6" {
+    assert(¬(csi_cell(st_u(24),st_u(2),st_u(1),st_u(48),st_u(64))))
+}
+
+example "TC159-records-cell-7" {
+    assert(¬(¬(csi_cell(st_u(24),st_u(2),st_u(1),st_u(32),st_u(64)))))
+}
+
+example "TC159-records-cell-8" {
+    assert(¬(¬(csi_cell(st_u(24),st_u(2),st_u(0),st_u(48),st_u(64)))))
+}
+
+example "TC159-records-charge-0" {
+    assert(¬(csi_record_charge(CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10)),CSIMeter(cf_u(1),cf_u(2),cf_u(100),cf_u(13)),st_u(56),st_u(1),st_u(16),st_u(96),st_u(3),st_yes(),st_yes())=CSIMeter(cf_u(1),cf_u(2),cf_u(100),cf_u(13))))
+}
+
+example "TC159-records-charge-1" {
+    assert(¬(csi_record_charge(CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10)),CSIMeter(cf_u(1),cf_u(2),cf_u(99),cf_u(13)),st_u(56),st_u(1),st_u(16),st_u(96),st_u(3),st_yes(),st_yes())=CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10))))
+}
+
+example "TC159-records-charge-2" {
+    assert(¬(csi_record_charge(CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10)),CSIMeter(cf_u(1),cf_u(2),cf_u(100),cf_u(12)),st_u(56),st_u(1),st_u(16),st_u(96),st_u(3),st_yes(),st_yes())=CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10))))
+}
+
+example "TC159-records-charge-3" {
+    assert(¬(csi_record_charge(CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10)),CSIMeter(cf_u(1),cf_u(2),cf_u(100),cf_u(13)),st_u(56),st_u(18446744073709551615),st_u(16),st_u(96),st_u(3),st_yes(),st_yes())=CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10))))
+}
+
+example "TC159-records-charge-4" {
+    assert(¬(csi_record_charge(CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10)),CSIMeter(cf_u(1),cf_u(2),cf_u(100),cf_u(13)),st_u(56),st_u(1),st_u(16),st_u(95),st_u(3),st_yes(),st_yes())=CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10))))
+}
+
+example "TC159-records-charge-5" {
+    assert(¬(csi_record_charge(CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10)),CSIMeter(cf_u(1),cf_u(2),cf_u(100),cf_u(13)),st_u(56),st_u(1),st_u(16),st_u(96),st_u(0),st_yes(),st_yes())=CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10))))
+}
+
+example "TC159-records-charge-6" {
+    assert(¬(csi_record_charge(CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10)),CSIMeter(cf_u(1),cf_u(2),cf_u(100),cf_u(13)),st_u(56),st_u(1),st_u(16),st_u(96),st_u(3),st_no(),st_yes())=CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10))))
+}
+
+example "TC159-records-charge-7" {
+    assert(¬(csi_record_charge(CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10)),CSIMeter(cf_u(1),cf_u(2),cf_u(100),cf_u(13)),st_u(56),st_u(1),st_u(16),st_u(96),st_u(3),st_yes(),st_no())=CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10))))
+}
+
+example "TC159-records-charge-8" {
+    assert(¬(csi_record_charge(CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10)),CSIMeter(cf_u(1),cf_u(2),cf_u(100),cf_u(13)),st_u(18446744073709551615),st_u(1),st_u(16),st_u(96),st_u(3),st_yes(),st_yes())=CSIMeter(cf_u(1),cf_u(2),cf_u(20),cf_u(10))))
+}
+
+example "TC159-records-nest" {
+    assert(¬(csi_record_copy(st_u(48),st_u(0),st_u(56),st_u(8),st_u(48),st_u(7),st_u(7),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-nest-source" {
+    assert(¬(¬(csi_record_copy(st_u(48),st_u(1),st_u(56),st_u(8),st_u(48),st_u(7),st_u(7),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-nest-destination" {
+    assert(¬(¬(csi_record_copy(st_u(48),st_u(0),st_u(56),st_u(9),st_u(48),st_u(7),st_u(7),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-nest-wrap" {
+    assert(¬(¬(csi_record_copy(st_u(48),st_u(0),st_u(56),st_u(18446744073709551615),st_u(48),st_u(7),st_u(7),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-nest-layout" {
+    assert(¬(¬(csi_record_copy(st_u(48),st_u(0),st_u(56),st_u(8),st_u(48),st_u(7),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-nest-dynamic" {
+    assert(¬(¬(csi_record_copy(st_u(48),st_u(0),st_u(56),st_u(8),st_u(48),st_u(7),st_u(7),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-nest-unknown" {
+    assert(¬(¬(csi_record_copy(st_u(48),st_u(0),st_u(56),st_u(8),st_u(48),st_u(7),st_u(7),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-nest-split-field" {
+    assert(¬(¬(csi_record_copy(st_u(48),st_u(0),st_u(56),st_u(8),st_u(48),st_u(7),st_u(7),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-nest-alias" {
+    assert(¬(¬(csi_record_copy(st_u(48),st_u(0),st_u(56),st_u(8),st_u(48),st_u(7),st_u(7),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-nest-padding" {
+    assert(¬(¬(csi_record_copy(st_u(48),st_u(0),st_u(56),st_u(8),st_u(48),st_u(7),st_u(7),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-nest-pload" {
+    assert(¬(¬(csi_record_copy(st_u(48),st_u(0),st_u(56),st_u(8),st_u(48),st_u(7),st_u(7),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-nest-pstore" {
+    assert(¬(¬(csi_record_copy(st_u(48),st_u(0),st_u(56),st_u(8),st_u(48),st_u(7),st_u(7),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-plain-CSICopy-0-0" {
+    assert(¬(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),st_u(1),st_yes()))))
+}
+
+example "TC159-records-plain-CSICopy-0-1" {
+    assert(¬(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes()))))
+}
+
+example "TC159-records-plain-CSICopy-1-0" {
+    assert(¬(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),st_u(1),st_yes()))))
+}
+
+example "TC159-records-plain-CSICopy-1-1" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes())))
+}
+
+example "TC159-records-plain-CSIMove-0-0" {
+    assert(¬(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),st_u(1),st_yes()))))
+}
+
+example "TC159-records-plain-CSIMove-0-1" {
+    assert(¬(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes()))))
+}
+
+example "TC159-records-plain-CSIMove-1-0" {
+    assert(¬(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),st_u(1),st_yes()))))
+}
+
+example "TC159-records-plain-CSIMove-1-1" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes())))
+}
+
+example "TC159-records-borrow" {
+    assert(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIShared,st_u(2),st_u(16),st_u(32),st_u(2),st_u(32),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-borrow-origin" {
+    assert(¬(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(3),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(3),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIShared,st_u(2),st_u(16),st_u(32),st_u(2),st_u(32),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-borrow-write-upgrade" {
+    assert(¬(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(16),st_u(32),st_u(2),st_u(32),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-borrow-raw" {
+    assert(¬(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIRawConst,st_u(2),st_u(16),st_u(32),st_u(2),st_u(32),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-borrow-raw-mut" {
+    assert(¬(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIRawMut,st_u(2),st_u(16),st_u(32),st_u(2),st_u(32),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-borrow-exclusive" {
+    assert(¬(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIExclusive,st_u(2),st_u(16),st_u(32),st_u(2),st_u(32),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-borrow-overrun" {
+    assert(¬(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIShared,st_u(2),st_u(17),st_u(32),st_u(2),st_u(32),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-borrow-count" {
+    assert(¬(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIShared,st_u(2),st_u(16),st_u(32),st_u(3),st_u(32),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-borrow-extent" {
+    assert(¬(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIShared,st_u(2),st_u(16),st_u(32),st_u(2),st_u(64),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-borrow-tag" {
+    assert(¬(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIShared,st_u(2),st_u(16),st_u(32),st_u(2),st_u(32),st_no(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-borrow-variant" {
+    assert(¬(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIShared,st_u(2),st_u(16),st_u(32),st_u(2),st_u(32),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-borrow-expired" {
+    assert(¬(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIShared,st_u(2),st_u(16),st_u(32),st_u(2),st_u(32),st_yes(),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-borrow-nested-pointer" {
+    assert(¬(¬(csi_record_borrow(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIShared,st_u(2),st_u(16),st_u(32),st_u(2),st_u(32),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-cast-1" {
+    assert(¬(csi_cast(st_u(1),st_u(1),st_u(1),st_u(18364758544493064720),st_u(16),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-cast-1-width" {
+    assert(¬(¬(csi_cast(st_u(1),st_u(2),st_u(1),st_u(18364758544493064720),st_u(16),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-1-overread" {
+    assert(¬(¬(csi_cast(st_u(1),st_u(1),st_u(2),st_u(18364758544493064720),st_u(16),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-1-truncated" {
+    assert(¬(¬(csi_cast(st_u(1),st_u(1),st_u(0),st_u(18364758544493064720),st_u(16),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-1-corrupt" {
+    assert(¬(¬(csi_cast(st_u(1),st_u(1),st_u(1),st_u(18364758544493064720),st_u(17),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-1-pointer" {
+    assert(¬(¬(csi_cast(st_u(1),st_u(1),st_u(1),st_u(18364758544493064720),st_u(16),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-1-padded" {
+    assert(¬(¬(csi_cast(st_u(1),st_u(1),st_u(1),st_u(18364758544493064720),st_u(16),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-cast-1-untyped" {
+    assert(¬(¬(csi_cast(st_u(1),st_u(1),st_u(1),st_u(18364758544493064720),st_u(16),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-cast-1-dirty" {
+    assert(¬(¬(csi_cast(st_u(1),st_u(1),st_u(1),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-2" {
+    assert(¬(csi_cast(st_u(2),st_u(2),st_u(2),st_u(18364758544493064720),st_u(12816),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-cast-2-width" {
+    assert(¬(¬(csi_cast(st_u(2),st_u(3),st_u(2),st_u(18364758544493064720),st_u(12816),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-2-overread" {
+    assert(¬(¬(csi_cast(st_u(2),st_u(2),st_u(3),st_u(18364758544493064720),st_u(12816),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-2-truncated" {
+    assert(¬(¬(csi_cast(st_u(2),st_u(2),st_u(1),st_u(18364758544493064720),st_u(12816),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-2-corrupt" {
+    assert(¬(¬(csi_cast(st_u(2),st_u(2),st_u(2),st_u(18364758544493064720),st_u(12817),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-2-pointer" {
+    assert(¬(¬(csi_cast(st_u(2),st_u(2),st_u(2),st_u(18364758544493064720),st_u(12816),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-2-padded" {
+    assert(¬(¬(csi_cast(st_u(2),st_u(2),st_u(2),st_u(18364758544493064720),st_u(12816),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-cast-2-untyped" {
+    assert(¬(¬(csi_cast(st_u(2),st_u(2),st_u(2),st_u(18364758544493064720),st_u(12816),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-cast-2-dirty" {
+    assert(¬(¬(csi_cast(st_u(2),st_u(2),st_u(2),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-3" {
+    assert(¬(csi_cast(st_u(3),st_u(4),st_u(3),st_u(18364758544493064720),st_u(5517840),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-cast-3-width" {
+    assert(¬(¬(csi_cast(st_u(3),st_u(5),st_u(3),st_u(18364758544493064720),st_u(5517840),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-3-overread" {
+    assert(¬(¬(csi_cast(st_u(3),st_u(4),st_u(4),st_u(18364758544493064720),st_u(5517840),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-3-truncated" {
+    assert(¬(¬(csi_cast(st_u(3),st_u(4),st_u(2),st_u(18364758544493064720),st_u(5517840),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-3-corrupt" {
+    assert(¬(¬(csi_cast(st_u(3),st_u(4),st_u(3),st_u(18364758544493064720),st_u(5517841),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-3-pointer" {
+    assert(¬(¬(csi_cast(st_u(3),st_u(4),st_u(3),st_u(18364758544493064720),st_u(5517840),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-3-padded" {
+    assert(¬(¬(csi_cast(st_u(3),st_u(4),st_u(3),st_u(18364758544493064720),st_u(5517840),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-cast-3-untyped" {
+    assert(¬(¬(csi_cast(st_u(3),st_u(4),st_u(3),st_u(18364758544493064720),st_u(5517840),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-cast-3-dirty" {
+    assert(¬(¬(csi_cast(st_u(3),st_u(4),st_u(3),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-4" {
+    assert(¬(csi_cast(st_u(4),st_u(4),st_u(4),st_u(18364758544493064720),st_u(1985229328),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-cast-4-width" {
+    assert(¬(¬(csi_cast(st_u(4),st_u(5),st_u(4),st_u(18364758544493064720),st_u(1985229328),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-4-overread" {
+    assert(¬(¬(csi_cast(st_u(4),st_u(4),st_u(5),st_u(18364758544493064720),st_u(1985229328),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-4-truncated" {
+    assert(¬(¬(csi_cast(st_u(4),st_u(4),st_u(3),st_u(18364758544493064720),st_u(1985229328),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-4-corrupt" {
+    assert(¬(¬(csi_cast(st_u(4),st_u(4),st_u(4),st_u(18364758544493064720),st_u(1985229329),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-4-pointer" {
+    assert(¬(¬(csi_cast(st_u(4),st_u(4),st_u(4),st_u(18364758544493064720),st_u(1985229328),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-4-padded" {
+    assert(¬(¬(csi_cast(st_u(4),st_u(4),st_u(4),st_u(18364758544493064720),st_u(1985229328),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-cast-4-untyped" {
+    assert(¬(¬(csi_cast(st_u(4),st_u(4),st_u(4),st_u(18364758544493064720),st_u(1985229328),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-cast-4-dirty" {
+    assert(¬(¬(csi_cast(st_u(4),st_u(4),st_u(4),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-5" {
+    assert(¬(csi_cast(st_u(5),st_u(8),st_u(5),st_u(18364758544493064720),st_u(654820258320),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-cast-5-width" {
+    assert(¬(¬(csi_cast(st_u(5),st_u(9),st_u(5),st_u(18364758544493064720),st_u(654820258320),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-5-overread" {
+    assert(¬(¬(csi_cast(st_u(5),st_u(8),st_u(6),st_u(18364758544493064720),st_u(654820258320),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-5-truncated" {
+    assert(¬(¬(csi_cast(st_u(5),st_u(8),st_u(4),st_u(18364758544493064720),st_u(654820258320),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-5-corrupt" {
+    assert(¬(¬(csi_cast(st_u(5),st_u(8),st_u(5),st_u(18364758544493064720),st_u(654820258321),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-5-pointer" {
+    assert(¬(¬(csi_cast(st_u(5),st_u(8),st_u(5),st_u(18364758544493064720),st_u(654820258320),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-5-padded" {
+    assert(¬(¬(csi_cast(st_u(5),st_u(8),st_u(5),st_u(18364758544493064720),st_u(654820258320),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-cast-5-untyped" {
+    assert(¬(¬(csi_cast(st_u(5),st_u(8),st_u(5),st_u(18364758544493064720),st_u(654820258320),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-cast-5-dirty" {
+    assert(¬(¬(csi_cast(st_u(5),st_u(8),st_u(5),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-6" {
+    assert(¬(csi_cast(st_u(6),st_u(8),st_u(6),st_u(18364758544493064720),st_u(205163983024656),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-cast-6-width" {
+    assert(¬(¬(csi_cast(st_u(6),st_u(9),st_u(6),st_u(18364758544493064720),st_u(205163983024656),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-6-overread" {
+    assert(¬(¬(csi_cast(st_u(6),st_u(8),st_u(7),st_u(18364758544493064720),st_u(205163983024656),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-6-truncated" {
+    assert(¬(¬(csi_cast(st_u(6),st_u(8),st_u(5),st_u(18364758544493064720),st_u(205163983024656),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-6-corrupt" {
+    assert(¬(¬(csi_cast(st_u(6),st_u(8),st_u(6),st_u(18364758544493064720),st_u(205163983024657),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-6-pointer" {
+    assert(¬(¬(csi_cast(st_u(6),st_u(8),st_u(6),st_u(18364758544493064720),st_u(205163983024656),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-6-padded" {
+    assert(¬(¬(csi_cast(st_u(6),st_u(8),st_u(6),st_u(18364758544493064720),st_u(205163983024656),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-cast-6-untyped" {
+    assert(¬(¬(csi_cast(st_u(6),st_u(8),st_u(6),st_u(18364758544493064720),st_u(205163983024656),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-cast-6-dirty" {
+    assert(¬(¬(csi_cast(st_u(6),st_u(8),st_u(6),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-7" {
+    assert(¬(csi_cast(st_u(7),st_u(8),st_u(7),st_u(18364758544493064720),st_u(62129658859368976),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-cast-7-width" {
+    assert(¬(¬(csi_cast(st_u(7),st_u(9),st_u(7),st_u(18364758544493064720),st_u(62129658859368976),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-7-overread" {
+    assert(¬(¬(csi_cast(st_u(7),st_u(8),st_u(8),st_u(18364758544493064720),st_u(62129658859368976),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-7-truncated" {
+    assert(¬(¬(csi_cast(st_u(7),st_u(8),st_u(6),st_u(18364758544493064720),st_u(62129658859368976),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-7-corrupt" {
+    assert(¬(¬(csi_cast(st_u(7),st_u(8),st_u(7),st_u(18364758544493064720),st_u(62129658859368977),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-7-pointer" {
+    assert(¬(¬(csi_cast(st_u(7),st_u(8),st_u(7),st_u(18364758544493064720),st_u(62129658859368976),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-7-padded" {
+    assert(¬(¬(csi_cast(st_u(7),st_u(8),st_u(7),st_u(18364758544493064720),st_u(62129658859368976),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-cast-7-untyped" {
+    assert(¬(¬(csi_cast(st_u(7),st_u(8),st_u(7),st_u(18364758544493064720),st_u(62129658859368976),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-cast-7-dirty" {
+    assert(¬(¬(csi_cast(st_u(7),st_u(8),st_u(7),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-8" {
+    assert(¬(csi_cast(st_u(8),st_u(8),st_u(8),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-cast-8-width" {
+    assert(¬(¬(csi_cast(st_u(8),st_u(9),st_u(8),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-8-overread" {
+    assert(¬(¬(csi_cast(st_u(8),st_u(8),st_u(9),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-8-truncated" {
+    assert(¬(¬(csi_cast(st_u(8),st_u(8),st_u(7),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-8-corrupt" {
+    assert(¬(¬(csi_cast(st_u(8),st_u(8),st_u(8),st_u(18364758544493064720),st_u(18364758544493064721),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-8-pointer" {
+    assert(¬(¬(csi_cast(st_u(8),st_u(8),st_u(8),st_u(18364758544493064720),st_u(18364758544493064720),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-cast-8-padded" {
+    assert(¬(¬(csi_cast(st_u(8),st_u(8),st_u(8),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-cast-8-untyped" {
+    assert(¬(¬(csi_cast(st_u(8),st_u(8),st_u(8),st_u(18364758544493064720),st_u(18364758544493064720),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-reject-cast-0" {
+    assert(¬(¬(csi_cast(st_u(0),st_u(8),st_u(0),st_u(0),st_u(0),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-reject-cast-9" {
+    assert(¬(¬(csi_cast(st_u(9),st_u(8),st_u(9),st_u(0),st_u(0),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-reject-cast-18446744073709551615" {
+    assert(¬(¬(csi_cast(st_u(18446744073709551615),st_u(8),st_u(18446744073709551615),st_u(0),st_u(0),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIUnsignedLane" {
+    assert(¬(csi_wrapper(st_u(0),st_u(8),st_u(8),st_u(8),st_u(8),CSIUnsignedLane,CSIUnsignedLane,st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-wrapper-CSIUnsignedLane-offset" {
+    assert(¬(¬(csi_wrapper(st_u(1),st_u(8),st_u(8),st_u(8),st_u(8),CSIUnsignedLane,CSIUnsignedLane,st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIUnsignedLane-size" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(9),st_u(8),st_u(8),st_u(8),CSIUnsignedLane,CSIUnsignedLane,st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIUnsignedLane-alignment" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(8),st_u(1),st_u(8),st_u(8),CSIUnsignedLane,CSIUnsignedLane,st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIUnsignedLane-lane" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(8),st_u(8),st_u(8),st_u(8),CSIUnsignedLane,CSISignedLane,st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIUnsignedLane-many" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(8),st_u(8),st_u(8),st_u(8),CSIUnsignedLane,CSIUnsignedLane,st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIUnsignedLane-pointer" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(8),st_u(8),st_u(8),st_u(8),CSIUnsignedLane,CSIUnsignedLane,st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIUnsignedLane-unresolved" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(8),st_u(8),st_u(8),st_u(8),CSIUnsignedLane,CSIUnsignedLane,st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-wrapper-CSISignedLane" {
+    assert(¬(csi_wrapper(st_u(0),st_u(2),st_u(2),st_u(2),st_u(2),CSISignedLane,CSISignedLane,st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-wrapper-CSISignedLane-offset" {
+    assert(¬(¬(csi_wrapper(st_u(1),st_u(2),st_u(2),st_u(2),st_u(2),CSISignedLane,CSISignedLane,st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSISignedLane-size" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(3),st_u(2),st_u(2),st_u(2),CSISignedLane,CSISignedLane,st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSISignedLane-alignment" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(2),st_u(1),st_u(2),st_u(2),CSISignedLane,CSISignedLane,st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSISignedLane-lane" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(2),st_u(2),st_u(2),st_u(2),CSISignedLane,CSIUnsignedLane,st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSISignedLane-many" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(2),st_u(2),st_u(2),st_u(2),CSISignedLane,CSISignedLane,st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSISignedLane-pointer" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(2),st_u(2),st_u(2),st_u(2),CSISignedLane,CSISignedLane,st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSISignedLane-unresolved" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(2),st_u(2),st_u(2),st_u(2),CSISignedLane,CSISignedLane,st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-wrapper-CSIFloatLane" {
+    assert(¬(csi_wrapper(st_u(0),st_u(4),st_u(4),st_u(4),st_u(4),CSIFloatLane,CSIFloatLane,st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-records-wrapper-CSIFloatLane-offset" {
+    assert(¬(¬(csi_wrapper(st_u(1),st_u(4),st_u(4),st_u(4),st_u(4),CSIFloatLane,CSIFloatLane,st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIFloatLane-size" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(5),st_u(4),st_u(4),st_u(4),CSIFloatLane,CSIFloatLane,st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIFloatLane-alignment" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(4),st_u(1),st_u(4),st_u(4),CSIFloatLane,CSIFloatLane,st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIFloatLane-lane" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(4),st_u(4),st_u(4),st_u(4),CSIFloatLane,CSIUnsignedLane,st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIFloatLane-many" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(4),st_u(4),st_u(4),st_u(4),CSIFloatLane,CSIFloatLane,st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIFloatLane-pointer" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(4),st_u(4),st_u(4),st_u(4),CSIFloatLane,CSIFloatLane,st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-records-wrapper-CSIFloatLane-unresolved" {
+    assert(¬(¬(csi_wrapper(st_u(0),st_u(4),st_u(4),st_u(4),st_u(4),CSIFloatLane,CSIFloatLane,st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-records-cast-no-padding-law" {
+    assert(¬(∀ x : BitVec64 . bvule(csi_clean(st_u(6),x),st_u(281474976710655))))
+}
+
+example "TC159-records-aligned-law" {
+    assert(¬(∀ x : BitVec64 . bvule(csi_padding(x),st_u(15))))
+}

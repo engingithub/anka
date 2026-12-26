@@ -1,0 +1,71 @@
+{
+  "abi2": {
+    "cursor": 85771,
+    "origin": {
+      "member": "lib/gettext.h",
+      "physical_line": 467,
+      "physical_offset": 15185,
+      "physical_site": {
+        "line": 467,
+        "offset": 15185,
+        "text": "  size_t msgctxt_len = strlen (msgctxt) + 1;"
+      },
+      "presumed_line": 467,
+      "presumed_name": "lib/gettext.h"
+    },
+    "site": {
+      "line": 3814,
+      "offset": 85771,
+      "text": "  size_t msgctxt_len = strlen (msgctxt) + 1;"
+    },
+    "status": 9
+  },
+  "baseline_sha256": {
+    "third_party/dependencies.lock.json": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa",
+    "userspace/include/stddef.h": "33e28c0be89786057503b7557710428ff06897393152f9f5174a222d93d99354",
+    "userspace/include/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+    "userspace/include/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+    "userspace/lib/string.c": "9baf3ed189701b4fc8b1c06031f564d626c1a2d5862033049e7143252e1d54ac"
+  },
+  "effective_sha256": "185219f99ae219f116fe11a3eadc6f3a42054ed3b40713664ede116fbc6b7cdb",
+  "head": "4640171de97d0e2772acd734bd2114d13599e68a",
+  "header_sha256": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+  "interpretation": "First native compiler diagnostic. The isolated const-only experiment has no recorded result here.",
+  "origin_sha256": "d7b8ab54a7599819dc3200f3671ccc68ee6765ae885acdd4a82b9b997e4bda6f",
+  "report_sha256": "fc124533e1b0bb9ff7fe9fcc273108446240886cca2a7ec927204e3f9a753cb7",
+  "review": [
+    "Progress past the old Boolean site needs review for lib/regex.c, lib/malloc/dynarray_at_failure.c, lib/malloc/dynarray_emplace_enlarge.c, lib/malloc/dynarray_finalize.c, lib/malloc/dynarray_resize.c"
+  ],
+  "run": "20261225-203739-5wSipZ",
+  "source_archive": {
+    "archive": "nano-9.3.tar.xz",
+    "bytes": 1776496,
+    "root": "nano-9.3",
+    "sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+    "url": "https://www.nano-editor.org/dist/v9/nano-9.3.tar.xz",
+    "verification": "HTTPS origin download and pinned SHA-256; detached signature not verified in this audit"
+  },
+  "stage3": {
+    "cursor": 85771,
+    "origin": {
+      "member": "lib/gettext.h",
+      "physical_line": 467,
+      "physical_offset": 15185,
+      "physical_site": {
+        "line": 467,
+        "offset": 15185,
+        "text": "  size_t msgctxt_len = strlen (msgctxt) + 1;"
+      },
+      "presumed_line": 467,
+      "presumed_name": "lib/gettext.h"
+    },
+    "site": {
+      "line": 3814,
+      "offset": 85771,
+      "text": "  size_t msgctxt_len = strlen (msgctxt) + 1;"
+    },
+    "status": 9
+  },
+  "unit": "lib/regex.c",
+  "unit_sha256": "5480f6df554fa3a913f02a1eb952f37858a4649f024ff26532a3c8f6082123b8"
+}

@@ -1,0 +1,66 @@
+// TC159 R3. Separate the existing RS03.1 thin result, a prospective
+// checked get, and C search and copy results. SRNull denotes absence at
+// the semantic level only. No equivalence of Rust and C encodings follows.
+import "anka110_const_strings_cranelift_core.kleis"
+import "anka110_const_strings_access_core.kleis"
+import "anka110_strings_calls_core.kleis"
+data CSIIndexMode = CSIThinResult | CSICheckedGet
+// Source span and element layout come from the same validated borrow.
+// A result may be formed without reading even a single referent byte.
+define csi_index(a : SMAccess,n : BitVec64,stride : BitVec64,remaining : BitVec64,
+ i : BitVec64,mode : CSIIndexMode,lease : Bool,plain : Bool,checked_end : Bool) : SRReturn =
+ if ¬lease ∨ ¬csi_span(a,n,stride,remaining,plain,checked_end) then SRFault
+ else if bvuge(i,n) then (if mode=CSICheckedGet then SRNull else SRFault)
+ else if bvule(stride,remaining) ∧ bvule(i,bvudiv(bvsub(remaining,stride),stride))
+ then SRPointer(st_advance(sm_view(a),bvmul(i,stride))) else SRFault
+// Trace of derivation. Absence and refusal never produce a pointer.
+// No scalar reconstruction. A transfer with no intervening call needs no spill.
+define csi_derive_trace(r : SRReturn,derived : Bool,referent_read : Bool) =
+ ¬referent_read ∧ (match r { SRPointer(v) => derived | SRNull => ¬derived | SRFault => ¬derived })
+define csi_forward(r : SRReturn,pair : SRReturn,reg : BitVec64,tagged : Bool,
+ intervening : Bool,saved : Bool,restored : Bool,transfer : Bool,write : Bool) =
+ match r { SRPointer(v) => transfer ∧ tagged ∧ reg=st_u(0) ∧ r=pair ∧ ¬write ∧
+ (¬intervening ∨ (saved ∧ restored)) | SRNull => st_no() | SRFault => st_no() }
+// A forwarded result keeps its logical suffix, even when the underlying
+// pair covers a bigger allocation. The caller validates the same layout.
+define csi_forward_index(a : SMAccess,n : BitVec64,stride : BitVec64,remaining : BitVec64,
+ i : BitVec64,pair : SRReturn,suffix : BitVec64,lease : Bool,layout : Bool,checked_end : Bool,
+ tagged : Bool,intervening : Bool,saved : Bool,restored : Bool,transfer : Bool) =
+ csi_forward(csi_index(a,n,stride,remaining,i,CSIThinResult,lease,layout,checked_end),
+ pair,st_u(0),tagged,intervening,saved,restored,transfer,st_no()) ∧
+ suffix=bvmul(bvsub(n,i),stride)
+// A use carries the validated logical end alongside the unmodified pair.
+// Recheck the live access at the returned cursor. Never infer authority
+// for the rest of a larger allocation from the physical pointer bounds.
+define csi_index_read(a : SMAccess,n : BitVec64,stride : BitVec64,remaining : BitVec64,
+ i : BitVec64,at_result : SMAccess,used : BitVec64,lease : Bool,layout : Bool,checked_end : Bool) =
+ match csi_index(a,n,stride,remaining,i,CSIThinResult,lease,layout,checked_end) {
+ SRPointer(v) => v=sm_view(at_result) ∧ sm_extent(a)=sm_extent(at_result) ∧
+ bvule(used,bvmul(bvsub(n,i),stride)) ∧
+ (match a { SMAccess(x,y,z,h,l,r,w,p) => used=st_u(0) ∨ r }) ∧ sm_allowed(at_result,used,st_no()) |
+ SRNull => st_no() | SRFault => st_no() }
+// Proposed with_metadata_of restriction. The donor provides only its
+// authenticated count. It need not identify or authorize the data object.
+// No data read or write is needed to compose a view.
+define csi_metadata(base : SMAccess,donor : SMAccess,donated : BitVec64,observed : Bool,
+ result : SMAccess,count : BitVec64,stride : BitVec64,remaining : BitVec64,
+ lease : Bool,layout : Bool,checked_end : Bool) =
+ observed ∧ lease ∧ sm_allowed(donor,st_u(0),st_no()) ∧ count=donated ∧ base=result ∧
+ csi_span(base,count,stride,remaining,layout,checked_end)
+define csi_metadata_use(base : SMAccess,donor : SMAccess,n : BitVec64,result : SMAccess,
+ stride : BitVec64,remaining : BitVec64,used : BitVec64,borrow : CSIBorrow,write : Bool,
+ observed : Bool,lease : Bool,layout : Bool,checked_end : Bool) =
+ csi_metadata(base,donor,n,observed,result,n,stride,remaining,lease,layout,checked_end) ∧
+ csi_window(result,borrow,n,stride,remaining,used,write,lease,layout,checked_end)
+// Tie a C result to the actual first match. SBBytes is rebased at the
+// input cursor. A miss inspects exactly the bound and never invokes PADD.
+define csi_memchr_result(a : SMAccess,s : SBBytes,bound : BitVec64,
+ key : BitVec64,k : BitVec64,found : Bool,stable : Bool) : SRReturn =
+ sg_find_result(SGMemchr,a,s,bound,st_u(0),key,k,found,stable)
+// Unlike a thin element result, a successful memccpy may end exactly
+// at the destination boundary. Require completed effects before returning.
+define csi_memccpy_result(src : SMAccess,dst : SMAccess,s : SBBytes,
+ before : SBBytes,after : SBBytes,bound : BitVec64,key : BitVec64,
+ k : BitVec64,found : Bool,done : BitVec64,stable : Bool,custody : Bool) : SRReturn =
+ if ¬stable ∨ done≠sy_memccpy_count(bound,k,found) then SRFault
+ else sg_memccpy_result(src,dst,s,before,after,bound,key,k,found,custody)

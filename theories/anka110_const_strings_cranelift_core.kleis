@@ -1,0 +1,49 @@
+// TC159. RS03.1 consumer contract. Protected data pair plus a
+// separate element count. A Rust raw mutable pointer confers no permission.
+// This is an eligibility relation, never a new implicit ABI conversion.
+import "anka110_const_strings_scanning_core.kleis"
+import "anka110_const_strings_calls_core.kleis"
+data CSIPath = CSIWideRust | CSIDirectInteger | CSIFloatProvider | CSIIntrinsicFill | CSIThinAdapter
+data CSIBorrow = CSIShared | CSIExclusive | CSIRawConst | CSIRawMut
+define csi_writable(b : CSIBorrow) = b=CSIExclusive ∨ b=CSIRawMut
+define csi_span(a : SMAccess,n : BitVec64,stride : BitVec64,remaining : BitVec64,
+ plain_element : Bool,validated_end : Bool) =
+ stride≠st_u(0) ∧ plain_element ∧ validated_end ∧
+ bvule(n,bvudiv(st_limit(),stride)) ∧ bvule(bvmul(n,stride),remaining) ∧
+ sm_allowed(a,st_u(0),st_no()) ∧ st_span(st_position(sm_view(a)),remaining,st_end(sm_view(a)))
+// A view never borrows additional allocation padding. Its actual operation
+// must separately pass the caller's live borrow and Fabric checks.
+define csi_window(a : SMAccess,b : CSIBorrow,n : BitVec64,stride : BitVec64,
+ remaining : BitVec64,used : BitVec64,write : Bool,lease : Bool,plain : Bool,validated_end : Bool) =
+ csi_span(a,n,stride,remaining,plain,validated_end) ∧ lease ∧
+ bvule(used,bvmul(n,stride)) ∧ (¬write ∨ csi_writable(b)) ∧ sm_allowed(a,used,write)
+define csi_count(rust_width : BitVec64,c_kind : TDIntKind,x : BitVec64,y : BitVec64) =
+ rust_width=cf_u(64) ∧ c_kind=td_size_type() ∧ td_width(c_kind)=rust_width ∧ x=y
+// A future explicit adapter may call the canonical C symbol after checking
+// its exact signature. The current Rust view ABI is never that adapter.
+define csi_adapter(path : CSIPath,installed : Bool,metadata : Bool,pair_ok : Bool,call_ok : Bool) =
+ path=CSIThinAdapter ∧ installed ∧ metadata ∧ pair_ok ∧ call_ok
+define csi_rust_strlen(path : CSIPath,installed : Bool,metadata : Bool,pair_ok : Bool,call_ok : Bool,
+ a : SMAccess,b : CSIBorrow,bytes : SBBytes,n : BitVec64,length : BitVec64,lease : Bool,validated_end : Bool) =
+ csi_adapter(path,installed,metadata,pair_ok,call_ok) ∧ csi_terminated(bytes,n,length) ∧
+ csi_window(a,b,n,st_u(1),n,bvadd(length,st_u(1)),st_no(),lease,st_yes(),validated_end)
+// CLIF's bounded fill is selected by libcall identity and shape, not spelling.
+define csi_clif_fill(path : CSIPath,typed : Bool,at_base : Bool,a : SMAccess,b : CSIBorrow,
+ logical : BitVec64,n : BitVec64,lease : Bool) =
+ path=CSIIntrinsicFill ∧ typed ∧ at_base ∧
+ csi_window(a,b,logical,st_u(1),logical,n,st_yes(),lease,st_yes(),st_yes())
+
+// Neither an equal word width nor a matching symbol name authenticates
+// the count or the const-qualified parameter in a mixed-language call.
+define csi_mixed_length(k : CSIKeys,caller : CASignature,provider : CASignature,
+ p : CATypes,limit : BitVec64,width : BitVec64,kind : TDIntKind,source : BitVec64,received : BitVec64) =
+ csi_link(CSILen,k,caller,provider,p,cf_u(1),limit) ∧ csi_count(width,kind,source,received)
+// End-to-end eligibility for a future byte adapter. The link, observed
+// count, borrow, scan and result must all refer to the same invocation.
+define csi_bridge(k : CSIKeys,caller : CASignature,provider : CASignature,p : CATypes,limit : BitVec64,
+ path : CSIPath,installed : Bool,metadata : Bool,pair_ok : Bool,transfer_ok : Bool,
+ a : SMAccess,b : CSIBorrow,bytes : SBBytes,n : BitVec64,lease : Bool,validated_end : Bool,
+ scan : BAScan,stable : Bool,length : BitVec64,received : BitVec64) =
+ csi_mixed_length(k,caller,provider,p,limit,cf_u(64),TDULong,length,received) ∧
+ csi_rust_strlen(path,installed,metadata,pair_ok,transfer_ok,a,b,bytes,n,length,lease,validated_end) ∧
+ csi_scan(a,bytes,n,st_u(0),st_no(),scan,length,stable)

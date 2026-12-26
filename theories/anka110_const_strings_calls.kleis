@@ -1,0 +1,206 @@
+// Generated TC159 witnesses. Edit the generator.
+import "anka110_const_strings_calls_core.kleis"
+
+example "TC159-calls-keys-0-0" {
+    assert(¬(csi_keys(CSIKeys(cf_u(0),cf_u(2),cf_u(3),cf_u(4),cf_u(5)))))
+}
+
+example "TC159-calls-keys-0-2" {
+    assert(¬(csi_keys(CSIKeys(cf_u(2),cf_u(2),cf_u(3),cf_u(4),cf_u(5)))))
+}
+
+example "TC159-calls-keys-1-0" {
+    assert(¬(csi_keys(CSIKeys(cf_u(1),cf_u(0),cf_u(3),cf_u(4),cf_u(5)))))
+}
+
+example "TC159-calls-keys-1-3" {
+    assert(¬(csi_keys(CSIKeys(cf_u(1),cf_u(3),cf_u(3),cf_u(4),cf_u(5)))))
+}
+
+example "TC159-calls-keys-2-0" {
+    assert(¬(csi_keys(CSIKeys(cf_u(1),cf_u(2),cf_u(0),cf_u(4),cf_u(5)))))
+}
+
+example "TC159-calls-keys-2-4" {
+    assert(¬(csi_keys(CSIKeys(cf_u(1),cf_u(2),cf_u(4),cf_u(4),cf_u(5)))))
+}
+
+example "TC159-calls-keys-3-0" {
+    assert(¬(csi_keys(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(0),cf_u(5)))))
+}
+
+example "TC159-calls-keys-3-5" {
+    assert(¬(csi_keys(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(5),cf_u(5)))))
+}
+
+example "TC159-calls-keys-4-0" {
+    assert(¬(csi_keys(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(0)))))
+}
+
+example "TC159-calls-keys-4-1" {
+    assert(¬(csi_keys(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(1)))))
+}
+
+example "TC159-calls-signature-0" {
+    assert(csi_signature(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),cf_u(4)))
+}
+
+example "TC159-calls-provider-0" {
+    assert(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4)))
+}
+
+example "TC159-calls-signature-1" {
+    assert(¬(csi_signature(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDInt),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),cf_u(4))))
+}
+
+example "TC159-calls-provider-1" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDInt),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4))))
+}
+
+example "TC159-calls-signature-2" {
+    assert(¬(csi_signature(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDUInt),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),cf_u(4))))
+}
+
+example "TC159-calls-provider-2" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDUInt),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4))))
+}
+
+example "TC159-calls-signature-3" {
+    assert(¬(csi_signature(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(1)),cf_u(1),CAVoid)),cf_u(4))))
+}
+
+example "TC159-calls-provider-3" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(1)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4))))
+}
+
+example "TC159-calls-signature-4" {
+    assert(¬(csi_signature(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(4)),cf_u(1),CAVoid)),cf_u(4))))
+}
+
+example "TC159-calls-provider-4" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(4)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4))))
+}
+
+example "TC159-calls-signature-5" {
+    assert(¬(csi_signature(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CACode(cf_u(2)),cf_u(1),CAVoid)),cf_u(4))))
+}
+
+example "TC159-calls-provider-5" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CACode(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4))))
+}
+
+example "TC159-calls-signature-6" {
+    assert(¬(csi_signature(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(0),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),cf_u(4))))
+}
+
+example "TC159-calls-provider-6" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(0),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4))))
+}
+
+example "TC159-calls-signature-7" {
+    assert(¬(csi_signature(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(2),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),cf_u(4))))
+}
+
+example "TC159-calls-provider-7" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(2),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4))))
+}
+
+example "TC159-calls-signature-8" {
+    assert(¬(csi_signature(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_yes(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),cf_u(4))))
+}
+
+example "TC159-calls-provider-8" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_yes(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4))))
+}
+
+example "TC159-calls-memcmp-0" {
+    assert(csi_link(CSIMemCmp,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDInt),cf_u(3),cf_no(),CAFill(CAData(cf_u(4)),cf_u(2),CAInteger(TDULong))),CASignature(CAInteger(TDInt),cf_u(3),cf_no(),CAFill(CAData(cf_u(4)),cf_u(2),CAInteger(TDULong))),CAFill(CAData(cf_u(4)),cf_u(2),CAInteger(TDULong)),cf_u(3),cf_u(3)))
+}
+
+example "TC159-calls-memcmp-1" {
+    assert(¬(csi_link(CSIMemCmp,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDInt),cf_u(3),cf_no(),CAFill(CAData(cf_u(4)),cf_u(2),CAInteger(TDInt))),CASignature(CAInteger(TDInt),cf_u(3),cf_no(),CAFill(CAData(cf_u(4)),cf_u(2),CAInteger(TDInt))),CAFill(CAData(cf_u(4)),cf_u(2),CAInteger(TDInt)),cf_u(3),cf_u(3))))
+}
+
+example "TC159-calls-memcmp-2" {
+    assert(¬(csi_link(CSIMemCmp,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDInt),cf_u(3),cf_no(),CAFill(CAData(cf_u(4)),cf_u(2),CAInteger(TDULongLong))),CASignature(CAInteger(TDInt),cf_u(3),cf_no(),CAFill(CAData(cf_u(4)),cf_u(2),CAInteger(TDULongLong))),CAFill(CAData(cf_u(4)),cf_u(2),CAInteger(TDULongLong)),cf_u(3),cf_u(3))))
+}
+
+example "TC159-calls-memcmp-3" {
+    assert(¬(csi_link(CSIMemCmp,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDInt),cf_u(3),cf_no(),CAFill(CAData(cf_u(4)),cf_u(2),CAData(cf_u(1)))),CASignature(CAInteger(TDInt),cf_u(3),cf_no(),CAFill(CAData(cf_u(4)),cf_u(2),CAData(cf_u(1)))),CAFill(CAData(cf_u(4)),cf_u(2),CAData(cf_u(1))),cf_u(3),cf_u(3))))
+}
+
+example "TC159-calls-packet-0" {
+    assert(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(1)))
+}
+
+example "TC159-calls-packet-1" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(1)),cf_u(1),CAVoid),cf_u(1),cf_u(1))))
+}
+
+example "TC159-calls-packet-2" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(1))))
+}
+
+example "TC159-calls-packet-3" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(0),cf_u(1))))
+}
+
+example "TC159-calls-packet-4" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(2),cf_u(2))))
+}
+
+example "TC159-calls-packet-5" {
+    assert(¬(csi_link(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(0))))
+}
+
+example "TC159-calls-transfer" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(4),cf_u(44),cf_u(2)))
+}
+
+example "TC159-calls-deny-metadata" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1)))
+}
+
+example "TC159-calls-deny-current" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1)))
+}
+
+example "TC159-calls-deny-execute" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1)))
+}
+
+example "TC159-calls-deny-entry" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1)))
+}
+
+example "TC159-calls-deny-packet" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1)))
+}
+
+example "TC159-calls-deny-reservation" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1)))
+}
+
+example "TC159-calls-wrong-code-0" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CAPlain(cf_u(9)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1)))
+}
+
+example "TC159-calls-wrong-code-1" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CANull(cf_u(2)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1)))
+}
+
+example "TC159-calls-wrong-code-2" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(2),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1)))
+}
+
+example "TC159-calls-wrong-code-3" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(13)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1)))
+}
+
+example "TC159-calls-depth" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(2))=CAControl(cf_u(40),cf_u(99),cf_u(1)))
+}
+
+example "TC159-calls-legacy-provider" {
+    assert(csi_transfer(CSILen,CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDInt),cf_u(1),cf_no(),CAFill(CAData(cf_u(1)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(4),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFLocal(cf_u(1),cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1)))
+}

@@ -376,6 +376,16 @@ int tpairs(){int m=0;while(m<*(131000+72)){int b=modbase(m);if(tbase(b)<b+*(b+24
 int sigsame(int a,int b){
 int ta=tsymbol(a);int tb=tsymbol(b);
 if((*(a+80)==3)|(*(b+80)==3)){if((ta==0)|(tb==0)){return 0;}}
+if((ta==0)!=(tb==0)){
+int typed=ta;int part=0;int ref=0;
+if(typed==0){typed=tb;}
+while(part<=*(typed+72)){
+if(tgwork()==0){return 0;}
+ref=typed+80+part*96;
+if((*(ref+80)!=0)|(*(ref+88)!=0)){return 0;}
+part=part+1;
+}
+}
 if((ta!=0)&(tb!=0)){if(*(ta+72)!=*(tb+72)){return 0;}
 int c=tgstart(tmodule(a),tmodule(b));int j=0;
 while(j<=*(ta+72)){if(tgref(c,ta+80+j*96,tb+80+j*96)==0){return 0;}j=j+1;}

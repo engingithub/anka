@@ -1,29 +1,40 @@
-/* TC134 Anka protected C profile: int is signed 64-bit, char is an unsigned
- * byte. Counts are nonnegative and at most INT64_MAX. const/size_t and general
- * locale/wide-character interfaces belong to the type/libc roadmap.
- * Link the explicitly supplied /lib/string.c module; no ambient host libc. */
-int strlen(char *s);
-int strnlen(char *s,int count);
-int strcmp(char *a,char *b);
-int strncmp(char *a,char *b,int count);
-void *memcpy(void *dst,void *src,int count);
-void *memmove(void *dst,void *src,int count);
-void *memset(void *dst,int byte,int count);
-void *memset_explicit(void *dst,int byte,int count);
-int memcmp(void *a,void *b,int count);
-void *memchr(void *s,int byte,int count);
-void *memccpy(void *dst,void *src,int byte,int count);
-char *strcpy(char *dst,char *src);
-char *strncpy(char *dst,char *src,int count);
-char *strcat(char *dst,char *src);
-char *strncat(char *dst,char *src,int count);
-char *strchr(char *s,int byte);
-char *strrchr(char *s,int byte);
-char *strstr(char *s,char *needle);
-int strspn(char *s,char *accept);
-int strcspn(char *s,char *reject);
-char *strpbrk(char *s,char *accept);
-char *strtok(char *s,char *delimiters);
-char *strtok_r(char *s,char *delimiters,char **state);
-char *strdup(char *s);
-char *strndup(char *s,int count);
+#ifndef ANKA_STRING_H
+#define ANKA_STRING_H 1
+#include <stddef.h>
+/* TC159. Protected byte interfaces. Case folding uses the C/POSIX locale. */
+size_t strlen(const char *s);
+size_t strnlen(const char *s,size_t count);
+int strcmp(const char *a,const char *b);
+int strncmp(const char *a,const char *b,size_t count);
+void *memcpy(void *dst,const void *src,size_t count);
+void *memmove(void *dst,const void *src,size_t count);
+void *memset(void *dst,int byte,size_t count);
+void *memset_explicit(void *dst,int byte,size_t count);
+int memcmp(const void *a,const void *b,size_t count);
+void *memchr(const void *s,int byte,size_t count);
+void *memccpy(void *dst,const void *src,int byte,size_t count);
+char *strcpy(char *dst,const char *src);
+char *strncpy(char *dst,const char *src,size_t count);
+char *strcat(char *dst,const char *src);
+char *strncat(char *dst,const char *src,size_t count);
+char *strchr(const char *s,int byte);
+char *strrchr(const char *s,int byte);
+char *strstr(const char *s,const char *needle);
+size_t strspn(const char *s,const char *accept);
+size_t strcspn(const char *s,const char *reject);
+char *strpbrk(const char *s,const char *accept);
+char *strtok(char *s,const char *delimiters);
+char *strtok_r(char *s,const char *delimiters,char **state);
+char *strdup(const char *s);
+char *strndup(const char *s,size_t count);
+
+/* C23 call expressions preserve the first pointee qualifier.
+ * A parenthesized designator still refers to the declared function. */
+#if defined(__ANKA_C23_SEARCH__)
+#define memchr(s,c,n) __anka_c23_memchr((s),(c),(n))
+#define strchr(s,c) __anka_c23_strchr((s),(c))
+#define strrchr(s,c) __anka_c23_strrchr((s),(c))
+#define strstr(s,c) __anka_c23_strstr((s),(c))
+#define strpbrk(s,c) __anka_c23_strpbrk((s),(c))
+#endif
+#endif

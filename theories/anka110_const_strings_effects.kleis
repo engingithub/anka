@@ -1,0 +1,438 @@
+// Generated TC159 witnesses. Edit the generator.
+import "anka110_const_strings_effects_core.kleis"
+
+example "TC159-effects-Copy-0-0" {
+    assert(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-effects-Copy-0-1" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes())))
+}
+
+example "TC159-effects-Copy-0-3" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes())))
+}
+
+example "TC159-effects-Copy-0-4" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes())))
+}
+
+example "TC159-effects-Copy-0-8" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-effects-Copy-0-18446744073709551615" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615),st_yes())))
+}
+
+example "TC159-effects-Copy-1-0" {
+    assert(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-effects-Copy-1-1" {
+    assert(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes()))
+}
+
+example "TC159-effects-Copy-1-3" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes())))
+}
+
+example "TC159-effects-Copy-1-4" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes())))
+}
+
+example "TC159-effects-Copy-1-8" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-effects-Copy-1-18446744073709551615" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615),st_yes())))
+}
+
+example "TC159-effects-Copy-3-0" {
+    assert(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-effects-Copy-3-1" {
+    assert(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes()))
+}
+
+example "TC159-effects-Copy-3-3" {
+    assert(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes()))
+}
+
+example "TC159-effects-Copy-3-4" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes())))
+}
+
+example "TC159-effects-Copy-3-8" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-effects-Copy-3-18446744073709551615" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615),st_yes())))
+}
+
+example "TC159-effects-Copy-4-0" {
+    assert(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-effects-Copy-4-1" {
+    assert(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes()))
+}
+
+example "TC159-effects-Copy-4-3" {
+    assert(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes()))
+}
+
+example "TC159-effects-Copy-4-4" {
+    assert(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes()))
+}
+
+example "TC159-effects-Copy-4-8" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-effects-Copy-4-18446744073709551615" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615),st_yes())))
+}
+
+example "TC159-effects-Copy-8-0" {
+    assert(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-effects-Copy-8-1" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes())))
+}
+
+example "TC159-effects-Copy-8-3" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes())))
+}
+
+example "TC159-effects-Copy-8-4" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes())))
+}
+
+example "TC159-effects-Copy-8-8" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-effects-Copy-8-18446744073709551615" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615),st_yes())))
+}
+
+example "TC159-effects-Move-0-0" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-effects-Move-0-1" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes()))
+}
+
+example "TC159-effects-Move-0-3" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes()))
+}
+
+example "TC159-effects-Move-0-4" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes()))
+}
+
+example "TC159-effects-Move-0-8" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes()))
+}
+
+example "TC159-effects-Move-0-18446744073709551615" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615),st_yes())))
+}
+
+example "TC159-effects-Move-1-0" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-effects-Move-1-1" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes()))
+}
+
+example "TC159-effects-Move-1-3" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes()))
+}
+
+example "TC159-effects-Move-1-4" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes()))
+}
+
+example "TC159-effects-Move-1-8" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-effects-Move-1-18446744073709551615" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615),st_yes())))
+}
+
+example "TC159-effects-Move-3-0" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-effects-Move-3-1" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes()))
+}
+
+example "TC159-effects-Move-3-3" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes()))
+}
+
+example "TC159-effects-Move-3-4" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes()))
+}
+
+example "TC159-effects-Move-3-8" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-effects-Move-3-18446744073709551615" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615),st_yes())))
+}
+
+example "TC159-effects-Move-4-0" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-effects-Move-4-1" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes()))
+}
+
+example "TC159-effects-Move-4-3" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes()))
+}
+
+example "TC159-effects-Move-4-4" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes()))
+}
+
+example "TC159-effects-Move-4-8" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-effects-Move-4-18446744073709551615" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615),st_yes())))
+}
+
+example "TC159-effects-Move-8-0" {
+    assert(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-effects-Move-8-1" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes())))
+}
+
+example "TC159-effects-Move-8-3" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes())))
+}
+
+example "TC159-effects-Move-8-4" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes())))
+}
+
+example "TC159-effects-Move-8-8" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-effects-Move-8-18446744073709551615" {
+    assert(¬(csi_copy(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615),st_yes())))
+}
+
+example "TC159-effects-pair-0" {
+    assert(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes()))
+}
+
+example "TC159-effects-pair-1" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes())))
+}
+
+example "TC159-effects-pair-2" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes())))
+}
+
+example "TC159-effects-pair-3" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(3),st_yes())))
+}
+
+example "TC159-effects-pair-4" {
+    assert(¬(csi_copy(CSICopy,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_no())))
+}
+
+example "TC159-effects-move-snapshot-0" {
+    assert(csi_copy_result(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),SBWord(st_u(67305985)),SBWord(st_u(67305985)),SBWord(st_u(50462977)),st_u(3),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no())))
+}
+
+example "TC159-effects-move-snapshot-1" {
+    assert(csi_copy_result(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),SBWord(st_u(67305985)),SBWord(st_u(67305985)),SBWord(st_u(16843009)),st_u(3),st_yes())=SRFault)
+}
+
+example "TC159-effects-move-snapshot-2" {
+    assert(csi_copy_result(CSIMove,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),SBWord(st_u(67305985)),SBWord(st_u(67305985)),SBWord(st_u(50462977)),st_u(2),st_yes())=SRFault)
+}
+
+example "TC159-effects-fill-0000" {
+    assert(¬(csi_fill(CSISet,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174528)),st_u(2),st_u(426),st_u(1),st_no(),st_yes())))
+}
+
+example "TC159-effects-fill-0001" {
+    assert(¬(csi_fill(CSISet,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174648)),st_u(2),st_u(426),st_u(1),st_no(),st_yes())))
+}
+
+example "TC159-effects-fill-0010" {
+    assert(¬(csi_fill(CSISet,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174528)),st_u(2),st_u(426),st_u(2),st_no(),st_yes())))
+}
+
+example "TC159-effects-fill-0011" {
+    assert(csi_fill(CSISet,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174648)),st_u(2),st_u(426),st_u(2),st_no(),st_yes()))
+}
+
+example "TC159-effects-fill-0100" {
+    assert(¬(csi_fill(CSISet,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174528)),st_u(2),st_u(426),st_u(1),st_yes(),st_yes())))
+}
+
+example "TC159-effects-fill-0101" {
+    assert(¬(csi_fill(CSISet,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174648)),st_u(2),st_u(426),st_u(1),st_yes(),st_yes())))
+}
+
+example "TC159-effects-fill-0110" {
+    assert(¬(csi_fill(CSISet,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174528)),st_u(2),st_u(426),st_u(2),st_yes(),st_yes())))
+}
+
+example "TC159-effects-fill-0111" {
+    assert(csi_fill(CSISet,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174648)),st_u(2),st_u(426),st_u(2),st_yes(),st_yes()))
+}
+
+example "TC159-effects-fill-1000" {
+    assert(¬(csi_fill(CSIExplicit,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174528)),st_u(2),st_u(426),st_u(1),st_no(),st_yes())))
+}
+
+example "TC159-effects-fill-1001" {
+    assert(¬(csi_fill(CSIExplicit,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174648)),st_u(2),st_u(426),st_u(1),st_no(),st_yes())))
+}
+
+example "TC159-effects-fill-1010" {
+    assert(¬(csi_fill(CSIExplicit,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174528)),st_u(2),st_u(426),st_u(2),st_no(),st_yes())))
+}
+
+example "TC159-effects-fill-1011" {
+    assert(¬(csi_fill(CSIExplicit,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174648)),st_u(2),st_u(426),st_u(2),st_no(),st_yes())))
+}
+
+example "TC159-effects-fill-1100" {
+    assert(¬(csi_fill(CSIExplicit,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174528)),st_u(2),st_u(426),st_u(1),st_yes(),st_yes())))
+}
+
+example "TC159-effects-fill-1101" {
+    assert(¬(csi_fill(CSIExplicit,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174648)),st_u(2),st_u(426),st_u(1),st_yes(),st_yes())))
+}
+
+example "TC159-effects-fill-1110" {
+    assert(¬(csi_fill(CSIExplicit,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174528)),st_u(2),st_u(426),st_u(2),st_yes(),st_yes())))
+}
+
+example "TC159-effects-fill-1111" {
+    assert(csi_fill(CSIExplicit,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(305419896)),SBWord(st_u(313174648)),st_u(2),st_u(426),st_u(2),st_yes(),st_yes()))
+}
+
+example "TC159-effects-explicit-empty" {
+    assert(csi_fill(CSIExplicit,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(9)),SBWord(st_u(9)),st_u(0),st_u(2),st_u(0),st_no(),st_yes()))
+}
+
+example "TC159-effects-memccpy-0" {
+    assert(sy_memccpy_return(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no())))
+}
+
+example "TC159-effects-memccpy-1" {
+    assert(sy_memccpy_return(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_no(),st_yes(),st_yes())=SRNull)
+}
+
+example "TC159-effects-memccpy-2" {
+    assert(sy_memccpy_return(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_yes(),st_yes(),st_yes())=SRFault)
+}
+
+example "TC159-effects-memccpy-3" {
+    assert(sy_memccpy_return(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes(),st_no(),st_yes())=SRFault)
+}
+
+example "TC159-effects-resume-0" {
+    assert(csi_resume(TKState(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),st_u(1),st_yes(),st_u(3),st_u(4),st_u(5)),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(3),st_u(4),st_u(5),st_yes(),st_yes(),st_yes()))
+}
+
+example "TC159-effects-resume-1" {
+    assert(¬(csi_resume(TKState(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),st_u(1),st_yes(),st_u(3),st_u(4),st_u(5)),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(3),st_u(4),st_u(5),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-effects-resume-2" {
+    assert(¬(csi_resume(TKState(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),st_u(9),st_yes(),st_u(3),st_u(4),st_u(5)),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(3),st_u(4),st_u(5),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-effects-resume-3" {
+    assert(¬(csi_resume(TKState(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),st_u(1),st_no(),st_u(3),st_u(4),st_u(5)),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(3),st_u(4),st_u(5),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-effects-resume-4" {
+    assert(¬(csi_resume(TKState(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),st_u(1),st_yes(),st_u(3),st_u(4),st_u(5)),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(3),st_u(5),st_u(5),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-effects-resume-5" {
+    assert(¬(csi_resume(TKState(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),st_u(1),st_yes(),st_u(3),st_u(4),st_u(5)),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(3),st_u(4),st_u(6),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-effects-resume-6" {
+    assert(¬(csi_resume(TKState(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),st_u(1),st_yes(),st_u(3),st_u(4),st_u(5)),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(3),st_u(4),st_u(5),st_no(),st_yes(),st_yes())))
+}
+
+example "TC159-effects-resume-7" {
+    assert(¬(csi_resume(TKState(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),st_u(1),st_yes(),st_u(3),st_u(4),st_u(5)),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(3),st_u(4),st_u(5),st_yes(),st_no(),st_yes())))
+}
+
+example "TC159-effects-resume-8" {
+    assert(¬(csi_resume(TKState(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),st_u(1),st_yes(),st_u(3),st_u(4),st_u(5)),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(3),st_u(4),st_u(5),st_yes(),st_yes(),st_no())))
+}
+
+example "TC159-effects-owned-0" {
+    assert(csi_duplicate(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),STView(STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(4),st_u(3),st_u(4),st_u(3),st_u(4),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no())))
+}
+
+example "TC159-effects-owned-1" {
+    assert(csi_duplicate(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(4),st_u(3),st_u(4),st_u(3),st_u(4),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRFault)
+}
+
+example "TC159-effects-owned-2" {
+    assert(csi_duplicate(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),STView(STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_yes()),STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(4),st_u(3),st_u(4),st_u(3),st_u(4),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRFault)
+}
+
+example "TC159-effects-owned-3" {
+    assert(csi_duplicate(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),STView(STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(4),st_u(2),st_u(4),st_u(3),st_u(4),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRFault)
+}
+
+example "TC159-effects-owned-4" {
+    assert(csi_duplicate(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),STView(STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(4),st_u(3),st_u(4),st_u(3),st_u(5),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRFault)
+}
+
+example "TC159-effects-owned-5" {
+    assert(csi_duplicate(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),STView(STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(4),st_u(3),st_u(4),st_u(3),st_u(4),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRFault)
+}
+
+example "TC159-effects-owned-6" {
+    assert(csi_duplicate(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),STView(STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(4),st_u(3),st_u(4),st_u(3),st_u(4),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes())=SRNull)
+}
+
+example "TC159-effects-owned-7" {
+    assert(csi_duplicate(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),STView(STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(4),st_u(3),st_u(4),st_u(3),st_u(4),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_yes())=SRFault)
+}
+
+example "TC159-effects-owned-8" {
+    assert(csi_duplicate(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),STView(STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(4),st_u(3),st_u(4),st_u(3),st_u(4),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes())=SRFault)
+}
+
+example "TC159-effects-owned-9" {
+    assert(csi_duplicate(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),STView(STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(4),st_u(3),st_u(4),st_u(3),st_u(4),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes())=SRFault)
+}
+
+example "TC159-effects-owned-10" {
+    assert(csi_duplicate(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),STView(STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(9),st_u(2),st_u(3),st_u(4)),st_u(4),st_u(3),st_u(4),st_u(3),st_u(4),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no())=SRFault)
+}

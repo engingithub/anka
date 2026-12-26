@@ -102,7 +102,7 @@ class ByteAccessCompiler(unittest.TestCase):
         for pc,kind,_ in found:
             entry,end,_=next(frame for frame in frames if frame[0]<pc<frame[1])
             self.assertEqual(len(traps(c[entry:end])),0 if kind==2 else 1)
-        app=self.compile((ROOT/'userspace/include/string.h').read_text()+
+        app=self.compile(tc134.preprocessed_headers()+
                          'int main(){char b[8]="abc";memmove(b+1,b,3);return strlen(b);}')
         for modules in ([app,lib],[lib,app]):
             status,_,size,image=self.compiler.entry.link(modules)

@@ -1,0 +1,458 @@
+// Generated TC159 witnesses. Edit the generator.
+import "anka110_const_strings_cranelift_core.kleis"
+
+example "TC159-cranelift-route-CSIThinAdapter0" {
+    assert(¬(¬(csi_adapter(CSIThinAdapter,st_no(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-route-CSIThinAdapter1" {
+    assert(¬(csi_adapter(CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-route-CSIWideRust0" {
+    assert(¬(¬(csi_adapter(CSIWideRust,st_no(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-route-CSIWideRust1" {
+    assert(¬(¬(csi_adapter(CSIWideRust,st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-route-CSIDirectInteger0" {
+    assert(¬(¬(csi_adapter(CSIDirectInteger,st_no(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-route-CSIDirectInteger1" {
+    assert(¬(¬(csi_adapter(CSIDirectInteger,st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-route-CSIFloatProvider0" {
+    assert(¬(¬(csi_adapter(CSIFloatProvider,st_no(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-route-CSIFloatProvider1" {
+    assert(¬(¬(csi_adapter(CSIFloatProvider,st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-route-CSIIntrinsicFill0" {
+    assert(¬(¬(csi_adapter(CSIIntrinsicFill,st_no(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-route-CSIIntrinsicFill1" {
+    assert(¬(¬(csi_adapter(CSIIntrinsicFill,st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIShared-0-0-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(2),st_u(4),st_u(0),st_no(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIShared-0-0-1" {
+    assert(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(2),st_u(4),st_u(0),st_no(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-window-CSIShared-0-4-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(2),st_u(4),st_u(4),st_no(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIShared-0-4-1" {
+    assert(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(2),st_u(4),st_u(4),st_no(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-window-CSIShared-0-5-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(2),st_u(4),st_u(5),st_no(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIShared-0-5-1" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(2),st_u(4),st_u(5),st_no(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIShared-1-0-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(2),st_u(4),st_u(0),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIShared-1-0-1" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(2),st_u(4),st_u(0),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIShared-1-4-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(2),st_u(4),st_u(4),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIShared-1-4-1" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(2),st_u(4),st_u(4),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIShared-1-5-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(2),st_u(4),st_u(5),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIShared-1-5-1" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(2),st_u(2),st_u(4),st_u(5),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIExclusive-0-0-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(2),st_u(2),st_u(4),st_u(0),st_no(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIExclusive-0-0-1" {
+    assert(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(2),st_u(2),st_u(4),st_u(0),st_no(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-window-CSIExclusive-0-4-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(2),st_u(2),st_u(4),st_u(4),st_no(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIExclusive-0-4-1" {
+    assert(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(2),st_u(2),st_u(4),st_u(4),st_no(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-window-CSIExclusive-0-5-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(2),st_u(2),st_u(4),st_u(5),st_no(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIExclusive-0-5-1" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(2),st_u(2),st_u(4),st_u(5),st_no(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIExclusive-1-0-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(2),st_u(2),st_u(4),st_u(0),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIExclusive-1-0-1" {
+    assert(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(2),st_u(2),st_u(4),st_u(0),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-window-CSIExclusive-1-4-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(2),st_u(2),st_u(4),st_u(4),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIExclusive-1-4-1" {
+    assert(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(2),st_u(2),st_u(4),st_u(4),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-window-CSIExclusive-1-5-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(2),st_u(2),st_u(4),st_u(5),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIExclusive-1-5-1" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(2),st_u(2),st_u(4),st_u(5),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawConst-0-0-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawConst,st_u(2),st_u(2),st_u(4),st_u(0),st_no(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawConst-0-0-1" {
+    assert(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawConst,st_u(2),st_u(2),st_u(4),st_u(0),st_no(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-window-CSIRawConst-0-4-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawConst,st_u(2),st_u(2),st_u(4),st_u(4),st_no(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawConst-0-4-1" {
+    assert(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawConst,st_u(2),st_u(2),st_u(4),st_u(4),st_no(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-window-CSIRawConst-0-5-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawConst,st_u(2),st_u(2),st_u(4),st_u(5),st_no(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawConst-0-5-1" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawConst,st_u(2),st_u(2),st_u(4),st_u(5),st_no(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawConst-1-0-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawConst,st_u(2),st_u(2),st_u(4),st_u(0),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawConst-1-0-1" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawConst,st_u(2),st_u(2),st_u(4),st_u(0),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawConst-1-4-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawConst,st_u(2),st_u(2),st_u(4),st_u(4),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawConst-1-4-1" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawConst,st_u(2),st_u(2),st_u(4),st_u(4),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawConst-1-5-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawConst,st_u(2),st_u(2),st_u(4),st_u(5),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawConst-1-5-1" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawConst,st_u(2),st_u(2),st_u(4),st_u(5),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawMut-0-0-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawMut,st_u(2),st_u(2),st_u(4),st_u(0),st_no(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawMut-0-0-1" {
+    assert(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawMut,st_u(2),st_u(2),st_u(4),st_u(0),st_no(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-window-CSIRawMut-0-4-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawMut,st_u(2),st_u(2),st_u(4),st_u(4),st_no(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawMut-0-4-1" {
+    assert(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawMut,st_u(2),st_u(2),st_u(4),st_u(4),st_no(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-window-CSIRawMut-0-5-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawMut,st_u(2),st_u(2),st_u(4),st_u(5),st_no(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawMut-0-5-1" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawMut,st_u(2),st_u(2),st_u(4),st_u(5),st_no(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawMut-1-0-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawMut,st_u(2),st_u(2),st_u(4),st_u(0),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawMut-1-0-1" {
+    assert(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawMut,st_u(2),st_u(2),st_u(4),st_u(0),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-window-CSIRawMut-1-4-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawMut,st_u(2),st_u(2),st_u(4),st_u(4),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawMut-1-4-1" {
+    assert(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawMut,st_u(2),st_u(2),st_u(4),st_u(4),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-window-CSIRawMut-1-5-0" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawMut,st_u(2),st_u(2),st_u(4),st_u(5),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-window-CSIRawMut-1-5-1" {
+    assert(¬(¬(csi_window(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIRawMut,st_u(2),st_u(2),st_u(4),st_u(5),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-extent-0" {
+    assert(¬(csi_span(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(4),st_u(8),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-extent-1" {
+    assert(¬(¬(csi_span(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(4),st_u(7),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-extent-2" {
+    assert(¬(¬(csi_span(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(0),st_u(8),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-extent-3" {
+    assert(¬(¬(csi_span(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9223372036854775808),st_u(2),st_u(8),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-extent-4" {
+    assert(¬(¬(csi_span(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615),st_u(8),st_u(8),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-extent-5" {
+    assert(¬(¬(csi_span(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(1),st_u(8),st_no(),st_yes()))))
+}
+
+example "TC159-cranelift-extent-6" {
+    assert(¬(¬(csi_span(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_u(1),st_u(0),st_yes(),st_no()))))
+}
+
+example "TC159-cranelift-extent-7" {
+    assert(¬(¬(csi_span(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_u(1),st_u(9),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-thin-bridge-0" {
+    assert(¬(csi_rust_strlen(CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_u(2),st_yes(),st_yes())))
+}
+
+example "TC159-cranelift-thin-bridge-1" {
+    assert(¬(¬(csi_rust_strlen(CSIWideRust,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_u(2),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-thin-bridge-2" {
+    assert(¬(¬(csi_rust_strlen(CSIThinAdapter,st_no(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_u(2),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-thin-bridge-3" {
+    assert(¬(¬(csi_rust_strlen(CSIThinAdapter,st_yes(),st_no(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_u(2),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-thin-bridge-4" {
+    assert(¬(¬(csi_rust_strlen(CSIThinAdapter,st_yes(),st_yes(),st_no(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_u(2),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-thin-bridge-5" {
+    assert(¬(¬(csi_rust_strlen(CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_no(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_u(2),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-thin-bridge-6" {
+    assert(¬(¬(csi_rust_strlen(CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(2),st_u(2),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-thin-bridge-7" {
+    assert(¬(¬(csi_rust_strlen(CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_u(1),st_yes(),st_yes()))))
+}
+
+example "TC159-cranelift-thin-bridge-8" {
+    assert(¬(¬(csi_rust_strlen(CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_u(2),st_no(),st_yes()))))
+}
+
+example "TC159-cranelift-thin-bridge-9" {
+    assert(¬(¬(csi_rust_strlen(CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_u(2),st_yes(),st_no()))))
+}
+
+example "TC159-cranelift-intrinsic-fill-0" {
+    assert(¬(csi_clif_fill(CSIIntrinsicFill,st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(4),st_u(4),st_yes())))
+}
+
+example "TC159-cranelift-intrinsic-fill-1" {
+    assert(¬(¬(csi_clif_fill(CSIThinAdapter,st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(4),st_u(4),st_yes()))))
+}
+
+example "TC159-cranelift-intrinsic-fill-2" {
+    assert(¬(¬(csi_clif_fill(CSIIntrinsicFill,st_no(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(4),st_u(4),st_yes()))))
+}
+
+example "TC159-cranelift-intrinsic-fill-3" {
+    assert(¬(¬(csi_clif_fill(CSIIntrinsicFill,st_yes(),st_no(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(4),st_u(4),st_yes()))))
+}
+
+example "TC159-cranelift-intrinsic-fill-4" {
+    assert(¬(¬(csi_clif_fill(CSIIntrinsicFill,st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(4),st_u(4),st_yes()))))
+}
+
+example "TC159-cranelift-intrinsic-fill-5" {
+    assert(¬(¬(csi_clif_fill(CSIIntrinsicFill,st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),CSIExclusive,st_u(4),st_u(4),st_yes()))))
+}
+
+example "TC159-cranelift-intrinsic-fill-6" {
+    assert(¬(¬(csi_clif_fill(CSIIntrinsicFill,st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,st_u(4),st_u(4),st_yes()))))
+}
+
+example "TC159-cranelift-intrinsic-fill-7" {
+    assert(¬(¬(csi_clif_fill(CSIIntrinsicFill,st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(4),st_u(5),st_yes()))))
+}
+
+example "TC159-cranelift-intrinsic-fill-8" {
+    assert(¬(¬(csi_clif_fill(CSIIntrinsicFill,st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIExclusive,st_u(4),st_u(4),st_no()))))
+}
+
+example "TC159-cranelift-usize-0" {
+    assert(¬(csi_count(cf_u(64),TDULong,cf_u(18446744073709551615),cf_u(18446744073709551615))))
+}
+
+example "TC159-cranelift-usize-1" {
+    assert(¬(¬(csi_count(cf_u(32),TDULong,cf_u(18446744073709551615),cf_u(18446744073709551615)))))
+}
+
+example "TC159-cranelift-usize-2" {
+    assert(¬(¬(csi_count(cf_u(64),TDUInt,cf_u(18446744073709551615),cf_u(18446744073709551615)))))
+}
+
+example "TC159-cranelift-usize-3" {
+    assert(¬(¬(csi_count(cf_u(64),TDInt,cf_u(18446744073709551615),cf_u(18446744073709551615)))))
+}
+
+example "TC159-cranelift-usize-4" {
+    assert(¬(¬(csi_count(cf_u(64),TDULongLong,cf_u(18446744073709551615),cf_u(18446744073709551615)))))
+}
+
+example "TC159-cranelift-usize-truncate" {
+    assert(¬(¬(csi_count(cf_u(64),TDULong,cf_u(9223372036854775808),cf_u(0)))))
+}
+
+example "TC159-cranelift-usize-law" {
+    assert(¬(∀ x : BitVec64 . csi_count(cf_u(64),TDULong,x,x)))
+}
+
+example "TC159-cranelift-mixed-0" {
+    assert(¬(csi_mixed_length(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(64),TDULong,cf_u(9223372036854775808),cf_u(9223372036854775808))))
+}
+
+example "TC159-cranelift-mixed-1" {
+    assert(¬(¬(csi_mixed_length(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDInt),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(64),TDULong,cf_u(9223372036854775808),cf_u(9223372036854775808)))))
+}
+
+example "TC159-cranelift-mixed-2" {
+    assert(¬(¬(csi_mixed_length(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(1)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(64),TDULong,cf_u(9223372036854775808),cf_u(9223372036854775808)))))
+}
+
+example "TC159-cranelift-mixed-3" {
+    assert(¬(¬(csi_mixed_length(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDUInt),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),cf_u(64),TDULong,cf_u(9223372036854775808),cf_u(9223372036854775808)))))
+}
+
+example "TC159-cranelift-bridge" {
+    assert(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2))))
+}
+
+example "TC159-cranelift-bridge-deny-2" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDInt),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-3" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(1)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-4" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(0),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-5" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIWideRust,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-6" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_no(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-7" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_no(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-8" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_no(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-9" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_no(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-10" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-12" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(108995)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-13" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(2),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-14" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_no(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-15" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_no(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-16" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(2)),st_yes(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-17" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_no(),st_u(2),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-18" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(1),st_u(2)))))
+}
+
+example "TC159-cranelift-bridge-deny-19" {
+    assert(¬(¬(csi_bridge(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CASignature(CAInteger(TDULong),cf_u(1),cf_no(),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid)),CAFill(CAData(cf_u(2)),cf_u(1),CAVoid),cf_u(1),CSIThinAdapter,st_yes(),st_yes(),st_yes(),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),CSIShared,SBWord(st_u(43459)),st_u(3),st_yes(),st_yes(),BAScan(SSScan(st_u(2),st_yes(),st_no()),st_u(3)),st_yes(),st_u(2),st_u(1)))))
+}

@@ -1,0 +1,25 @@
+// TC159. C cv restrictions and Fabric rights are independent filters.
+// The passed access is freshly observed at each step. A const alias
+// does not freeze an unrelated mutable alias or permit an unauthorized read.
+import "anka110_byte_access_authority_core.kleis"
+import "anka110_const_strings_qualifiers_core.kleis"
+define csi_use(src : TDType,param : CSIType,a : SMAccess,n : BitVec64,write : Bool) =
+ csi_fixed(src,param) ∧ param≠CSIState ∧
+ (¬write ∨ param=CSIChar ∨ param=CSIMem) ∧ sm_allowed(a,n,write)
+define csi_direct(src : TDType,param : CSIType,p : BAProof,a : BAAccess,write : Bool) =
+ csi_use(src,param,ba_access(a),st_u(1),write) ∧ ba_direct_ok(p,a,write)
+// A nonempty search may return an alias of the first argument. The offset and match
+// are established by TC134 semantics. A miss cannot become a tagged result.
+define csi_alias(src : SMAccess,inspected : BitVec64,index : BitVec64,found : Bool,semantic : Bool) : SRReturn =
+ if ¬semantic ∨ ¬sm_allowed(src,inspected,st_no()) then SRFault
+ else if ¬found then SRNull
+ else if bvult(index,inspected) ∧ st_advance_fits(sm_view(src),index)
+ then SRPointer(st_advance(sm_view(src),index)) else SRFault
+// Empty needle: check the first needle byte and authenticate the input.
+// No synthetic read of the haystack is required to preserve the base.
+define csi_empty_needle(src : SMAccess,needle : SMAccess,first : BitVec64,stable : Bool) : SRReturn =
+ if stable ∧ first=st_u(0) ∧ sm_allowed(needle,st_u(1),st_no()) ∧ sm_allowed(src,st_u(0),st_no())
+ then SRPointer(sm_view(src)) else SRFault
+define csi_store_alias(r : SRReturn,expression_const : Bool,a : SMAccess) =
+ match r { SRPointer(v) => ¬expression_const ∧ sm_view(a)=v ∧ sm_allowed(a,st_u(1),st_yes()) |
+ SRNull => st_no() | SRFault => st_no() }

@@ -261,3 +261,47 @@ fn tc156_bit_field_metadata_version_geometry_and_exact_compatibility() {
     put(&mut barrier,8,BIT_FIELD_TYPE_VERSION);
     assert!(parse(&barrier).is_ok());
 }
+
+#[test]
+fn tc159_qualifiers_survive_link_admission() {
+    use crate::anka64::aom::{AomHeader, AomModule, AomSymbol};
+    // Minimal symbol and interface views. No executable bytes or call authority.
+    fn peer(binding: u64, qualifiers: Option<u64>) -> AomModule {
+        let mut arg = ty(2, 1, "");
+        let interface = match qualifiers {
+            None => Vec::new(),
+            Some(cv) => {
+                put(&mut arg, 80, cv);
+                module(vec![], vec![function("strlen", binding, ty(12, 0, ""), vec![arg])])
+            }
+        };
+        AomModule {
+            interface, code: vec![], rodata: vec![], relocations: vec![],
+            header: AomHeader {
+                total_size: 0, code_offset: 0, code_size: 0, code_align: 4,
+                rodata_offset: 0, rodata_size: 0, rodata_align: 8,
+                symbol_offset: 0, symbol_count: 1, relocation_offset: 0, relocation_count: 0,
+            },
+            symbols: vec![AomSymbol {
+                name: "strlen".into(), binding, kind: 1, section: u64::from(binding == 1),
+                value: 0, size: 0, return_type: 12, parameter_types: vec![1002],
+            }],
+        }
+    }
+    for (input, output, ok) in [
+        (Some(4), Some(4), true), (Some(4), Some(0), false),
+        (Some(0), Some(4), false), (Some(4), Some(8), false),
+        (Some(4), None, false), (None, Some(4), false),
+        (Some(0), None, true), (None, Some(0), true),
+    ] {
+        let (caller, provider) = (peer(2, input), peer(1, output));
+        for order in [[&caller, &provider], [&provider, &caller]] {
+            let result = validate_link_modules(&order);
+            if ok {
+                result.unwrap();
+            } else {
+                assert_eq!(result.unwrap_err(), TypeError::Signature);
+            }
+        }
+    }
+}

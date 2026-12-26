@@ -1,0 +1,442 @@
+// Generated TC159 witnesses. Edit the generator.
+import "anka110_const_strings_access_core.kleis"
+
+example "TC159-access-access-Char-00-0" {
+    assert(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_no()))
+}
+
+example "TC159-access-access-Char-00-1" {
+    assert(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_no()))
+}
+
+example "TC159-access-access-Char-00-8" {
+    assert(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_no()))
+}
+
+example "TC159-access-access-Char-00-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_no())))
+}
+
+example "TC159-access-access-Char-01-0" {
+    assert(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-access-access-Char-01-1" {
+    assert(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes()))
+}
+
+example "TC159-access-access-Char-01-8" {
+    assert(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes()))
+}
+
+example "TC159-access-access-Char-01-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_yes())))
+}
+
+example "TC159-access-access-Char-10-0" {
+    assert(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_no()))
+}
+
+example "TC159-access-access-Char-10-1" {
+    assert(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_no()))
+}
+
+example "TC159-access-access-Char-10-8" {
+    assert(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_no()))
+}
+
+example "TC159-access-access-Char-10-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_no())))
+}
+
+example "TC159-access-access-Char-11-0" {
+    assert(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-access-access-Char-11-1" {
+    assert(¬(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes())))
+}
+
+example "TC159-access-access-Char-11-8" {
+    assert(¬(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-access-access-Char-11-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSIChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_yes())))
+}
+
+example "TC159-access-access-CChar-00-0" {
+    assert(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_no()))
+}
+
+example "TC159-access-access-CChar-00-1" {
+    assert(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_no()))
+}
+
+example "TC159-access-access-CChar-00-8" {
+    assert(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_no()))
+}
+
+example "TC159-access-access-CChar-00-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_no())))
+}
+
+example "TC159-access-access-CChar-01-0" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes())))
+}
+
+example "TC159-access-access-CChar-01-1" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes())))
+}
+
+example "TC159-access-access-CChar-01-8" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-access-access-CChar-01-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_yes())))
+}
+
+example "TC159-access-access-CChar-10-0" {
+    assert(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_no()))
+}
+
+example "TC159-access-access-CChar-10-1" {
+    assert(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_no()))
+}
+
+example "TC159-access-access-CChar-10-8" {
+    assert(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_no()))
+}
+
+example "TC159-access-access-CChar-10-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_no())))
+}
+
+example "TC159-access-access-CChar-11-0" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes())))
+}
+
+example "TC159-access-access-CChar-11-1" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes())))
+}
+
+example "TC159-access-access-CChar-11-8" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-access-access-CChar-11-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_yes())))
+}
+
+example "TC159-access-access-Mem-00-0" {
+    assert(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_no()))
+}
+
+example "TC159-access-access-Mem-00-1" {
+    assert(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_no()))
+}
+
+example "TC159-access-access-Mem-00-8" {
+    assert(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_no()))
+}
+
+example "TC159-access-access-Mem-00-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_no())))
+}
+
+example "TC159-access-access-Mem-01-0" {
+    assert(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-access-access-Mem-01-1" {
+    assert(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes()))
+}
+
+example "TC159-access-access-Mem-01-8" {
+    assert(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes()))
+}
+
+example "TC159-access-access-Mem-01-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_yes())))
+}
+
+example "TC159-access-access-Mem-10-0" {
+    assert(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_no()))
+}
+
+example "TC159-access-access-Mem-10-1" {
+    assert(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_no()))
+}
+
+example "TC159-access-access-Mem-10-8" {
+    assert(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_no()))
+}
+
+example "TC159-access-access-Mem-10-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_no())))
+}
+
+example "TC159-access-access-Mem-11-0" {
+    assert(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes()))
+}
+
+example "TC159-access-access-Mem-11-1" {
+    assert(¬(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes())))
+}
+
+example "TC159-access-access-Mem-11-8" {
+    assert(¬(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-access-access-Mem-11-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSIMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_yes())))
+}
+
+example "TC159-access-access-CMem-00-0" {
+    assert(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_no()))
+}
+
+example "TC159-access-access-CMem-00-1" {
+    assert(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_no()))
+}
+
+example "TC159-access-access-CMem-00-8" {
+    assert(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_no()))
+}
+
+example "TC159-access-access-CMem-00-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_no())))
+}
+
+example "TC159-access-access-CMem-01-0" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes())))
+}
+
+example "TC159-access-access-CMem-01-1" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes())))
+}
+
+example "TC159-access-access-CMem-01-8" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-access-access-CMem-01-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_yes())))
+}
+
+example "TC159-access-access-CMem-10-0" {
+    assert(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_no()))
+}
+
+example "TC159-access-access-CMem-10-1" {
+    assert(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_no()))
+}
+
+example "TC159-access-access-CMem-10-8" {
+    assert(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_no()))
+}
+
+example "TC159-access-access-CMem-10-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_no())))
+}
+
+example "TC159-access-access-CMem-11-0" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes())))
+}
+
+example "TC159-access-access-CMem-11-1" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes())))
+}
+
+example "TC159-access-access-CMem-11-8" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_yes())))
+}
+
+example "TC159-access-access-CMem-11-9" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICMem,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9),st_yes())))
+}
+
+example "TC159-access-read-0-0" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_no(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_no())))
+}
+
+example "TC159-access-read-0-1" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_no(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_no())))
+}
+
+example "TC159-access-read-1-0" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),st_u(0),st_no())))
+}
+
+example "TC159-access-read-1-1" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),st_u(1),st_no())))
+}
+
+example "TC159-access-read-2-0" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(3),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_no())))
+}
+
+example "TC159-access-read-2-1" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(3),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_no())))
+}
+
+example "TC159-access-read-3-0" {
+    assert(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),st_u(0),st_no()))
+}
+
+example "TC159-access-read-3-1" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),st_u(1),st_no())))
+}
+
+example "TC159-access-read-4-0" {
+    assert(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),st_u(0),st_no()))
+}
+
+example "TC159-access-read-4-1" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),st_u(1),st_no())))
+}
+
+example "TC159-access-read-5-0" {
+    assert(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_no()))
+}
+
+example "TC159-access-read-5-1" {
+    assert(¬(csi_use(TDInteger(TDChar),CSICChar,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_no())))
+}
+
+example "TC159-access-direct" {
+    assert(csi_direct(TDInteger(TDChar),CSICChar,BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no()))
+}
+
+example "TC159-access-no-sealed-write" {
+    assert(¬(csi_direct(TDInteger(TDChar),CSICChar,BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes())))
+}
+
+example "TC159-access-no-tag-copy" {
+    assert(¬(csi_direct(TDInteger(TDChar),CSICChar,BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "TC159-access-no-issuer" {
+    assert(¬(csi_direct(TDInteger(TDChar),CSICChar,BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "TC159-access-no-alias" {
+    assert(¬(csi_direct(TDInteger(TDChar),CSICChar,BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "TC159-access-no-owner" {
+    assert(¬(csi_direct(TDInteger(TDChar),CSICChar,BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "TC159-access-no-atomic" {
+    assert(¬(csi_direct(TDInteger(TDChar),CSICChar,BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),st_no())))
+}
+
+example "TC159-access-no-union" {
+    assert(¬(csi_direct(TDInteger(TDChar),CSICChar,BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),st_no())))
+}
+
+example "TC159-access-no-fabric" {
+    assert(¬(csi_direct(TDInteger(TDChar),CSICChar,BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_no())))
+}
+
+example "TC159-access-no-user" {
+    assert(¬(csi_direct(TDInteger(TDChar),CSICChar,BAProof(BASealedRead,STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8))),BAAccess(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),BAAnchor(st_u(1),st_u(2),st_u(3),st_u(4),st_u(16),st_u(8)),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),st_no())))
+}
+
+example "TC159-access-alias-0" {
+    assert(csi_alias(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(3),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_yes())))
+}
+
+example "TC159-access-alias-1" {
+    assert(csi_alias(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(4),st_yes(),st_yes())=SRFault)
+}
+
+example "TC159-access-alias-2" {
+    assert(csi_alias(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(0),st_no(),st_yes())=SRNull)
+}
+
+example "TC159-access-alias-3" {
+    assert(csi_alias(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(6),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_u(0),st_yes(),st_yes())=SRFault)
+}
+
+example "TC159-access-alias-4" {
+    assert(csi_alias(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(6),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(1),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(7),st_yes())))
+}
+
+example "TC159-access-alias-5" {
+    assert(csi_alias(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_u(0),st_no(),st_yes())=SRNull)
+}
+
+example "TC159-access-alias-6" {
+    assert(csi_alias(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(0),st_yes(),st_no())=SRFault)
+}
+
+example "TC159-access-store-000" {
+    assert(¬(csi_store_alias(SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_no())),st_no(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-access-store-001" {
+    assert(csi_store_alias(SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_no())),st_no(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-access-store-010" {
+    assert(¬(csi_store_alias(SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_yes())),st_no(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-access-store-011" {
+    assert(¬(csi_store_alias(SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_yes())),st_no(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-access-store-100" {
+    assert(¬(csi_store_alias(SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_no())),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-access-store-101" {
+    assert(¬(csi_store_alias(SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_no())),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-access-store-110" {
+    assert(¬(csi_store_alias(SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_yes())),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-access-store-111" {
+    assert(¬(csi_store_alias(SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_yes())),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-access-rebind-0" {
+    assert(¬(csi_store_alias(SRNull,st_no(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-access-rebind-1" {
+    assert(¬(csi_store_alias(SRFault,st_no(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-access-rebind-2" {
+    assert(¬(csi_store_alias(SRPointer(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no())),st_no(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-access-rebind-3" {
+    assert(¬(csi_store_alias(SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(4),st_u(0),st_no())),st_no(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-access-empty-needle-0" {
+    assert(csi_empty_needle(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes())))
+}
+
+example "TC159-access-empty-needle-1" {
+    assert(csi_empty_needle(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_yes())=SRFault)
+}
+
+example "TC159-access-empty-needle-2" {
+    assert(csi_empty_needle(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),st_u(0),st_yes())=SRFault)
+}
+
+example "TC159-access-empty-needle-3" {
+    assert(csi_empty_needle(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_yes())=SRFault)
+}
+
+example "TC159-access-empty-needle-4" {
+    assert(csi_empty_needle(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_no())=SRFault)
+}

@@ -1,0 +1,15 @@
+// TC159. Use the exact TC134/BA155 horizon. A short view may end
+// before a size_t maximum if its NUL was observed. Never cast that maximum
+// through signed int. horizon is the accessible byte count from this cursor.
+import "anka110_byte_access_scan_core.kleis"
+define csi_horizon(bound : BitVec64,extent : BitVec64,bounded : Bool) =
+ if bounded ∧ bvult(bound,extent) then bound else extent
+define csi_scan(src : SMAccess,bytes : SBBytes,extent : BitVec64,bound : BitVec64,
+ bounded : Bool,s : BAScan,value : BitVec64,stable : Bool) =
+ stable ∧ st_span(st_position(sm_view(src)),extent,st_end(sm_view(src))) ∧
+ sm_allowed(src,ba_scan_reads(s),st_no()) ∧ value=ba_scan_position(s) ∧
+ ba_scan_complete(s,bytes,extent,csi_horizon(bound,extent,bounded),
+ bounded ∧ bvule(bound,extent))
+// A Rust view or interior slice is never evidence for an extra sentinel.
+define csi_terminated(bytes : SBBytes,n : BitVec64,length : BitVec64) =
+ bvult(length,n) ∧ sb_length(bytes,n,length)

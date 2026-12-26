@@ -1,5 +1,8 @@
-/* TC134 case-insensitive byte operations use only the C/POSIX ASCII profile.
- * UTF-8 bytes are preserved; this is not Unicode case folding or collation. */
-int strcasecmp(char *a,char *b);
-int strncasecmp(char *a,char *b,int count);
-char *strcasestr(char *s,char *needle);
+#ifndef ANKA_STRINGS_H
+#define ANKA_STRINGS_H 1
+#include <stddef.h>
+/* TC159. Protected byte interfaces. Case folding uses the C/POSIX locale. */
+int strcasecmp(const char *a,const char *b);
+int strncasecmp(const char *a,const char *b,size_t count);
+char *strcasestr(const char *s,const char *needle);
+#endif

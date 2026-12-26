@@ -1,0 +1,293 @@
+[
+  {
+    "header": "string.h",
+    "name": "strlen",
+    "tag": "Len",
+    "result": "Size",
+    "params": [
+      "CChar"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strnlen",
+    "tag": "NLen",
+    "result": "Size",
+    "params": [
+      "CChar",
+      "Size"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strcmp",
+    "tag": "Cmp",
+    "result": "Int",
+    "params": [
+      "CChar",
+      "CChar"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strncmp",
+    "tag": "NCmp",
+    "result": "Int",
+    "params": [
+      "CChar",
+      "CChar",
+      "Size"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "memcpy",
+    "tag": "Copy",
+    "result": "Mem",
+    "params": [
+      "Mem",
+      "CMem",
+      "Size"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "memmove",
+    "tag": "Move",
+    "result": "Mem",
+    "params": [
+      "Mem",
+      "CMem",
+      "Size"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "memset",
+    "tag": "Set",
+    "result": "Mem",
+    "params": [
+      "Mem",
+      "Int",
+      "Size"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "memset_explicit",
+    "tag": "Explicit",
+    "result": "Mem",
+    "params": [
+      "Mem",
+      "Int",
+      "Size"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "memcmp",
+    "tag": "MemCmp",
+    "result": "Int",
+    "params": [
+      "CMem",
+      "CMem",
+      "Size"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "memchr",
+    "tag": "MemChr",
+    "result": "Mem",
+    "params": [
+      "CMem",
+      "Int",
+      "Size"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "memccpy",
+    "tag": "MemCCpy",
+    "result": "Mem",
+    "params": [
+      "Mem",
+      "CMem",
+      "Int",
+      "Size"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strcpy",
+    "tag": "StrCpy",
+    "result": "Char",
+    "params": [
+      "Char",
+      "CChar"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strncpy",
+    "tag": "StrNCpy",
+    "result": "Char",
+    "params": [
+      "Char",
+      "CChar",
+      "Size"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strcat",
+    "tag": "Cat",
+    "result": "Char",
+    "params": [
+      "Char",
+      "CChar"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strncat",
+    "tag": "NCat",
+    "result": "Char",
+    "params": [
+      "Char",
+      "CChar",
+      "Size"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strchr",
+    "tag": "Chr",
+    "result": "Char",
+    "params": [
+      "CChar",
+      "Int"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strrchr",
+    "tag": "RChr",
+    "result": "Char",
+    "params": [
+      "CChar",
+      "Int"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strstr",
+    "tag": "StrStr",
+    "result": "Char",
+    "params": [
+      "CChar",
+      "CChar"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strspn",
+    "tag": "Spn",
+    "result": "Size",
+    "params": [
+      "CChar",
+      "CChar"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strcspn",
+    "tag": "CSpn",
+    "result": "Size",
+    "params": [
+      "CChar",
+      "CChar"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strpbrk",
+    "tag": "PBrk",
+    "result": "Char",
+    "params": [
+      "CChar",
+      "CChar"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strtok",
+    "tag": "Tok",
+    "result": "Char",
+    "params": [
+      "Char",
+      "CChar"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strtok_r",
+    "tag": "TokR",
+    "result": "Char",
+    "params": [
+      "Char",
+      "CChar",
+      "State"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strdup",
+    "tag": "Dup",
+    "result": "Char",
+    "params": [
+      "CChar"
+    ]
+  },
+  {
+    "header": "string.h",
+    "name": "strndup",
+    "tag": "NDup",
+    "result": "Char",
+    "params": [
+      "CChar",
+      "Size"
+    ]
+  },
+  {
+    "header": "strings.h",
+    "name": "strcasecmp",
+    "tag": "CaseCmp",
+    "result": "Int",
+    "params": [
+      "CChar",
+      "CChar"
+    ]
+  },
+  {
+    "header": "strings.h",
+    "name": "strncasecmp",
+    "tag": "NCaseCmp",
+    "result": "Int",
+    "params": [
+      "CChar",
+      "CChar",
+      "Size"
+    ]
+  },
+  {
+    "header": "strings.h",
+    "name": "strcasestr",
+    "tag": "CaseStr",
+    "result": "Char",
+    "params": [
+      "CChar",
+      "CChar"
+    ]
+  }
+]

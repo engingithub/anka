@@ -9,8 +9,23 @@ import unittest
 import test_anka110_main_entry as entry_support
 from test_anka110_main_entry import word
 from test_anka110_subscript import AbiCompiler
+from anka_compiler_policy import selected
 
 ROOT=Path(__file__).resolve().parents[1]
+
+def preprocessed_headers():
+    from anka_preprocessing_native import Engine
+    pp=Engine()
+    try:
+        names=('string.h','strings.h','stddef.h')
+        files=[(n,(ROOT/'userspace/include'/n).read_bytes()) for n in names]
+        edges=[('/main.c',60,n,n) for n in names[:2]]
+        edges+=[(n,60,'stddef.h','stddef.h') for n in names[:2]]
+        result=pp.run(b'#include <string.h>\n#include <strings.h>\n',files,bindings=edges)
+        if result.status: raise AssertionError(('TC159 headers',result))
+        return result.output.decode()+'\n'
+    finally:
+        pp.close()
 
 def manifest(code, metadata):
     magic,version,size,count=struct.unpack_from('<4Q',metadata)
@@ -45,8 +60,9 @@ class StringCompilerChecks(unittest.TestCase):
         cls.abi=AbiCompiler();cls.addClassCleanup(cls.abi.close)
 
     def compile(self,source,profile):
-        if profile=='abi2':return self.abi.compile(source)
-        s=self.entry.compiler;e,_=s.compile(source,1048576,protected=True)
+        cap=selected()['application_output_bytes']
+        if profile=='abi2':return self.abi.compile(source,cap)
+        s=self.entry.compiler;e,_=s.compile(source,cap,protected=True)
         if e:return e,b''
         n=s.lib.tc_get(49224);buf=ctypes.create_string_buffer(n);s.lib.tc_copy(buf,n)
         return 0,buf.raw
@@ -62,7 +78,7 @@ class StringCompilerChecks(unittest.TestCase):
         source=(ROOT/'userspace/system/compiler/ankacc2_stage3.c').read_text()
         check_seed_literals(source)
         self.assertNotRegex(source,r'else\s+if')
-        config=dict(line.split('=',1) for line in (ROOT/'config/compiler-run.conf').read_text().splitlines() if line and not line.startswith('#'))
+        config=selected()
         self.assertLessEqual(len(source.encode())+8,int(config['bootstrap_source_bytes']))
         self.assertRegex(source,r'int\s+\w+\([^;{}]*\)\s*;')  # Extended CC_B now accepts helper declarations.
 
@@ -120,7 +136,7 @@ class StringCompilerChecks(unittest.TestCase):
 
     def test_all_library_functions_compile_and_link_with_six_argument_lanes(self):
         library=(ROOT/'userspace/lib/string.c').read_text()
-        header=(ROOT/'userspace/include/string.h').read_text()+(ROOT/'userspace/include/strings.h').read_text()
+        header=preprocessed_headers()
         src=header+'int main(){char x[32]="abc";memmove(x+1,x,3);return strcmp(x,"aabc");}'
         for profile in ('stage3','abi2'):
             e,lib=self.compile(library,profile);self.assertEqual(e,0)
@@ -134,7 +150,7 @@ class StringCompilerChecks(unittest.TestCase):
 
     def test_real_guest_acceptance_sources_compile_in_both_producers(self):
         library=(ROOT/'userspace/lib/string.c').read_text()
-        header=(ROOT/'userspace/include/string.h').read_text()+(ROOT/'userspace/include/strings.h').read_text()
+        header=preprocessed_headers()
         probe=(ROOT/'userspace/bin/string_probe.c').read_text()
         probe='\n'.join(line for line in probe.splitlines() if not line.startswith('#include'))
         self.ok(library+'\n'+probe)

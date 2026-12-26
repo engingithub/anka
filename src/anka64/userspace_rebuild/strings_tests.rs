@@ -32,12 +32,25 @@ pub(crate) fn bundle(source:&[u8],inline_library:bool)->SourceBundle {
     // Probe already contains the same declarations; omit those two includes.
     root.extend_from_slice(&source.split(|&b|b==b'\n').filter(|line|!line.starts_with(b"#include"))
         .flat_map(|line|line.iter().copied().chain(std::iter::once(b'\n'))).collect::<Vec<_>>());
-    SourceBundle::new("main.c",[
+    use crate::anka64::source_bundle::{HeaderBinding, PreprocessingPolicy};
+    let mut bindings = Vec::new();
+    for name in ["string.c", "string.h", "strings.h"] {
+        bindings.push(HeaderBinding {
+            requester: "main.c".into(), delimiter: 34, spelling: name.into(), target: name.into(),
+        });
+    }
+    for name in ["string.h", "strings.h"] {
+        bindings.push(HeaderBinding {
+            requester: name.into(), delimiter: 60, spelling: "stddef.h".into(), target: "stddef.h".into(),
+        });
+    }
+    SourceBundle::authorized("main.c",[
         SourceBundleMember::new("main.c",root).unwrap(),
         SourceBundleMember::new("string.c",LIBRARY.to_vec()).unwrap(),
         SourceBundleMember::new("string.h",HEADER.to_vec()).unwrap(),
         SourceBundleMember::new("strings.h",CASE_HEADER.to_vec()).unwrap(),
-    ]).unwrap()
+        SourceBundleMember::new("stddef.h",include_bytes!("../../../userspace/include/stddef.h").to_vec()).unwrap(),
+    ], PreprocessingPolicy::from_environment().unwrap(), bindings, None).unwrap()
 }
 
 // The probe and boundary programs use ordinary `return` from main. Select the

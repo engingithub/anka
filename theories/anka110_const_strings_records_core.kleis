@@ -1,0 +1,61 @@
+// TC159 R3. RS03.1 physical storage, distinct from C plain-byte effects.
+import "anka110_const_strings_cranelift_core.kleis"
+import "anka110_const_strings_resources_core.kleis"
+import "anka110_const_strings_effects_core.kleis"
+// The 16-byte cell is an ABI fact. All admission ceilings are arguments.
+// Total arithmetic helpers are observable only under csi_record_fits.
+define csi_padding(size : BitVec64) =
+ bvand(bvsub(st_u(0),size),st_u(15))
+define csi_record_bytes(size : BitVec64,refs : BitVec64) =
+ bvadd(bvadd(size,csi_padding(size)),bvmul(refs,st_u(16)))
+define csi_record_fits(size : BitVec64,refs : BitVec64,prior : BitVec64,limit : BitVec64) =
+ csi_transport(prior,size,limit) ∧ csi_room(size,csi_padding(size),bvsub(limit,prior)) ∧
+ bvule(refs,bvudiv(size,st_u(8))) ∧
+ bvule(refs,bvudiv(bvsub(bvsub(limit,prior),bvadd(size,csi_padding(size))),st_u(16)))
+define csi_cell(size : BitVec64,refs : BitVec64,ordinal : BitVec64,offset : BitVec64,limit : BitVec64) =
+ csi_record_fits(size,refs,st_u(0),limit) ∧ bvult(ordinal,refs) ∧
+ offset=csi_record_bytes(size,ordinal)
+// Aggregate admission is transactional. Work and physical live storage
+// must both fit the caller's policy. An aligned start is included in prior.
+define csi_record_charge(old : CSIMeter,policy : CSIMeter,size : BitVec64,refs : BitVec64,
+ prior : BitVec64,frame_limit : BitVec64,work : BitVec64,layout : Bool,bound : Bool) =
+ if layout ∧ csi_record_fits(size,refs,prior,frame_limit)
+ then csi_charge(old,CSIMeter(st_u(0),st_u(0),csi_record_bytes(size,refs),work),policy,bound)
+ else old
+// Keys identify complete, normalized sublayouts including field offsets,
+// kinds and strides. Region starts are relative to different parent records.
+// No inference of a protected layout from a matching byte count alone.
+define csi_record_copy(src_size : BitVec64,src_offset : BitVec64,dst_size : BitVec64,
+ dst_offset : BitVec64,size : BitVec64,src_key : BitVec64,dst_key : BitVec64,
+ constant_size : Bool,known : Bool,complete : Bool,disjoint : Bool,
+ declared_only : Bool,protected_load : Bool,protected_store : Bool) =
+ constant_size ∧ known ∧ complete ∧ disjoint ∧ declared_only ∧ protected_load ∧ protected_store ∧
+ src_key=dst_key ∧ st_span(src_offset,size,src_size) ∧ st_span(dst_offset,size,dst_size)
+// Check each protected field against its corresponding saved view.
+// Shared references to plain data only. Raw pointers and variant layouts
+// must not be admitted solely because their representation fits.
+define csi_record_borrow(a : SMAccess,restored : SMAccess,b : CSIBorrow,
+ n : BitVec64,stride : BitVec64,remaining : BitVec64,stored_n : BitVec64,
+ stored_span : BitVec64,tagged : Bool,fixed_layout : Bool,lease : Bool,plain : Bool) =
+ b=CSIShared ∧ tagged ∧ fixed_layout ∧ lease ∧ restored=a ∧
+ stored_n=n ∧ stored_span=remaining ∧ csi_span(a,n,stride,remaining,plain,st_yes())
+// A partial integer cast uses the exact logical bytes in little-endian
+// order. No padding reads. The source word may have dirty upper bits.
+define csi_carrier(n : BitVec64) =
+ if bvule(n,st_u(2)) then n else if bvule(n,st_u(4)) then st_u(4) else st_u(8)
+define csi_clean(n : BitVec64,bits : BitVec64) =
+ bvand(bits,bvlshr(st_max(),bvmul(bvsub(st_u(8),n),st_u(8))))
+define csi_cast(n : BitVec64,carrier : BitVec64,read_bytes : BitVec64,bits : BitVec64,
+ received : BitVec64,plain : Bool,unit : Bool,identified : Bool) =
+ plain ∧ unit ∧ identified ∧ n≠st_u(0) ∧ bvule(n,st_u(8)) ∧
+ carrier=csi_carrier(n) ∧ read_bytes=n ∧ received=csi_clean(n,bits)
+// Primitive identity includes signedness and lane class. Layout evidence
+// includes the recursive exclusion of pointer-bearing fields.
+data CSILane = CSISignedLane | CSIUnsignedLane | CSIFloatLane
+define csi_wrapper(offset : BitVec64,size : BitVec64,align : BitVec64,
+ width : BitVec64,required : BitVec64,primitive : CSILane,actual : CSILane,
+ single : Bool,plain : Bool,normalized : Bool) =
+ single ∧ plain ∧ normalized ∧ offset=st_u(0) ∧ size=width ∧ align=required ∧
+ required≠st_u(0) ∧ primitive=actual ∧
+ (width=st_u(4) ∨ width=st_u(8) ∨
+ (primitive≠CSIFloatLane ∧ (width=st_u(1) ∨ width=st_u(2))))

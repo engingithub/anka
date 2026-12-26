@@ -1,0 +1,53 @@
+// TC159. Canonical external prototypes, after top-level parameter adjustment.
+// The four slots cover this finite API, never the compiler argument limit.
+// Absent is padding, not a C parameter. State denotes a writable char **.
+import "anka110_types_core.kleis"
+data CSIType = CSIAbsent | CSIInt | CSISize | CSIChar | CSICChar | CSIMem | CSICMem | CSIState
+data CSISig = CSISig(result : CSIType,first : CSIType,second : CSIType,third : CSIType,fourth : CSIType)
+data CSIFunction = CSILen | CSINLen | CSICmp | CSINCmp | CSICaseCmp | CSINCaseCmp |
+ CSICopy | CSIMove | CSISet | CSIExplicit | CSIMemCmp | CSIMemChr | CSIMemCCpy |
+ CSIStrCpy | CSIStrNCpy | CSICat | CSINCat | CSIChr | CSIRChr | CSIStrStr |
+ CSICaseStr | CSISpn | CSICSpn | CSIPBrk | CSITok | CSITokR | CSIDup | CSINDup
+define csi_one(r : CSIType,a : CSIType) = CSISig(r,a,CSIAbsent,CSIAbsent,CSIAbsent)
+define csi_two(r : CSIType,a : CSIType,b : CSIType) = CSISig(r,a,b,CSIAbsent,CSIAbsent)
+define csi_three(r : CSIType,a : CSIType,b : CSIType,c : CSIType) = CSISig(r,a,b,c,CSIAbsent)
+define csi_proto(f : CSIFunction) : CSISig = match f {
+ CSILen => csi_one(CSISize,CSICChar) |
+ CSINLen => csi_two(CSISize,CSICChar,CSISize) |
+ CSICmp => csi_two(CSIInt,CSICChar,CSICChar) |
+ CSINCmp => csi_three(CSIInt,CSICChar,CSICChar,CSISize) |
+ CSICaseCmp => csi_two(CSIInt,CSICChar,CSICChar) |
+ CSINCaseCmp => csi_three(CSIInt,CSICChar,CSICChar,CSISize) |
+ CSICopy => csi_three(CSIMem,CSIMem,CSICMem,CSISize) |
+ CSIMove => csi_three(CSIMem,CSIMem,CSICMem,CSISize) |
+ CSISet => csi_three(CSIMem,CSIMem,CSIInt,CSISize) |
+ CSIExplicit => csi_three(CSIMem,CSIMem,CSIInt,CSISize) |
+ CSIMemCmp => csi_three(CSIInt,CSICMem,CSICMem,CSISize) |
+ CSIMemChr => csi_three(CSIMem,CSICMem,CSIInt,CSISize) |
+ CSIMemCCpy => CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSISize) |
+ CSIStrCpy => csi_two(CSIChar,CSIChar,CSICChar) |
+ CSIStrNCpy => csi_three(CSIChar,CSIChar,CSICChar,CSISize) |
+ CSICat => csi_two(CSIChar,CSIChar,CSICChar) |
+ CSINCat => csi_three(CSIChar,CSIChar,CSICChar,CSISize) |
+ CSIChr => csi_two(CSIChar,CSICChar,CSIInt) |
+ CSIRChr => csi_two(CSIChar,CSICChar,CSIInt) |
+ CSIStrStr => csi_two(CSIChar,CSICChar,CSICChar) |
+ CSICaseStr => csi_two(CSIChar,CSICChar,CSICChar) |
+ CSISpn => csi_two(CSISize,CSICChar,CSICChar) |
+ CSICSpn => csi_two(CSISize,CSICChar,CSICChar) |
+ CSIPBrk => csi_two(CSIChar,CSICChar,CSICChar) |
+ CSITok => csi_two(CSIChar,CSIChar,CSICChar) |
+ CSITokR => csi_three(CSIChar,CSIChar,CSICChar,CSIState) |
+ CSIDup => csi_one(CSIChar,CSICChar) |
+ CSINDup => csi_two(CSIChar,CSICChar,CSISize) }
+define csi_type(t : CSIType) : TDType = match t {
+ CSIAbsent => TDVoid | CSIInt => TDInteger(TDInt) | CSISize => TDInteger(td_size_type()) |
+ CSIChar => TDPointer(TDInteger(TDChar)) |
+ CSICChar => TDPointer(td_qualify(TDInteger(TDChar),cf_u(1))) |
+ CSIMem => TDPointer(TDVoid) | CSICMem => TDPointer(td_qualify(TDVoid,cf_u(1))) |
+ CSIState => TDPointer(TDPointer(TDInteger(TDChar))) }
+define csi_arity(s : CSISig) = match s { CSISig(r,a,b,c,d) =>
+ if d≠CSIAbsent then cf_u(4) else if c≠CSIAbsent then cf_u(3)
+ else if b≠CSIAbsent then cf_u(2) else cf_u(1) }
+define csi_declarations(f : CSIFunction,h : CSISig,d : CSISig,fixed : Bool) =
+ fixed ∧ h=csi_proto(f) ∧ d=h

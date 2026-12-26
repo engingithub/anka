@@ -1,0 +1,31 @@
+// TC159. Assignment to a pointer parameter after array decay.
+// Scope: the char, void and state parameters in the catalog. The source
+// argument is its pointee (with cv); outer pointer cv was removed already.
+// Exact nested identity prevents the char ** to const char ** conversion.
+import "anka110_const_strings_interfaces_core.kleis"
+define csi_arg(src : TDType,dst : TDType) =
+ td_qualifiers(td_cv(src)) ∧ td_qualifiers(td_cv(dst)) ∧
+ bvand(td_cv(src),td_cv(dst))=td_cv(src) ∧
+ (td_base(src)=td_base(dst) ∨ td_base(src)=TDVoid ∨ td_base(dst)=TDVoid)
+define csi_fixed(src : TDType,t : CSIType) =
+ (t=CSIChar ∧ csi_arg(src,TDInteger(TDChar))) ∨
+ (t=CSICChar ∧ csi_arg(src,td_qualify(TDInteger(TDChar),cf_u(1)))) ∨
+ (t=CSIMem ∧ csi_arg(src,TDVoid)) ∨
+ (t=CSICMem ∧ csi_arg(src,td_qualify(TDVoid,cf_u(1)))) ∨
+ (t=CSIState ∧ csi_arg(src,TDPointer(TDInteger(TDChar))))
+define csi_generic(f : CSIFunction) =
+ f=CSIChr ∨ f=CSIRChr ∨ f=CSIStrStr ∨ f=CSIPBrk ∨ f=CSIMemChr
+// Generic C23 expression vs the function designator. The extension
+// strcasestr retains its declared function result. Never grant access here.
+define csi_result(f : CSIFunction,first_const : Bool,generic : Bool) : CSIType =
+ if generic ∧ first_const ∧ csi_generic(f) then
+ (if f=CSIMemChr then CSICMem else CSICChar)
+ else match csi_proto(f) { CSISig(r,a,b,c,d) => r }
+
+// The GNU caller supplies a const-qualified pointee. Assignment of the
+// return into size_t cannot rescue an invalid argument conversion.
+define csi_source_length(s : CSISig,src : TDType) =
+ match s { CSISig(r,a,b,c,d) => csi_arity(s)=cf_u(1) ∧ (r=CSIInt ∨ r=CSISize) ∧
+ (a=CSIChar ∨ a=CSICChar) ∧ csi_fixed(src,a) }
+define csi_gettext(s : CSISig,src : TDType) =
+ csi_source_length(s,src) ∧ s=csi_proto(CSILen)

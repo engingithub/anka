@@ -1,0 +1,602 @@
+// Generated TC159 witnesses. Edit the generator.
+import "anka110_const_strings_qualifiers_core.kleis"
+
+example "TC159-qualifiers-cv-0" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(0)),td_qualify(TDInteger(TDChar),cf_u(0)))))
+}
+
+example "TC159-qualifiers-cv-1" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(0)),td_qualify(TDInteger(TDChar),cf_u(1)))))
+}
+
+example "TC159-qualifiers-cv-2" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(0)),td_qualify(TDInteger(TDChar),cf_u(2)))))
+}
+
+example "TC159-qualifiers-cv-3" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(0)),td_qualify(TDInteger(TDChar),cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-4" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(1)),td_qualify(TDInteger(TDChar),cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-5" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(1)),td_qualify(TDInteger(TDChar),cf_u(1)))))
+}
+
+example "TC159-qualifiers-cv-6" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(1)),td_qualify(TDInteger(TDChar),cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-7" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(1)),td_qualify(TDInteger(TDChar),cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-8" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(2)),td_qualify(TDInteger(TDChar),cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-9" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(2)),td_qualify(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-10" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(2)),td_qualify(TDInteger(TDChar),cf_u(2)))))
+}
+
+example "TC159-qualifiers-cv-11" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(2)),td_qualify(TDInteger(TDChar),cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-12" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(3)),td_qualify(TDInteger(TDChar),cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-13" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(3)),td_qualify(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-14" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(3)),td_qualify(TDInteger(TDChar),cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-15" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(3)),td_qualify(TDInteger(TDChar),cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-16" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(0)),td_qualify(TDVoid,cf_u(0)))))
+}
+
+example "TC159-qualifiers-cv-17" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(0)),td_qualify(TDVoid,cf_u(1)))))
+}
+
+example "TC159-qualifiers-cv-18" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(0)),td_qualify(TDVoid,cf_u(2)))))
+}
+
+example "TC159-qualifiers-cv-19" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(0)),td_qualify(TDVoid,cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-20" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(1)),td_qualify(TDVoid,cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-21" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(1)),td_qualify(TDVoid,cf_u(1)))))
+}
+
+example "TC159-qualifiers-cv-22" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(1)),td_qualify(TDVoid,cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-23" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(1)),td_qualify(TDVoid,cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-24" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(2)),td_qualify(TDVoid,cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-25" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(2)),td_qualify(TDVoid,cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-26" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(2)),td_qualify(TDVoid,cf_u(2)))))
+}
+
+example "TC159-qualifiers-cv-27" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(2)),td_qualify(TDVoid,cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-28" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(3)),td_qualify(TDVoid,cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-29" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(3)),td_qualify(TDVoid,cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-30" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(3)),td_qualify(TDVoid,cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-31" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDChar),cf_u(3)),td_qualify(TDVoid,cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-32" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(0)),td_qualify(TDInteger(TDChar),cf_u(0)))))
+}
+
+example "TC159-qualifiers-cv-33" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(0)),td_qualify(TDInteger(TDChar),cf_u(1)))))
+}
+
+example "TC159-qualifiers-cv-34" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(0)),td_qualify(TDInteger(TDChar),cf_u(2)))))
+}
+
+example "TC159-qualifiers-cv-35" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(0)),td_qualify(TDInteger(TDChar),cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-36" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(1)),td_qualify(TDInteger(TDChar),cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-37" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(1)),td_qualify(TDInteger(TDChar),cf_u(1)))))
+}
+
+example "TC159-qualifiers-cv-38" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(1)),td_qualify(TDInteger(TDChar),cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-39" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(1)),td_qualify(TDInteger(TDChar),cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-40" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(2)),td_qualify(TDInteger(TDChar),cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-41" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(2)),td_qualify(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-42" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(2)),td_qualify(TDInteger(TDChar),cf_u(2)))))
+}
+
+example "TC159-qualifiers-cv-43" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(2)),td_qualify(TDInteger(TDChar),cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-44" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(3)),td_qualify(TDInteger(TDChar),cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-45" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(3)),td_qualify(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-46" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(3)),td_qualify(TDInteger(TDChar),cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-47" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(3)),td_qualify(TDInteger(TDChar),cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-48" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(0)),td_qualify(TDVoid,cf_u(0)))))
+}
+
+example "TC159-qualifiers-cv-49" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(0)),td_qualify(TDVoid,cf_u(1)))))
+}
+
+example "TC159-qualifiers-cv-50" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(0)),td_qualify(TDVoid,cf_u(2)))))
+}
+
+example "TC159-qualifiers-cv-51" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(0)),td_qualify(TDVoid,cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-52" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(1)),td_qualify(TDVoid,cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-53" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(1)),td_qualify(TDVoid,cf_u(1)))))
+}
+
+example "TC159-qualifiers-cv-54" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(1)),td_qualify(TDVoid,cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-55" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(1)),td_qualify(TDVoid,cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-56" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(2)),td_qualify(TDVoid,cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-57" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(2)),td_qualify(TDVoid,cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-58" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(2)),td_qualify(TDVoid,cf_u(2)))))
+}
+
+example "TC159-qualifiers-cv-59" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(2)),td_qualify(TDVoid,cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-60" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(3)),td_qualify(TDVoid,cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-61" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(3)),td_qualify(TDVoid,cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-62" {
+    assert(¬(¬(csi_arg(td_qualify(TDVoid,cf_u(3)),td_qualify(TDVoid,cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-63" {
+    assert(¬(csi_arg(td_qualify(TDVoid,cf_u(3)),td_qualify(TDVoid,cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-64" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(0)),td_qualify(TDInteger(TDChar),cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-65" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(0)),td_qualify(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-66" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(0)),td_qualify(TDInteger(TDChar),cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-67" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(0)),td_qualify(TDInteger(TDChar),cf_u(3))))))
+}
+
+example "TC159-qualifiers-cv-68" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(1)),td_qualify(TDInteger(TDChar),cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-69" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(1)),td_qualify(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-70" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(1)),td_qualify(TDInteger(TDChar),cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-71" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(1)),td_qualify(TDInteger(TDChar),cf_u(3))))))
+}
+
+example "TC159-qualifiers-cv-72" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(2)),td_qualify(TDInteger(TDChar),cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-73" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(2)),td_qualify(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-74" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(2)),td_qualify(TDInteger(TDChar),cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-75" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(2)),td_qualify(TDInteger(TDChar),cf_u(3))))))
+}
+
+example "TC159-qualifiers-cv-76" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(3)),td_qualify(TDInteger(TDChar),cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-77" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(3)),td_qualify(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-78" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(3)),td_qualify(TDInteger(TDChar),cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-79" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(3)),td_qualify(TDInteger(TDChar),cf_u(3))))))
+}
+
+example "TC159-qualifiers-cv-80" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(0)),td_qualify(TDVoid,cf_u(0)))))
+}
+
+example "TC159-qualifiers-cv-81" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(0)),td_qualify(TDVoid,cf_u(1)))))
+}
+
+example "TC159-qualifiers-cv-82" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(0)),td_qualify(TDVoid,cf_u(2)))))
+}
+
+example "TC159-qualifiers-cv-83" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(0)),td_qualify(TDVoid,cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-84" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(1)),td_qualify(TDVoid,cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-85" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(1)),td_qualify(TDVoid,cf_u(1)))))
+}
+
+example "TC159-qualifiers-cv-86" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(1)),td_qualify(TDVoid,cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-87" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(1)),td_qualify(TDVoid,cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-88" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(2)),td_qualify(TDVoid,cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-89" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(2)),td_qualify(TDVoid,cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-90" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(2)),td_qualify(TDVoid,cf_u(2)))))
+}
+
+example "TC159-qualifiers-cv-91" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(2)),td_qualify(TDVoid,cf_u(3)))))
+}
+
+example "TC159-qualifiers-cv-92" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(3)),td_qualify(TDVoid,cf_u(0))))))
+}
+
+example "TC159-qualifiers-cv-93" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(3)),td_qualify(TDVoid,cf_u(1))))))
+}
+
+example "TC159-qualifiers-cv-94" {
+    assert(¬(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(3)),td_qualify(TDVoid,cf_u(2))))))
+}
+
+example "TC159-qualifiers-cv-95" {
+    assert(¬(csi_arg(td_qualify(TDInteger(TDInt),cf_u(3)),td_qualify(TDVoid,cf_u(3)))))
+}
+
+example "TC159-qualifiers-fixed-0" {
+    assert(¬(csi_fixed(TDInteger(TDChar),CSICChar)))
+}
+
+example "TC159-qualifiers-fixed-1" {
+    assert(¬(¬(csi_fixed(TDQualified(TDInteger(TDChar),cf_u(1)),CSIChar))))
+}
+
+example "TC159-qualifiers-fixed-2" {
+    assert(¬(csi_fixed(TDQualified(TDInteger(TDChar),cf_u(1)),CSICChar)))
+}
+
+example "TC159-qualifiers-fixed-3" {
+    assert(¬(csi_fixed(TDQualified(TDInteger(TDChar),cf_u(1)),CSICMem)))
+}
+
+example "TC159-qualifiers-fixed-4" {
+    assert(¬(¬(csi_fixed(TDQualified(TDInteger(TDChar),cf_u(1)),CSIMem))))
+}
+
+example "TC159-qualifiers-fixed-5" {
+    assert(¬(¬(csi_fixed(TDQualified(TDInteger(TDChar),cf_u(3)),CSICChar))))
+}
+
+example "TC159-qualifiers-fixed-6" {
+    assert(¬(csi_fixed(TDPointer(TDInteger(TDChar)),CSIState)))
+}
+
+example "TC159-qualifiers-fixed-7" {
+    assert(¬(¬(csi_fixed(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1))),CSIState))))
+}
+
+example "TC159-qualifiers-fixed-8" {
+    assert(¬(¬(csi_fixed(TDQualified(TDPointer(TDInteger(TDChar)),cf_u(1)),CSIState))))
+}
+
+example "TC159-qualifiers-fixed-9" {
+    assert(¬(¬(csi_fixed(TDQualified(TDVoid,cf_u(4)),CSICMem))))
+}
+
+example "TC159-qualifiers-Chr00" {
+    assert(¬(csi_result(CSIChr,cf_no(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-Chr01" {
+    assert(¬(csi_result(CSIChr,cf_no(),cf_yes())=CSIChar))
+}
+
+example "TC159-qualifiers-Chr10" {
+    assert(¬(csi_result(CSIChr,cf_yes(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-Chr11" {
+    assert(¬(csi_result(CSIChr,cf_yes(),cf_yes())=CSICChar))
+}
+
+example "TC159-qualifiers-RChr00" {
+    assert(¬(csi_result(CSIRChr,cf_no(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-RChr01" {
+    assert(¬(csi_result(CSIRChr,cf_no(),cf_yes())=CSIChar))
+}
+
+example "TC159-qualifiers-RChr10" {
+    assert(¬(csi_result(CSIRChr,cf_yes(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-RChr11" {
+    assert(¬(csi_result(CSIRChr,cf_yes(),cf_yes())=CSICChar))
+}
+
+example "TC159-qualifiers-StrStr00" {
+    assert(¬(csi_result(CSIStrStr,cf_no(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-StrStr01" {
+    assert(¬(csi_result(CSIStrStr,cf_no(),cf_yes())=CSIChar))
+}
+
+example "TC159-qualifiers-StrStr10" {
+    assert(¬(csi_result(CSIStrStr,cf_yes(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-StrStr11" {
+    assert(¬(csi_result(CSIStrStr,cf_yes(),cf_yes())=CSICChar))
+}
+
+example "TC159-qualifiers-PBrk00" {
+    assert(¬(csi_result(CSIPBrk,cf_no(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-PBrk01" {
+    assert(¬(csi_result(CSIPBrk,cf_no(),cf_yes())=CSIChar))
+}
+
+example "TC159-qualifiers-PBrk10" {
+    assert(¬(csi_result(CSIPBrk,cf_yes(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-PBrk11" {
+    assert(¬(csi_result(CSIPBrk,cf_yes(),cf_yes())=CSICChar))
+}
+
+example "TC159-qualifiers-MemChr00" {
+    assert(¬(csi_result(CSIMemChr,cf_no(),cf_no())=CSIMem))
+}
+
+example "TC159-qualifiers-MemChr01" {
+    assert(¬(csi_result(CSIMemChr,cf_no(),cf_yes())=CSIMem))
+}
+
+example "TC159-qualifiers-MemChr10" {
+    assert(¬(csi_result(CSIMemChr,cf_yes(),cf_no())=CSIMem))
+}
+
+example "TC159-qualifiers-MemChr11" {
+    assert(¬(csi_result(CSIMemChr,cf_yes(),cf_yes())=CSICMem))
+}
+
+example "TC159-qualifiers-CaseStr00" {
+    assert(¬(csi_result(CSICaseStr,cf_no(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-CaseStr01" {
+    assert(¬(csi_result(CSICaseStr,cf_no(),cf_yes())=CSIChar))
+}
+
+example "TC159-qualifiers-CaseStr10" {
+    assert(¬(csi_result(CSICaseStr,cf_yes(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-CaseStr11" {
+    assert(¬(csi_result(CSICaseStr,cf_yes(),cf_yes())=CSIChar))
+}
+
+example "TC159-qualifiers-Dup00" {
+    assert(¬(csi_result(CSIDup,cf_no(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-Dup01" {
+    assert(¬(csi_result(CSIDup,cf_no(),cf_yes())=CSIChar))
+}
+
+example "TC159-qualifiers-Dup10" {
+    assert(¬(csi_result(CSIDup,cf_yes(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-Dup11" {
+    assert(¬(csi_result(CSIDup,cf_yes(),cf_yes())=CSIChar))
+}
+
+example "TC159-qualifiers-Tok00" {
+    assert(¬(csi_result(CSITok,cf_no(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-Tok01" {
+    assert(¬(csi_result(CSITok,cf_no(),cf_yes())=CSIChar))
+}
+
+example "TC159-qualifiers-Tok10" {
+    assert(¬(csi_result(CSITok,cf_yes(),cf_no())=CSIChar))
+}
+
+example "TC159-qualifiers-Tok11" {
+    assert(¬(csi_result(CSITok,cf_yes(),cf_yes())=CSIChar))
+}
+
+example "TC159-qualifiers-gettext-0" {
+    assert(¬(csi_gettext(csi_one(CSISize,CSICChar),TDQualified(TDInteger(TDChar),cf_u(1)))))
+}
+
+example "TC159-qualifiers-diagnostic-0-0" {
+    assert(¬(csi_source_length(csi_one(CSISize,CSICChar),td_qualify(TDInteger(TDChar),cf_u(0)))))
+}
+
+example "TC159-qualifiers-diagnostic-0-1" {
+    assert(¬(csi_source_length(csi_one(CSISize,CSICChar),td_qualify(TDInteger(TDChar),cf_u(1)))))
+}
+
+example "TC159-qualifiers-gettext-1" {
+    assert(¬(¬(csi_gettext(csi_one(CSIInt,CSIChar),TDQualified(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-diagnostic-1-0" {
+    assert(¬(csi_source_length(csi_one(CSIInt,CSIChar),td_qualify(TDInteger(TDChar),cf_u(0)))))
+}
+
+example "TC159-qualifiers-diagnostic-1-1" {
+    assert(¬(¬(csi_source_length(csi_one(CSIInt,CSIChar),td_qualify(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-gettext-2" {
+    assert(¬(¬(csi_gettext(csi_one(CSISize,CSIChar),TDQualified(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-diagnostic-2-0" {
+    assert(¬(csi_source_length(csi_one(CSISize,CSIChar),td_qualify(TDInteger(TDChar),cf_u(0)))))
+}
+
+example "TC159-qualifiers-diagnostic-2-1" {
+    assert(¬(¬(csi_source_length(csi_one(CSISize,CSIChar),td_qualify(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-gettext-3" {
+    assert(¬(¬(csi_gettext(csi_one(CSIInt,CSICChar),TDQualified(TDInteger(TDChar),cf_u(1))))))
+}
+
+example "TC159-qualifiers-diagnostic-3-0" {
+    assert(¬(csi_source_length(csi_one(CSIInt,CSICChar),td_qualify(TDInteger(TDChar),cf_u(0)))))
+}
+
+example "TC159-qualifiers-diagnostic-3-1" {
+    assert(¬(csi_source_length(csi_one(CSIInt,CSICChar),td_qualify(TDInteger(TDChar),cf_u(1)))))
+}

@@ -1,0 +1,1230 @@
+// Generated TC159 witnesses. Edit the generator.
+import "anka110_const_strings_interfaces_core.kleis"
+
+example "TC159-interfaces-strlen" {
+    assert(csi_proto(CSILen)=CSISig(CSISize,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strlen-arity" {
+    assert(csi_arity(csi_proto(CSILen))=cf_u(1))
+}
+
+example "TC159-interfaces-strlen-fixed" {
+    assert(csi_declarations(CSILen,CSISig(CSISize,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strlen-variadic" {
+    assert(¬(csi_declarations(CSILen,CSISig(CSISize,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strlen-mismatch-0" {
+    assert(¬(csi_declarations(CSILen,CSISig(CSISize,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strlen-both-wrong-0" {
+    assert(¬(csi_declarations(CSILen,CSISig(CSIInt,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strlen-mismatch-1" {
+    assert(¬(csi_declarations(CSILen,CSISig(CSISize,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),CSISig(CSISize,CSIChar,CSIAbsent,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strlen-both-wrong-1" {
+    assert(¬(csi_declarations(CSILen,CSISig(CSISize,CSIChar,CSIAbsent,CSIAbsent,CSIAbsent),CSISig(CSISize,CSIChar,CSIAbsent,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strnlen" {
+    assert(csi_proto(CSINLen)=CSISig(CSISize,CSICChar,CSISize,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strnlen-arity" {
+    assert(csi_arity(csi_proto(CSINLen))=cf_u(2))
+}
+
+example "TC159-interfaces-strnlen-fixed" {
+    assert(csi_declarations(CSINLen,CSISig(CSISize,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSISize,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strnlen-variadic" {
+    assert(¬(csi_declarations(CSINLen,CSISig(CSISize,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSISize,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strnlen-mismatch-0" {
+    assert(¬(csi_declarations(CSINLen,CSISig(CSISize,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSISize,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strnlen-both-wrong-0" {
+    assert(¬(csi_declarations(CSINLen,CSISig(CSIInt,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSISize,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strnlen-mismatch-1" {
+    assert(¬(csi_declarations(CSINLen,CSISig(CSISize,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSISize,CSIChar,CSISize,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strnlen-both-wrong-1" {
+    assert(¬(csi_declarations(CSINLen,CSISig(CSISize,CSIChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSISize,CSIChar,CSISize,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strnlen-mismatch-2" {
+    assert(¬(csi_declarations(CSINLen,CSISig(CSISize,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strnlen-both-wrong-2" {
+    assert(¬(csi_declarations(CSINLen,CSISig(CSISize,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcmp" {
+    assert(csi_proto(CSICmp)=CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strcmp-arity" {
+    assert(csi_arity(csi_proto(CSICmp))=cf_u(2))
+}
+
+example "TC159-interfaces-strcmp-fixed" {
+    assert(csi_declarations(CSICmp,CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strcmp-variadic" {
+    assert(¬(csi_declarations(CSICmp,CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strcmp-mismatch-0" {
+    assert(¬(csi_declarations(CSICmp,CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcmp-both-wrong-0" {
+    assert(¬(csi_declarations(CSICmp,CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcmp-mismatch-1" {
+    assert(¬(csi_declarations(CSICmp,CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcmp-both-wrong-1" {
+    assert(¬(csi_declarations(CSICmp,CSISig(CSIInt,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcmp-mismatch-2" {
+    assert(¬(csi_declarations(CSICmp,CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcmp-both-wrong-2" {
+    assert(¬(csi_declarations(CSICmp,CSISig(CSIInt,CSICChar,CSIChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncmp" {
+    assert(csi_proto(CSINCmp)=CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent))
+}
+
+example "TC159-interfaces-strncmp-arity" {
+    assert(csi_arity(csi_proto(CSINCmp))=cf_u(3))
+}
+
+example "TC159-interfaces-strncmp-fixed" {
+    assert(csi_declarations(CSINCmp,CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strncmp-variadic" {
+    assert(¬(csi_declarations(CSINCmp,CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strncmp-mismatch-0" {
+    assert(¬(csi_declarations(CSINCmp,CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSISize,CSICChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncmp-both-wrong-0" {
+    assert(¬(csi_declarations(CSINCmp,CSISig(CSISize,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSISize,CSICChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncmp-mismatch-1" {
+    assert(¬(csi_declarations(CSINCmp,CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIInt,CSIChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncmp-both-wrong-1" {
+    assert(¬(csi_declarations(CSINCmp,CSISig(CSIInt,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIInt,CSIChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncmp-mismatch-2" {
+    assert(¬(csi_declarations(CSINCmp,CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIInt,CSICChar,CSIChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncmp-both-wrong-2" {
+    assert(¬(csi_declarations(CSINCmp,CSISig(CSIInt,CSICChar,CSIChar,CSISize,CSIAbsent),CSISig(CSIInt,CSICChar,CSIChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncmp-mismatch-3" {
+    assert(¬(csi_declarations(CSINCmp,CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncmp-both-wrong-3" {
+    assert(¬(csi_declarations(CSINCmp,CSISig(CSIInt,CSICChar,CSICChar,CSIInt,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcpy" {
+    assert(csi_proto(CSICopy)=CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent))
+}
+
+example "TC159-interfaces-memcpy-arity" {
+    assert(csi_arity(csi_proto(CSICopy))=cf_u(3))
+}
+
+example "TC159-interfaces-memcpy-fixed" {
+    assert(csi_declarations(CSICopy,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-memcpy-variadic" {
+    assert(¬(csi_declarations(CSICopy,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-memcpy-mismatch-0" {
+    assert(¬(csi_declarations(CSICopy,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSICMem,CSIMem,CSICMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcpy-both-wrong-0" {
+    assert(¬(csi_declarations(CSICopy,CSISig(CSICMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSICMem,CSIMem,CSICMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcpy-mismatch-1" {
+    assert(¬(csi_declarations(CSICopy,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSICMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcpy-both-wrong-1" {
+    assert(¬(csi_declarations(CSICopy,CSISig(CSIMem,CSICMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSICMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcpy-mismatch-2" {
+    assert(¬(csi_declarations(CSICopy,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSIMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcpy-both-wrong-2" {
+    assert(¬(csi_declarations(CSICopy,CSISig(CSIMem,CSIMem,CSIMem,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSIMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcpy-mismatch-3" {
+    assert(¬(csi_declarations(CSICopy,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcpy-both-wrong-3" {
+    assert(¬(csi_declarations(CSICopy,CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSIAbsent),CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memmove" {
+    assert(csi_proto(CSIMove)=CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent))
+}
+
+example "TC159-interfaces-memmove-arity" {
+    assert(csi_arity(csi_proto(CSIMove))=cf_u(3))
+}
+
+example "TC159-interfaces-memmove-fixed" {
+    assert(csi_declarations(CSIMove,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-memmove-variadic" {
+    assert(¬(csi_declarations(CSIMove,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-memmove-mismatch-0" {
+    assert(¬(csi_declarations(CSIMove,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSICMem,CSIMem,CSICMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memmove-both-wrong-0" {
+    assert(¬(csi_declarations(CSIMove,CSISig(CSICMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSICMem,CSIMem,CSICMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memmove-mismatch-1" {
+    assert(¬(csi_declarations(CSIMove,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSICMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memmove-both-wrong-1" {
+    assert(¬(csi_declarations(CSIMove,CSISig(CSIMem,CSICMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSICMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memmove-mismatch-2" {
+    assert(¬(csi_declarations(CSIMove,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSIMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memmove-both-wrong-2" {
+    assert(¬(csi_declarations(CSIMove,CSISig(CSIMem,CSIMem,CSIMem,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSIMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memmove-mismatch-3" {
+    assert(¬(csi_declarations(CSIMove,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memmove-both-wrong-3" {
+    assert(¬(csi_declarations(CSIMove,CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSIAbsent),CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset" {
+    assert(csi_proto(CSISet)=CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent))
+}
+
+example "TC159-interfaces-memset-arity" {
+    assert(csi_arity(csi_proto(CSISet))=cf_u(3))
+}
+
+example "TC159-interfaces-memset-fixed" {
+    assert(csi_declarations(CSISet,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-memset-variadic" {
+    assert(¬(csi_declarations(CSISet,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-memset-mismatch-0" {
+    assert(¬(csi_declarations(CSISet,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSICMem,CSIMem,CSIInt,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset-both-wrong-0" {
+    assert(¬(csi_declarations(CSISet,CSISig(CSICMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSICMem,CSIMem,CSIInt,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset-mismatch-1" {
+    assert(¬(csi_declarations(CSISet,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset-both-wrong-1" {
+    assert(¬(csi_declarations(CSISet,CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset-mismatch-2" {
+    assert(¬(csi_declarations(CSISet,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSISize,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset-both-wrong-2" {
+    assert(¬(csi_declarations(CSISet,CSISig(CSIMem,CSIMem,CSISize,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSISize,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset-mismatch-3" {
+    assert(¬(csi_declarations(CSISet,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSIInt,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset-both-wrong-3" {
+    assert(¬(csi_declarations(CSISet,CSISig(CSIMem,CSIMem,CSIInt,CSIInt,CSIAbsent),CSISig(CSIMem,CSIMem,CSIInt,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset_explicit" {
+    assert(csi_proto(CSIExplicit)=CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent))
+}
+
+example "TC159-interfaces-memset_explicit-arity" {
+    assert(csi_arity(csi_proto(CSIExplicit))=cf_u(3))
+}
+
+example "TC159-interfaces-memset_explicit-fixed" {
+    assert(csi_declarations(CSIExplicit,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-memset_explicit-variadic" {
+    assert(¬(csi_declarations(CSIExplicit,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-memset_explicit-mismatch-0" {
+    assert(¬(csi_declarations(CSIExplicit,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSICMem,CSIMem,CSIInt,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset_explicit-both-wrong-0" {
+    assert(¬(csi_declarations(CSIExplicit,CSISig(CSICMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSICMem,CSIMem,CSIInt,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset_explicit-mismatch-1" {
+    assert(¬(csi_declarations(CSIExplicit,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset_explicit-both-wrong-1" {
+    assert(¬(csi_declarations(CSIExplicit,CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset_explicit-mismatch-2" {
+    assert(¬(csi_declarations(CSIExplicit,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSISize,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset_explicit-both-wrong-2" {
+    assert(¬(csi_declarations(CSIExplicit,CSISig(CSIMem,CSIMem,CSISize,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSISize,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset_explicit-mismatch-3" {
+    assert(¬(csi_declarations(CSIExplicit,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSIInt,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memset_explicit-both-wrong-3" {
+    assert(¬(csi_declarations(CSIExplicit,CSISig(CSIMem,CSIMem,CSIInt,CSIInt,CSIAbsent),CSISig(CSIMem,CSIMem,CSIInt,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcmp" {
+    assert(csi_proto(CSIMemCmp)=CSISig(CSIInt,CSICMem,CSICMem,CSISize,CSIAbsent))
+}
+
+example "TC159-interfaces-memcmp-arity" {
+    assert(csi_arity(csi_proto(CSIMemCmp))=cf_u(3))
+}
+
+example "TC159-interfaces-memcmp-fixed" {
+    assert(csi_declarations(CSIMemCmp,CSISig(CSIInt,CSICMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIInt,CSICMem,CSICMem,CSISize,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-memcmp-variadic" {
+    assert(¬(csi_declarations(CSIMemCmp,CSISig(CSIInt,CSICMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIInt,CSICMem,CSICMem,CSISize,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-memcmp-mismatch-0" {
+    assert(¬(csi_declarations(CSIMemCmp,CSISig(CSIInt,CSICMem,CSICMem,CSISize,CSIAbsent),CSISig(CSISize,CSICMem,CSICMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcmp-both-wrong-0" {
+    assert(¬(csi_declarations(CSIMemCmp,CSISig(CSISize,CSICMem,CSICMem,CSISize,CSIAbsent),CSISig(CSISize,CSICMem,CSICMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcmp-mismatch-1" {
+    assert(¬(csi_declarations(CSIMemCmp,CSISig(CSIInt,CSICMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIInt,CSIMem,CSICMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcmp-both-wrong-1" {
+    assert(¬(csi_declarations(CSIMemCmp,CSISig(CSIInt,CSIMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIInt,CSIMem,CSICMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcmp-mismatch-2" {
+    assert(¬(csi_declarations(CSIMemCmp,CSISig(CSIInt,CSICMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIInt,CSICMem,CSIMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcmp-both-wrong-2" {
+    assert(¬(csi_declarations(CSIMemCmp,CSISig(CSIInt,CSICMem,CSIMem,CSISize,CSIAbsent),CSISig(CSIInt,CSICMem,CSIMem,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcmp-mismatch-3" {
+    assert(¬(csi_declarations(CSIMemCmp,CSISig(CSIInt,CSICMem,CSICMem,CSISize,CSIAbsent),CSISig(CSIInt,CSICMem,CSICMem,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memcmp-both-wrong-3" {
+    assert(¬(csi_declarations(CSIMemCmp,CSISig(CSIInt,CSICMem,CSICMem,CSIInt,CSIAbsent),CSISig(CSIInt,CSICMem,CSICMem,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memchr" {
+    assert(csi_proto(CSIMemChr)=CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent))
+}
+
+example "TC159-interfaces-memchr-arity" {
+    assert(csi_arity(csi_proto(CSIMemChr))=cf_u(3))
+}
+
+example "TC159-interfaces-memchr-fixed" {
+    assert(csi_declarations(CSIMemChr,CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-memchr-variadic" {
+    assert(¬(csi_declarations(CSIMemChr,CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-memchr-mismatch-0" {
+    assert(¬(csi_declarations(CSIMemChr,CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),CSISig(CSICMem,CSICMem,CSIInt,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memchr-both-wrong-0" {
+    assert(¬(csi_declarations(CSIMemChr,CSISig(CSICMem,CSICMem,CSIInt,CSISize,CSIAbsent),CSISig(CSICMem,CSICMem,CSIInt,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memchr-mismatch-1" {
+    assert(¬(csi_declarations(CSIMemChr,CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memchr-both-wrong-1" {
+    assert(¬(csi_declarations(CSIMemChr,CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSIMem,CSIInt,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memchr-mismatch-2" {
+    assert(¬(csi_declarations(CSIMemChr,CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSISize,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memchr-both-wrong-2" {
+    assert(¬(csi_declarations(CSIMemChr,CSISig(CSIMem,CSICMem,CSISize,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSISize,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memchr-mismatch-3" {
+    assert(¬(csi_declarations(CSIMemChr,CSISig(CSIMem,CSICMem,CSIInt,CSISize,CSIAbsent),CSISig(CSIMem,CSICMem,CSIInt,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memchr-both-wrong-3" {
+    assert(¬(csi_declarations(CSIMemChr,CSISig(CSIMem,CSICMem,CSIInt,CSIInt,CSIAbsent),CSISig(CSIMem,CSICMem,CSIInt,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-memccpy" {
+    assert(csi_proto(CSIMemCCpy)=CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSISize))
+}
+
+example "TC159-interfaces-memccpy-arity" {
+    assert(csi_arity(csi_proto(CSIMemCCpy))=cf_u(4))
+}
+
+example "TC159-interfaces-memccpy-fixed" {
+    assert(csi_declarations(CSIMemCCpy,CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSISize),CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSISize),cf_yes()))
+}
+
+example "TC159-interfaces-memccpy-variadic" {
+    assert(¬(csi_declarations(CSIMemCCpy,CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSISize),CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSISize),cf_no())))
+}
+
+example "TC159-interfaces-memccpy-mismatch-0" {
+    assert(¬(csi_declarations(CSIMemCCpy,CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSISize),CSISig(CSICMem,CSIMem,CSICMem,CSIInt,CSISize),cf_yes())))
+}
+
+example "TC159-interfaces-memccpy-both-wrong-0" {
+    assert(¬(csi_declarations(CSIMemCCpy,CSISig(CSICMem,CSIMem,CSICMem,CSIInt,CSISize),CSISig(CSICMem,CSIMem,CSICMem,CSIInt,CSISize),cf_yes())))
+}
+
+example "TC159-interfaces-memccpy-mismatch-1" {
+    assert(¬(csi_declarations(CSIMemCCpy,CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSISize),CSISig(CSIMem,CSICMem,CSICMem,CSIInt,CSISize),cf_yes())))
+}
+
+example "TC159-interfaces-memccpy-both-wrong-1" {
+    assert(¬(csi_declarations(CSIMemCCpy,CSISig(CSIMem,CSICMem,CSICMem,CSIInt,CSISize),CSISig(CSIMem,CSICMem,CSICMem,CSIInt,CSISize),cf_yes())))
+}
+
+example "TC159-interfaces-memccpy-mismatch-2" {
+    assert(¬(csi_declarations(CSIMemCCpy,CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSISize),CSISig(CSIMem,CSIMem,CSIMem,CSIInt,CSISize),cf_yes())))
+}
+
+example "TC159-interfaces-memccpy-both-wrong-2" {
+    assert(¬(csi_declarations(CSIMemCCpy,CSISig(CSIMem,CSIMem,CSIMem,CSIInt,CSISize),CSISig(CSIMem,CSIMem,CSIMem,CSIInt,CSISize),cf_yes())))
+}
+
+example "TC159-interfaces-memccpy-mismatch-3" {
+    assert(¬(csi_declarations(CSIMemCCpy,CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSISize),CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSISize),cf_yes())))
+}
+
+example "TC159-interfaces-memccpy-both-wrong-3" {
+    assert(¬(csi_declarations(CSIMemCCpy,CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSISize),CSISig(CSIMem,CSIMem,CSICMem,CSISize,CSISize),cf_yes())))
+}
+
+example "TC159-interfaces-memccpy-mismatch-4" {
+    assert(¬(csi_declarations(CSIMemCCpy,CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSISize),CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSIInt),cf_yes())))
+}
+
+example "TC159-interfaces-memccpy-both-wrong-4" {
+    assert(¬(csi_declarations(CSIMemCCpy,CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSIInt),CSISig(CSIMem,CSIMem,CSICMem,CSIInt,CSIInt),cf_yes())))
+}
+
+example "TC159-interfaces-strcpy" {
+    assert(csi_proto(CSIStrCpy)=CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strcpy-arity" {
+    assert(csi_arity(csi_proto(CSIStrCpy))=cf_u(2))
+}
+
+example "TC159-interfaces-strcpy-fixed" {
+    assert(csi_declarations(CSIStrCpy,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strcpy-variadic" {
+    assert(¬(csi_declarations(CSIStrCpy,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strcpy-mismatch-0" {
+    assert(¬(csi_declarations(CSIStrCpy,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcpy-both-wrong-0" {
+    assert(¬(csi_declarations(CSIStrCpy,CSISig(CSICChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcpy-mismatch-1" {
+    assert(¬(csi_declarations(CSIStrCpy,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcpy-both-wrong-1" {
+    assert(¬(csi_declarations(CSIStrCpy,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcpy-mismatch-2" {
+    assert(¬(csi_declarations(CSIStrCpy,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcpy-both-wrong-2" {
+    assert(¬(csi_declarations(CSIStrCpy,CSISig(CSIChar,CSIChar,CSIChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncpy" {
+    assert(csi_proto(CSIStrNCpy)=CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent))
+}
+
+example "TC159-interfaces-strncpy-arity" {
+    assert(csi_arity(csi_proto(CSIStrNCpy))=cf_u(3))
+}
+
+example "TC159-interfaces-strncpy-fixed" {
+    assert(csi_declarations(CSIStrNCpy,CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strncpy-variadic" {
+    assert(¬(csi_declarations(CSIStrNCpy,CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strncpy-mismatch-0" {
+    assert(¬(csi_declarations(CSIStrNCpy,CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSICChar,CSIChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncpy-both-wrong-0" {
+    assert(¬(csi_declarations(CSIStrNCpy,CSISig(CSICChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSICChar,CSIChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncpy-mismatch-1" {
+    assert(¬(csi_declarations(CSIStrNCpy,CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncpy-both-wrong-1" {
+    assert(¬(csi_declarations(CSIStrNCpy,CSISig(CSIChar,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncpy-mismatch-2" {
+    assert(¬(csi_declarations(CSIStrNCpy,CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIChar,CSIChar,CSIChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncpy-both-wrong-2" {
+    assert(¬(csi_declarations(CSIStrNCpy,CSISig(CSIChar,CSIChar,CSIChar,CSISize,CSIAbsent),CSISig(CSIChar,CSIChar,CSIChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncpy-mismatch-3" {
+    assert(¬(csi_declarations(CSIStrNCpy,CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncpy-both-wrong-3" {
+    assert(¬(csi_declarations(CSIStrNCpy,CSISig(CSIChar,CSIChar,CSICChar,CSIInt,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcat" {
+    assert(csi_proto(CSICat)=CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strcat-arity" {
+    assert(csi_arity(csi_proto(CSICat))=cf_u(2))
+}
+
+example "TC159-interfaces-strcat-fixed" {
+    assert(csi_declarations(CSICat,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strcat-variadic" {
+    assert(¬(csi_declarations(CSICat,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strcat-mismatch-0" {
+    assert(¬(csi_declarations(CSICat,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcat-both-wrong-0" {
+    assert(¬(csi_declarations(CSICat,CSISig(CSICChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcat-mismatch-1" {
+    assert(¬(csi_declarations(CSICat,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcat-both-wrong-1" {
+    assert(¬(csi_declarations(CSICat,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcat-mismatch-2" {
+    assert(¬(csi_declarations(CSICat,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcat-both-wrong-2" {
+    assert(¬(csi_declarations(CSICat,CSISig(CSIChar,CSIChar,CSIChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncat" {
+    assert(csi_proto(CSINCat)=CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent))
+}
+
+example "TC159-interfaces-strncat-arity" {
+    assert(csi_arity(csi_proto(CSINCat))=cf_u(3))
+}
+
+example "TC159-interfaces-strncat-fixed" {
+    assert(csi_declarations(CSINCat,CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strncat-variadic" {
+    assert(¬(csi_declarations(CSINCat,CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strncat-mismatch-0" {
+    assert(¬(csi_declarations(CSINCat,CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSICChar,CSIChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncat-both-wrong-0" {
+    assert(¬(csi_declarations(CSINCat,CSISig(CSICChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSICChar,CSIChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncat-mismatch-1" {
+    assert(¬(csi_declarations(CSINCat,CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncat-both-wrong-1" {
+    assert(¬(csi_declarations(CSINCat,CSISig(CSIChar,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncat-mismatch-2" {
+    assert(¬(csi_declarations(CSINCat,CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIChar,CSIChar,CSIChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncat-both-wrong-2" {
+    assert(¬(csi_declarations(CSINCat,CSISig(CSIChar,CSIChar,CSIChar,CSISize,CSIAbsent),CSISig(CSIChar,CSIChar,CSIChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncat-mismatch-3" {
+    assert(¬(csi_declarations(CSINCat,CSISig(CSIChar,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncat-both-wrong-3" {
+    assert(¬(csi_declarations(CSINCat,CSISig(CSIChar,CSIChar,CSICChar,CSIInt,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strchr" {
+    assert(csi_proto(CSIChr)=CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strchr-arity" {
+    assert(csi_arity(csi_proto(CSIChr))=cf_u(2))
+}
+
+example "TC159-interfaces-strchr-fixed" {
+    assert(csi_declarations(CSIChr,CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strchr-variadic" {
+    assert(¬(csi_declarations(CSIChr,CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strchr-mismatch-0" {
+    assert(¬(csi_declarations(CSIChr,CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strchr-both-wrong-0" {
+    assert(¬(csi_declarations(CSIChr,CSISig(CSICChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strchr-mismatch-1" {
+    assert(¬(csi_declarations(CSIChr,CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strchr-both-wrong-1" {
+    assert(¬(csi_declarations(CSIChr,CSISig(CSIChar,CSIChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strchr-mismatch-2" {
+    assert(¬(csi_declarations(CSIChr,CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strchr-both-wrong-2" {
+    assert(¬(csi_declarations(CSIChr,CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strrchr" {
+    assert(csi_proto(CSIRChr)=CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strrchr-arity" {
+    assert(csi_arity(csi_proto(CSIRChr))=cf_u(2))
+}
+
+example "TC159-interfaces-strrchr-fixed" {
+    assert(csi_declarations(CSIRChr,CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strrchr-variadic" {
+    assert(¬(csi_declarations(CSIRChr,CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strrchr-mismatch-0" {
+    assert(¬(csi_declarations(CSIRChr,CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strrchr-both-wrong-0" {
+    assert(¬(csi_declarations(CSIRChr,CSISig(CSICChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strrchr-mismatch-1" {
+    assert(¬(csi_declarations(CSIRChr,CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strrchr-both-wrong-1" {
+    assert(¬(csi_declarations(CSIRChr,CSISig(CSIChar,CSIChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strrchr-mismatch-2" {
+    assert(¬(csi_declarations(CSIRChr,CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strrchr-both-wrong-2" {
+    assert(¬(csi_declarations(CSIRChr,CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strstr" {
+    assert(csi_proto(CSIStrStr)=CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strstr-arity" {
+    assert(csi_arity(csi_proto(CSIStrStr))=cf_u(2))
+}
+
+example "TC159-interfaces-strstr-fixed" {
+    assert(csi_declarations(CSIStrStr,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strstr-variadic" {
+    assert(¬(csi_declarations(CSIStrStr,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strstr-mismatch-0" {
+    assert(¬(csi_declarations(CSIStrStr,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strstr-both-wrong-0" {
+    assert(¬(csi_declarations(CSIStrStr,CSISig(CSICChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strstr-mismatch-1" {
+    assert(¬(csi_declarations(CSIStrStr,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strstr-both-wrong-1" {
+    assert(¬(csi_declarations(CSIStrStr,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strstr-mismatch-2" {
+    assert(¬(csi_declarations(CSIStrStr,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strstr-both-wrong-2" {
+    assert(¬(csi_declarations(CSIStrStr,CSISig(CSIChar,CSICChar,CSIChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strspn" {
+    assert(csi_proto(CSISpn)=CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strspn-arity" {
+    assert(csi_arity(csi_proto(CSISpn))=cf_u(2))
+}
+
+example "TC159-interfaces-strspn-fixed" {
+    assert(csi_declarations(CSISpn,CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strspn-variadic" {
+    assert(¬(csi_declarations(CSISpn,CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strspn-mismatch-0" {
+    assert(¬(csi_declarations(CSISpn,CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strspn-both-wrong-0" {
+    assert(¬(csi_declarations(CSISpn,CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strspn-mismatch-1" {
+    assert(¬(csi_declarations(CSISpn,CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strspn-both-wrong-1" {
+    assert(¬(csi_declarations(CSISpn,CSISig(CSISize,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strspn-mismatch-2" {
+    assert(¬(csi_declarations(CSISpn,CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strspn-both-wrong-2" {
+    assert(¬(csi_declarations(CSISpn,CSISig(CSISize,CSICChar,CSIChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcspn" {
+    assert(csi_proto(CSICSpn)=CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strcspn-arity" {
+    assert(csi_arity(csi_proto(CSICSpn))=cf_u(2))
+}
+
+example "TC159-interfaces-strcspn-fixed" {
+    assert(csi_declarations(CSICSpn,CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strcspn-variadic" {
+    assert(¬(csi_declarations(CSICSpn,CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strcspn-mismatch-0" {
+    assert(¬(csi_declarations(CSICSpn,CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcspn-both-wrong-0" {
+    assert(¬(csi_declarations(CSICSpn,CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcspn-mismatch-1" {
+    assert(¬(csi_declarations(CSICSpn,CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcspn-both-wrong-1" {
+    assert(¬(csi_declarations(CSICSpn,CSISig(CSISize,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcspn-mismatch-2" {
+    assert(¬(csi_declarations(CSICSpn,CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcspn-both-wrong-2" {
+    assert(¬(csi_declarations(CSICSpn,CSISig(CSISize,CSICChar,CSIChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strpbrk" {
+    assert(csi_proto(CSIPBrk)=CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strpbrk-arity" {
+    assert(csi_arity(csi_proto(CSIPBrk))=cf_u(2))
+}
+
+example "TC159-interfaces-strpbrk-fixed" {
+    assert(csi_declarations(CSIPBrk,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strpbrk-variadic" {
+    assert(¬(csi_declarations(CSIPBrk,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strpbrk-mismatch-0" {
+    assert(¬(csi_declarations(CSIPBrk,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strpbrk-both-wrong-0" {
+    assert(¬(csi_declarations(CSIPBrk,CSISig(CSICChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strpbrk-mismatch-1" {
+    assert(¬(csi_declarations(CSIPBrk,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strpbrk-both-wrong-1" {
+    assert(¬(csi_declarations(CSIPBrk,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strpbrk-mismatch-2" {
+    assert(¬(csi_declarations(CSIPBrk,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strpbrk-both-wrong-2" {
+    assert(¬(csi_declarations(CSIPBrk,CSISig(CSIChar,CSICChar,CSIChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok" {
+    assert(csi_proto(CSITok)=CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strtok-arity" {
+    assert(csi_arity(csi_proto(CSITok))=cf_u(2))
+}
+
+example "TC159-interfaces-strtok-fixed" {
+    assert(csi_declarations(CSITok,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strtok-variadic" {
+    assert(¬(csi_declarations(CSITok,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strtok-mismatch-0" {
+    assert(¬(csi_declarations(CSITok,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok-both-wrong-0" {
+    assert(¬(csi_declarations(CSITok,CSISig(CSICChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok-mismatch-1" {
+    assert(¬(csi_declarations(CSITok,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok-both-wrong-1" {
+    assert(¬(csi_declarations(CSITok,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok-mismatch-2" {
+    assert(¬(csi_declarations(CSITok,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok-both-wrong-2" {
+    assert(¬(csi_declarations(CSITok,CSISig(CSIChar,CSIChar,CSIChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok_r" {
+    assert(csi_proto(CSITokR)=CSISig(CSIChar,CSIChar,CSICChar,CSIState,CSIAbsent))
+}
+
+example "TC159-interfaces-strtok_r-arity" {
+    assert(csi_arity(csi_proto(CSITokR))=cf_u(3))
+}
+
+example "TC159-interfaces-strtok_r-fixed" {
+    assert(csi_declarations(CSITokR,CSISig(CSIChar,CSIChar,CSICChar,CSIState,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIState,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strtok_r-variadic" {
+    assert(¬(csi_declarations(CSITokR,CSISig(CSIChar,CSIChar,CSICChar,CSIState,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIState,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strtok_r-mismatch-0" {
+    assert(¬(csi_declarations(CSITokR,CSISig(CSIChar,CSIChar,CSICChar,CSIState,CSIAbsent),CSISig(CSICChar,CSIChar,CSICChar,CSIState,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok_r-both-wrong-0" {
+    assert(¬(csi_declarations(CSITokR,CSISig(CSICChar,CSIChar,CSICChar,CSIState,CSIAbsent),CSISig(CSICChar,CSIChar,CSICChar,CSIState,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok_r-mismatch-1" {
+    assert(¬(csi_declarations(CSITokR,CSISig(CSIChar,CSIChar,CSICChar,CSIState,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIState,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok_r-both-wrong-1" {
+    assert(¬(csi_declarations(CSITokR,CSISig(CSIChar,CSICChar,CSICChar,CSIState,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIState,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok_r-mismatch-2" {
+    assert(¬(csi_declarations(CSITokR,CSISig(CSIChar,CSIChar,CSICChar,CSIState,CSIAbsent),CSISig(CSIChar,CSIChar,CSIChar,CSIState,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok_r-both-wrong-2" {
+    assert(¬(csi_declarations(CSITokR,CSISig(CSIChar,CSIChar,CSIChar,CSIState,CSIAbsent),CSISig(CSIChar,CSIChar,CSIChar,CSIState,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok_r-mismatch-3" {
+    assert(¬(csi_declarations(CSITokR,CSISig(CSIChar,CSIChar,CSICChar,CSIState,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIChar,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strtok_r-both-wrong-3" {
+    assert(¬(csi_declarations(CSITokR,CSISig(CSIChar,CSIChar,CSICChar,CSIChar,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIChar,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strdup" {
+    assert(csi_proto(CSIDup)=CSISig(CSIChar,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strdup-arity" {
+    assert(csi_arity(csi_proto(CSIDup))=cf_u(1))
+}
+
+example "TC159-interfaces-strdup-fixed" {
+    assert(csi_declarations(CSIDup,CSISig(CSIChar,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strdup-variadic" {
+    assert(¬(csi_declarations(CSIDup,CSISig(CSIChar,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strdup-mismatch-0" {
+    assert(¬(csi_declarations(CSIDup,CSISig(CSIChar,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strdup-both-wrong-0" {
+    assert(¬(csi_declarations(CSIDup,CSISig(CSICChar,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strdup-mismatch-1" {
+    assert(¬(csi_declarations(CSIDup,CSISig(CSIChar,CSICChar,CSIAbsent,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSIAbsent,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strdup-both-wrong-1" {
+    assert(¬(csi_declarations(CSIDup,CSISig(CSIChar,CSIChar,CSIAbsent,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSIAbsent,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strndup" {
+    assert(csi_proto(CSINDup)=CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strndup-arity" {
+    assert(csi_arity(csi_proto(CSINDup))=cf_u(2))
+}
+
+example "TC159-interfaces-strndup-fixed" {
+    assert(csi_declarations(CSINDup,CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strndup-variadic" {
+    assert(¬(csi_declarations(CSINDup,CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strndup-mismatch-0" {
+    assert(¬(csi_declarations(CSINDup,CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strndup-both-wrong-0" {
+    assert(¬(csi_declarations(CSINDup,CSISig(CSICChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strndup-mismatch-1" {
+    assert(¬(csi_declarations(CSINDup,CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSISize,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strndup-both-wrong-1" {
+    assert(¬(csi_declarations(CSINDup,CSISig(CSIChar,CSIChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSISize,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strndup-mismatch-2" {
+    assert(¬(csi_declarations(CSINDup,CSISig(CSIChar,CSICChar,CSISize,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strndup-both-wrong-2" {
+    assert(¬(csi_declarations(CSINDup,CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIInt,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcasecmp" {
+    assert(csi_proto(CSICaseCmp)=CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strcasecmp-arity" {
+    assert(csi_arity(csi_proto(CSICaseCmp))=cf_u(2))
+}
+
+example "TC159-interfaces-strcasecmp-fixed" {
+    assert(csi_declarations(CSICaseCmp,CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strcasecmp-variadic" {
+    assert(¬(csi_declarations(CSICaseCmp,CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strcasecmp-mismatch-0" {
+    assert(¬(csi_declarations(CSICaseCmp,CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcasecmp-both-wrong-0" {
+    assert(¬(csi_declarations(CSICaseCmp,CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSISize,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcasecmp-mismatch-1" {
+    assert(¬(csi_declarations(CSICaseCmp,CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcasecmp-both-wrong-1" {
+    assert(¬(csi_declarations(CSICaseCmp,CSISig(CSIInt,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcasecmp-mismatch-2" {
+    assert(¬(csi_declarations(CSICaseCmp,CSISig(CSIInt,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcasecmp-both-wrong-2" {
+    assert(¬(csi_declarations(CSICaseCmp,CSISig(CSIInt,CSICChar,CSIChar,CSIAbsent,CSIAbsent),CSISig(CSIInt,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncasecmp" {
+    assert(csi_proto(CSINCaseCmp)=CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent))
+}
+
+example "TC159-interfaces-strncasecmp-arity" {
+    assert(csi_arity(csi_proto(CSINCaseCmp))=cf_u(3))
+}
+
+example "TC159-interfaces-strncasecmp-fixed" {
+    assert(csi_declarations(CSINCaseCmp,CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strncasecmp-variadic" {
+    assert(¬(csi_declarations(CSINCaseCmp,CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strncasecmp-mismatch-0" {
+    assert(¬(csi_declarations(CSINCaseCmp,CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSISize,CSICChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncasecmp-both-wrong-0" {
+    assert(¬(csi_declarations(CSINCaseCmp,CSISig(CSISize,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSISize,CSICChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncasecmp-mismatch-1" {
+    assert(¬(csi_declarations(CSINCaseCmp,CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIInt,CSIChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncasecmp-both-wrong-1" {
+    assert(¬(csi_declarations(CSINCaseCmp,CSISig(CSIInt,CSIChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIInt,CSIChar,CSICChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncasecmp-mismatch-2" {
+    assert(¬(csi_declarations(CSINCaseCmp,CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIInt,CSICChar,CSIChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncasecmp-both-wrong-2" {
+    assert(¬(csi_declarations(CSINCaseCmp,CSISig(CSIInt,CSICChar,CSIChar,CSISize,CSIAbsent),CSISig(CSIInt,CSICChar,CSIChar,CSISize,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncasecmp-mismatch-3" {
+    assert(¬(csi_declarations(CSINCaseCmp,CSISig(CSIInt,CSICChar,CSICChar,CSISize,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strncasecmp-both-wrong-3" {
+    assert(¬(csi_declarations(CSINCaseCmp,CSISig(CSIInt,CSICChar,CSICChar,CSIInt,CSIAbsent),CSISig(CSIInt,CSICChar,CSICChar,CSIInt,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcasestr" {
+    assert(csi_proto(CSICaseStr)=CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent))
+}
+
+example "TC159-interfaces-strcasestr-arity" {
+    assert(csi_arity(csi_proto(CSICaseStr))=cf_u(2))
+}
+
+example "TC159-interfaces-strcasestr-fixed" {
+    assert(csi_declarations(CSICaseStr,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes()))
+}
+
+example "TC159-interfaces-strcasestr-variadic" {
+    assert(¬(csi_declarations(CSICaseStr,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_no())))
+}
+
+example "TC159-interfaces-strcasestr-mismatch-0" {
+    assert(¬(csi_declarations(CSICaseStr,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcasestr-both-wrong-0" {
+    assert(¬(csi_declarations(CSICaseStr,CSISig(CSICChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSICChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcasestr-mismatch-1" {
+    assert(¬(csi_declarations(CSICaseStr,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcasestr-both-wrong-1" {
+    assert(¬(csi_declarations(CSICaseStr,CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSIChar,CSICChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcasestr-mismatch-2" {
+    assert(¬(csi_declarations(CSICaseStr,CSISig(CSIChar,CSICChar,CSICChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-strcasestr-both-wrong-2" {
+    assert(¬(csi_declarations(CSICaseStr,CSISig(CSIChar,CSICChar,CSIChar,CSIAbsent,CSIAbsent),CSISig(CSIChar,CSICChar,CSIChar,CSIAbsent,CSIAbsent),cf_yes())))
+}
+
+example "TC159-interfaces-td-Size" {
+    assert(csi_type(CSISize)=TDInteger(TDULong))
+}
+
+example "TC159-interfaces-td-Int" {
+    assert(csi_type(CSIInt)=TDInteger(TDInt))
+}
+
+example "TC159-interfaces-td-State" {
+    assert(csi_type(CSIState)=TDPointer(TDPointer(TDInteger(TDChar))))
+}
+
+example "TC159-interfaces-td-CChar" {
+    assert(csi_type(CSICChar)=TDPointer(TDQualified(TDInteger(TDChar),cf_u(1))))
+}
+
+example "TC159-interfaces-td-CMem" {
+    assert(csi_type(CSICMem)=TDPointer(TDQualified(TDVoid,cf_u(1))))
+}

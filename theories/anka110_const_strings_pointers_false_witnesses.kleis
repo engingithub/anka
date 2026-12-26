@@ -1,0 +1,638 @@
+// Generated TC159 witnesses. Edit the generator.
+import "anka110_const_strings_pointers_core.kleis"
+
+example "TC159-pointers-CSIThinResult-2-0" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(0),CSIThinResult,st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()))))
+}
+
+example "TC159-pointers-CSIThinResult-2-1" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()))))
+}
+
+example "TC159-pointers-CSIThinResult-0-0" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_u(16),st_u(64),st_u(0),CSIThinResult,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-CSIThinResult-2-2" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(2),CSIThinResult,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-CSIThinResult-2-1152921504606846976" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1152921504606846976),CSIThinResult,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-CSIThinResult-2-18446744073709551615" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(18446744073709551615),CSIThinResult,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-CSICheckedGet-2-0" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(0),CSICheckedGet,st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()))))
+}
+
+example "TC159-pointers-CSICheckedGet-2-1" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSICheckedGet,st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()))))
+}
+
+example "TC159-pointers-CSICheckedGet-0-0" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_u(16),st_u(64),st_u(0),CSICheckedGet,st_yes(),st_yes(),st_yes())=SRNull))
+}
+
+example "TC159-pointers-CSICheckedGet-2-2" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(2),CSICheckedGet,st_yes(),st_yes(),st_yes())=SRNull))
+}
+
+example "TC159-pointers-CSICheckedGet-2-1152921504606846976" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1152921504606846976),CSICheckedGet,st_yes(),st_yes(),st_yes())=SRNull))
+}
+
+example "TC159-pointers-CSICheckedGet-2-18446744073709551615" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(18446744073709551615),CSICheckedGet,st_yes(),st_yes(),st_yes())=SRNull))
+}
+
+example "TC159-pointers-invalid-view-0" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(0),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-invalid-view-1" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(31),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-invalid-view-2" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(65),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-invalid-view-3" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(9223372036854775808),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-invalid-view-4" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_no(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-invalid-view-5" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(3),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-invalid-view-6" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-invalid-view-7" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_no(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-invalid-view-8" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_no(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-invalid-view-9" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_no())=SRFault))
+}
+
+example "TC159-pointers-invalid-view-10" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_u(16),st_u(64),st_u(1),CSICheckedGet,st_no(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-invalid-view-11" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(18446744073709551615),st_u(16),st_u(64),st_u(18446744073709551615),CSICheckedGet,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-invalid-view-12" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-form-without-read" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_yes()))))
+}
+
+example "TC159-pointers-interior" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(48),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(32),st_no()))))
+}
+
+example "TC159-pointers-get-f64-0" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(8),st_u(16),st_u(0),CSICheckedGet,st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()))))
+}
+
+example "TC159-pointers-get-f64-1" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(8),st_u(16),st_u(1),CSICheckedGet,st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(8),st_no()))))
+}
+
+example "TC159-pointers-get-f64-2" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(8),st_u(16),st_u(2),CSICheckedGet,st_yes(),st_yes(),st_yes())=SRNull))
+}
+
+example "TC159-pointers-get-f64-18446744073709551615" {
+    assert(¬(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(8),st_u(16),st_u(18446744073709551615),CSICheckedGet,st_yes(),st_yes(),st_yes())=SRNull))
+}
+
+example "TC159-pointers-trace-hit-0-0" {
+    assert(¬(¬(csi_derive_trace(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),st_no(),st_no()))))
+}
+
+example "TC159-pointers-trace-hit-0-1" {
+    assert(¬(¬(csi_derive_trace(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),st_no(),st_yes()))))
+}
+
+example "TC159-pointers-trace-hit-1-0" {
+    assert(¬(csi_derive_trace(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),st_yes(),st_no())))
+}
+
+example "TC159-pointers-trace-hit-1-1" {
+    assert(¬(¬(csi_derive_trace(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-trace-miss-0-0" {
+    assert(¬(csi_derive_trace(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(2),CSICheckedGet,st_yes(),st_yes(),st_yes()),st_no(),st_no())))
+}
+
+example "TC159-pointers-trace-miss-0-1" {
+    assert(¬(¬(csi_derive_trace(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(2),CSICheckedGet,st_yes(),st_yes(),st_yes()),st_no(),st_yes()))))
+}
+
+example "TC159-pointers-trace-miss-1-0" {
+    assert(¬(¬(csi_derive_trace(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(2),CSICheckedGet,st_yes(),st_yes(),st_yes()),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-trace-miss-1-1" {
+    assert(¬(¬(csi_derive_trace(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(2),CSICheckedGet,st_yes(),st_yes(),st_yes()),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-trace-fault-0-0" {
+    assert(¬(csi_derive_trace(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(2),CSIThinResult,st_yes(),st_yes(),st_yes()),st_no(),st_no())))
+}
+
+example "TC159-pointers-trace-fault-0-1" {
+    assert(¬(¬(csi_derive_trace(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(2),CSIThinResult,st_yes(),st_yes(),st_yes()),st_no(),st_yes()))))
+}
+
+example "TC159-pointers-trace-fault-1-0" {
+    assert(¬(¬(csi_derive_trace(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(2),CSIThinResult,st_yes(),st_yes(),st_yes()),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-trace-fault-1-1" {
+    assert(¬(¬(csi_derive_trace(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(2),CSIThinResult,st_yes(),st_yes(),st_yes()),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-pair" {
+    assert(¬(csi_forward(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(0),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no())))
+}
+
+example "TC159-pointers-pair-null" {
+    assert(¬(¬(csi_forward(SRNull,SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(0),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-pair-refused" {
+    assert(¬(¬(csi_forward(SRFault,SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(0),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-pair-base" {
+    assert(¬(¬(csi_forward(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no())),st_u(0),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-pair-foreign" {
+    assert(¬(¬(csi_forward(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),SRPointer(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(0),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-pair-bounds" {
+    assert(¬(¬(csi_forward(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(32),st_u(16),st_no())),st_u(0),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-pair-register" {
+    assert(¬(¬(csi_forward(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(2),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-pair-scalar" {
+    assert(¬(¬(csi_forward(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(0),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-pair-unsaved" {
+    assert(¬(¬(csi_forward(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(0),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-pair-lost" {
+    assert(¬(¬(csi_forward(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(0),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-pair-transfer" {
+    assert(¬(¬(csi_forward(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(0),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_no()))))
+}
+
+example "TC159-pointers-pair-write" {
+    assert(¬(¬(csi_forward(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(0),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-direct" {
+    assert(¬(csi_forward(csi_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),CSIThinResult,st_yes(),st_yes(),st_yes()),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(0),st_yes(),st_no(),st_no(),st_no(),st_yes(),st_no())))
+}
+
+example "TC159-pointers-forward" {
+    assert(¬(csi_forward_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(16),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-forward-offset" {
+    assert(¬(¬(csi_forward_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(0),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(16),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-forward-length" {
+    assert(¬(¬(csi_forward_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(48),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-forward-truncated" {
+    assert(¬(¬(csi_forward_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(15),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-forward-lease" {
+    assert(¬(¬(csi_forward_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(16),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-forward-layout" {
+    assert(¬(¬(csi_forward_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(16),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-forward-end" {
+    assert(¬(¬(csi_forward_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(16),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-forward-tag" {
+    assert(¬(¬(csi_forward_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(16),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-forward-save" {
+    assert(¬(¬(csi_forward_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(16),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-forward-restore" {
+    assert(¬(¬(csi_forward_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(16),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-pointers-forward-call" {
+    assert(¬(¬(csi_forward_index(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no())),st_u(16),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-read" {
+    assert(¬(csi_index_read(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(16),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-read-source-denied" {
+    assert(¬(¬(csi_index_read(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(16),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-read-padding" {
+    assert(¬(¬(csi_index_read(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(17),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-read-wrong-offset" {
+    assert(¬(¬(csi_index_read(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(16),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-read-recycled" {
+    assert(¬(¬(csi_index_read(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()),STIdentity(st_u(1),st_u(3),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(16),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-read-expired" {
+    assert(¬(¬(csi_index_read(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),st_u(16),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-read-permission" {
+    assert(¬(¬(csi_index_read(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),st_u(16),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-read-tag" {
+    assert(¬(¬(csi_index_read(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),st_u(16),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-read-lease" {
+    assert(¬(¬(csi_index_read(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(16),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-read-layout" {
+    assert(¬(¬(csi_index_read(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(16),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-pointers-read-end" {
+    assert(¬(¬(csi_index_read(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(2),st_u(16),st_u(64),st_u(1),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(64),st_u(16),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(64),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(16),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-compose" {
+    assert(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(4),st_u(1),st_u(8),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-compose-stale-donor" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(5),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(4),st_u(1),st_u(8),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-compose-unauthenticated" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_no(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(4),st_u(1),st_u(8),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-compose-count" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(5),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(4),st_u(1),st_u(8),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-compose-observed" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_no(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(4),st_u(1),st_u(8),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-compose-authority" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(1),st_u(8),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-compose-donor-view" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes(),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(1),st_u(8),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-compose-cursor" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(4),st_u(1),st_u(8),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-compose-stride-zero" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(4),st_u(0),st_u(8),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-compose-overflow" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(4),st_u(9223372036854775808),st_u(8),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-compose-short" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(4),st_u(1),st_u(3),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-compose-lease" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(4),st_u(1),st_u(8),st_no(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-compose-layout" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(4),st_u(1),st_u(8),st_yes(),st_no(),st_yes()))))
+}
+
+example "TC159-pointers-compose-unchecked" {
+    assert(¬(¬(csi_metadata(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_yes(),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(4),st_u(1),st_u(8),st_yes(),st_yes(),st_no()))))
+}
+
+example "TC159-pointers-use-CSIShared-0-0-4" {
+    assert(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(4),CSIShared,st_no(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-use-CSIShared-0-0-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(5),CSIShared,st_no(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIShared-0-1-4" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(4),CSIShared,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIShared-0-1-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(5),CSIShared,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIShared-1-0-4" {
+    assert(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(4),CSIShared,st_no(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-use-CSIShared-1-0-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(5),CSIShared,st_no(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIShared-1-1-4" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(4),CSIShared,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIShared-1-1-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(5),CSIShared,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIExclusive-0-0-4" {
+    assert(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(4),CSIExclusive,st_no(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-use-CSIExclusive-0-0-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(5),CSIExclusive,st_no(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIExclusive-0-1-4" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(4),CSIExclusive,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIExclusive-0-1-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(5),CSIExclusive,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIExclusive-1-0-4" {
+    assert(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(4),CSIExclusive,st_no(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-use-CSIExclusive-1-0-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(5),CSIExclusive,st_no(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIExclusive-1-1-4" {
+    assert(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(4),CSIExclusive,st_yes(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-use-CSIExclusive-1-1-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(5),CSIExclusive,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIRawConst-0-0-4" {
+    assert(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(4),CSIRawConst,st_no(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-use-CSIRawConst-0-0-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(5),CSIRawConst,st_no(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIRawConst-0-1-4" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(4),CSIRawConst,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIRawConst-0-1-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(5),CSIRawConst,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIRawConst-1-0-4" {
+    assert(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(4),CSIRawConst,st_no(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-use-CSIRawConst-1-0-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(5),CSIRawConst,st_no(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIRawConst-1-1-4" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(4),CSIRawConst,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIRawConst-1-1-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(5),CSIRawConst,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIRawMut-0-0-4" {
+    assert(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(4),CSIRawMut,st_no(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-use-CSIRawMut-0-0-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(5),CSIRawMut,st_no(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIRawMut-0-1-4" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(4),CSIRawMut,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIRawMut-0-1-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),st_u(1),st_u(8),st_u(5),CSIRawMut,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIRawMut-1-0-4" {
+    assert(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(4),CSIRawMut,st_no(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-use-CSIRawMut-1-0-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(5),CSIRawMut,st_no(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-use-CSIRawMut-1-1-4" {
+    assert(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(4),CSIRawMut,st_yes(),st_yes(),st_yes(),st_yes(),st_yes())))
+}
+
+example "TC159-pointers-use-CSIRawMut-1-1-5" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(5),CSIRawMut,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-readonly-base" {
+    assert(¬(¬(csi_metadata_use(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(8),st_u(1),CSIRawMut,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "TC159-pointers-memchr-0" {
+    assert(¬(csi_memchr_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(3),st_u(65),st_u(0),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()))))
+}
+
+example "TC159-pointers-memchr-1" {
+    assert(¬(csi_memchr_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(3),st_u(66),st_u(1),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_yes()))))
+}
+
+example "TC159-pointers-memchr-2" {
+    assert(¬(csi_memchr_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(3),st_u(65),st_u(2),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-memchr-3" {
+    assert(¬(csi_memchr_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(3),st_u(67),st_u(3),st_no(),st_yes())=SRNull))
+}
+
+example "TC159-pointers-memchr-4" {
+    assert(¬(csi_memchr_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(3),st_u(67),st_u(3),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-memchr-5" {
+    assert(¬(csi_memchr_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(3),st_u(65),st_u(0),st_yes(),st_no())=SRFault))
+}
+
+example "TC159-pointers-memchr-6" {
+    assert(¬(csi_memchr_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(3),st_u(66),st_u(3),st_no(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-SGStrchr0" {
+    assert(¬(sg_find_result(SGStrchr,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(0),st_u(3),st_u(65),st_u(0),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()))))
+}
+
+example "TC159-pointers-SGStrchr1" {
+    assert(¬(sg_find_result(SGStrchr,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(0),st_u(3),st_u(65),st_u(2),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-SGStrchr2" {
+    assert(¬(sg_find_result(SGStrchr,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(0),st_u(3),st_u(67),st_u(3),st_no(),st_yes())=SRNull))
+}
+
+example "TC159-pointers-SGStrchr3" {
+    assert(¬(sg_find_result(SGStrchr,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(0),st_u(3),st_u(0),st_u(3),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_yes()))))
+}
+
+example "TC159-pointers-SGStrrchr0" {
+    assert(¬(sg_find_result(SGStrrchr,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(0),st_u(3),st_u(65),st_u(2),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(2),st_yes()))))
+}
+
+example "TC159-pointers-SGStrrchr1" {
+    assert(¬(sg_find_result(SGStrrchr,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(0),st_u(3),st_u(65),st_u(0),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-SGStrrchr2" {
+    assert(¬(sg_find_result(SGStrrchr,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(0),st_u(3),st_u(67),st_u(3),st_no(),st_yes())=SRNull))
+}
+
+example "TC159-pointers-SGStrrchr3" {
+    assert(¬(sg_find_result(SGStrrchr,SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),st_u(0),st_u(3),st_u(0),st_u(3),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(3),st_yes()))))
+}
+
+example "TC159-pointers-pbrk-0" {
+    assert(¬(sg_pbrk_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),SBWord(st_u(66)),st_u(3),st_u(1),st_u(1),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_yes()))))
+}
+
+example "TC159-pointers-pbrk-1" {
+    assert(¬(sg_pbrk_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),SBWord(st_u(67)),st_u(3),st_u(1),st_u(3),st_no(),st_yes())=SRNull))
+}
+
+example "TC159-pointers-pbrk-2" {
+    assert(¬(sg_pbrk_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),SBWord(st_u(65)),st_u(3),st_u(1),st_u(2),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-substr-0" {
+    assert(¬(sg_substring_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),SBWord(st_u(16706)),st_u(2),st_u(1),st_yes(),st_no(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(1),st_yes()))))
+}
+
+example "TC159-pointers-substr-1" {
+    assert(¬(sg_substring_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),SBWord(st_u(67)),st_u(1),st_u(3),st_no(),st_no(),st_yes(),st_yes())=SRNull))
+}
+
+example "TC159-pointers-substr-2" {
+    assert(¬(sg_substring_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),SBWord(st_u(0)),st_u(0),st_u(0),st_yes(),st_no(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()))))
+}
+
+example "TC159-pointers-substr-3" {
+    assert(¬(sg_substring_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(4276801)),SBWord(st_u(65)),st_u(1),st_u(2),st_yes(),st_no(),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-last-byte" {
+    assert(¬(csi_memccpy_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(6),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(16961)),SBWord(st_u(0)),SBWord(st_u(16961)),st_u(2),st_u(66),st_u(1),st_yes(),st_u(2),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(8),st_no()))))
+}
+
+example "TC159-pointers-first-byte" {
+    assert(¬(csi_memccpy_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(6),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(16961)),SBWord(st_u(0)),SBWord(st_u(65)),st_u(2),st_u(65),st_u(0),st_yes(),st_u(1),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(7),st_no()))))
+}
+
+example "TC159-pointers-copy-miss" {
+    assert(¬(csi_memccpy_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(6),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(16961)),SBWord(st_u(0)),SBWord(st_u(16961)),st_u(2),st_u(67),st_u(2),st_no(),st_u(2),st_yes(),st_yes())=SRNull))
+}
+
+example "TC159-pointers-copy-fault-0" {
+    assert(¬(csi_memccpy_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(6),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(16961)),SBWord(st_u(0)),SBWord(st_u(65)),st_u(2),st_u(66),st_u(1),st_yes(),st_u(2),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-copy-fault-1" {
+    assert(¬(csi_memccpy_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(6),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(16961)),SBWord(st_u(0)),SBWord(st_u(16961)),st_u(2),st_u(66),st_u(1),st_yes(),st_u(1),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-copy-fault-2" {
+    assert(¬(csi_memccpy_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(6),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(16961)),SBWord(st_u(0)),SBWord(st_u(16961)),st_u(2),st_u(66),st_u(1),st_yes(),st_u(2),st_no(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-copy-fault-3" {
+    assert(¬(csi_memccpy_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(6),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(16961)),SBWord(st_u(0)),SBWord(st_u(16961)),st_u(2),st_u(66),st_u(1),st_yes(),st_u(2),st_yes(),st_no())=SRFault))
+}
+
+example "TC159-pointers-copy-fault-4" {
+    assert(¬(csi_memccpy_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(7),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(16961)),SBWord(st_u(0)),SBWord(st_u(16961)),st_u(2),st_u(66),st_u(1),st_yes(),st_u(2),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-copy-fault-5" {
+    assert(¬(csi_memccpy_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(16961)),SBWord(st_u(0)),SBWord(st_u(16961)),st_u(2),st_u(66),st_u(1),st_yes(),st_u(2),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-copy-fault-6" {
+    assert(¬(csi_memccpy_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(16961)),SBWord(st_u(0)),SBWord(st_u(16961)),st_u(2),st_u(66),st_u(1),st_yes(),st_u(2),st_yes(),st_yes())=SRFault))
+}
+
+example "TC159-pointers-one-past-access-0" {
+    assert(¬(sr_can_access(csi_memccpy_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(6),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(16961)),SBWord(st_u(0)),SBWord(st_u(16961)),st_u(2),st_u(66),st_u(1),st_yes(),st_u(2),st_yes(),st_yes()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(0),st_yes(),st_yes(),st_yes(),st_yes(),st_no())))
+}
+
+example "TC159-pointers-one-past-access-1" {
+    assert(¬(¬(sr_can_access(csi_memccpy_result(SMAccess(STView(STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(1),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(0),st_u(8),st_u(6),st_no()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(16961)),SBWord(st_u(0)),SBWord(st_u(16961)),st_u(2),st_u(66),st_u(1),st_yes(),st_u(2),st_yes(),st_yes()),STIdentity(st_u(2),st_u(2),st_u(3),st_u(4)),st_u(8),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}

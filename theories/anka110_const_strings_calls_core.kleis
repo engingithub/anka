@@ -1,0 +1,27 @@
+// TC159. TC144 and TC157 transfer. Trusted scoped keys come from the
+// structural ATY1 resolver, in order char*, const char*, void*, const void*, char**.
+// Their values are not tags on the wire. Validate injectivity before comparison.
+import "anka110_const_strings_interfaces_core.kleis"
+import "anka110_inline_functions_calls_core.kleis"
+import "anka110_calls_signatures_core.kleis"
+data CSIKeys = CSIKeys(chars : BitVec64,strings : BitVec64,mem : BitVec64,bytes : BitVec64,state : BitVec64)
+define csi_keys(k : CSIKeys) = match k { CSIKeys(a,b,c,d,e) =>
+ a≠cf_u(0) ∧ b≠cf_u(0) ∧ c≠cf_u(0) ∧ d≠cf_u(0) ∧ e≠cf_u(0) ∧
+ a≠b ∧ a≠c ∧ a≠d ∧ a≠e ∧ b≠c ∧ b≠d ∧ b≠e ∧ c≠d ∧ c≠e ∧ d≠e }
+define csi_wire(t : CSIType,k : CSIKeys) : CAType = match k { CSIKeys(a,b,c,d,e) =>
+ match t { CSIAbsent => CAVoid | CSIInt => CAInteger(TDInt) | CSISize => CAInteger(td_size_type()) |
+ CSIChar => CAData(a) | CSICChar => CAData(b) | CSIMem => CAData(c) | CSICMem => CAData(d) | CSIState => CAData(e) } }
+define csi_slot(t : CSIType,k : CSIKeys,p : CATypes,i : BitVec64) =
+ t=CSIAbsent ∨ ca_at(p,i)=csi_wire(t,k)
+define csi_signature(f : CSIFunction,k : CSIKeys,s : CASignature,limit : BitVec64) =
+ match csi_proto(f) { CSISig(r,a,b,c,d) => match s { CASignature(x,n,v,p) =>
+ csi_keys(k) ∧ ¬v ∧ n=csi_arity(csi_proto(f)) ∧ bvule(n,limit) ∧ x=csi_wire(r,k) ∧
+ csi_slot(a,k,p,cf_u(0)) ∧ csi_slot(b,k,p,cf_u(1)) ∧
+ csi_slot(c,k,p,cf_u(2)) ∧ csi_slot(d,k,p,cf_u(3)) } }
+// Actuals have undergone C assignment conversion. Metadata binds the
+// target signature identity, linkage and the already validated type keys.
+define csi_link(f : CSIFunction,k : CSIKeys,s : CASignature,t : CASignature,p : CATypes,n : BitVec64,limit : BitVec64) =
+ csi_signature(f,k,s,limit) ∧ ca_compatible(s,t) ∧ ca_arguments(s,p,n,limit)
+define csi_transfer(f : CSIFunction,k : CSIKeys,s : CASignature,h : CASignature,p : CATypes,n : BitVec64,argc : BitVec64,
+ c : CAControl,v : CAValue,t : IFTarget,b : IFBinding,metadata : Bool,current : Bool,execute : Bool,entry_ok : Bool,packet : Bool,reserved : Bool,depth : BitVec64) =
+ inl_indirect_call(c,v,t,b,metadata ∧ csi_link(f,k,s,h,p,n,argc),current,execute,entry_ok,packet,reserved,depth)

@@ -32,7 +32,7 @@ W register_region(void *p,W n,W r,W w){
 void mark(W index,W offset,W n){regions[index].tag=offset;regions[index].tag_n=n;}
 void retire(W index){regions[index].live=0;}
 void limit(W n){quota=n;}
-static Region *span(void *p,W n,W write,W plain){
+static Region *span(const void *p,W n,W write,W plain){
     if(!p || n<0)return (fault(),(Region*)0);
     uintptr_t at=(uintptr_t)p;
     for(W i=0;i<used;i++){
@@ -55,13 +55,13 @@ static char **native_state_cell(void){
     for(W i=0;i<used;i++)if(regions[i].p==(unsigned char*)native_state)return native_state;
     register_region(native_state,16,1,1);return native_state;
 }
-W anka_byte_check(void *p,W n,W mode){
+W anka_byte_check(const void *p,W n,W mode){
     if(mode==4){if(n!=16)return fault();span(p,16,0,0);span(p,16,1,0);return 0;}
     if(mode==2){if(n!=1)return fault();span(p,1,0,1);reads++;return *(unsigned char*)p;}
     if(mode==3){if(n<0||n>255)return fault();span(p,1,1,1);writes++;*(unsigned char*)p=(unsigned char)n;return 0;}
     if(mode!=0 && mode!=1)return fault();span(p,n,mode,1);return 0;
 }
-W anka_byte_pair(void *d,void *s,W dn,W sn){
+W anka_byte_pair(void *d,const void *s,W dn,W sn){
     Region *dst=span(d,dn,1,1);Region *src=span(s,sn,0,1);
     uintptr_t a=(uintptr_t)d,b=(uintptr_t)s;
     if(!dn||!sn||dst!=src||a+dn<=b||b+sn<=a)return 0;
@@ -102,7 +102,7 @@ class StringLibraryChecks(unittest.TestCase):
         body=source[start:end].replace('char *state=0;', 'char **native_slot=native_state_cell();*native_slot=0;')
         body=re.sub(r'\bstate\b','(*native_slot)',body)
         source=source[:start]+body+source[end:]
-        names=set(re.findall(r'\b(?:int|void|char)\s*\*?\s*(\w+)\([^;{}]*\)\s*[{;]',source))
+        names=set(re.findall(r'\b(?:unsigned long|int|void|char)\s*\*?\s*(\w+)\([^;{}]*\)\s*[{;]',source))
         source=re.sub(r'\b('+'|'.join(sorted(names,key=len,reverse=True))+r')\b',lambda m:'tc_'+m[0],source)
         source=re.sub(r'\bint\b','W',source)
         cases='\n'.join(f'case {i}:return '+('(W)(uintptr_t)' if i in POINTER_OPS else '')+expr+';' for i,expr in enumerate(CALLS))
@@ -167,6 +167,25 @@ class StringLibraryChecks(unittest.TestCase):
         self.call(13,d=d,s=s);self.call(16,d=d,s=s,n=2);self.assertEqual(self.bytes(d,6),b'abcab\0')
         before=self.bytes(d,12);self.call(6,d=d+1,s=d,n=4,fault=True);self.assertEqual(self.bytes(d,12),before)
         self.call(13,d=d+1,s=d,fault=True);self.assertEqual(self.bytes(d,12),before)
+
+    def test_tc159_unsigned_horizons_and_dynamic_copy(self):
+        src,_=self.buffer(b'AbC\0',write=False)
+        dst,_=self.buffer(b'!????!')
+        for bound in (-1,-(1<<63)):
+            self.assertEqual(self.call(1,s=src,n=bound),3)
+            self.assertEqual(self.lib.read_count(),4)
+            self.assertEqual(self.call(3,d=src,s=src,n=bound),0)
+            for op in (6,7,8,9,10,14):
+                self.call(op,d=dst+1,s=src,n=bound,fault=True)
+                self.assertEqual(self.lib.write_count(),0)
+        for count in (0,2,4):
+            self.assertEqual(self.call(6,d=dst+1,s=src,n=count),dst+1)
+            self.assertEqual(self.lib.write_count(),count)
+            self.assertEqual(self.bytes(dst,6),b'!'+b'AbC\0'[:count]+b'?'*(4-count)+b'!')
+        for d,s in ((dst+1,src+1),(dst+3,src)):
+            self.call(6,d=d,s=s,n=4,fault=True)
+            self.assertEqual(self.lib.write_count(),0)
+            self.assertEqual(self.bytes(dst,6),b'!AbC\0!')
 
     def test_search_and_read_horizons(self):
         s,_=self.buffer(b'ababa\0');needle,_=self.buffer(b'ba\0');upper,_=self.buffer(b'BA\0');empty,_=self.buffer(b'\0')
