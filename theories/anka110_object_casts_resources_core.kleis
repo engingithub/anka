@@ -1,0 +1,22 @@
+// TC160. Compiler admission and publication are separate. A legitimate
+// refusal can consume metered work, but cannot publish a partial artifact.
+import "anka110_object_casts_values_core.kleis"
+import "anka110_const_strings_resources_core.kleis"
+data OCBudget = OCBudget(counts : BKCounts,stack : BitVec64,output : BitVec64)
+define oc_fits(old : OCBudget,cost : OCBudget,policy : OCBudget,owner : Bool) =
+ match old { OCBudget(a,s,e) => match cost { OCBudget(d,ds,de) => match policy {
+ OCBudget(p,ls,le) => bk_fits(a,d,p,owner) ∧ csi_transport(s,ds,ls) ∧ csi_transport(e,de,le) } } }
+define oc_counts(budget : OCBudget) = match budget { OCBudget(a,s,e) => a }
+define oc_reserve(old : OCBudget,cost : OCBudget,policy : OCBudget,owner : Bool) =
+ if oc_fits(old,cost,policy,owner) then
+ match old { OCBudget(a,s,e) => match cost { OCBudget(d,ds,de) =>
+ OCBudget(bk_charge(a,d,oc_counts(policy),owner),bvadd(s,ds),bvadd(e,de)) } }
+ else old
+define oc_commit(old : OCResult,x : OCResult,used : OCBudget,delta : OCBudget,
+ limit : OCBudget,owner : Bool,stage : OCResult,abi : OCResult,metadata : Bool) : OCResult =
+ if x≠OCDenied ∧ stage=x ∧ abi=x ∧ metadata ∧ oc_fits(used,delta,limit,owner)
+ then x else old
+define oc_exact(a : CEBytes,b : CEBytes,n : BitVec64,m : BitVec64,x : CEArtifact,y : CEArtifact,
+ i : CEInputs,j : CEInputs,first : Bool,second : Bool,lineage : Bool,abi : Bool,contracts : Bool,
+ admitted : Bool,receipt : Bool) =
+ admitted ∧ receipt ∧ csi_replay(a,b,n,m,x,y,i,j,first,second,lineage,abi,contracts)

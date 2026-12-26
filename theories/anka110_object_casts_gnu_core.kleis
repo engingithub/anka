@@ -1,0 +1,29 @@
+// TC160. Model the selected gettext fallback at physical lines 477 and
+// 522. Both arms type-check. Only the chosen arm is evaluated. A malloc
+// failure is an ordinary data null. The usable byte span is a later check.
+import "anka110_object_casts_values_core.kleis"
+define oc_sum_ok(a : BitVec64,b : BitVec64) = bvule(a,bvsub(cf_max(),b))
+define oc_small(a : BitVec64,b : BitVec64,capacity : BitVec64) =
+ oc_sum_ok(a,b) ∧ bvule(bvadd(a,b),capacity)
+// TC159 stdlib.h still has malloc(int). Preserve its signed transport.
+// This is a safe fixture domain, never a rewrite of C unsigned addition.
+define oc_size_domain(a : BitVec64,b : BitVec64,capacity : BitVec64) =
+ a≠cf_u(0) ∧ b≠cf_u(0) ∧ oc_sum_ok(a,b) ∧
+ (oc_small(a,b,capacity) ∨ ca_host(bvadd(a,b)))
+define oc_typed(x : OCResult,t : OCType) = match x { OCNull(d) => d=t |
+ OCView(d,p,v) => d=t ∧ oc_shape(p,v) | OCDenied => cf_no() }
+define oc_heap(p : OCResult,explicit_cast : Bool) : OCResult =
+ if ¬oc_typed(p,oc_void()) then OCDenied else
+ if explicit_cast then oc_cast(p,oc_char()) else
+ match p { OCNull(d) => OCNull(oc_char()) |
+ OCView(d,v,s) => oc_form(d,oc_char(),OCImplicit,v,s,cf_yes()) | OCDenied => OCDenied }
+define oc_choose(a : BitVec64,b : BitVec64,capacity : BitVec64,
+ local : OCResult,heap : OCResult,explicit_cast : Bool,arms : Bool,
+ conditions : BitVec64,buffer_uses : BitVec64,allocations : BitVec64) : OCResult =
+ if ¬arms ∨ ¬oc_size_domain(a,b,capacity) ∨ conditions≠cf_u(1) then OCDenied
+ else if oc_small(a,b,capacity) then
+ (if buffer_uses=cf_u(1) ∧ allocations=cf_u(0) ∧ oc_typed(local,oc_char()) ∧
+ local≠OCNull(oc_char()) then local else OCDenied)
+ else if buffer_uses=cf_u(0) ∧ allocations=cf_u(1) then oc_heap(heap,explicit_cast) else OCDenied
+define oc_enter(x : OCResult) = match x {
+ OCView(d,p,v) => d=oc_char() ∧ oc_shape(p,v) | other => cf_no() }

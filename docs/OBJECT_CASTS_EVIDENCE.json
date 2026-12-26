@@ -1,0 +1,113 @@
+{
+  "audit": "20261226-014001-X7Lrxe.zip",
+  "native_results_sha256": "7d2a4ddb74cb20280a25d27ee6990cba7b6628f28660eb922ac72c98645ca5c9",
+  "repo": {
+    "branch": "tc159-const-strings",
+    "head": "206376dc0b36da6b90f9ccb8be2ac79f546c3c39",
+    "production_changes": "",
+    "tracked_changes": ""
+  },
+  "nano": {
+    "archive": "nano-9.3.tar.xz",
+    "bytes": 1776496,
+    "root": "nano-9.3",
+    "sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+    "url": "https://www.nano-editor.org/dist/v9/nano-9.3.tar.xz",
+    "verification": "HTTPS origin download and pinned SHA-256; detached signature not verified in this audit"
+  },
+  "native_diagnostics_only": true,
+  "regex": {
+    "file": "lib/regex.c",
+    "preprocessed_bytes": 1108038,
+    "preprocessed_sha256": "e95c28fecb2bb326dfabe731c0eb878e958ef3764193c1191628a153d9d659a5",
+    "guest_execution": "not run"
+  },
+  "diagnostics": {
+    "abi2": {
+      "artifact_bytes": 0,
+      "artifact_sha256": null,
+      "at_end_of_input": false,
+      "category": "compiler_diagnostic",
+      "cursor": 83621,
+      "diagnostic_error": 9,
+      "emitted": false,
+      "origin": {
+        "member": "lib/gettext.h",
+        "physical_line": 477,
+        "physical_offset": 15496,
+        "physical_site": {
+          "line": 477,
+          "offset": 15496,
+          "text": "     : (char *) malloc (msgctxt_len + msgid_len));"
+        },
+        "presumed_line": 477,
+        "presumed_name": "lib/gettext.h"
+      },
+      "site": {
+        "line": 3802,
+        "offset": 83621,
+        "text": "     : (char *) malloc (msgctxt_len + msgid_len));"
+      },
+      "status": 9
+    },
+    "stage3": {
+      "artifact_bytes": 0,
+      "artifact_sha256": null,
+      "at_end_of_input": false,
+      "category": "compiler_diagnostic",
+      "cursor": 83621,
+      "emitted": false,
+      "origin": {
+        "member": "lib/gettext.h",
+        "physical_line": 477,
+        "physical_offset": 15496,
+        "physical_site": {
+          "line": 477,
+          "offset": 15496,
+          "text": "     : (char *) malloc (msgctxt_len + msgid_len));"
+        },
+        "presumed_line": 477,
+        "presumed_name": "lib/gettext.h"
+      },
+      "site": {
+        "line": 3802,
+        "offset": 83621,
+        "text": "     : (char *) malloc (msgctxt_len + msgid_len));"
+      },
+      "status": 9
+    }
+  },
+  "isolation_transcript": {
+    "run": "20261226-014518-zTdpHb",
+    "source": "Laptop transcript supplied in chat. No replay here.",
+    "without_first_cast": {
+      "file": "lib/gettext.h",
+      "line": 522,
+      "cursor": 84583,
+      "errors": [
+        9,
+        9
+      ]
+    },
+    "accepted_matching_aom": [
+      "implicit",
+      "allocation",
+      "conditional"
+    ],
+    "rejected_both": [
+      "explicit",
+      "cast_allocation",
+      "conditional_cast",
+      "raw_integer",
+      "implicit_const_loss"
+    ]
+  },
+  "baseline_sha256": {
+    "userspace/include/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+    "userspace/include/string.h": "d1c3b0b5bc1fdfa0424acba989dcad780c4728baf9590fa9794cd9e66a603c24",
+    "userspace/system/compiler/ankacc2_abi2.c": "da818beac46510ba0de275ebc5e93f9fc21fd1352e1b0a265d72ee9b36fd6ae7",
+    "userspace/system/compiler/ankacc2_stage3.c": "99ee04a193ace3fa8426e097c4f535683bf856236ba58e0c628d5cb808712a0d",
+    "userspace/system/compiler/ankald.c": "38237a9d145f77664add28c871126c4d4bf54dcae7441496fec254b4f79d6048",
+    "userspace/system/compiler/ankapp.c": "38759bddcc8bed60bc735c2487b2d9a1e153cdb67039ef6af4c8ccb5495ea5f3"
+  }
+}

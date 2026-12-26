@@ -1,0 +1,342 @@
+// Generated TC160 witnesses. Edit the generator.
+import "anka110_object_casts_calls_core.kleis"
+
+example "TC160-calls-provider" {
+    assert(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8))))
+}
+
+example "TC160-calls-bad-signature-0-1" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAData(cf_u(1)),cf_u(1),cf_no(),CAFill(CAInteger(TDInt),cf_u(1),CAVoid)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8)))))
+}
+
+example "TC160-calls-bad-signature-0-2" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CASignature(CAData(cf_u(1)),cf_u(1),cf_no(),CAFill(CAInteger(TDInt),cf_u(1),CAVoid)),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8)))))
+}
+
+example "TC160-calls-bad-signature-1-1" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CACode(cf_u(3)),cf_u(1),cf_no(),CAFill(CAInteger(TDInt),cf_u(1),CAVoid)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8)))))
+}
+
+example "TC160-calls-bad-signature-1-2" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CASignature(CACode(cf_u(3)),cf_u(1),cf_no(),CAFill(CAInteger(TDInt),cf_u(1),CAVoid)),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8)))))
+}
+
+example "TC160-calls-bad-signature-2-1" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAInteger(TDInt),cf_u(1),cf_no(),CAFill(CAInteger(TDInt),cf_u(1),CAVoid)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8)))))
+}
+
+example "TC160-calls-bad-signature-2-2" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CASignature(CAInteger(TDInt),cf_u(1),cf_no(),CAFill(CAInteger(TDInt),cf_u(1),CAVoid)),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8)))))
+}
+
+example "TC160-calls-bad-signature-3-1" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAData(cf_u(3)),cf_u(1),cf_yes(),CAFill(CAInteger(TDInt),cf_u(1),CAVoid)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8)))))
+}
+
+example "TC160-calls-bad-signature-3-2" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CASignature(CAData(cf_u(3)),cf_u(1),cf_yes(),CAFill(CAInteger(TDInt),cf_u(1),CAVoid)),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8)))))
+}
+
+example "TC160-calls-bad-signature-4-1" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),CASignature(CAData(cf_u(3)),cf_u(1),cf_no(),CAFill(CAInteger(TDULong),cf_u(1),CAVoid)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8)))))
+}
+
+example "TC160-calls-bad-signature-4-2" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CASignature(CAData(cf_u(3)),cf_u(1),cf_no(),CAFill(CAInteger(TDULong),cf_u(1),CAVoid)),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8)))))
+}
+
+example "TC160-calls-bad-argument-0" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(3)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8)))))
+}
+
+example "TC160-calls-bad-argument-3" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDULong),cf_u(1),CAVoid),cf_u(1),cf_u(8)))))
+}
+
+example "TC160-calls-bad-argument-4" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(2),cf_u(8)))))
+}
+
+example "TC160-calls-bad-argument-5" {
+    assert(¬(¬(oc_link(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(0)))))
+}
+
+example "TC160-calls-oc_call-transfer" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(4),cf_u(44),cf_u(2))))
+}
+
+example "TC160-calls-oc_call-reject-0" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CASignature(CAData(cf_u(1)),cf_u(1),cf_no(),CAFill(CAInteger(TDInt),cf_u(1),CAVoid)),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_call-reject-1" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_call-reject-2" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(3),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_call-reject-3" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(2),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_call-reject-4" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFNoBinding,cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_call-reject-5" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(1))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_call-reject-6" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_call-reject-7" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_call-reject-8" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_call-reject-9" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_call-reject-10" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_call-reject-11" {
+    assert(¬(oc_call(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-transfer" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(7)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(4),cf_u(44),cf_u(2))))
+}
+
+example "TC160-calls-oc_direct-reject-0" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CASignature(CAData(cf_u(1)),cf_u(1),cf_no(),CAFill(CAInteger(TDInt),cf_u(1),CAVoid)),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(7)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-reject-1" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(7)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-reject-2" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(3),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(7)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-reject-3" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(2),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(7)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-reject-4" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFNoBinding,cf_u(2),IFGlobal(cf_u(7)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-reject-5" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(7)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(1))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-reject-6" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(7)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-reject-7" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(7)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-reject-8" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(7)),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-reject-9" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(7)),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-reject-10" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(7)),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-reject-11" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(7)),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-oc_direct-reject-12" {
+    assert(¬(oc_direct(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5)),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),oc_malloc(CSIKeys(cf_u(1),cf_u(2),cf_u(3),cf_u(4),cf_u(5))),CAFill(CAInteger(TDInt),cf_u(1),CAVoid),cf_u(1),cf_u(8),CAControl(cf_u(40),cf_u(99),cf_u(1)),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),IFTarget(IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(16),cf_u(11),cf_u(12)),IFBinding(IFGlobal(cf_u(7)),cf_u(1)),cf_u(2),IFGlobal(cf_u(8)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(4))=CAControl(cf_u(40),cf_u(99),cf_u(1))))
+}
+
+example "TC160-calls-return" {
+    assert(¬(oc_after_return(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAControl(cf_u(4),cf_u(44),cf_u(2)),cf_u(44),cf_u(9),cf_u(9),cf_u(1),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_u(0))=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()))))
+}
+
+example "TC160-calls-return-null" {
+    assert(¬(oc_after_return(OCNull(oc_void()),CAControl(cf_u(4),cf_u(44),cf_u(2)),cf_u(44),cf_u(9),cf_u(9),cf_u(1),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_u(0))=OCNull(oc_char())))
+}
+
+example "TC160-calls-return-denied-0" {
+    assert(¬(oc_after_return(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAControl(cf_u(4),cf_u(44),cf_u(2)),cf_u(44),cf_u(9),cf_u(9),cf_u(1),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_u(0))=OCDenied))
+}
+
+example "TC160-calls-return-denied-1" {
+    assert(¬(oc_after_return(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAControl(cf_u(40),cf_u(99),cf_u(1)),cf_u(44),cf_u(9),cf_u(9),cf_u(1),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_u(0))=OCDenied))
+}
+
+example "TC160-calls-return-denied-2" {
+    assert(¬(oc_after_return(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAControl(cf_u(4),cf_u(44),cf_u(2)),cf_u(43),cf_u(9),cf_u(9),cf_u(1),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_u(0))=OCDenied))
+}
+
+example "TC160-calls-return-denied-4" {
+    assert(¬(oc_after_return(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAControl(cf_u(4),cf_u(44),cf_u(2)),cf_u(44),cf_u(9),cf_u(8),cf_u(1),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_u(0))=OCDenied))
+}
+
+example "TC160-calls-return-denied-6" {
+    assert(¬(oc_after_return(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAControl(cf_u(4),cf_u(44),cf_u(2)),cf_u(44),cf_u(9),cf_u(9),cf_u(1),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_u(0))=OCDenied))
+}
+
+example "TC160-calls-return-denied-7" {
+    assert(¬(oc_after_return(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAControl(cf_u(4),cf_u(44),cf_u(2)),cf_u(44),cf_u(9),cf_u(9),cf_u(1),cf_u(1),cf_no(),cf_yes(),cf_yes(),cf_u(0))=OCDenied))
+}
+
+example "TC160-calls-return-denied-8" {
+    assert(¬(oc_after_return(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAControl(cf_u(4),cf_u(44),cf_u(2)),cf_u(44),cf_u(9),cf_u(9),cf_u(1),cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_u(0))=OCDenied))
+}
+
+example "TC160-calls-return-denied-9" {
+    assert(¬(oc_after_return(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAControl(cf_u(4),cf_u(44),cf_u(2)),cf_u(44),cf_u(9),cf_u(9),cf_u(1),cf_u(1),cf_yes(),cf_yes(),cf_no(),cf_u(0))=OCDenied))
+}
+
+example "TC160-calls-return-denied-10" {
+    assert(¬(oc_after_return(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAControl(cf_u(4),cf_u(44),cf_u(2)),cf_u(44),cf_u(9),cf_u(9),cf_u(1),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_u(1))=OCDenied))
+}
+
+example "TC160-calls-layout-0-1" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(0),cf_u(8),cf_u(1),cf_no()),cf_yes(),cf_u(2),cf_u(32),CALayout(cf_u(0),cf_u(32),cf_u(2),cf_yes()))))
+}
+
+example "TC160-calls-layout-0-0" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(0),cf_u(8),cf_u(1),cf_no()),cf_no(),cf_u(2),cf_u(32),CALayout(cf_u(2),cf_u(8),cf_u(2),cf_no()))))
+}
+
+example "TC160-calls-layout-1-1" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(1),cf_u(8),cf_u(1),cf_no()),cf_yes(),cf_u(2),cf_u(32),CALayout(cf_u(1),cf_u(32),cf_u(2),cf_yes()))))
+}
+
+example "TC160-calls-layout-1-0" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(1),cf_u(8),cf_u(1),cf_no()),cf_no(),cf_u(2),cf_u(32),CALayout(cf_u(4),cf_u(8),cf_u(2),cf_no()))))
+}
+
+example "TC160-calls-layout-2-1" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(2),cf_u(8),cf_u(1),cf_no()),cf_yes(),cf_u(2),cf_u(32),CALayout(cf_u(2),cf_u(32),cf_u(2),cf_yes()))))
+}
+
+example "TC160-calls-layout-2-0" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(2),cf_u(8),cf_u(1),cf_no()),cf_no(),cf_u(2),cf_u(32),CALayout(cf_u(4),cf_u(8),cf_u(2),cf_no()))))
+}
+
+example "TC160-calls-layout-3-1" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(3),cf_u(8),cf_u(1),cf_no()),cf_yes(),cf_u(2),cf_u(32),CALayout(cf_u(3),cf_u(32),cf_u(2),cf_yes()))))
+}
+
+example "TC160-calls-layout-3-0" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(3),cf_u(8),cf_u(1),cf_no()),cf_no(),cf_u(2),cf_u(32),CALayout(cf_u(6),cf_u(8),cf_u(2),cf_no()))))
+}
+
+example "TC160-calls-layout-4-1" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(4),cf_u(8),cf_u(1),cf_no()),cf_yes(),cf_u(2),cf_u(32),CALayout(cf_u(4),cf_u(32),cf_u(2),cf_yes()))))
+}
+
+example "TC160-calls-layout-4-0" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(4),cf_u(8),cf_u(1),cf_no()),cf_no(),cf_u(2),cf_u(32),CALayout(cf_u(6),cf_u(8),cf_u(2),cf_no()))))
+}
+
+example "TC160-calls-layout-5-1" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(5),cf_u(8),cf_u(1),cf_no()),cf_yes(),cf_u(2),cf_u(32),CALayout(cf_u(5),cf_u(32),cf_u(2),cf_yes()))))
+}
+
+example "TC160-calls-layout-5-0" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(5),cf_u(8),cf_u(1),cf_no()),cf_no(),cf_u(2),cf_u(32),CALayout(cf_u(8),cf_u(8),cf_u(2),cf_no()))))
+}
+
+example "TC160-calls-layout-6-1" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(6),cf_u(8),cf_u(1),cf_no()),cf_yes(),cf_u(2),cf_u(32),CALayout(cf_u(6),cf_u(32),cf_u(2),cf_yes()))))
+}
+
+example "TC160-calls-layout-6-0" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(6),cf_u(8),cf_u(1),cf_no()),cf_no(),cf_u(2),cf_u(32),CALayout(cf_u(8),cf_u(8),cf_u(2),cf_no()))))
+}
+
+example "TC160-calls-layout-7-1" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(7),cf_u(8),cf_u(1),cf_no()),cf_yes(),cf_u(2),cf_u(32),CALayout(cf_u(7),cf_u(32),cf_u(2),cf_yes()))))
+}
+
+example "TC160-calls-layout-7-0" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(7),cf_u(8),cf_u(1),cf_no()),cf_no(),cf_u(2),cf_u(32),CALayout(cf_u(7),cf_u(32),cf_u(2),cf_yes()))))
+}
+
+example "TC160-calls-layout-8-1" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(8),cf_u(8),cf_u(1),cf_no()),cf_yes(),cf_u(2),cf_u(32),CALayout(cf_u(8),cf_u(32),cf_u(2),cf_yes()))))
+}
+
+example "TC160-calls-layout-8-0" {
+    assert(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(8),cf_u(8),cf_u(1),cf_no()),cf_no(),cf_u(2),cf_u(32),CALayout(cf_u(8),cf_u(32),cf_u(2),cf_yes()))))
+}
+
+example "TC160-calls-reject-spill-0" {
+    assert(¬(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(8),cf_u(8),cf_u(1),cf_no()),cf_no(),cf_u(2),cf_u(31),CALayout(cf_u(8),cf_u(32),cf_u(2),cf_yes())))))
+}
+
+example "TC160-calls-reject-spill-1" {
+    assert(¬(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(8),cf_u(8),cf_u(1),cf_no()),cf_no(),cf_u(1),cf_u(32),CALayout(cf_u(8),cf_u(32),cf_u(2),cf_yes())))))
+}
+
+example "TC160-calls-reject-spill-2" {
+    assert(¬(¬(oc_argument(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CALayout(cf_u(8),cf_u(8),cf_u(1),cf_no()),cf_no(),cf_u(2),cf_u(32),CALayout(cf_u(8),cf_u(8),cf_u(1),cf_no())))))
+}
+
+example "TC160-calls-leased-pair" {
+    assert(¬(oc_packet(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_u(1),cf_u(2),cf_u(3),cf_u(16),cf_yes(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)))))
+}
+
+example "TC160-calls-leased-null" {
+    assert(¬(oc_packet(OCNull(oc_char()),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_u(1),cf_u(2),cf_u(3),cf_u(16),cf_yes(),CANull(cf_u(1)))))
+}
+
+example "TC160-calls-packet-0" {
+    assert(¬(¬(oc_packet(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(24),cf_yes()),cf_u(1),cf_u(2),cf_u(3),cf_u(16),cf_yes(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3))))))
+}
+
+example "TC160-calls-packet-1" {
+    assert(¬(¬(oc_packet(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_u(2),cf_u(2),cf_u(3),cf_u(16),cf_yes(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3))))))
+}
+
+example "TC160-calls-packet-2" {
+    assert(¬(¬(oc_packet(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_u(1),cf_u(5),cf_u(3),cf_u(16),cf_yes(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3))))))
+}
+
+example "TC160-calls-packet-3" {
+    assert(¬(¬(oc_packet(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_u(1),cf_u(2),cf_u(4),cf_u(16),cf_yes(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3))))))
+}
+
+example "TC160-calls-packet-4" {
+    assert(¬(¬(oc_packet(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_u(1),cf_u(2),cf_u(3),cf_u(8),cf_yes(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3))))))
+}
+
+example "TC160-calls-packet-5" {
+    assert(¬(¬(oc_packet(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_u(1),cf_u(2),cf_u(3),cf_u(16),cf_no(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3))))))
+}
+
+example "TC160-calls-packet-6" {
+    assert(¬(¬(oc_packet(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_u(1),cf_u(2),cf_u(3),cf_u(16),cf_yes(),CAPlain(cf_u(7))))))
+}
+
+example "TC160-calls-packet-7" {
+    assert(¬(¬(oc_packet(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_u(1),cf_u(2),cf_u(3),cf_u(16),cf_yes(),CADataValue(cf_u(7),bvconst(3,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3))))))
+}
+
+example "TC160-calls-packet-8" {
+    assert(¬(¬(oc_packet(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_u(1),cf_u(2),cf_u(3),cf_u(16),cf_yes(),CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12))))))
+}

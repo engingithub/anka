@@ -1,0 +1,514 @@
+// Generated TC160 witnesses. Edit the generator.
+import "anka110_object_casts_types_core.kleis"
+
+example "TC160-types-explicit-0-0" {
+    assert(oc_convertible(oc_void(),oc_void(),OCExplicit))
+}
+
+example "TC160-types-explicit-0-1" {
+    assert(oc_convertible(oc_void(),oc_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-0-2" {
+    assert(oc_convertible(oc_void(),oc_const_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-0-3" {
+    assert(oc_convertible(oc_void(),OCData(TDInteger(TDInt)),OCExplicit))
+}
+
+example "TC160-types-explicit-0-4" {
+    assert(oc_convertible(oc_void(),OCData(TDStruct(cf_id(1))),OCExplicit))
+}
+
+example "TC160-types-explicit-0-5" {
+    assert(oc_convertible(oc_void(),OCData(TDPointer(TDInteger(TDChar))),OCExplicit))
+}
+
+example "TC160-types-explicit-0-6" {
+    assert(oc_convertible(oc_void(),OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCExplicit))
+}
+
+example "TC160-types-explicit-0-7" {
+    assert(¬(oc_convertible(oc_void(),OCNumber,OCExplicit)))
+}
+
+example "TC160-types-explicit-0-8" {
+    assert(¬(oc_convertible(oc_void(),OCCode,OCExplicit)))
+}
+
+example "TC160-types-explicit-0-9" {
+    assert(¬(oc_convertible(oc_void(),OCInvalid,OCExplicit)))
+}
+
+example "TC160-types-explicit-1-0" {
+    assert(oc_convertible(oc_char(),oc_void(),OCExplicit))
+}
+
+example "TC160-types-explicit-1-1" {
+    assert(oc_convertible(oc_char(),oc_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-1-2" {
+    assert(oc_convertible(oc_char(),oc_const_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-1-3" {
+    assert(oc_convertible(oc_char(),OCData(TDInteger(TDInt)),OCExplicit))
+}
+
+example "TC160-types-explicit-1-4" {
+    assert(oc_convertible(oc_char(),OCData(TDStruct(cf_id(1))),OCExplicit))
+}
+
+example "TC160-types-explicit-1-5" {
+    assert(oc_convertible(oc_char(),OCData(TDPointer(TDInteger(TDChar))),OCExplicit))
+}
+
+example "TC160-types-explicit-1-6" {
+    assert(oc_convertible(oc_char(),OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCExplicit))
+}
+
+example "TC160-types-explicit-1-7" {
+    assert(¬(oc_convertible(oc_char(),OCNumber,OCExplicit)))
+}
+
+example "TC160-types-explicit-1-8" {
+    assert(¬(oc_convertible(oc_char(),OCCode,OCExplicit)))
+}
+
+example "TC160-types-explicit-1-9" {
+    assert(¬(oc_convertible(oc_char(),OCInvalid,OCExplicit)))
+}
+
+example "TC160-types-explicit-2-0" {
+    assert(oc_convertible(oc_const_char(),oc_void(),OCExplicit))
+}
+
+example "TC160-types-explicit-2-1" {
+    assert(oc_convertible(oc_const_char(),oc_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-2-2" {
+    assert(oc_convertible(oc_const_char(),oc_const_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-2-3" {
+    assert(oc_convertible(oc_const_char(),OCData(TDInteger(TDInt)),OCExplicit))
+}
+
+example "TC160-types-explicit-2-4" {
+    assert(oc_convertible(oc_const_char(),OCData(TDStruct(cf_id(1))),OCExplicit))
+}
+
+example "TC160-types-explicit-2-5" {
+    assert(oc_convertible(oc_const_char(),OCData(TDPointer(TDInteger(TDChar))),OCExplicit))
+}
+
+example "TC160-types-explicit-2-6" {
+    assert(oc_convertible(oc_const_char(),OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCExplicit))
+}
+
+example "TC160-types-explicit-2-7" {
+    assert(¬(oc_convertible(oc_const_char(),OCNumber,OCExplicit)))
+}
+
+example "TC160-types-explicit-2-8" {
+    assert(¬(oc_convertible(oc_const_char(),OCCode,OCExplicit)))
+}
+
+example "TC160-types-explicit-2-9" {
+    assert(¬(oc_convertible(oc_const_char(),OCInvalid,OCExplicit)))
+}
+
+example "TC160-types-explicit-3-0" {
+    assert(oc_convertible(OCData(TDInteger(TDInt)),oc_void(),OCExplicit))
+}
+
+example "TC160-types-explicit-3-1" {
+    assert(oc_convertible(OCData(TDInteger(TDInt)),oc_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-3-2" {
+    assert(oc_convertible(OCData(TDInteger(TDInt)),oc_const_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-3-3" {
+    assert(oc_convertible(OCData(TDInteger(TDInt)),OCData(TDInteger(TDInt)),OCExplicit))
+}
+
+example "TC160-types-explicit-3-4" {
+    assert(oc_convertible(OCData(TDInteger(TDInt)),OCData(TDStruct(cf_id(1))),OCExplicit))
+}
+
+example "TC160-types-explicit-3-5" {
+    assert(oc_convertible(OCData(TDInteger(TDInt)),OCData(TDPointer(TDInteger(TDChar))),OCExplicit))
+}
+
+example "TC160-types-explicit-3-6" {
+    assert(oc_convertible(OCData(TDInteger(TDInt)),OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCExplicit))
+}
+
+example "TC160-types-explicit-3-7" {
+    assert(¬(oc_convertible(OCData(TDInteger(TDInt)),OCNumber,OCExplicit)))
+}
+
+example "TC160-types-explicit-3-8" {
+    assert(¬(oc_convertible(OCData(TDInteger(TDInt)),OCCode,OCExplicit)))
+}
+
+example "TC160-types-explicit-3-9" {
+    assert(¬(oc_convertible(OCData(TDInteger(TDInt)),OCInvalid,OCExplicit)))
+}
+
+example "TC160-types-explicit-4-0" {
+    assert(oc_convertible(OCData(TDStruct(cf_id(1))),oc_void(),OCExplicit))
+}
+
+example "TC160-types-explicit-4-1" {
+    assert(oc_convertible(OCData(TDStruct(cf_id(1))),oc_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-4-2" {
+    assert(oc_convertible(OCData(TDStruct(cf_id(1))),oc_const_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-4-3" {
+    assert(oc_convertible(OCData(TDStruct(cf_id(1))),OCData(TDInteger(TDInt)),OCExplicit))
+}
+
+example "TC160-types-explicit-4-4" {
+    assert(oc_convertible(OCData(TDStruct(cf_id(1))),OCData(TDStruct(cf_id(1))),OCExplicit))
+}
+
+example "TC160-types-explicit-4-5" {
+    assert(oc_convertible(OCData(TDStruct(cf_id(1))),OCData(TDPointer(TDInteger(TDChar))),OCExplicit))
+}
+
+example "TC160-types-explicit-4-6" {
+    assert(oc_convertible(OCData(TDStruct(cf_id(1))),OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCExplicit))
+}
+
+example "TC160-types-explicit-4-7" {
+    assert(¬(oc_convertible(OCData(TDStruct(cf_id(1))),OCNumber,OCExplicit)))
+}
+
+example "TC160-types-explicit-4-8" {
+    assert(¬(oc_convertible(OCData(TDStruct(cf_id(1))),OCCode,OCExplicit)))
+}
+
+example "TC160-types-explicit-4-9" {
+    assert(¬(oc_convertible(OCData(TDStruct(cf_id(1))),OCInvalid,OCExplicit)))
+}
+
+example "TC160-types-explicit-5-0" {
+    assert(oc_convertible(OCData(TDPointer(TDInteger(TDChar))),oc_void(),OCExplicit))
+}
+
+example "TC160-types-explicit-5-1" {
+    assert(oc_convertible(OCData(TDPointer(TDInteger(TDChar))),oc_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-5-2" {
+    assert(oc_convertible(OCData(TDPointer(TDInteger(TDChar))),oc_const_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-5-3" {
+    assert(oc_convertible(OCData(TDPointer(TDInteger(TDChar))),OCData(TDInteger(TDInt)),OCExplicit))
+}
+
+example "TC160-types-explicit-5-4" {
+    assert(oc_convertible(OCData(TDPointer(TDInteger(TDChar))),OCData(TDStruct(cf_id(1))),OCExplicit))
+}
+
+example "TC160-types-explicit-5-5" {
+    assert(oc_convertible(OCData(TDPointer(TDInteger(TDChar))),OCData(TDPointer(TDInteger(TDChar))),OCExplicit))
+}
+
+example "TC160-types-explicit-5-6" {
+    assert(oc_convertible(OCData(TDPointer(TDInteger(TDChar))),OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCExplicit))
+}
+
+example "TC160-types-explicit-5-7" {
+    assert(¬(oc_convertible(OCData(TDPointer(TDInteger(TDChar))),OCNumber,OCExplicit)))
+}
+
+example "TC160-types-explicit-5-8" {
+    assert(¬(oc_convertible(OCData(TDPointer(TDInteger(TDChar))),OCCode,OCExplicit)))
+}
+
+example "TC160-types-explicit-5-9" {
+    assert(¬(oc_convertible(OCData(TDPointer(TDInteger(TDChar))),OCInvalid,OCExplicit)))
+}
+
+example "TC160-types-explicit-6-0" {
+    assert(oc_convertible(OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),oc_void(),OCExplicit))
+}
+
+example "TC160-types-explicit-6-1" {
+    assert(oc_convertible(OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),oc_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-6-2" {
+    assert(oc_convertible(OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),oc_const_char(),OCExplicit))
+}
+
+example "TC160-types-explicit-6-3" {
+    assert(oc_convertible(OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCData(TDInteger(TDInt)),OCExplicit))
+}
+
+example "TC160-types-explicit-6-4" {
+    assert(oc_convertible(OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCData(TDStruct(cf_id(1))),OCExplicit))
+}
+
+example "TC160-types-explicit-6-5" {
+    assert(oc_convertible(OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCData(TDPointer(TDInteger(TDChar))),OCExplicit))
+}
+
+example "TC160-types-explicit-6-6" {
+    assert(oc_convertible(OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCExplicit))
+}
+
+example "TC160-types-explicit-6-7" {
+    assert(¬(oc_convertible(OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCNumber,OCExplicit)))
+}
+
+example "TC160-types-explicit-6-8" {
+    assert(¬(oc_convertible(OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCCode,OCExplicit)))
+}
+
+example "TC160-types-explicit-6-9" {
+    assert(¬(oc_convertible(OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCInvalid,OCExplicit)))
+}
+
+example "TC160-types-explicit-7-0" {
+    assert(¬(oc_convertible(OCNumber,oc_void(),OCExplicit)))
+}
+
+example "TC160-types-explicit-7-1" {
+    assert(¬(oc_convertible(OCNumber,oc_char(),OCExplicit)))
+}
+
+example "TC160-types-explicit-7-2" {
+    assert(¬(oc_convertible(OCNumber,oc_const_char(),OCExplicit)))
+}
+
+example "TC160-types-explicit-7-3" {
+    assert(¬(oc_convertible(OCNumber,OCData(TDInteger(TDInt)),OCExplicit)))
+}
+
+example "TC160-types-explicit-7-4" {
+    assert(¬(oc_convertible(OCNumber,OCData(TDStruct(cf_id(1))),OCExplicit)))
+}
+
+example "TC160-types-explicit-7-5" {
+    assert(¬(oc_convertible(OCNumber,OCData(TDPointer(TDInteger(TDChar))),OCExplicit)))
+}
+
+example "TC160-types-explicit-7-6" {
+    assert(¬(oc_convertible(OCNumber,OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCExplicit)))
+}
+
+example "TC160-types-explicit-7-7" {
+    assert(¬(oc_convertible(OCNumber,OCNumber,OCExplicit)))
+}
+
+example "TC160-types-explicit-7-8" {
+    assert(¬(oc_convertible(OCNumber,OCCode,OCExplicit)))
+}
+
+example "TC160-types-explicit-7-9" {
+    assert(¬(oc_convertible(OCNumber,OCInvalid,OCExplicit)))
+}
+
+example "TC160-types-explicit-8-0" {
+    assert(¬(oc_convertible(OCCode,oc_void(),OCExplicit)))
+}
+
+example "TC160-types-explicit-8-1" {
+    assert(¬(oc_convertible(OCCode,oc_char(),OCExplicit)))
+}
+
+example "TC160-types-explicit-8-2" {
+    assert(¬(oc_convertible(OCCode,oc_const_char(),OCExplicit)))
+}
+
+example "TC160-types-explicit-8-3" {
+    assert(¬(oc_convertible(OCCode,OCData(TDInteger(TDInt)),OCExplicit)))
+}
+
+example "TC160-types-explicit-8-4" {
+    assert(¬(oc_convertible(OCCode,OCData(TDStruct(cf_id(1))),OCExplicit)))
+}
+
+example "TC160-types-explicit-8-5" {
+    assert(¬(oc_convertible(OCCode,OCData(TDPointer(TDInteger(TDChar))),OCExplicit)))
+}
+
+example "TC160-types-explicit-8-6" {
+    assert(¬(oc_convertible(OCCode,OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCExplicit)))
+}
+
+example "TC160-types-explicit-8-7" {
+    assert(¬(oc_convertible(OCCode,OCNumber,OCExplicit)))
+}
+
+example "TC160-types-explicit-8-8" {
+    assert(¬(oc_convertible(OCCode,OCCode,OCExplicit)))
+}
+
+example "TC160-types-explicit-8-9" {
+    assert(¬(oc_convertible(OCCode,OCInvalid,OCExplicit)))
+}
+
+example "TC160-types-explicit-9-0" {
+    assert(¬(oc_convertible(OCInvalid,oc_void(),OCExplicit)))
+}
+
+example "TC160-types-explicit-9-1" {
+    assert(¬(oc_convertible(OCInvalid,oc_char(),OCExplicit)))
+}
+
+example "TC160-types-explicit-9-2" {
+    assert(¬(oc_convertible(OCInvalid,oc_const_char(),OCExplicit)))
+}
+
+example "TC160-types-explicit-9-3" {
+    assert(¬(oc_convertible(OCInvalid,OCData(TDInteger(TDInt)),OCExplicit)))
+}
+
+example "TC160-types-explicit-9-4" {
+    assert(¬(oc_convertible(OCInvalid,OCData(TDStruct(cf_id(1))),OCExplicit)))
+}
+
+example "TC160-types-explicit-9-5" {
+    assert(¬(oc_convertible(OCInvalid,OCData(TDPointer(TDInteger(TDChar))),OCExplicit)))
+}
+
+example "TC160-types-explicit-9-6" {
+    assert(¬(oc_convertible(OCInvalid,OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCExplicit)))
+}
+
+example "TC160-types-explicit-9-7" {
+    assert(¬(oc_convertible(OCInvalid,OCNumber,OCExplicit)))
+}
+
+example "TC160-types-explicit-9-8" {
+    assert(¬(oc_convertible(OCInvalid,OCCode,OCExplicit)))
+}
+
+example "TC160-types-explicit-9-9" {
+    assert(¬(oc_convertible(OCInvalid,OCInvalid,OCExplicit)))
+}
+
+example "TC160-types-implicit-0" {
+    assert(oc_convertible(oc_char(),oc_const_char(),OCImplicit))
+}
+
+example "TC160-types-implicit-1" {
+    assert(¬(oc_convertible(oc_const_char(),oc_char(),OCImplicit)))
+}
+
+example "TC160-types-implicit-2" {
+    assert(¬(oc_convertible(oc_const_char(),oc_void(),OCImplicit)))
+}
+
+example "TC160-types-implicit-3" {
+    assert(¬(oc_convertible(oc_char(),OCData(TDInteger(TDInt)),OCImplicit)))
+}
+
+example "TC160-types-implicit-4" {
+    assert(oc_convertible(oc_void(),oc_char(),OCImplicit))
+}
+
+example "TC160-types-implicit-5" {
+    assert(oc_convertible(oc_char(),oc_void(),OCImplicit))
+}
+
+example "TC160-types-implicit-6" {
+    assert(oc_convertible(oc_void(),oc_const_char(),OCImplicit))
+}
+
+example "TC160-types-implicit-7" {
+    assert(¬(oc_convertible(OCData(TDPointer(TDInteger(TDChar))),OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCImplicit)))
+}
+
+example "TC160-types-implicit-8" {
+    assert(¬(oc_convertible(OCData(TDPointer(TDQualified(TDInteger(TDChar),cf_u(1)))),OCData(TDPointer(TDInteger(TDChar))),OCImplicit)))
+}
+
+example "TC160-types-implicit-9" {
+    assert(oc_convertible(OCData(TDPointer(TDInteger(TDChar))),OCData(TDPointer(TDInteger(TDChar))),OCImplicit))
+}
+
+example "TC160-types-qualifier-0" {
+    assert(¬(oc_convertible(oc_void(),OCData(TDQualified(TDInteger(TDChar),cf_u(0))),OCExplicit)))
+}
+
+example "TC160-types-qualifier-1" {
+    assert(oc_convertible(oc_void(),OCData(TDQualified(TDInteger(TDChar),cf_u(1))),OCExplicit))
+}
+
+example "TC160-types-qualifier-2" {
+    assert(oc_convertible(oc_void(),OCData(TDQualified(TDInteger(TDChar),cf_u(2))),OCExplicit))
+}
+
+example "TC160-types-qualifier-3" {
+    assert(oc_convertible(oc_void(),OCData(TDQualified(TDInteger(TDChar),cf_u(3))),OCExplicit))
+}
+
+example "TC160-types-qualifier-4" {
+    assert(¬(oc_convertible(oc_void(),OCData(TDQualified(TDInteger(TDChar),cf_u(4))),OCExplicit)))
+}
+
+example "TC160-types-qualifier-8" {
+    assert(¬(oc_convertible(oc_void(),OCData(TDQualified(TDInteger(TDChar),cf_u(8))),OCExplicit)))
+}
+
+example "TC160-types-nested-cv" {
+    assert(¬(oc_convertible(oc_char(),OCData(TDQualified(TDQualified(TDVoid,cf_u(1)),cf_u(2))),OCExplicit)))
+}
+
+example "TC160-types-evaluated" {
+    assert(oc_cast_parse(oc_void(),oc_char(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_u(1),cf_no()))
+}
+
+example "TC160-types-sizeof" {
+    assert(oc_cast_parse(oc_void(),oc_char(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(0),cf_no()))
+}
+
+example "TC160-types-syntax-0-OCNumber" {
+    assert(¬(oc_cast_parse(OCNumber,oc_char(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_u(1),cf_no())))
+}
+
+example "TC160-types-syntax-1-OCCode" {
+    assert(¬(oc_cast_parse(oc_void(),OCCode,cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_u(1),cf_no())))
+}
+
+example "TC160-types-syntax-2-cf_no" {
+    assert(¬(oc_cast_parse(oc_void(),oc_char(),cf_no(),cf_yes(),cf_yes(),cf_no(),cf_u(1),cf_no())))
+}
+
+example "TC160-types-syntax-3-cf_no" {
+    assert(¬(oc_cast_parse(oc_void(),oc_char(),cf_yes(),cf_no(),cf_yes(),cf_no(),cf_u(1),cf_no())))
+}
+
+example "TC160-types-syntax-4-cf_no" {
+    assert(¬(oc_cast_parse(oc_void(),oc_char(),cf_yes(),cf_yes(),cf_no(),cf_no(),cf_u(1),cf_no())))
+}
+
+example "TC160-types-syntax-5-cf_yes" {
+    assert(¬(oc_cast_parse(oc_void(),oc_char(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(1),cf_no())))
+}
+
+example "TC160-types-syntax-6-0" {
+    assert(¬(oc_cast_parse(oc_void(),oc_char(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_u(0),cf_no())))
+}
+
+example "TC160-types-syntax-6-2" {
+    assert(¬(oc_cast_parse(oc_void(),oc_char(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_u(2),cf_no())))
+}
+
+example "TC160-types-syntax-7-cf_yes" {
+    assert(¬(oc_cast_parse(oc_void(),oc_char(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_u(1),cf_yes())))
+}

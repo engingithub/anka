@@ -1,0 +1,41 @@
+// TC160. The declared signature controls the call. A cast consumes the
+// returned data value only after the target, packet and return checks.
+import "anka110_object_casts_gnu_core.kleis"
+import "anka110_const_strings_calls_core.kleis"
+import "anka110_calls_layout_core.kleis"
+// The keys come from structurally validated types in the same scope.
+// malloc(int) returns void *. A consumer's char * view is not a provider.
+define oc_malloc(k : CSIKeys) = CASignature(csi_wire(CSIMem,k),cf_u(1),cf_no(),
+ CAFill(CAInteger(TDInt),cf_u(1),CAVoid))
+define oc_link(k : CSIKeys,caller : CASignature,provider : CASignature,
+ actual : CATypes,count : BitVec64,limit : BitVec64) =
+ csi_keys(k) ∧ ca_compatible(oc_malloc(k),caller) ∧ ca_compatible(caller,provider) ∧
+ ca_arguments(caller,actual,count,limit)
+define oc_call(k : CSIKeys,caller : CASignature,provider : CASignature,
+ actual : CATypes,count : BitVec64,limit : BitVec64,c : CAControl,v : CAValue,
+ t : IFTarget,b : IFBinding,metadata : Bool,current : Bool,execute : Bool,
+ entry : Bool,packet : Bool,reserved : Bool,depth : BitVec64) =
+ inl_indirect_call(c,v,t,b,metadata ∧ oc_link(k,caller,provider,actual,count,limit),
+ current,execute,entry,packet,reserved,depth)
+define oc_after_return(x : OCResult,c : CAControl,minted : BitVec64,
+ obj : BitVec64,now : BitVec64,gen : BitVec64,epoch : BitVec64,
+ authenticated : Bool,released : Bool,execute : Bool,reg : BitVec64) =
+ if reg=cf_u(0) ∧ ca_return_ok(c,minted,obj,now,gen,epoch,authenticated,released,execute)
+ then oc_heap(x,cf_yes()) else OCDenied
+define oc_argument(x : OCResult,l : CALayout,variadic : Bool,count : BitVec64,bytes : BitVec64,
+ result : CALayout) =
+ oc_typed(x,oc_char()) ∧ ca_place_ok(l,cf_u(1),variadic,count,bytes) ∧
+ result=ca_place(l,cf_u(1),variadic,count,bytes)
+define oc_direct(k : CSIKeys,caller : CASignature,provider : CASignature,
+ actual : CATypes,count : BitVec64,limit : BitVec64,c : CAControl,v : CAValue,
+ t : IFTarget,b : IFBinding,unit : BitVec64,key : IFKey,metadata : Bool,current : Bool,
+ execute : Bool,entry : Bool,packet : Bool,reserved : Bool,depth : BitVec64) =
+ inl_direct_call(c,v,t,b,unit,key,metadata ∧ oc_link(k,caller,provider,actual,count,limit),
+ current,execute,entry,packet,reserved,depth)
+// The authenticated argument packet contains the complete protected pair.
+// Revocation of the packet and expiry of its referent are independent.
+define oc_packet(x : OCResult,p : CAPacket,o : BitVec64,c : BitVec64,e : BitVec64,
+ at : BitVec64,live : Bool,observed : CAValue) =
+ ca_packet_read(p,o,c,e,at,cf_u(1),live) ∧
+ (match x { OCView(t,q,v) => oc_shape(q,v) ∧ t=oc_char() ∧ q=observed |
+ OCNull(t) => t=oc_char() ∧ observed=CANull(cf_u(1)) | OCDenied => cf_no() })

@@ -1,0 +1,154 @@
+// Generated TC160 witnesses. Edit the generator.
+import "anka110_object_casts_reuse_core.kleis"
+
+example "TC160-reuse-restore-0" {
+    assert(¬(oc_erased(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()))))
+}
+
+example "TC160-reuse-read-0" {
+    assert(¬(oc_use(oc_erased(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char()),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),cf_u(1),cf_u(1),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "TC160-reuse-restore-1" {
+    assert(¬(oc_erased(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no())),oc_char())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no()))))
+}
+
+example "TC160-reuse-read-1" {
+    assert(¬(oc_use(oc_erased(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no())),oc_char()),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),cf_u(1),cf_u(1),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "TC160-reuse-restore-7" {
+    assert(¬(oc_erased(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no())),oc_char())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no()))))
+}
+
+example "TC160-reuse-read-7" {
+    assert(¬(oc_use(oc_erased(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no())),oc_char()),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),cf_u(1),cf_u(1),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "TC160-reuse-restore-15" {
+    assert(¬(oc_erased(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no())),oc_char())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no()))))
+}
+
+example "TC160-reuse-read-15" {
+    assert(¬(oc_use(oc_erased(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no())),oc_char()),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),cf_u(1),cf_u(1),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "TC160-reuse-restore-16" {
+    assert(¬(oc_erased(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no())),oc_char())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no()))))
+}
+
+example "TC160-reuse-read-16" {
+    assert(¬(¬(oc_use(oc_erased(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no())),oc_char()),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),cf_u(1),cf_u(1),cf_no(),cf_yes(),cf_yes()))))
+}
+
+example "TC160-reuse-borrow-CSIShared-0" {
+    assert(¬(oc_reborrow(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),CSIShared,cf_u(8),cf_u(8),cf_no(),cf_yes())))
+}
+
+example "TC160-reuse-borrow-CSIShared-1" {
+    assert(¬(¬(oc_reborrow(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),CSIShared,cf_u(8),cf_u(8),cf_yes(),cf_yes()))))
+}
+
+example "TC160-reuse-borrow-CSIExclusive-0" {
+    assert(¬(oc_reborrow(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),CSIExclusive,cf_u(8),cf_u(8),cf_no(),cf_yes())))
+}
+
+example "TC160-reuse-borrow-CSIExclusive-1" {
+    assert(¬(oc_reborrow(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),CSIExclusive,cf_u(8),cf_u(8),cf_yes(),cf_yes())))
+}
+
+example "TC160-reuse-borrow-CSIRawConst-0" {
+    assert(¬(oc_reborrow(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),CSIRawConst,cf_u(8),cf_u(8),cf_no(),cf_yes())))
+}
+
+example "TC160-reuse-borrow-CSIRawConst-1" {
+    assert(¬(¬(oc_reborrow(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),CSIRawConst,cf_u(8),cf_u(8),cf_yes(),cf_yes()))))
+}
+
+example "TC160-reuse-borrow-CSIRawMut-0" {
+    assert(¬(oc_reborrow(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),CSIRawMut,cf_u(8),cf_u(8),cf_no(),cf_yes())))
+}
+
+example "TC160-reuse-borrow-CSIRawMut-1" {
+    assert(¬(oc_reborrow(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),CSIRawMut,cf_u(8),cf_u(8),cf_yes(),cf_yes())))
+}
+
+example "TC160-reuse-span-0" {
+    assert(¬(¬(oc_reborrow(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),CSIRawMut,cf_u(7),cf_u(8),cf_yes(),cf_yes()))))
+}
+
+example "TC160-reuse-span-1" {
+    assert(¬(¬(oc_reborrow(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),CSIRawMut,cf_u(17),cf_u(8),cf_yes(),cf_yes()))))
+}
+
+example "TC160-reuse-span-2" {
+    assert(¬(¬(oc_reborrow(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),CSIRawMut,cf_u(16),cf_u(1),cf_yes(),cf_no()))))
+}
+
+example "TC160-reuse-immutable-root" {
+    assert(¬(¬(oc_reborrow(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_yes())),OCUse(cf_u(7),bvconst(2,32),cf_yes(),cf_yes(),SMAccess(STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_yes()),STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),CSIRawMut,cf_u(8),cf_u(1),cf_yes(),cf_yes()))))
+}
+
+example "TC160-reuse-new-slot" {
+    assert(¬(oc_copy_alias(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(10),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(3),cf_u(3),cf_u(4),cf_u(4),cf_yes(),cf_yes())))
+}
+
+example "TC160-reuse-same-slot" {
+    assert(¬(oc_copy_alias(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(3),cf_u(3),cf_u(4),cf_u(4),cf_yes(),cf_yes())))
+}
+
+example "TC160-reuse-alias-1-24" {
+    assert(¬(¬(oc_copy_alias(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(10),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no())),cf_u(3),cf_u(3),cf_u(4),cf_u(4),cf_yes(),cf_yes()))))
+}
+
+example "TC160-reuse-alias-1-25" {
+    assert(¬(¬(oc_copy_alias(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(17),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(17),cf_u(0),cf_no())),cf_u(3),cf_u(3),cf_u(4),cf_u(4),cf_yes(),cf_yes()))))
+}
+
+example "TC160-reuse-alias-1-26" {
+    assert(¬(¬(oc_copy_alias(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(7),bvconst(3,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(3),cf_u(3),cf_u(4),cf_u(4),cf_yes(),cf_yes()))))
+}
+
+example "TC160-reuse-alias-3-27" {
+    assert(¬(¬(oc_copy_alias(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(10),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(3),cf_u(9),cf_u(4),cf_u(4),cf_yes(),cf_yes()))))
+}
+
+example "TC160-reuse-alias-5-28" {
+    assert(¬(¬(oc_copy_alias(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(10),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(3),cf_u(3),cf_u(4),cf_u(8),cf_yes(),cf_yes()))))
+}
+
+example "TC160-reuse-alias-6-29" {
+    assert(¬(¬(oc_copy_alias(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(10),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(3),cf_u(3),cf_u(4),cf_u(4),cf_no(),cf_yes()))))
+}
+
+example "TC160-reuse-alias-7-30" {
+    assert(¬(¬(oc_copy_alias(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(10),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(3),cf_u(3),cf_u(4),cf_u(4),cf_yes(),cf_no()))))
+}
+
+example "TC160-reuse-element-0-16" {
+    assert(¬(oc_pair_at(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(8),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(16))=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()))))
+}
+
+example "TC160-reuse-element-1-32" {
+    assert(¬(oc_pair_at(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(8),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(1),cf_u(32))=OCView(oc_char(),CADataValue(cf_u(8),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()))))
+}
+
+example "TC160-reuse-element-1-31" {
+    assert(¬(oc_pair_at(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(8),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(1),cf_u(31))=OCDenied))
+}
+
+example "TC160-reuse-element-0-8" {
+    assert(¬(oc_pair_at(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(8),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(8))=OCDenied))
+}
+
+example "TC160-reuse-element-2-64" {
+    assert(¬(oc_pair_at(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(8),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(2),cf_u(64))=OCDenied))
+}
+
+example "TC160-reuse-element-1152921504606846976-32" {
+    assert(¬(oc_pair_at(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(8),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(1152921504606846976),cf_u(32))=OCDenied))
+}
+
+example "TC160-reuse-element-18446744073709551615-18446744073709551615" {
+    assert(¬(oc_pair_at(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(8),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(18446744073709551615),cf_u(18446744073709551615))=OCDenied))
+}

@@ -1,0 +1,32 @@
+// TC160. CAValue carries the two-lane protected data kind, slot, generation
+// and union guard. STView records backing identity and scope. Neither a
+// source address nor a type key constructs either of these observations.
+import "anka110_object_casts_types_core.kleis"
+import "anka110_calls_storage_core.kleis"
+import "anka110_strings_memory_core.kleis"
+data OCResult = OCDenied | OCNull(target : OCType) |
+ OCView(target : OCType,pair : CAValue,scope : STView)
+// The slot to backing association comes from authenticated provenance.
+// Shape alone is insufficient. Liveness and use permission are rechecked
+// separately. A retained stale pair must never acquire the new generation.
+define oc_from_literal(t : OCType,k : TDIntKind,n : BitVec64,literal : Bool) : OCResult =
+ if oc_literal(t,k,n,literal) then OCNull(t) else OCDenied
+define oc_shape(p : CAValue,v : STView) = match p {
+ CADataValue(s,g,x,l,h,u) => bvult(s,cf_u(4294967295)) ∧ g≠bvconst(0,32) ∧ l=st_begin(v) ∧ h=st_end(v) ∧
+ x=st_position(v) ∧ bvule(l,x) ∧ bvule(x,h) | other => cf_no() }
+define oc_form(s : OCType,d : OCType,r : OCRoute,p : CAValue,v : STView,bound : Bool) : OCResult =
+ if ¬oc_convertible(s,d,r) then OCDenied
+ else if p=CANull(cf_u(1)) then OCNull(d)
+ else if bound ∧ oc_shape(p,v) then OCView(d,p,v) else OCDenied
+define oc_cast(x : OCResult,d : OCType) : OCResult =
+ match x { OCDenied => OCDenied |
+ OCNull(t) => if oc_convertible(t,d,OCExplicit) then OCNull(d) else OCDenied |
+ OCView(t,p,v) => oc_form(t,d,OCExplicit,p,v,cf_yes()) }
+// Only established OCResult values enter the second leg.
+define oc_roundtrip(t : OCType,p : CAValue,v : STView,bound : Bool) =
+ oc_cast(oc_form(t,oc_void(),OCExplicit,p,v,bound),t)
+define oc_trace(x : OCResult,d : OCType,y : OCResult,reads : BitVec64,writes : BitVec64,
+ rebuilt : Bool,rebound : Bool) =
+ x≠OCDenied ∧ y≠OCDenied ∧ y=oc_cast(x,d) ∧ reads=cf_u(0) ∧ writes=cf_u(0) ∧ ¬rebuilt ∧ ¬rebound
+define oc_publish(old : OCResult,candidate : OCResult,both : Bool,ready : Bool) =
+ if candidate≠OCDenied ∧ both ∧ ready then candidate else old

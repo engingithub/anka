@@ -1,0 +1,27 @@
+// TC160. Inputs are resolved after C value conversion, with aliases
+// expanded and array decay performed only where the source context permits.
+// OCData holds the immediate pointee. TC137 has no function constructor.
+import "anka110_types_conversions_core.kleis"
+import "anka110_const_strings_qualifiers_core.kleis"
+data OCType = OCData(pointee : TDType) | OCCode | OCNumber | OCInvalid
+data OCRoute = OCExplicit | OCImplicit
+define oc_normal(t : TDType) =
+ td_qualifiers(td_cv(t)) ∧ (match td_base(t) { TDQualified(v,q) => cf_no() | other => cf_yes() }) ∧ t=td_qualify(td_base(t),td_cv(t))
+// Resolved data pointers (including void) retain their data kind. An explicit
+// change of static pointee is not a proof that a load or a store is legal.
+define oc_convertible(s : OCType,d : OCType,r : OCRoute) : Bool =
+ match s { OCData(a) => match d { OCData(b) =>
+ oc_normal(a) ∧ oc_normal(b) ∧
+ (r=OCExplicit ∨ td_qualify_pointer(TDPointer(a),TDPointer(b))) |
+ other => cf_no() } | other => cf_no() }
+// Pre-existing integer null route. The TC127 literal judgment is stronger
+// than "evaluated to zero". No pointer-to-integer conversion is introduced.
+define oc_literal(t : OCType,k : TDIntKind,n : BitVec64,literal : Bool) =
+ t=OCData(TDVoid) ∧ td_null_constant(k,n,literal)
+define oc_char() = OCData(TDInteger(TDChar))
+define oc_void() = OCData(TDVoid)
+define oc_const_char() = OCData(td_qualify(TDInteger(TDChar),cf_u(1)))
+define oc_cast_parse(s : OCType,d : OCType,type_name : Bool,closed : Bool,
+ operand : Bool,unevaluated : Bool,visits : BitVec64,lvalue : Bool) =
+ type_name ∧ closed ∧ operand ∧ oc_convertible(s,d,OCExplicit) ∧ ¬lvalue ∧
+ visits=(if unevaluated then cf_u(0) else cf_u(1))

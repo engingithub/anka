@@ -1,0 +1,114 @@
+// Generated TC160 witnesses. Edit the generator.
+import "anka110_object_casts_gnu_core.kleis"
+
+example "TC160-gnu-choose-1-1-1" {
+    assert(oc_choose(cf_u(1),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCDenied,cf_yes(),cf_yes(),cf_u(1),cf_u(1),cf_u(0))=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())))
+}
+
+example "TC160-gnu-choose-1-1023-1" {
+    assert(oc_choose(cf_u(1023),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCDenied,cf_yes(),cf_yes(),cf_u(1),cf_u(1),cf_u(0))=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())))
+}
+
+example "TC160-gnu-choose-1-1024-1" {
+    assert(oc_choose(cf_u(1024),cf_u(1),cf_u(1024),OCDenied,OCView(oc_void(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())),cf_yes(),cf_yes(),cf_u(1),cf_u(0),cf_u(1))=OCView(oc_char(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())))
+}
+
+example "TC160-gnu-choose-1-512-513" {
+    assert(oc_choose(cf_u(512),cf_u(513),cf_u(1024),OCDenied,OCView(oc_void(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())),cf_yes(),cf_yes(),cf_u(1),cf_u(0),cf_u(1))=OCView(oc_char(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())))
+}
+
+example "TC160-gnu-failed-allocation-1" {
+    assert(oc_choose(cf_u(1024),cf_u(1),cf_u(1024),OCDenied,OCNull(oc_void()),cf_yes(),cf_yes(),cf_u(1),cf_u(0),cf_u(1))=OCNull(oc_char()))
+}
+
+example "TC160-gnu-choose-0-1-1" {
+    assert(oc_choose(cf_u(1),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCDenied,cf_no(),cf_yes(),cf_u(1),cf_u(1),cf_u(0))=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())))
+}
+
+example "TC160-gnu-choose-0-1023-1" {
+    assert(oc_choose(cf_u(1023),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCDenied,cf_no(),cf_yes(),cf_u(1),cf_u(1),cf_u(0))=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())))
+}
+
+example "TC160-gnu-choose-0-1024-1" {
+    assert(oc_choose(cf_u(1024),cf_u(1),cf_u(1024),OCDenied,OCView(oc_void(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())),cf_no(),cf_yes(),cf_u(1),cf_u(0),cf_u(1))=OCView(oc_char(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())))
+}
+
+example "TC160-gnu-choose-0-512-513" {
+    assert(oc_choose(cf_u(512),cf_u(513),cf_u(1024),OCDenied,OCView(oc_void(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())),cf_no(),cf_yes(),cf_u(1),cf_u(0),cf_u(1))=OCView(oc_char(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())))
+}
+
+example "TC160-gnu-failed-allocation-0" {
+    assert(oc_choose(cf_u(1024),cf_u(1),cf_u(1024),OCDenied,OCNull(oc_void()),cf_no(),cf_yes(),cf_u(1),cf_u(0),cf_u(1))=OCNull(oc_char()))
+}
+
+example "TC160-gnu-enter-local" {
+    assert(oc_enter(OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no()))))
+}
+
+example "TC160-gnu-enter-heap" {
+    assert(oc_enter(OCView(oc_char(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no()))))
+}
+
+example "TC160-gnu-skip-null" {
+    assert(¬(oc_enter(OCNull(oc_char()))))
+}
+
+example "TC160-gnu-reject-0-1844" {
+    assert(oc_choose(cf_u(18446744073709551615),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCView(oc_void(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())),cf_yes(),cf_yes(),cf_u(1),cf_u(0),cf_u(1))=OCDenied)
+}
+
+example "TC160-gnu-reject-1-0" {
+    assert(oc_choose(cf_u(1024),cf_u(0),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCView(oc_void(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())),cf_yes(),cf_yes(),cf_u(1),cf_u(0),cf_u(1))=OCDenied)
+}
+
+example "TC160-gnu-reject-4-OCDe" {
+    assert(oc_choose(cf_u(1024),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCDenied,cf_yes(),cf_yes(),cf_u(1),cf_u(0),cf_u(1))=OCDenied)
+}
+
+example "TC160-gnu-reject-4-OCVi" {
+    assert(oc_choose(cf_u(1024),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),cf_yes(),cf_yes(),cf_u(1),cf_u(0),cf_u(1))=OCDenied)
+}
+
+example "TC160-gnu-reject-6-cf_n" {
+    assert(oc_choose(cf_u(1024),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCView(oc_void(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())),cf_yes(),cf_no(),cf_u(1),cf_u(0),cf_u(1))=OCDenied)
+}
+
+example "TC160-gnu-reject-7-0" {
+    assert(oc_choose(cf_u(1024),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCView(oc_void(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())),cf_yes(),cf_yes(),cf_u(0),cf_u(0),cf_u(1))=OCDenied)
+}
+
+example "TC160-gnu-reject-7-2" {
+    assert(oc_choose(cf_u(1024),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCView(oc_void(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())),cf_yes(),cf_yes(),cf_u(2),cf_u(0),cf_u(1))=OCDenied)
+}
+
+example "TC160-gnu-reject-8-1" {
+    assert(oc_choose(cf_u(1024),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCView(oc_void(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())),cf_yes(),cf_yes(),cf_u(1),cf_u(1),cf_u(1))=OCDenied)
+}
+
+example "TC160-gnu-reject-9-0" {
+    assert(oc_choose(cf_u(1024),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCView(oc_void(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())),cf_yes(),cf_yes(),cf_u(1),cf_u(0),cf_u(0))=OCDenied)
+}
+
+example "TC160-gnu-reject-9-2" {
+    assert(oc_choose(cf_u(1024),cf_u(1),cf_u(1024),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1024),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1024),cf_u(0),cf_no())),OCView(oc_void(),CADataValue(cf_u(11),bvconst(2,32),cf_u(0),cf_u(0),cf_u(1025),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(1025),cf_u(0),cf_no())),cf_yes(),cf_yes(),cf_u(1),cf_u(0),cf_u(2))=OCDenied)
+}
+
+example "TC160-gnu-count-0" {
+    assert(oc_size_domain(cf_u(9223372036854775806),cf_u(1),cf_u(1024)))
+}
+
+example "TC160-gnu-count-1" {
+    assert(¬(oc_size_domain(cf_u(9223372036854775807),cf_u(1),cf_u(1024))))
+}
+
+example "TC160-gnu-count-2" {
+    assert(¬(oc_size_domain(cf_u(18446744073709551615),cf_u(1),cf_u(1024))))
+}
+
+example "TC160-gnu-count-3" {
+    assert(¬(oc_size_domain(cf_u(0),cf_u(1),cf_u(1024))))
+}
+
+example "TC160-gnu-sum-all" {
+    assert(∀ x : BitVec64 . oc_sum_ok(x,cf_u(1))=bvult(x,cf_max()))
+}

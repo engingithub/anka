@@ -1,0 +1,33 @@
+// TC160 cross-project obligations. No Rust or Cranelift wire encoding is
+// imported. A byte address observation is not a protected input.
+import "anka110_object_casts_access_core.kleis"
+import "anka110_const_strings_cranelift_core.kleis"
+define oc_erased(s : OCResult,t : OCType) = oc_cast(oc_cast(s,oc_void()),t)
+// The Cranelift wrapper tracks root and the SSA identity of the count.
+// This extra forwarding proof is deliberately separate from C cast typing.
+// A distinct slot is possible only for an independently authenticated
+// wrapper result. Keep the same cursor, range, guard and backing view.
+define oc_alias_pair(p : CAValue,q : CAValue) = match p {
+ CADataValue(s,g,x,l,h,u) => match q {
+ CADataValue(a,b,y,m,n,w) => (a≠s ∨ g=b) ∧ x=y ∧ l=m ∧ h=n ∧ u=w |
+ other => cf_no() } | other => cf_no() }
+define oc_copy_alias(original : OCResult,returned : OCResult,root : BitVec64,
+ actual_root : BitVec64,count_id : BitVec64,forward_id : BitVec64,writable : Bool,
+ transfer : Bool) =
+ match original { OCView(t,p,v) => oc_shape(p,v) ∧ ¬st_readonly(v) ∧ writable ∧
+ transfer ∧ root=actual_root ∧ count_id=forward_id ∧
+ (match returned { OCView(d,q,z) => t=d ∧ v=z ∧ oc_shape(q,z) ∧ oc_alias_pair(p,q)
+ | other => cf_no() }) | other => cf_no() }
+// Keep a Rust logical span and mutability check on top of current C-side
+// byte eligibility. A cast cannot extend either permission or slice length.
+define oc_reborrow(x : OCResult,h : OCUse,borrow : CSIBorrow,span : BitVec64,
+ used : BitVec64,write : Bool,lease : Bool) =
+ match h { OCUse(s,g,u,b,a) => match x { OCView(t,p,v) =>
+ t=oc_char() ∧ oc_live(x,h,used) ∧
+ csi_window(a,borrow,span,cf_u(1),span,used,write,lease,cf_yes(),cf_yes()) |
+ other => cf_no() } }
+// Two independently tagged elements. Index validity precedes scaling.
+define oc_pair_at(first : OCResult,second : OCResult,i : BitVec64,remaining : BitVec64) =
+ if bvult(i,cf_u(2)) ∧ bvule(cf_u(16),remaining) ∧
+ bvule(i,bvudiv(bvsub(remaining,cf_u(16)),cf_u(16)))
+ then oc_erased(if i=cf_u(0) then first else second,oc_char()) else OCDenied

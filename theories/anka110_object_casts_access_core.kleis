@@ -1,0 +1,36 @@
+// TC160. A fresh use authenticates both the pointer slot and current
+// backing. No permission or new extent follows from a different C spelling.
+import "anka110_object_casts_values_core.kleis"
+import "anka110_const_strings_access_core.kleis"
+data OCUse = OCUse(slot : BitVec64,epoch : BitVec32,union_live : Bool,
+ association : Bool,observation : SMAccess)
+define oc_live(x : OCResult,h : OCUse,n : BitVec64) = match x {
+ OCView(t,p,v) => match h { OCUse(s,g,u,b,a) =>
+ b ∧ v=sm_view(a) ∧ oc_shape(p,v) ∧
+ ca_data_live(p,s,g,sm_extent(a),n,b,u) ∧ sm_allowed(a,cf_u(0),cf_no()) } |
+ other => cf_no() }
+// Plain byte/word path only. Layout and effective type evidence is scoped
+// to the exact chosen pointee, width, alignment, cursor and operation.
+// Protected fields require their separate typed transport.
+define oc_plain_type(t : TDType) = match td_base(t) { TDPointer(v) => cf_no() | TDArray(e,n) => cf_no() | other => cf_yes() }
+define oc_use(x : OCResult,h : OCUse,n : BitVec64,align : BitVec64,
+ write : Bool,layout : Bool,effective : Bool) =
+ match x { OCView(t,p,v) => match t { OCData(d) => match h {
+ OCUse(s,g,u,b,a) => oc_live(x,h,n) ∧ td_object_use(d,layout,n) ∧ oc_plain_type(d) ∧ effective ∧
+ (td_base(d)≠TDInteger(TDChar) ∨ (n=cf_u(1) ∧ align=cf_u(1))) ∧
+ (td_base(d)≠TDInteger(TDInt) ∨ (n=cf_u(8) ∧ align=cf_u(8))) ∧
+ cf_alignment(align) ∧ cf_padding(st_position(v),align)=cf_u(0) ∧
+ (¬write ∨ ¬td_const(d)) ∧ sm_allowed(a,n,write) } | other => cf_no() } |
+ other => cf_no() }
+define oc_byte(x : OCResult,h : OCUse,proof : BAProof,now : BAAccess,write : Bool) =
+ match x { OCView(t,p,v) => match t { OCData(d) =>
+ td_base(d)=TDInteger(TDChar) ∧ oc_use(x,h,cf_u(1),cf_u(1),write,cf_yes(),cf_yes()) ∧
+ (match h { OCUse(s,g,u,b,a) => a=ba_access(now) }) ∧ ba_direct_ok(proof,now,write)
+ | other => cf_no() } | other => cf_no() }
+// One point of an atomic, preflighted plain span. Rejected writes leave
+// every observed byte intact, including the valid prefix of a short span.
+define oc_store(x : OCResult,h : OCUse,n : BitVec64,align : BitVec64,
+ layout : Bool,effective : Bool,query : BitVec64,prior : BitVec8,value : BitVec8) =
+ match x { OCView(t,p,v) =>
+ if oc_use(x,h,n,align,cf_yes(),layout,effective) ∧ bvule(st_position(v),query) ∧
+ bvult(bvsub(query,st_position(v)),n) then value else prior | other => prior }

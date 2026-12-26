@@ -1,0 +1,262 @@
+// Generated TC160 witnesses. Edit the generator.
+import "anka110_object_casts_values_core.kleis"
+
+example "TC160-values-null" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CANull(cf_u(1)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCNull(oc_char())))
+}
+
+example "TC160-values-null-cast" {
+    assert(¬(oc_cast(OCNull(oc_void()),oc_char())=OCNull(oc_char())))
+}
+
+example "TC160-values-zero-proof-0" {
+    assert(¬(oc_from_literal(oc_void(),TDInt,cf_u(0),cf_yes())=OCNull(oc_void())))
+}
+
+example "TC160-values-zero-proof-1" {
+    assert(¬(oc_from_literal(oc_void(),TDInt,cf_u(0),cf_no())=OCDenied))
+}
+
+example "TC160-values-zero-proof-2" {
+    assert(¬(oc_from_literal(oc_void(),TDInt,cf_u(1),cf_yes())=OCDenied))
+}
+
+example "TC160-values-zero-proof-3" {
+    assert(¬(oc_from_literal(oc_char(),TDInt,cf_u(0),cf_yes())=OCDenied))
+}
+
+example "TC160-values-zero-proof-4" {
+    assert(¬(oc_from_literal(oc_void(),TDInt,cf_u(18446744073709551615),cf_no())=OCDenied))
+}
+
+example "TC160-values-malformed-0" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CACodeValue(cf_u(9),cf_u(1),cf_u(4),cf_u(2),cf_u(11),cf_u(12)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-malformed-1" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CAPlain(cf_u(0)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-malformed-2" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CAPlain(cf_u(42)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-malformed-3" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CANull(cf_u(2)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-malformed-4" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CANull(cf_u(0)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-malformed-5" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CADataValue(cf_u(7),bvconst(0,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-malformed-6" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CADataValue(cf_u(4294967295),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-malformed-7" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CADataValue(cf_u(18446744073709551615),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-malformed-8" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-malformed-9" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(17),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-malformed-10" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(1),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-outside" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CADataValue(cf_u(7),bvconst(2,32),cf_u(17),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(17),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-unbound" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_no())=OCDenied))
+}
+
+example "TC160-values-no-integer-recovery" {
+    assert(¬(∀ x : BitVec64 . oc_form(oc_void(),oc_char(),OCExplicit,CAPlain(x),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
+
+example "TC160-values-roundtrip-0-0" {
+    assert(¬(oc_roundtrip(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()))))
+}
+
+example "TC160-values-roundtrip-0-1" {
+    assert(¬(oc_roundtrip(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no()),cf_yes())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no()))))
+}
+
+example "TC160-values-roundtrip-0-7" {
+    assert(¬(oc_roundtrip(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no()),cf_yes())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no()))))
+}
+
+example "TC160-values-roundtrip-0-15" {
+    assert(¬(oc_roundtrip(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no()),cf_yes())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no()))))
+}
+
+example "TC160-values-roundtrip-0-16" {
+    assert(¬(oc_roundtrip(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no()),cf_yes())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no()))))
+}
+
+example "TC160-values-roundtrip-1-0" {
+    assert(¬(oc_roundtrip(OCData(TDInteger(TDInt)),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCView(OCData(TDInteger(TDInt)),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()))))
+}
+
+example "TC160-values-roundtrip-1-1" {
+    assert(¬(oc_roundtrip(OCData(TDInteger(TDInt)),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no()),cf_yes())=OCView(OCData(TDInteger(TDInt)),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no()))))
+}
+
+example "TC160-values-roundtrip-1-7" {
+    assert(¬(oc_roundtrip(OCData(TDInteger(TDInt)),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no()),cf_yes())=OCView(OCData(TDInteger(TDInt)),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no()))))
+}
+
+example "TC160-values-roundtrip-1-15" {
+    assert(¬(oc_roundtrip(OCData(TDInteger(TDInt)),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no()),cf_yes())=OCView(OCData(TDInteger(TDInt)),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no()))))
+}
+
+example "TC160-values-roundtrip-1-16" {
+    assert(¬(oc_roundtrip(OCData(TDInteger(TDInt)),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no()),cf_yes())=OCView(OCData(TDInteger(TDInt)),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no()))))
+}
+
+example "TC160-values-roundtrip-2-0" {
+    assert(¬(oc_roundtrip(oc_const_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCView(oc_const_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()))))
+}
+
+example "TC160-values-roundtrip-2-1" {
+    assert(¬(oc_roundtrip(oc_const_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no()),cf_yes())=OCView(oc_const_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no()))))
+}
+
+example "TC160-values-roundtrip-2-7" {
+    assert(¬(oc_roundtrip(oc_const_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no()),cf_yes())=OCView(oc_const_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no()))))
+}
+
+example "TC160-values-roundtrip-2-15" {
+    assert(¬(oc_roundtrip(oc_const_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no()),cf_yes())=OCView(oc_const_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no()))))
+}
+
+example "TC160-values-roundtrip-2-16" {
+    assert(¬(oc_roundtrip(oc_const_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no()),cf_yes())=OCView(oc_const_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no()))))
+}
+
+example "TC160-values-roundtrip-3-0" {
+    assert(¬(oc_roundtrip(OCData(TDStruct(cf_id(1))),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCView(OCData(TDStruct(cf_id(1))),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()))))
+}
+
+example "TC160-values-roundtrip-3-1" {
+    assert(¬(oc_roundtrip(OCData(TDStruct(cf_id(1))),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no()),cf_yes())=OCView(OCData(TDStruct(cf_id(1))),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no()))))
+}
+
+example "TC160-values-roundtrip-3-7" {
+    assert(¬(oc_roundtrip(OCData(TDStruct(cf_id(1))),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no()),cf_yes())=OCView(OCData(TDStruct(cf_id(1))),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no()))))
+}
+
+example "TC160-values-roundtrip-3-15" {
+    assert(¬(oc_roundtrip(OCData(TDStruct(cf_id(1))),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no()),cf_yes())=OCView(OCData(TDStruct(cf_id(1))),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no()))))
+}
+
+example "TC160-values-roundtrip-3-16" {
+    assert(¬(oc_roundtrip(OCData(TDStruct(cf_id(1))),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no()),cf_yes())=OCView(OCData(TDStruct(cf_id(1))),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no()))))
+}
+
+example "TC160-values-roundtrip-4-0" {
+    assert(¬(oc_roundtrip(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()))))
+}
+
+example "TC160-values-roundtrip-4-1" {
+    assert(¬(oc_roundtrip(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no()),cf_yes())=OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(1),cf_no()))))
+}
+
+example "TC160-values-roundtrip-4-7" {
+    assert(¬(oc_roundtrip(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no()),cf_yes())=OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(7),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(7),cf_no()))))
+}
+
+example "TC160-values-roundtrip-4-15" {
+    assert(¬(oc_roundtrip(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no()),cf_yes())=OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(15),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(15),cf_no()))))
+}
+
+example "TC160-values-roundtrip-4-16" {
+    assert(¬(oc_roundtrip(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no()),cf_yes())=OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(16),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(16),cf_no()))))
+}
+
+example "TC160-values-all-cursors" {
+    assert(¬(∀ x : BitVec64 . bvule(x,cf_u(16)) → oc_roundtrip(oc_char(),CADataValue(cf_u(7),bvconst(2,32),x,cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),x,cf_no()),cf_yes())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),x,cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),x,cf_no()))))
+}
+
+example "TC160-values-subobject" {
+    assert(¬(oc_form(oc_void(),oc_char(),OCExplicit,CADataValue(cf_u(7),bvconst(2,32),cf_u(6),cf_u(4),cf_u(9),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(4),cf_u(9),cf_u(6),cf_no()),cf_yes())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(6),cf_u(4),cf_u(9),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(4),cf_u(9),cf_u(6),cf_no()))))
+}
+
+example "TC160-values-no-effects" {
+    assert(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_no(),cf_no())))
+}
+
+example "TC160-values-pair-change-0" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(8),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_no(),cf_no()))))
+}
+
+example "TC160-values-pair-change-1" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(3,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_no(),cf_no()))))
+}
+
+example "TC160-values-pair-change-2" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(0)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_no(),cf_no()))))
+}
+
+example "TC160-values-pair-change-3" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(17),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_no(),cf_no()))))
+}
+
+example "TC160-values-pair-change-4" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(1),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_no(),cf_no()))))
+}
+
+example "TC160-values-scope-change-0" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(9),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_no(),cf_no()))))
+}
+
+example "TC160-values-scope-change-1" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(3),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_no(),cf_no()))))
+}
+
+example "TC160-values-scope-change-2" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(4),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_no(),cf_no()))))
+}
+
+example "TC160-values-scope-change-3" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(5)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_no(),cf_no()))))
+}
+
+example "TC160-values-side-effect-3" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(1),cf_u(0),cf_no(),cf_no()))))
+}
+
+example "TC160-values-side-effect-4" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(1),cf_no(),cf_no()))))
+}
+
+example "TC160-values-side-effect-5" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_yes(),cf_no()))))
+}
+
+example "TC160-values-side-effect-6" {
+    assert(¬(¬(oc_trace(OCView(oc_void(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_no(),cf_yes()))))
+}
+
+example "TC160-values-thaw" {
+    assert(¬(¬(oc_trace(OCView(oc_const_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_yes())),oc_char(),OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no())),cf_u(0),cf_u(0),cf_no(),cf_no()))))
+}
+
+example "TC160-values-keep-readonly" {
+    assert(¬(oc_cast(OCView(oc_const_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_yes())),oc_char())=OCView(oc_char(),CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_yes()))))
+}
+
+example "TC160-values-no-implicit-strip" {
+    assert(¬(oc_form(oc_const_char(),oc_char(),OCImplicit,CADataValue(cf_u(7),bvconst(2,32),cf_u(0),cf_u(0),cf_u(16),cf_u(3)),STView(STIdentity(cf_u(1),cf_u(2),cf_u(3),cf_u(4)),cf_u(0),cf_u(16),cf_u(0),cf_no()),cf_yes())=OCDenied))
+}
