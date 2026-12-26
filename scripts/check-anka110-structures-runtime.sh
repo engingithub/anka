@@ -2,12 +2,32 @@
 # TC135: cheap compiler diagnostics before any real guest bootstrap.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+# The partial-store regression needs the shared fixed point and both producers.
+run_tc135_partial_store() (
+  export CARGO_TARGET_DIR="${CARGO_TARGET_DIR-$PWD/target/integer-header-build}"
+  export ANKA_COMPILER_STORAGE_CONFIG="${ANKA_COMPILER_STORAGE_CONFIG-$PWD/config/compiler-storage-large.conf}"
+  export ANKA_EXECUTION_DEBUG="${ANKA_EXECUTION_DEBUG-1}"
+  export ANKA_DEBUG_TIMEOUT_SECS="${ANKA_DEBUG_TIMEOUT_SECS-1200}"
+  mkdir -p target/tc135-partial-store
+  local log name marker
+  log=$(mktemp "$PWD/target/tc135-partial-store/guest-XXXXXX")
+  echo "TC135 partial-store log $log"
+  name=anka64::userspace_rebuild::structures_tests::partial_store::tc135_partial_store_both_compilers
+  cargo test --release --locked --lib "$name" -- --exact --ignored --nocapture --test-threads=1 2>&1 | tee "$log"
+  for marker in 'TC135-copy exact fixed point AOM=' \
+                'TC135 checked copy=6 remaining=8 committed=false verified_bytes=64' \
+                'TC135-copy both paths complete cases=2 ' \
+                'test result: ok. 1 passed; 0 failed;'; do
+    grep -Fq "$marker" "$log" || { echo "Missing TC135 result $marker" >&2; exit 1; }
+  done
+)
 case "${1:-}" in
+  --partial-store-only) [[ $# -eq 1 ]] || exit 2; run_tc135_partial_store; exit 0 ;;
   '') [[ $# -eq 0 ]] || exit 2 ;;
   --rust|--resume-loader|--guest-only|--stage3-only|--abi2-only|--regressions-only) [[ $# -eq 1 ]] || exit 2 ;;
-  *) echo 'Usage: bash scripts/check-anka110-structures-runtime.sh [--rust|--resume-loader|--guest-only|--stage3-only|--abi2-only|--regressions-only]' >&2; exit 2 ;;
+  *) echo 'Usage: bash scripts/check-anka110-structures-runtime.sh [--partial-store-only|--rust|--resume-loader|--guest-only|--stage3-only|--abi2-only|--regressions-only]' >&2; exit 2 ;;
 esac
-# Every entry point checks the predecessor compiler's complete input before
+# The original modes check the predecessor compiler's complete input before
 # spending time on Rust construction and fixed-point/guest execution.
 python3 scripts/test_anka110_bootstrap_source.py
 python3 scripts/test_anka110_main_entry.py
@@ -60,4 +80,7 @@ fi
 if [[ "${1:-}" != --stage3-only ]]; then
   python3 scripts/run-anka-debug.py -- cargo test --release --lib tc135_structures_real_service -- --ignored --nocapture --test-threads=1
 fi
+case "${1:-}" in
+  --rust|--guest-only|--resume-loader) run_tc135_partial_store ;;
+esac
 echo 'Selected TC135 checks passed. Preserve TC134 and C3.3–C3.5 guest regressions and run the complete release library suite before merge.'

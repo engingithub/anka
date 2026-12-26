@@ -9,6 +9,10 @@ fn pointer(w:&[u64;16],k:&[Option<ScopedPointer>;6],reg:usize)->Result<ScopedPoi
 }
 impl Kernel {
     pub(super) fn handle_guest_aggregate(&mut self,idx:usize,w:[u64;16],k:[Option<ScopedPointer>;6]) {
+        #[cfg(test)]
+        let snapshot = crate::anka64::userspace_rebuild::structures_tests::partial_store::before(
+            &self.processes[idx].core, &self.fabric, &w, &k,
+        );
         let result=(||->Result<(),()> {
             let core=&mut self.processes[idx].core;
             if core.protected_syscall_image()!=Some((w,k)) || k[0].is_some(){return Err(());}
@@ -85,6 +89,10 @@ impl Kernel {
             }
             core.write_syscall_result(0,0);Ok(())
         })();
+        #[cfg(test)]
+        if let Some(snapshot) = snapshot {
+            snapshot.finish(&self.fabric, result.is_ok());
+        }
         if result.is_err(){self.finish_process(idx,ProcessResult::ProtectionFault);}
         else {self.resume_from_trap(idx);}
     }

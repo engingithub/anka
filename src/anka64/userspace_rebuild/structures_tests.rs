@@ -41,3 +41,6 @@ fn tc135_structures_stage3_guest() {
         }
     }
 }
+
+#[path = "partial_store_tests.rs"]
+pub(crate) mod partial_store;
