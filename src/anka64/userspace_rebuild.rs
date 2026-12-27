@@ -521,3 +521,6 @@ mod unions_locale_tests;
 
 #[cfg(test)]
 mod realloc_tests;
+
+#[cfg(test)]
+mod c32_tests;

@@ -445,3 +445,44 @@ mod accounting_tests {
         assert!(f.aggregate_scratch_bytes(32,usize::MAX).is_err());
     }
 }
+
+#[test]
+fn tc163_displaced_opaque_copy_preserves_tags_and_neighbors_on_denial() {
+    use crate::anka64::scoped_pointers::heap::AllocationOwner;
+    let mut f = Fabric::new(4096);
+    let object = f.alloc_object("callback cells", 128, ObjectKind::Memory);
+    assert!(f.place_object(object, 0));
+    let generation = f.objects[&object].generation;
+    let owner = AllocationOwner {
+        process: ProcessKey { slot: 1, generation: 1 }, context: 1, domain: f.create_domain(),
+    };
+    let incoming = f.scoped_pointers.issue_opaque(owner).unwrap();
+    let saved = f.scoped_pointers.issue_opaque(owner).unwrap();
+    let region = |base: usize, length: usize| AggregateRegion {
+        base, length, storage: AggregateStorage::Local { object, generation, offset: base as u64 },
+    };
+    f.write_physical(0, &[0xa5; 128]);
+    for (at, token) in [(16usize, incoming), (80, saved)] {
+        let [lo, hi] = token.words();
+        f.memory[at..at+8].copy_from_slice(&lo.to_le_bytes());
+        f.memory[at+8..at+16].copy_from_slice(&hi.to_le_bytes());
+        f.pointer_cells.insert((object, generation, at as u64), token);
+    }
+    let source = region(16, 16);
+    let cell = AggregateShape { size: 16, leaves: vec![(0, 16, 1)], union_selection: false };
+    let scalar = AggregateShape { size: 16, leaves: vec![(0, 16, 0)], union_selection: false };
+    let before = f.memory[..128].to_vec();
+    let tags = f.pointer_cells.clone();
+    for (dst, shape) in [(region(80, 8), &cell), (region(88, 16), &cell), (region(80, 16), &scalar)] {
+        assert!(f.aggregate_copy(dst, Some(source), shape).is_err());
+        assert_eq!(&f.memory[..128], before.as_slice());
+        assert_eq!(f.pointer_cells, tags);
+    }
+    let dest = region(80, 16);
+    f.aggregate_copy(dest, Some(source), &cell).unwrap();
+    let mut expected = before.clone();
+    expected[80..96].copy_from_slice(&before[16..32]);
+    assert_eq!(&f.memory[..128], expected.as_slice());
+    assert_eq!(f.aggregate_tag(dest, 0), Some(incoming));
+    assert_eq!(f.aggregate_tag(source, 0), Some(incoming));
+}

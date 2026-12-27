@@ -240,6 +240,11 @@ def make_bundle(files, root, recipe, config=None, *, generated_headers=None, gen
                 candidates += [directory + '/' + spelling for directory in search]
                 candidates.append('@anka/' + spelling)
             target = next((name for name in candidates if name in inputs), None)
+            # TC163. Only extend the target binding for this helper. Never
+            # shadow a package-provided header or expose streq globally.
+            if (recipe.get('package') == 'gnu-regex' and requester == 'lib/c32_get_type_test.c'
+                    and spelling == 'string.h' and target == '@anka/string.h'):
+                target = '@anka/anka/gnulib-string.h'
             if target:
                 edges.append((requester, delimiter, spelling, target))
                 pending.append(target)

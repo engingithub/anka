@@ -1751,12 +1751,14 @@ if(*49496==1){q37(vi);o=1;known=1;value=vi;}else{fi=qivisible(ns,nl);if(fi<0){q3
 else{
 if(j==5){
 q14();
-if(qtstart()==1){dt=q26();if(*49184!=6){q3(9);return 0;}q14();o=q47(11);
+if(qtstart()==1){dt=q26();if(*49184!=6){q3(9);return 0;}q14();
+if(qctype(dt)!=0){if((*49184!=4)|(*49192!=0)|(*49456==5)|(q0(*49152-1)==39)){q3(9);return 0;}}
+o=q47(11);
 if(q18(dt)==1){
 if(q18(o)==1){
 if((qctype(dt)!=0)|(qctype(o)!=0)){q3(9);return 0;}
 }else{
-if((qtbare(dt)!=q17(3))|(qtint(o)==0)){q3(9);return 0;}
+if(((qtbare(dt)!=q17(3))&(qctype(dt)==0))|(qtint(o)==0)){q3(9);return 0;}
 if(q42(dt,o)==0){q3(9);return 0;}
 }
 known=0;nz=0;
@@ -3446,7 +3448,10 @@ int qgaddrbody(int d){*(70136)=0;
 int r=0;int type=0;int pos=0;int base=0;int length=0;int amp=0;int field=0;int op=0;int index=0;int b=0;
 *70088=0;*70096=0;*70104=0;
 if(*49184==5){q14();if(qtstart()==1){type=q26();if(q18(type)==0){q3(9);return 0;}if(*49184!=6){q3(10);return 0;}q14();
-if(qctype(type)!=0){q3(9);return 0;}
+if(qctype(type)!=0){
+if((*49184!=4)|(*49192!=0)|(*49456==5)|(q0(*49152-1)==39)){q3(9);return 0;}
+if(qacompat(d,type)==0){q3(9);return 0;}
+*49480=type;q14();return 0;}
 r=qgaddress(type,1);if(qctype(*49480)!=0){q3(9);return 0;}*49480=type;return r;}
 r=qgaddress(d,2);if(*49184!=6){q3(10);return 0;}type=*49480;q14();*49480=type;return r;}
 if(*49184==56){r=qgstring(*49408);type=q17(2);q14();length=*(r+64);}

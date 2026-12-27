@@ -299,3 +299,26 @@ impl Anka64Core {
         calls.cursors.push(Cursor{token,lease,index});calls.live_bytes+=std::mem::size_of::<Cursor>();self.install_pointer(rd,Some(token))
     }
 }
+
+#[test]
+fn tc163_pcall_refuses_retired_and_unregistered_tokens_before_dispatch() {
+    let mut fabric = Fabric::new(4096);
+    let mut core = Anka64Core::new(AgentId(1), fabric.create_domain());
+    core.bind_heap_process(ProcessKey { slot: 1, generation: 1 });
+    let owner = core.heap_owner().unwrap();
+    let issued = fabric.scoped_pointers.issue_opaque(owner).unwrap();
+    core.install_pointer(8, Some(issued)).unwrap();
+    assert_eq!(core.authenticated_pointer(&fabric, 8).unwrap(), Some(issued));
+    // Valid opaque transport alone cannot establish a declared entry.
+    assert!(core.pointer_call_target(&fabric).is_err());
+    let before = (core.pc, core.r, core.pointer_pairs);
+    fabric.scoped_pointers.retire_opaque(issued, owner).unwrap();
+    let fresh = fabric.scoped_pointers.issue_opaque(owner).unwrap();
+    assert_ne!(issued, fresh);
+    assert!(core.authenticated_pointer(&fabric, 8).is_err());
+    assert!(core.pointer_call_target(&fabric).is_err());
+    assert_eq!((core.pc, core.r, core.pointer_pairs), before);
+    core.install_pointer(8, Some(fresh)).unwrap();
+    assert_eq!(core.authenticated_pointer(&fabric, 8).unwrap(), Some(fresh));
+    fabric.scoped_pointers.retire_opaque(fresh, owner).unwrap();
+}

@@ -1,4 +1,4 @@
-//! Shared protected compiler acceptance for TC157 and TC158.
+//! Shared protected compiler acceptance for the userspace compiler suites.
 use super::*;
 use crate::anka64::compiler_adapter::producer::PreparedProducer;
 use crate::anka64::os::{ProcessResult, compiler_retry::service::RebuildService};
@@ -42,6 +42,19 @@ fn expected(outcome: Outcome) -> ProcessResult {
 }
 
 pub(super) fn run(suite: &str, debug_label: &'static str, cases: &[Case], bundle: Bundle) {
+    run_cases(suite, debug_label, cases, bundle, false);
+}
+
+fn drain(service: &mut RebuildService) {
+    let rounds = service.kernel.fabric.compiler_run_config.service_cleanup_rounds;
+    for _ in 0..rounds {
+        if !service.kernel.advance_heap_cleanup() { return; }
+    }
+    panic!("service cleanup exceeded configured rounds {rounds}");
+}
+
+pub(super) fn run_cases(suite: &str, debug_label: &'static str, cases: &[Case], bundle: Bundle,
+                        reclaim_links: bool) {
     preflight(cases, bundle);
     let exec = DeveloperExecutionAuthority::provision();
     let auth = RebuildPublicationAuthority::provision();
@@ -96,10 +109,16 @@ pub(super) fn run(suite: &str, debug_label: &'static str, cases: &[Case], bundle
         let mut service = RebuildService::new_with_prepared_producer(&lineage, &exec, &producer).unwrap();
         let run = service.kernel.fabric.compiler_run_config;
         let mut epochs = Vec::new();
-        for &source in sources {
+        for (index, &source) in sources.iter().enumerate() {
+            if reclaim_links {
+                eprintln!("{suite} ABI-2 {label} module {}/{} source_bytes={}",
+                          index + 1, sources.len(), source.len());
+                service.storage_counts("before submit").unwrap();
+            }
             let before = service.kernel.compiler_publication_epoch();
             let job = service.submit(&bundle(source), run.application_output_bytes as u64,
-                run.compile_dispatches as u64, &exec, &auth).unwrap();
+                run.compile_dispatches as u64, &exec, &auth)
+                .unwrap_or_else(|e| panic!("{suite} {label} submit module {}/{}: {e:?}", index + 1, sources.len()));
             let mut debug = crate::anka64::execution_debug::ExecutionDebug::new(debug_label).unwrap();
             let mut polls = 0;
             let result = loop {
@@ -126,17 +145,34 @@ pub(super) fn run(suite: &str, debug_label: &'static str, cases: &[Case], bundle
             assert_eq!(service.kernel.compiler_publication_epoch(), before);
             for _ in 0..(if epochs.len() > 1 { 2 } else { 1 }) {
                 let before = service.kernel.compiler_publication_epoch();
+                let baseline = if reclaim_links {
+                    drain(&mut service);
+                    Some(service.storage_counts("pre-link custody").unwrap())
+                } else { None };
                 let result = service.link(&epochs, &exec, &auth);
                 if outcome == LinkReject {
                     assert!(result.is_err(), "{label}");
                     assert_eq!(service.kernel.compiler_publication_epoch(), before);
                 } else {
                     let linked = result.unwrap();
+                    if reclaim_links { service.storage_counts("linked custody").unwrap(); }
                     let reserved = service.kernel.fabric.scoped_pointers.total_reserved_bytes();
                     for _ in 0..2 {
                         let value = service.run(linked, &exec, |bytes| { assert!(bytes.is_empty()); Ok(()) }).unwrap();
                         assert_eq!(value, expected(outcome), "{label}");
                         assert_eq!(service.kernel.fabric.scoped_pointers.total_reserved_bytes(), reserved);
+                    }
+                    if reclaim_links {
+                        service.kernel.discard_linked_compiler_publication(linked, Some(&auth)).unwrap();
+                        assert!(service.kernel.linked_compiler_receipt(linked).is_err());
+                        assert_eq!(service.kernel.compiler_publication_epoch(), linked);
+                    }
+                }
+                if let Some(before_link) = baseline {
+                    drain(&mut service);
+                    assert_eq!(service.storage_counts("post-link custody").unwrap(), before_link, "{label}");
+                    for &epoch in &epochs {
+                        assert!(service.kernel.compiler_publication_receipt(epoch).is_some());
                     }
                 }
                 epochs.reverse();

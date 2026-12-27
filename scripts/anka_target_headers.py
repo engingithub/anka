@@ -148,7 +148,9 @@ def generate(*,selected=None,compiler_images=None,bindings=(),mode='diagnostic')
     output,usage=render(template,profile['slots'],selected)
     lock=json.loads((ROOT/'third_party/dependencies.lock.json').read_text())
     providers={s['provider'] for s in profile['slots']}
-    providers.update(('userspace/lib/stdio.c','userspace/lib/format.c','userspace/include/inttypes.h','userspace/include/signal.h','userspace/include/anka/locale_types.h','scripts/anka_integer_header.py','scripts/anka_nls_header.py','scripts/anka_uchar_header.py','userspace/lib/uchar.c','userspace/lib/multibyte.c','config/stdio.conf',
+    providers.update(('userspace/lib/stdio.c','userspace/lib/format.c','userspace/include/inttypes.h','userspace/include/signal.h','userspace/include/anka/locale_types.h','scripts/anka_integer_header.py','scripts/anka_nls_header.py','scripts/anka_uchar_header.py','userspace/lib/uchar.c','userspace/lib/multibyte.c',
+                      'userspace/include/anka/gnulib-string.h','userspace/lib/c32_lookup.c',
+                      'userspace/lib/c32_name.c','userspace/lib/c32_apply.c','userspace/lib/c32_class.c','userspace/lib/wctype.c','config/stdio.conf',
                       'userspace/lib/errno.c','userspace/lib/stat.c','userspace/include/anka/metadata.h','userspace/system/compiler/ankacc2_stage3.c','userspace/system/compiler/ankacc2_abi2.c',
                       'userspace/system/compiler/ankapp.c','userspace/system/compiler/ankald.c',
                       'scripts/anka_target_headers.py','config/nano-target.json','config/preprocessing.conf','userspace/lib/unicode/profile.json','config/locale.conf'))

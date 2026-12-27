@@ -60,3 +60,55 @@ impl RebuildService {
         Ok(usage.transient_used)
     }
 }
+
+/// Test-only custody simulation. Use the selected service realm and its real
+/// ledger. A synthetic retained charge stands in for still-live publications.
+/// These estimates never affect an actual job, receipt or production quota.
+pub(crate) fn preflight_publication_batch(
+    bundles: &[SourceBundle],
+    retained_above_boot: u64,
+    link_extra: u64,
+    run_transient: u64,
+) -> Result<(), String> {
+    let (registry, _, profile) = RebuildService::selected_profiles()?;
+    let (mut kernel, _boot, _) = realm_with_storage(registry, profile)?;
+    let (_, account) = kernel.compiler_candidate_account().map_err(error)?;
+    let run = kernel.fabric.compiler_run_config;
+    // Sealed tools, profile and dependencies, then bundle, input, map and plan.
+    // This counts the no-retry trace. Retries can require additional plans.
+    let objects = bundles.len().checked_mul(4).and_then(|n| n.checked_add(5))
+        .ok_or("provenance object count overflow")?;
+    if objects > run.service_provenance_objects {
+        return Err(format!("batch needs at least {objects} provenance objects, selected {}",
+                           run.service_provenance_objects));
+    }
+    let maximum = (kernel.fabric.compiler_source_policy.service - 8 + 4095) & !4095;
+    let mut peak = 0;
+    for bundle in bundles {
+        let growth = PreprocessGrowthPolicy::new(65536.min(maximum), maximum,
+            run.service_retries as u32, bundle.policy().dispatch_steps).map_err(error)?;
+        peak = peak.max(source_bundle::storage::maximum_charge(bundle, growth).map_err(error)?);
+    }
+    let table = &mut kernel.fabric.scoped_pointers;
+    let boot = table.storage_usage(account).map_err(error)?;
+    let linked = retained_above_boot.checked_add(link_extra).ok_or("link estimate overflow")?;
+    for (phase, retained, transient) in [
+        ("compile", retained_above_boot, peak),
+        ("linked execution", linked, run_transient),
+    ] {
+        eprintln!("batch {phase}: modules={} minimum_objects={objects} boot={boot:?} additional_retained={retained} transient={transient}", bundles.len());
+        let held = table.reserve_host_storage(account, retained, table.revision())
+            .map_err(|e|format!("{phase} retained reservation: {e:?}"))?;
+        let baseline = table.storage_usage(account).map_err(error)?;
+        let request = table.reserve_transient_host_storage(account, transient, table.revision());
+        if let Ok(token) = &request {
+            eprintln!("batch {phase} peak: {:?}", table.storage_usage(account).map_err(error)?);
+            table.release_host_storage(*token).map_err(error)?;
+        }
+        assert_eq!(table.storage_usage(account).map_err(error)?, baseline);
+        table.release_host_storage(held).map_err(error)?;
+        assert_eq!(table.storage_usage(account).map_err(error)?, boot);
+        request.map_err(|e|format!("{phase} transient reservation: {e:?}"))?;
+    }
+    Ok(())
+}
