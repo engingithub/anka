@@ -1,5 +1,6 @@
 //! Exact-context heap transport and one-use owned syscall replies.
 use super::*;
+use crate::anka64::os::{SYS_REALLOC, SYS_ALLOC_LAYOUT};
 use crate::anka64::scoped_pointers::{
     ScopedPointer,
     heap::{AllocationOwner, HeapError},
@@ -29,13 +30,28 @@ impl Anka64Core {
         &self,
         owner: AllocationOwner,
     ) -> Result<HeapEventPermit, HeapError> {
+        self.prepare_heap_operation(owner, false)
+    }
+
+    pub(crate) fn prepare_replacement_event(&self, owner: AllocationOwner)
+        -> Result<HeapEventPermit, HeapError> {
+        self.prepare_heap_operation(owner, true)
+    }
+
+    fn prepare_heap_operation(&self, owner: AllocationOwner, replacement: bool)
+        -> Result<HeapEventPermit, HeapError> {
         let (words, _) = self.protected_syscall_image().ok_or(HeapError::Owner)?;
+        let allowed = if replacement {
+            matches!(words[0], SYS_REALLOC | SYS_ALLOC_LAYOUT)
+        } else {
+            matches!(words[0], 21 | 22)
+        };
         let saved = self.saved_event_contexts.last().ok_or(HeapError::Owner)?;
         if self.heap_owner()? != owner
             || saved.event_id == 0
             || saved.result_consumed
             || saved.scalar_results.iter().any(Option::is_some)
-            || !matches!(words[0], 21 | 22)
+            || !allowed
         {
             return Err(HeapError::Owner);
         }
@@ -60,6 +76,20 @@ impl Anka64Core {
         assert!(self.valid_heap_event(permit, permit.owner));
         assert_eq!(permit.number, if malloc { 21 } else { 22 });
         assert!(malloc || pointer.is_none());
+        self.write_heap_result(pointer, status, malloc);
+    }
+
+    pub(crate) fn valid_replacement_event(&self, permit: HeapEventPermit, owner: AllocationOwner) -> bool {
+        self.prepare_replacement_event(owner).is_ok_and(|p| p == permit)
+    }
+
+    pub(crate) fn commit_replacement_event(&mut self, permit: HeapEventPermit,
+        pointer: Option<ScopedPointer>, status: u64) {
+        assert!(self.valid_replacement_event(permit, permit.owner));
+        self.write_heap_result(pointer, status, true);
+    }
+
+    fn write_heap_result(&mut self, pointer: Option<ScopedPointer>, status: u64, malloc: bool) {
         let saved = self.saved_event_contexts.last_mut().unwrap();
         let image = saved.image.as_mut().unwrap();
         let words = pointer.map(|p| p.words()).unwrap_or([0, 0]);

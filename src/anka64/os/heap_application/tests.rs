@@ -462,3 +462,6 @@ fn a3_publication_rejects_legacy_authority_and_leaves_the_event_pending() {
         Ok(4096)
     );
 }
+
+#[path = "realloc_tests.rs"]
+mod realloc_cases;

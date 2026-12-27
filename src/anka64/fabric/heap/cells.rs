@@ -27,7 +27,7 @@ pub(super) fn scratch_bytes() -> Result<u64, HeapError> {
         .ok_or(HeapError::Configuration)
 }
 
-fn pointer_bytes(pointer: Option<ScopedPointer>) -> [u8; 16] {
+pub(super) fn pointer_bytes(pointer: Option<ScopedPointer>) -> [u8; 16] {
     let words = pointer.map(|p| p.words()).unwrap_or([0, 0]);
     let mut bytes = [0u8; 16];
     bytes[..8].copy_from_slice(&words[0].to_le_bytes());
@@ -151,7 +151,7 @@ impl Fabric {
         })
     }
 
-    fn authenticate_heap_cell_source(
+    pub(super) fn authenticate_heap_cell_source(
         &self,
         owner: AllocationOwner,
         agent: AgentId,

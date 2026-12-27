@@ -3,6 +3,17 @@ use super::*;
 use crate::anka64::scoped_pointers::heap::HeapJob;
 use crate::anka64::state::{AccessKind, AgentId, MemoryRequest};
 
+// Application-only policy. Loader and compiler-service profiles stay independent.
+fn application_limit(name: &str, default: u64) -> Result<u64, HeapError> {
+    let value = match std::env::var(name) {
+        Ok(s) => s.parse::<u64>().map_err(|_|HeapError::Configuration)?,
+        Err(std::env::VarError::NotPresent) => default,
+        Err(_) => return Err(HeapError::Configuration),
+    };
+    if value==0 || value>i64::MAX as u64 { return Err(HeapError::Configuration); }
+    Ok(value)
+}
+
 impl Fabric {
     /// Snapshot a stopped compiler's reply through its exact live heap tokens.
     /// The caller holds Kernel exclusively and has checked the real exit trap.
@@ -55,10 +66,14 @@ impl Fabric {
     fn with_application_frame_policy(mem_size:usize,policy:crate::anka64::structures::StructureLimits)
         ->Result<Self,HeapError> {
         let scopes=policy.call_depth.checked_add(1).ok_or(HeapError::Configuration)?.max(4096);
-        let mut fabric=Self::with_application_heap_registry(mem_size, RegistryLimits {
-            slots: policy.application_live_locals.max(4096), scopes, owners: 64, cleanup: 512,
-            global_bytes: 64 * 1024 * 1024,
-        })?;
+        let count = |name,default| usize::try_from(application_limit(name,default)?)
+            .map_err(|_|HeapError::Configuration);
+        let mut fabric=Self::with_application_pool(mem_size, RegistryLimits {
+            slots: policy.application_live_locals.max(4096), scopes, owners: 64,
+            cleanup: count("ANKA_APP_HEAP_CLEANUP",512)?,
+            global_bytes: application_limit("ANKA_APP_HEAP_GLOBAL_BYTES",64*1024*1024)?,
+        }, application_limit("ANKA_APP_HEAP_POOL_BYTES",0x200000)?,
+            count("ANKA_APP_HEAP_CLAIMS",512)?, count("ANKA_APP_HEAP_OWNER_CLAIMS",128)?)?;
         fabric.structure_limits=policy;
         Ok(fabric)
     }
@@ -67,20 +82,24 @@ impl Fabric {
     pub(crate) fn with_application_heap_registry(mem_size: usize, registry: RegistryLimits)
         -> Result<Self, HeapError>
     {
+        Self::with_application_pool(mem_size,registry,0x200000,512,128)
+    }
+    fn with_application_pool(mem_size:usize,registry:RegistryLimits,bytes:u64,
+        physical_claims:usize,per_owner_claims:usize) -> Result<Self,HeapError> {
         Self::with_private_heap_cpu_work(
             mem_size,
             registry,
             HeapPlacementLimits {
                 physical_pool: PhysicalExtent {
                     base: 0x800000,
-                    size: 0x200000,
+                    size: bytes,
                 },
-                physical_claims: 512,
+                physical_claims,
                 virtual_window: VirtualExtent {
                     base: 0x40000000,
-                    size: 0x200000,
+                    size: bytes,
                 },
-                per_owner_claims: 128,
+                per_owner_claims,
             },
             1,
             work::HeapWorkLimits {

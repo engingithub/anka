@@ -351,3 +351,11 @@ impl UnionSchema {
         if base<lo || base.checked_add(length).is_none_or(|n|n>hi){return Err(());}Ok(())
     }
 }
+
+impl Fabric {
+    // Active member and typed subobject histories cannot be inferred from
+    // bytes. Refuse replacement until those histories have a migration rule.
+    pub(super) fn heap_has_union_history(&self, root: ScopedPointer) -> bool {
+        self.union_states.iter().any(|s| s.root.words()[0] == root.words()[0])
+    }
+}

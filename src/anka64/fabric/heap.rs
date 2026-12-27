@@ -12,6 +12,7 @@ use crate::anka64::scoped_pointers::{ScopedPointer, ScopedPointers};
 use crate::anka64::state::{Generation, ObjectId, Permissions};
 use std::mem::size_of;
 mod application;
+mod realloc;
 mod initialization;
 mod cells;
 mod structures;
@@ -34,6 +35,7 @@ struct PrivateHeapRow {
     logical: u64,
     extents: HeapExtents,
     planned_rights: Permissions,
+    layout_align: u16,
     initialized_bytes: u64,
     initialization_version: u64,
 }
@@ -86,6 +88,10 @@ impl HeapFabric {
             cells::scratch_bytes()?,
             closure::scratch_bytes()?,
             workers::scratch_bytes()?,
+            // TC162 reuses attachment, closure and cell plans above. Charge
+            // its extra range indices and the owned event permit once.
+            storage::<usize>(7)?,
+            storage::<crate::anka64::core::HeapEventPermit>(1)?,
         ]
         .into_iter()
         .try_fold(0u64, |n, b| {
@@ -365,6 +371,7 @@ impl Fabric {
             logical: plan.logical(),
             extents: plan.extents(),
             planned_rights: Permissions::RW,
+            layout_align: 16,
             initialized_bytes: 0,
             initialization_version: 0,
         };

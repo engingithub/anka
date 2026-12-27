@@ -177,3 +177,33 @@ impl ScopedPointers {
         ScopedPointer { slot: plan.reservation.slot, generation: plan.reservation.generation, position: 0 , view_start: 0, view_end: u64::MAX, union_guard: 0}
     }
 }
+
+impl ScopedPointers {
+    /// TC162. One exclusive commit, one common revision. Fabric has already
+    /// checked non-overlap and staged bytes and complete authenticated cells.
+    /// This arm consumes an unattached reservation, never an existing live row.
+    pub(crate) fn commit_heap_replacement(
+        &mut self, plan: HeapAttachmentPlan, old: Option<HeapClosurePlan>,
+    ) -> ScopedPointer {
+        assert_eq!(plan.revision, self.heap.revision);
+        let pointer = plan.pointer();
+        let slot = &mut self.slots[plan.slot()];
+        assert_eq!(slot.state, SlotState::Reserved);
+        assert_eq!(slot.generation, plan.reservation.generation);
+        let Record::Heap(record) = &mut slot.record else { unreachable!() };
+        assert!(!record.ever_attached && !record.published);
+        record.ever_attached = true;
+        record.published = true;
+        record.writable = true;
+        slot.state = SlotState::Live;
+        if let Some(previous) = old {
+            // The live source already owns its cleanup row. Closing advances
+            // the common revision and fences every alias without a refund.
+            let outcome = self.commit_attached_heap_closure(previous);
+            assert_eq!(outcome, HeapCloseOutcome::Closed);
+        } else {
+            self.heap.advance();
+        }
+        pointer
+    }
+}

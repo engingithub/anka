@@ -150,7 +150,7 @@ impl Fabric {
     /// Full pin/source scan AND full active-record custody validation. Foreign
     /// jobs do not contribute, but malformed foreign records still reject.
     /// Called afresh in each consuming/deciding operation, even at revision MAX.
-    fn current_work_census(&self, selected: HeapReservation) -> Result<HeapWorkCounts, HeapError> {
+    pub(in crate::anka64::fabric::heap) fn current_work_census(&self, selected: HeapReservation) -> Result<HeapWorkCounts, HeapError> {
         let heap = self.private_heap.as_ref().ok_or(HeapError::Configuration)?;
         let mut counts = HeapWorkCounts { cpu: 0, dma: 0 };
         if let Some(work) = &heap.work {

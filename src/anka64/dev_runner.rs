@@ -731,7 +731,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
     }
 
     if kernel.fabric.has_private_heap() {
-        if kernel.enable_heap_service(if outbound {0x1000000}else{0x100000}).is_err() {
+        if kernel.enable_application_heap_service(if outbound {0x1000000}else{0x100000}).is_err() {
             kernel.finish_process(0, ProcessResult::ProtectionFault);
             kernel.reclaim_process(0);
             scrub_kernel_dynamic_region(&mut kernel,kernel_phys_base);

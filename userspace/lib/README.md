@@ -28,10 +28,11 @@ fixed-point and regression acceptance under
 operations use [target header/compiler intrinsics](../../docs/CHECKED_INTEGER_RUNTIME.md),
 not a separate C library routine.
 
-Allocation uses native protected allocation/reclamation; the current
-`stdlib.h` declares `malloc(int bytes)` and `free(void *)`. General
-`realloc` is still a source-derived gap. Full ISO C library conformance,
-including floating-point facilities and further headers, is not established.
+Allocation uses protected heap services. The target `stdlib.h` declares
+`malloc(int bytes)`, `free(void *)` and the [TC162 replacement
+intrinsic](../../docs/TC162-runtime.md) with an unsigned long byte count.
+The Anka profile defines its own zero-size behavior. Full ISO C library
+conformance remains open.
 
 The [SA148 local adapter](../../docs/SIGNAL_ADAPTER_ACCEPTANCE.md) has
 both guest-path and exact fixed-point acceptance. The native bridge source

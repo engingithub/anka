@@ -1,0 +1,133 @@
+// TC162 R2. Abstract one protected replacement. Owner, exact base, epoch,
+// nonoverlap, free slot, cleanup and staged-copy evidence are privileged.
+import "anka110_const_strings_resources_core.kleis"
+import "anka110_calls_storage_core.kleis"
+data RARequest = RAC | RARust(old_size : BitVec64,old_align : BitVec64)
+data RAObject = RAEmpty | RALive(identity : BitVec(256),logical : BitVec64,alignment : BitVec64)
+data RAResult = RAInvalid | RANoSpace | RAZero | RAReplace
+define ra_size(x : RAObject) = match x { RAEmpty => cf_u(0) | RALive(i,n,a) => n }
+define ra_id(x : RAObject) = match x { RAEmpty => cf_id(0) | RALive(i,n,a) => i }
+define ra_align(x : RAObject) = match x { RAEmpty => cf_u(16) | RALive(i,n,a) => a }
+define ra_layout(n : BitVec64,a : BitVec64) =
+ n≠cf_u(0) ∧ cf_alignment(a) ∧ csi_transport(n,cf_padding(n,a),bvlshr(cf_max(),cf_u(1)))
+define ra_valid(x : RAObject,r : RARequest,n : BitVec64,base : Bool) =
+ (x=RAEmpty ∨ (base ∧ ra_id(x)≠cf_id(0) ∧ ra_layout(ra_size(x),ra_align(x)))) ∧
+ match r { RAC => x=RAEmpty ∨ (n≠cf_u(0) ∧ bvule(cf_u(16),ra_align(x))) |
+ RARust(s,a) => x≠RAEmpty ∧ s=ra_size(x) ∧ a=ra_align(x) ∧ ra_layout(n,a) }
+
+// Immutable ceilings and the existing ledger. The global meter includes
+// fixed infrastructure. Only owner reservations have a storage class.
+data RAUsage = RAUsage(owner : BitVec64,total : BitVec64,transient : BitVec64)
+data RALimits = RALimits(owner_max : BitVec64,total_max : BitVec64,retained_max : BitVec64,transient_max : BitVec64,max_align : BitVec64)
+data RABudget = RABudget(usage : RAUsage,limits : RALimits,scratch : BitVec64)
+define ra_pages(n : BitVec64) = cf_start(n,cf_u(4096))
+define ra_limit(n : BitVec64) = n≠cf_u(0) ∧ ca_host(n) ∧ ca_aligned(n,cf_u(4096))
+define ra_profile(p : RALimits) = match p { RALimits(l,m,r,h,a) =>
+ ra_limit(l) ∧ ca_host(m) ∧ ra_limit(r) ∧ ra_limit(h) ∧
+ bvule(r,l) ∧ bvule(h,l) ∧ bvule(l,m) ∧ cf_alignment(a) ∧ bvule(a,cf_u(4096)) }
+define ra_retained(w : RAUsage) = match w { RAUsage(u,t,z) => bvsub(u,z) }
+define ra_consistent(w : RAUsage) = match w { RAUsage(u,t,z) =>
+ ca_aligned(u,cf_u(4096)) ∧ ca_aligned(z,cf_u(4096)) ∧ bvule(z,u) ∧ bvule(u,t) }
+// Require headroom at the simultaneous peak, before either credit.
+// The caller supplies logical scratch bytes (zero for direct staging).
+define ra_peak(w : RAUsage,p : RALimits,d : BitVec64,s : BitVec64) =
+ match w { RAUsage(u,t,z) => match p { RALimits(l,m,r,h,a) =>
+ ra_profile(p) ∧ ra_consistent(w) ∧
+ csi_transport(ra_retained(w),d,r) ∧ csi_transport(z,s,h) ∧
+ csi_transport(u,d,l) ∧ csi_transport(bvadd(u,d),s,l) ∧
+ csi_transport(t,d,m) ∧ csi_transport(bvadd(t,d),s,m) } }
+define ra_room(x : RAObject,n : BitVec64,b : RABudget) =
+ match b { RABudget(w,p,s) => match p { RALimits(l,m,r,h,a) =>
+ ca_host(n) ∧ ca_host(s) ∧ bvule(ra_align(x),a) ∧
+ bvule(ra_pages(ra_size(x)),ra_retained(w)) ∧
+ ra_peak(w,p,ra_pages(n),ra_pages(s)) } }
+define ra_plan(x : RAObject,r : RARequest,n : BitVec64,b : RABudget,fresh : BitVec(256),
+ address : BitVec64,base : Bool,reserved : Bool,staged : Bool,current : Bool) =
+ if ¬ra_valid(x,r,n,base) then RAInvalid
+ else if n=cf_u(0) then RAZero
+ else if ra_layout(n,ra_align(x)) ∧ ra_room(x,n,b) ∧ fresh≠cf_id(0) ∧ fresh≠ra_id(x) ∧
+ ca_aligned(address,cf_u(4096)) ∧ csi_room(address,ra_pages(n),cf_max()) ∧
+ reserved ∧ staged ∧ current then RAReplace else RANoSpace
+define ra_after(x : RAObject,d : RAResult,n : BitVec64,fresh : BitVec(256)) =
+ if d=RAReplace then RALive(fresh,n,ra_align(x)) else x
+define ra_keep(old : BitVec64,n : BitVec64) = if bvule(old,n) then old else n
+// Pointwise observations. New tail is scrubbed but Rust still treats it as uninitialized.
+define ra_byte(d : RAResult,old : BitVec64,n : BitVec64,at : BitVec64,v : BitVec8) =
+ if d≠RAReplace ∨ bvult(at,ra_keep(old,n)) then v else bvconst(0,8)
+// Staging authenticates complete cells. Preserve their exact identities,
+// including self-references which become stale when the old object retires.
+data RAShadow = RABare | RATag(value : CAValue)
+define ra_shadow(d : RAResult,old : BitVec64,n : BitVec64,at : BitVec64,v : RAShadow) =
+ if d≠RAReplace ∨ (ca_aligned(at,cf_u(16)) ∧ cf_span(at,cf_u(16),ra_keep(old,n)))
+ then v else RABare
+// Publication is a separate gate. The protected calling convention and
+// the byte-exact object and linked image replay must both hold.
+define ra_publish(a : CEBytes,b : CEBytes,n : BitVec64,m : BitVec64,x : CEArtifact,y : CEArtifact,
+ i : CEInputs,j : CEInputs,first : Bool,second : Bool,lineage : Bool,abi : Bool,contracts : Bool,
+ c_cases : Bool,rust_cases : Bool) =
+ c_cases ∧ rust_cases ∧ csi_replay(a,b,n,m,x,y,i,j,first,second,lineage,abi,contracts)
+define ra_alias(x : RAObject,key : BitVec(256)) = x≠RAEmpty ∧ ra_id(x)=key
+
+// The old identity leaves Live at replacement. Its job holds the whole
+// rounded physical extent through Clean. Only release consumes the job.
+data RAPhase = RAClosing | RARetired | RAScrubbing | RAClean
+data RAJob = RAIdle | RAHeld(key : BitVec(256),extent : BitVec64,phase : RAPhase,done : BitVec64,version : BitVec64,sequence : BitVec64)
+data RACommit = RACommit(status : RAResult,live : RAObject,reply : RAObject,usage : RAUsage,job : RAJob)
+define ra_usage(c : RACommit) = match c { RACommit(d,x,y,w,j) => w }
+define ra_job(c : RACommit) = match c { RACommit(d,x,y,w,j) => j }
+define ra_open(x : RAObject) =
+ if x=RAEmpty then RAIdle else RAHeld(ra_id(x),ra_pages(ra_size(x)),RAClosing,cf_u(0),cf_u(0),cf_u(0))
+// Staging completion includes returning any private transient reservation.
+// The retained charge for the new extent is added without a refund.
+define ra_charge(w : RAUsage,n : BitVec64) = match w { RAUsage(u,t,z) =>
+ RAUsage(bvadd(u,ra_pages(n)),bvadd(t,ra_pages(n)),z) }
+define ra_finish(x : RAObject,d : RAResult,n : BitVec64,fresh : BitVec(256),w : RAUsage) =
+ if d=RAReplace then
+ RACommit(d,ra_after(x,d,n,fresh),ra_after(x,d,n,fresh),ra_charge(w,n),ra_open(x))
+ else RACommit(d,x,RAEmpty,w,RAIdle)
+define ra_commit(x : RAObject,r : RARequest,n : BitVec64,b : RABudget,fresh : BitVec(256),
+ address : BitVec64,base : Bool,reserved : Bool,staged : Bool,current : Bool) =
+ match b { RABudget(w,p,s) =>
+ ra_finish(x,ra_plan(x,r,n,b,fresh,address,base,reserved,staged,current),n,fresh,w) }
+
+// A snapshot is necessary but cannot confer authority. The privileged
+// guard includes owner, reservation, generation, lease and revision checks.
+define ra_bound(c : RACommit,prior : RAJob,auth : Bool) =
+ match c { RACommit(d,x,y,w,j) => auth ∧ j=prior ∧ d=RAReplace ∧ x=y ∧
+ x≠RAEmpty ∧ ra_id(x)≠cf_id(0) ∧ ra_layout(ra_size(x),ra_align(x)) ∧
+ ra_consistent(w) ∧ match j { RAIdle => cf_no() | RAHeld(k,e,p,i,v,q) =>
+ k≠cf_id(0) ∧ k≠ra_id(x) ∧ ra_limit(e) ∧
+ csi_room(e,ra_pages(ra_size(x)),ra_retained(w)) } }
+define ra_update(c : RACommit,next : RAJob) =
+ match c { RACommit(d,x,y,w,j) => RACommit(d,x,y,w,next) }
+define ra_retire(c : RACommit,prior : RAJob,auth : Bool) =
+ match prior { RAIdle => c | RAHeld(k,e,p,i,v,q) =>
+ if ra_bound(c,prior,auth) ∧ p=RAClosing ∧ i=cf_u(0)
+ then ra_update(c,RAHeld(k,e,RARetired,i,v,q)) else c }
+define ra_begin(c : RACommit,prior : RAJob,auth : Bool) =
+ match prior { RAIdle => c | RAHeld(k,e,p,i,v,q) =>
+ if ra_bound(c,prior,auth) ∧ p=RARetired ∧ i=cf_u(0)
+ then ra_update(c,RAHeld(k,e,RAScrubbing,i,v,q)) else c }
+// The Fabric must clear both bytes and shadow before recording progress.
+define ra_chunk_ok(i : BitVec64,n : BitVec64,e : BitVec64,v : BitVec64,q : BitVec64) =
+ ca_aligned(i,cf_u(16)) ∧ ca_aligned(n,cf_u(16)) ∧ bvule(n,cf_u(4096)) ∧
+ cf_span(i,n,e) ∧ v≠cf_max() ∧ q≠cf_max()
+define ra_progress(i : BitVec64,e : BitVec64) =
+ if i=e then RAClean else RAScrubbing
+define ra_chunk(c : RACommit,prior : RAJob,n : BitVec64,auth : Bool,bytes_ok : Bool,tags_ok : Bool) =
+ match prior { RAIdle => c | RAHeld(k,e,p,i,v,q) =>
+ if ra_bound(c,prior,auth) ∧ p=RAScrubbing ∧ bytes_ok ∧ tags_ok ∧ ra_chunk_ok(i,n,e,v,q)
+ then ra_update(c,RAHeld(k,e,ra_progress(bvadd(i,n),e),bvadd(i,n),bvadd(v,cf_u(1)),bvadd(q,cf_u(1)))) else c }
+// Fenced recovery invalidates the old snapshot and retains sequence.
+// A new lease is required to proceed. Even a clean job must start over.
+define ra_restart(p : RAPhase) = if p=RAClosing then RAClosing else RARetired
+define ra_recover(c : RACommit,prior : RAJob,fenced : Bool) =
+ match prior { RAIdle => c | RAHeld(k,e,p,i,v,q) =>
+ if ra_bound(c,prior,fenced) ∧ v≠cf_max()
+ then ra_update(c,RAHeld(k,e,ra_restart(p),cf_u(0),bvadd(v,cf_u(1)),q)) else c }
+define ra_refund(w : RAUsage,e : BitVec64) =
+ match w { RAUsage(u,t,z) => RAUsage(bvsub(u,e),bvsub(t,e),z) }
+define ra_release(c : RACommit,prior : RAJob,auth : Bool,prepared : Bool) =
+ match c { RACommit(d,x,y,w,j) => match prior { RAIdle => c | RAHeld(k,e,p,i,v,q) =>
+ if ra_bound(c,prior,auth) ∧ p=RAClean ∧ i=e ∧ prepared
+ then RACommit(d,x,y,ra_refund(w,e),RAIdle) else c } }

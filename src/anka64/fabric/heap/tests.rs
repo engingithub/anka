@@ -170,7 +170,11 @@ fn a231_fixed_storage_charges_actual_rows_shadow_and_scratch_once() {
         + initialization::scratch_bytes().unwrap() as usize
         + cells::scratch_bytes().unwrap() as usize
         + closure::scratch_bytes().unwrap() as usize
-        + workers::scratch_bytes().unwrap() as usize;
+        + workers::scratch_bytes().unwrap() as usize
+        // TC162 holds two (byte start, shadow start, length) ranges,
+        // the retained prefix length and one owned syscall permit.
+        + 7 * size_of::<usize>()
+        + size_of::<crate::anka64::core::HeapEventPermit>();
     let fixed = f.scoped_pointers.fixed_metadata_bytes();
     assert_eq!(fixed, baseline.fixed_metadata_bytes() + added as u64);
     assert_eq!(f.scoped_pointers.total_reserved_bytes(), fixed);

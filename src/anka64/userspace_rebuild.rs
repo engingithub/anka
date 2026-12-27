@@ -518,3 +518,6 @@ mod unions_locale_tests;
 #[cfg(test)] mod bool_tests;
 #[cfg(test)] mod const_strings_tests;
 #[cfg(test)] mod object_casts_tests;
+
+#[cfg(test)]
+mod realloc_tests;

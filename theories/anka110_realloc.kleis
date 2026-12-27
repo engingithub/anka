@@ -1,0 +1,377 @@
+import "anka110_realloc_core.kleis"
+define ra_old() = RALive(cf_id(7),cf_u(33),cf_u(16))
+define ra_initial() = RAUsage(cf_u(4096),cf_u(8192),cf_u(0))
+define ra_limits() = RALimits(cf_u(12288),cf_u(16384),cf_u(12288),cf_u(4096),cf_u(64))
+define ra_budget() = RABudget(ra_initial(),ra_limits(),cf_u(0))
+define ra_held_usage() = RAUsage(cf_u(12288),cf_u(16384),cf_u(0))
+define ra_new() = RALive(cf_id(8),cf_u(8192),cf_u(16))
+define ra_queued() = RAHeld(cf_id(7),cf_u(4096),RAClosing,cf_u(0),cf_u(0),cf_u(0))
+define ra_state(j : RAJob) = RACommit(RAReplace,ra_new(),ra_new(),ra_held_usage(),j)
+define ra_growth() = ra_commit(ra_old(),RAC,cf_u(8192),ra_budget(),cf_id(8),cf_u(8192),
+ cf_yes(),cf_yes(),cf_yes(),cf_yes())
+define ra_try(x : RAObject,r : RARequest,n : BitVec64) =
+ ra_plan(x,r,n,ra_budget(),cf_id(8),cf_u(8192),cf_yes(),cf_yes(),cf_yes(),cf_yes())
+example "TC162 growth" { assert(ra_try(ra_old(),RAC,cf_u(8192))=RAReplace) }
+example "TC162 byte preservation" {
+ assert(∀ o : BitVec64 . ∀ n : BitVec64 . ∀ i : BitVec64 . ∀ v : BitVec8 .
+ (bvult(i,o) ∧ bvult(i,n)) → ra_byte(RAReplace,o,n,i,v)=v)
+}
+example "TC162 growth tail" {
+ assert(∀ o : BitVec64 . ∀ n : BitVec64 . ∀ i : BitVec64 . ∀ v : BitVec8 .
+ (bvule(o,i) ∧ bvult(i,n)) → ra_byte(RAReplace,o,n,i,v)=bvconst(0,8))
+}
+example "TC162 Rust shrink" { assert(ra_try(ra_old(),RARust(cf_u(33),cf_u(16)),cf_u(17))=RAReplace) }
+example "TC162 Rust layout mismatch" { assert(ra_try(ra_old(),RARust(cf_u(32),cf_u(16)),cf_u(64))=RAInvalid) }
+example "TC162 Rust alignment mismatch" { assert(ra_try(ra_old(),RARust(cf_u(33),cf_u(8)),cf_u(64))=RAInvalid) }
+example "TC162 Rust aligned size overflow" { assert(ra_try(ra_old(),RARust(cf_u(33),cf_u(16)),cf_u(9223372036854775807))=RAInvalid) }
+example "TC162 Rust zero" { assert(ra_try(ra_old(),RARust(cf_u(33),cf_u(16)),cf_u(0))=RAInvalid) }
+example "TC162 Rust null" { assert(ra_try(RAEmpty,RARust(cf_u(33),cf_u(16)),cf_u(8))=RAInvalid) }
+example "TC162 C null allocation" { assert(ra_try(RAEmpty,RAC,cf_u(1))=RAReplace) }
+example "TC162 C null zero follows malloc" { assert(ra_try(RAEmpty,RAC,cf_u(0))=RAZero) }
+example "TC162 C nonnull zero rejected" { assert(ra_try(ra_old(),RAC,cf_u(0))=RAInvalid) }
+example "TC162 C overflow" { assert(ra_try(ra_old(),RAC,cf_max())=RANoSpace) }
+example "TC162 peak exhausted" { assert(ra_try(ra_old(),RAC,cf_u(8193))=RANoSpace) }
+example "TC162 same size still replaces" {
+ assert(ra_after(ra_old(),ra_try(ra_old(),RAC,cf_u(33)),cf_u(33),cf_id(8))=RALive(cf_id(8),cf_u(33),cf_u(16)))
+}
+example "TC162 retained prefix tag" {
+ assert(∀ v : RAShadow . ra_shadow(RAReplace,cf_u(33),cf_u(32),cf_u(16),v)=v)
+}
+example "TC162 partial tag cleared" {
+ assert(∀ v : RAShadow . ra_shadow(RAReplace,cf_u(33),cf_u(31),cf_u(16),v)=RABare)
+}
+example "TC162 no fabrication" {
+ assert(∀ o : BitVec64 . ∀ n : BitVec64 . ∀ i : BitVec64 . ra_shadow(RAReplace,o,n,i,RABare)=RABare)
+}
+example "TC162 growth cannot complete a partial tag" {
+ assert(∀ v : RAShadow . ra_shadow(RAReplace,cf_u(33),cf_u(48),cf_u(32),v)=RABare)
+}
+example "TC162 failure preserves allocation" {
+ assert(∀ d : RAResult . ∀ x : RAObject . ∀ n : BitVec64 . ∀ f : BitVec(256) .
+ d≠RAReplace → ra_after(x,d,n,f)=x)
+}
+example "TC162 failure preserves storage" {
+ assert(∀ d : RAResult . ∀ o : BitVec64 . ∀ n : BitVec64 . ∀ i : BitVec64 . ∀ v : BitVec8 . ∀ t : RAShadow .
+ d≠RAReplace → (ra_byte(d,o,n,i,v)=v ∧ ra_shadow(d,o,n,i,t)=t ∧ ra_finish(ra_old(),d,n,cf_id(8),ra_initial())=RACommit(d,ra_old(),RAEmpty,ra_initial(),RAIdle)))
+}
+example "TC162 peak held at replacement" {
+ assert(ra_growth()=ra_state(ra_queued()))
+}
+example "TC162 stale or foreign base" { assert(ra_plan(ra_old(),RAC,cf_u(33),ra_budget(),cf_id(8),cf_u(8192),cf_no(),cf_yes(),cf_yes(),cf_yes())=RAInvalid) }
+example "TC162 slot exhausted" { assert(ra_plan(ra_old(),RAC,cf_u(33),ra_budget(),cf_id(8),cf_u(8192),cf_yes(),cf_no(),cf_yes(),cf_yes())=RANoSpace) }
+example "TC162 copy failed" { assert(ra_plan(ra_old(),RAC,cf_u(33),ra_budget(),cf_id(8),cf_u(8192),cf_yes(),cf_yes(),cf_no(),cf_yes())=RANoSpace) }
+example "TC162 revision changed" { assert(ra_plan(ra_old(),RAC,cf_u(33),ra_budget(),cf_id(8),cf_u(8192),cf_yes(),cf_yes(),cf_yes(),cf_no())=RANoSpace) }
+example "TC162 identity reused" { assert(ra_plan(ra_old(),RAC,cf_u(33),ra_budget(),cf_id(7),cf_u(8192),cf_yes(),cf_yes(),cf_yes(),cf_yes())=RANoSpace) }
+example "TC162 misaligned" { assert(ra_plan(ra_old(),RAC,cf_u(33),ra_budget(),cf_id(8),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes())=RANoSpace) }
+example "TC162 placement wrap" { assert(ra_plan(ra_old(),RAC,cf_u(33),ra_budget(),cf_id(8),cf_u(18446744073709547520),cf_yes(),cf_yes(),cf_yes(),cf_yes())=RANoSpace) }
+example "TC162 global limit" { assert(ra_plan(ra_old(),RAC,cf_u(33),RABudget(ra_initial(),RALimits(cf_u(8192),cf_u(8192),cf_u(8192),cf_u(4096),cf_u(64)),cf_u(0)),cf_id(8),cf_u(8192),cf_yes(),cf_yes(),cf_yes(),cf_yes())=RANoSpace) }
+example "TC162 alignment unsupported" { assert(ra_plan(ra_old(),RAC,cf_u(33),RABudget(ra_initial(),RALimits(cf_u(12288),cf_u(16384),cf_u(12288),cf_u(4096),cf_u(8)),cf_u(0)),cf_id(8),cf_u(8192),cf_yes(),cf_yes(),cf_yes(),cf_yes())=RANoSpace) }
+example "TC162 publish" { assert(ra_publish(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())) }
+example "TC162 different bytes" { assert(¬(ra_publish(CEFixture(cf_u(7),cf_u(22),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))) }
+example "TC162 missing Rust evidence" { assert(¬(ra_publish(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(24),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(9)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))) }
+example "TC162 no old alias after replacement" {
+ assert(∀ x : RAObject . ∀ f : BitVec(256) . ∀ n : BitVec64 .
+ f≠ra_id(x) → ¬ra_alias(ra_after(x,RAReplace,n,f),ra_id(x)))
+}
+example "TC162 complete aligned cell" {
+ assert(∀ o : BitVec64 . ∀ n : BitVec64 . ∀ i : BitVec64 . ∀ v : RAShadow .
+ (ca_aligned(i,cf_u(16)) ∧ cf_span(i,cf_u(16),o) ∧ cf_span(i,cf_u(16),n))
+ → ra_shadow(RAReplace,o,n,i,v)=v)
+}
+example "TC162 commit Rust growth" {
+ assert(ra_commit(ra_old(),RARust(cf_u(33),cf_u(16)),cf_u(8192),ra_budget(),cf_id(8),cf_u(8192),
+ cf_yes(),cf_yes(),cf_yes(),cf_yes())=
+ ra_state(ra_queued()))
+}
+example "TC162 late abort" {
+ assert(ra_commit(ra_old(),RAC,cf_u(8192),ra_budget(),cf_id(8),cf_u(8192),
+ cf_yes(),cf_yes(),cf_yes(),cf_no())=RACommit(RANoSpace,ra_old(),RAEmpty,ra_initial(),RAIdle))
+}
+
+// Mixed ledger. One retained page, one transient page and a global baseline.
+// Add one retained page and one temporary page to meet all four caps.
+define ra_mixed() = RAUsage(cf_u(8192),cf_u(12288),cf_u(4096))
+define ra_mixed_limits() = RALimits(cf_u(16384),cf_u(20480),cf_u(8192),cf_u(8192),cf_u(64))
+define ra_mixed_try(p : RALimits,s : BitVec64) =
+ ra_commit(ra_old(),RAC,cf_u(33),RABudget(ra_mixed(),p,s),cf_id(8),cf_u(8192),
+ cf_yes(),cf_yes(),cf_yes(),cf_yes())
+define ra_denied() = RACommit(RANoSpace,ra_old(),RAEmpty,ra_mixed(),RAIdle)
+define ra_same() = RALive(cf_id(8),cf_u(33),cf_u(16))
+define ra_mixed_success() = RACommit(RAReplace,ra_same(),ra_same(),
+ RAUsage(cf_u(12288),cf_u(16384),cf_u(4096)),ra_queued())
+example "TC162 exact simultaneous peak and private scratch returned" {
+ assert(ra_mixed_try(ra_mixed_limits(),cf_u(4096))=ra_mixed_success())
+}
+example "TC162 one scratch byte reserves one page" {
+ assert(ra_mixed_try(ra_mixed_limits(),cf_u(1))=ra_mixed_success())
+}
+example "TC162 retained limit alone blocks" {
+ assert(ra_mixed_try(RALimits(cf_u(16384),cf_u(20480),cf_u(4096),cf_u(8192),cf_u(64)),cf_u(1))=ra_denied())
+}
+example "TC162 transient limit alone blocks" {
+ assert(ra_mixed_try(RALimits(cf_u(16384),cf_u(20480),cf_u(8192),cf_u(4096),cf_u(64)),cf_u(1))=ra_denied())
+}
+example "TC162 full transient class permits direct staging" {
+ assert(ra_mixed_try(RALimits(cf_u(16384),cf_u(20480),cf_u(8192),cf_u(4096),cf_u(64)),cf_u(0))=ra_mixed_success())
+}
+example "TC162 owner alone blocks simultaneous peak" {
+ assert(ra_mixed_try(RALimits(cf_u(12288),cf_u(20480),cf_u(8192),cf_u(8192),cf_u(64)),cf_u(1))=ra_denied())
+}
+example "TC162 global alone blocks simultaneous peak" {
+ assert(ra_mixed_try(RALimits(cf_u(16384),cf_u(20479),cf_u(8192),cf_u(8192),cf_u(64)),cf_u(1))=ra_denied())
+}
+example "TC162 larger ceilings admit extra scratch page" {
+ assert(ra_mixed_try(RALimits(cf_u(20480),cf_u(24576),cf_u(8192),cf_u(12288),cf_u(64)),cf_u(4097))=ra_mixed_success())
+}
+example "TC162 reject scratch rounding overflow" {
+ assert(ra_mixed_try(ra_mixed_limits(),cf_max())=ra_denied())
+}
+example "TC162 scratch cannot cover source" {
+ assert(¬ra_room(ra_old(),cf_u(33),RABudget(RAUsage(cf_u(4096),cf_u(8192),cf_u(4096)),ra_mixed_limits(),cf_u(0))))
+}
+example "TC162 invalid ledger before subtraction" {
+ assert(¬ra_consistent(RAUsage(cf_u(4096),cf_u(8192),cf_u(8192))))
+}
+example "TC162 unsigned overflow rejected at owner" {
+ assert(¬ra_peak(ra_initial(),ra_limits(),cf_max(),cf_u(0)))
+}
+example "TC162 unaligned allowance rejected" {
+ assert(¬ra_profile(RALimits(cf_u(16384),cf_u(20480),cf_u(8191),cf_u(8192),cf_u(64))))
+}
+example "TC162 class cannot exceed owner" {
+ assert(¬ra_profile(RALimits(cf_u(16384),cf_u(20480),cf_u(8192),cf_u(20480),cf_u(64))))
+}
+example "TC162 owner cannot exceed global" {
+ assert(¬ra_profile(RALimits(cf_u(16384),cf_u(12288),cf_u(8192),cf_u(8192),cf_u(64))))
+}
+example "TC162 zero class invalid" {
+ assert(¬ra_profile(RALimits(cf_u(16384),cf_u(20480),cf_u(8192),cf_u(0),cf_u(64))))
+}
+example "TC162 no job on fresh allocation" {
+ assert(ra_commit(RAEmpty,RAC,cf_u(33),ra_budget(),cf_id(8),cf_u(8192),
+ cf_yes(),cf_yes(),cf_yes(),cf_yes())=
+ RACommit(RAReplace,ra_same(),ra_same(),RAUsage(cf_u(8192),cf_u(12288),cf_u(0)),RAIdle))
+}
+example "TC162 failed request preserves entire ledger and reply" {
+ assert(∀ d : RAResult . ∀ x : RAObject . ∀ n : BitVec64 . ∀ w : RAUsage .
+ d≠RAReplace → ra_finish(x,d,n,cf_id(8),w)=RACommit(d,x,RAEmpty,w,RAIdle))
+}
+example "TC162 retained growth never charges transient" {
+ assert(∀ u : BitVec64 . ∀ t : BitVec64 . ∀ z : BitVec64 . ∀ n : BitVec64 .
+ ra_charge(RAUsage(u,t,z),n)=RAUsage(bvadd(u,ra_pages(n)),bvadd(t,ra_pages(n)),z))
+}
+example "TC162 successful reserve cannot spend beyond class limits" {
+ assert(∀ d : BitVec64 . ∀ s : BitVec64 .
+ ra_peak(ra_mixed(),ra_mixed_limits(),d,s) → (bvule(d,cf_u(4096)) ∧ bvule(s,cf_u(4096))))
+}
+
+// Independent expected snapshots. Each check compares the entire result.
+define ra_pending() = RAHeld(cf_id(7),cf_u(4096),RARetired,cf_u(0),cf_u(0),cf_u(0))
+define ra_started() = RAHeld(cf_id(7),cf_u(4096),RAScrubbing,cf_u(0),cf_u(0),cf_u(0))
+define ra_partial() = RAHeld(cf_id(7),cf_u(4096),RAScrubbing,cf_u(16),cf_u(1),cf_u(1))
+define ra_clean() = RAHeld(cf_id(7),cf_u(4096),RAClean,cf_u(4096),cf_u(2),cf_u(2))
+define ra_restarted() = RAHeld(cf_id(7),cf_u(4096),RARetired,cf_u(0),cf_u(2),cf_u(1))
+define ra_released() =
+ RACommit(RAReplace,ra_new(),ra_new(),RAUsage(cf_u(8192),cf_u(12288),cf_u(0)),RAIdle)
+define ra_wipe(j : RAJob,n : BitVec64) =
+ ra_chunk(ra_state(j),j,n,cf_yes(),cf_yes(),cf_yes())
+define ra_drop(c : RACommit,j : RAJob) = ra_release(c,j,cf_yes(),cf_yes())
+example "TC162 retire keeps both charges" {
+ assert(ra_retire(ra_growth(),ra_queued(),cf_yes())=ra_state(ra_pending()))
+}
+example "TC162 begin holds original extent" {
+ assert(ra_begin(ra_state(ra_pending()),ra_pending(),cf_yes())=ra_state(ra_started()))
+}
+example "TC162 first cell advances both counters" {
+ assert(ra_wipe(ra_started(),cf_u(16))=ra_state(ra_partial()))
+}
+example "TC162 last chunk clean still charged" {
+ assert(ra_wipe(ra_partial(),cf_u(4080))=ra_state(ra_clean()))
+}
+example "TC162 full page scrub one step" {
+ assert(ra_wipe(ra_started(),cf_u(4096))=
+ ra_state(RAHeld(cf_id(7),cf_u(4096),RAClean,cf_u(4096),cf_u(1),cf_u(1))))
+}
+example "TC162 release returns only old rounded charge" {
+ assert(ra_drop(ra_state(ra_clean()),ra_clean())=ra_released())
+}
+example "TC162 consumed job cannot refund twice" {
+ assert(ra_drop(ra_drop(ra_state(ra_clean()),ra_clean()),ra_clean())=ra_released())
+}
+example "TC162 release preserves unrelated transient usage" {
+ assert(ra_drop(ra_update(ra_mixed_success(),ra_clean()),ra_clean())=
+ RACommit(RAReplace,ra_same(),ra_same(),ra_mixed(),RAIdle))
+}
+example "TC162 invalid retire authority" {
+ assert(ra_retire(ra_state(ra_queued()),ra_queued(),cf_no())=ra_state(ra_queued()))
+}
+example "TC162 cannot begin before retirement" {
+ assert(ra_begin(ra_state(ra_queued()),ra_queued(),cf_yes())=ra_state(ra_queued()))
+}
+example "TC162 cannot retire twice" {
+ assert(ra_retire(ra_state(ra_pending()),ra_pending(),cf_yes())=ra_state(ra_pending()))
+}
+example "TC162 cannot scrub pending" {
+ assert(ra_wipe(ra_pending(),cf_u(16))=ra_state(ra_pending()))
+}
+example "TC162 stale scrub snapshot" {
+ assert(ra_chunk(ra_state(ra_partial()),ra_started(),cf_u(16),cf_yes(),cf_yes(),cf_yes())=ra_state(ra_partial()))
+}
+example "TC162 foreign job identity" {
+ assert(ra_drop(ra_state(ra_clean()),RAHeld(cf_id(17),cf_u(4096),RAClean,cf_u(4096),cf_u(2),cf_u(2)))=ra_state(ra_clean()))
+}
+example "TC162 cannot refund the live identity" {
+ assert(∀ j : RAJob . j=RAHeld(cf_id(8),cf_u(4096),RAClean,cf_u(4096),cf_u(2),cf_u(2)) →
+ ra_drop(ra_state(j),j)=ra_state(j))
+}
+example "TC162 zero chunk" {
+ assert(ra_wipe(ra_partial(),cf_u(0))=ra_state(ra_partial()))
+}
+example "TC162 torn cell rejected" {
+ assert(ra_wipe(ra_partial(),cf_u(17))=ra_state(ra_partial()))
+}
+example "TC162 overshoot rejected" {
+ assert(ra_wipe(ra_partial(),cf_u(4096))=ra_state(ra_partial()))
+}
+example "TC162 at most one placement page per chunk" {
+ assert(¬ra_chunk_ok(cf_u(0),cf_u(4112),cf_u(8192),cf_u(0),cf_u(0)))
+}
+example "TC162 no progress with missing byte effect" {
+ assert(ra_chunk(ra_state(ra_partial()),ra_partial(),cf_u(16),cf_yes(),cf_no(),cf_yes())=ra_state(ra_partial()))
+}
+example "TC162 no progress with missing shadow effect" {
+ assert(ra_chunk(ra_state(ra_partial()),ra_partial(),cf_u(16),cf_yes(),cf_yes(),cf_no())=ra_state(ra_partial()))
+}
+example "TC162 chunk version cannot wrap" {
+ assert(¬ra_chunk_ok(cf_u(0),cf_u(16),cf_u(4096),cf_max(),cf_u(0)))
+}
+example "TC162 sequence cannot wrap" {
+ assert(¬ra_chunk_ok(cf_u(0),cf_u(16),cf_u(4096),cf_u(0),cf_max()))
+}
+example "TC162 closing cannot refund" {
+ assert(ra_drop(ra_state(ra_queued()),ra_queued())=ra_state(ra_queued()))
+}
+example "TC162 retired cannot refund" {
+ assert(ra_drop(ra_state(ra_pending()),ra_pending())=ra_state(ra_pending()))
+}
+example "TC162 partial scrub cannot refund" {
+ assert(ra_drop(ra_state(ra_partial()),ra_partial())=ra_state(ra_partial()))
+}
+define ra_short() = RAHeld(cf_id(7),cf_u(4096),RAClean,cf_u(48),cf_u(1),cf_u(1))
+example "TC162 clean label alone insufficient" {
+ assert(ra_drop(ra_state(ra_short()),ra_short())=ra_state(ra_short()))
+}
+example "TC162 release needs current lease" {
+ assert(ra_release(ra_state(ra_clean()),ra_clean(),cf_no(),cf_yes())=ra_state(ra_clean()))
+}
+example "TC162 release waits for both managers" {
+ assert(ra_release(ra_state(ra_clean()),ra_clean(),cf_yes(),cf_no())=ra_state(ra_clean()))
+}
+example "TC162 release cannot spend replacement pages" {
+ assert(ra_drop(ra_update(ra_released(),ra_clean()),ra_clean())=ra_update(ra_released(),ra_clean()))
+}
+example "TC162 no recovery without fencing" {
+ assert(ra_recover(ra_state(ra_partial()),ra_partial(),cf_no())=ra_state(ra_partial()))
+}
+example "TC162 fenced recovery keeps sequence and resets prefix" {
+ assert(ra_recover(ra_state(ra_partial()),ra_partial(),cf_yes())=ra_state(ra_restarted()))
+}
+example "TC162 clean recovery invalidates old release" {
+ assert(ra_drop(ra_recover(ra_state(ra_clean()),ra_clean(),cf_yes()),ra_clean())=
+ ra_state(RAHeld(cf_id(7),cf_u(4096),RARetired,cf_u(0),cf_u(3),cf_u(2))))
+}
+example "TC162 recovered scrub restarts at zero" {
+ assert(ra_begin(ra_state(ra_restarted()),ra_restarted(),cf_yes())=
+ ra_state(RAHeld(cf_id(7),cf_u(4096),RAScrubbing,cf_u(0),cf_u(2),cf_u(1))))
+}
+define ra_saturated() = RAHeld(cf_id(7),cf_u(4096),RAScrubbing,cf_u(16),cf_max(),cf_u(1))
+example "TC162 recovery version cannot wrap" {
+ assert(ra_recover(ra_state(ra_saturated()),ra_saturated(),cf_yes())=ra_state(ra_saturated()))
+}
+example "TC162 scrub advances within remaining span" {
+ assert(∀ i : BitVec64 . ∀ n : BitVec64 . ∀ e : BitVec64 .
+ ra_chunk_ok(i,n,e,cf_u(0),cf_u(0)) → (bvult(i,bvadd(i,n)) ∧ bvule(bvadd(i,n),e)))
+}
+example "TC162 any scrub preserves ledger" {
+ assert(∀ c : RACommit . ∀ j : RAJob . ∀ n : BitVec64 .
+ ra_usage(ra_chunk(c,j,n,cf_yes(),cf_yes(),cf_yes()))=ra_usage(c))
+}
+example "TC162 any retirement preserves ledger" {
+ assert(∀ c : RACommit . ∀ j : RAJob .
+ ra_usage(ra_retire(c,j,cf_yes()))=ra_usage(c))
+}
+example "TC162 recovery never refunds" {
+ assert(∀ c : RACommit . ∀ j : RAJob .
+ ra_usage(ra_recover(c,j,cf_yes()))=ra_usage(c))
+}
+example "TC162 invalid authority cannot release" {
+ assert(∀ c : RACommit . ∀ j : RAJob . ra_release(c,j,cf_no(),cf_yes())=c)
+}
+// Idempotence of D(c,j) = ra_drop(c,j), by exhaustive cases.
+// For any fixed j, a first call either leaves c unchanged or returns
+// an idle state. In the first case repeating identical inputs gives the
+// same result. In the second case the idle fixed-point law applies.
+example "TC162 release either preserves state or consumes job" {
+ assert(∀ c : RACommit . ∀ j : RAJob .
+ (ra_drop(c,j)=c ∨ ra_job(ra_drop(c,j))=RAIdle))
+}
+example "TC162 idle state is fixed under every release" {
+ assert(∀ c : RACommit . ∀ j : RAJob .
+ ra_job(c)=RAIdle → ra_drop(c,j)=c)
+}
+
+// Shrink 4097 to 33. Scrub both old pages, including inaccessible padding.
+define ra_big() = RALive(cf_id(7),cf_u(4097),cf_u(16))
+define ra_shrink_job(p : RAPhase,i : BitVec64,q : BitVec64) =
+ RAHeld(cf_id(7),cf_u(8192),p,i,q,q)
+define ra_shrunk(j : RAJob) = RACommit(RAReplace,ra_same(),ra_same(),ra_held_usage(),j)
+define ra_page_one() = ra_shrink_job(RAScrubbing,cf_u(4096),cf_u(1))
+define ra_page_two() = ra_shrink_job(RAClean,cf_u(8192),cf_u(2))
+example "TC162 shrink charges old physical extent until release" {
+ assert(ra_commit(ra_big(),RARust(cf_u(4097),cf_u(16)),cf_u(33),
+ RABudget(RAUsage(cf_u(8192),cf_u(12288),cf_u(0)),ra_limits(),cf_u(0)),
+ cf_id(8),cf_u(8192),cf_yes(),cf_yes(),cf_yes(),cf_yes())=
+ ra_shrunk(ra_shrink_job(RAClosing,cf_u(0),cf_u(0))))
+}
+example "TC162 shrink one old page still outstanding" {
+ assert(ra_drop(ra_shrunk(ra_page_one()),ra_page_one())=ra_shrunk(ra_page_one()))
+}
+example "TC162 shrink final old page scrub" {
+ assert(ra_chunk(ra_shrunk(ra_page_one()),ra_page_one(),cf_u(4096),cf_yes(),cf_yes(),cf_yes())=
+ ra_shrunk(ra_page_two()))
+}
+example "TC162 shrink returns two pages" {
+ assert(ra_drop(ra_shrunk(ra_page_two()),ra_page_two())=
+ RACommit(RAReplace,ra_same(),ra_same(),ra_initial(),RAIdle))
+}
+define ra_image(t : BitVec64) = CEArtifact(CEFixture(cf_u(7),cf_u(23),t),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143))
+define ra_inputs() = CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143))
+define ra_gate(t : BitVec64,abi : Bool,contracts : Bool,cases : Bool) =
+ ra_publish(CEFixture(cf_u(7),cf_u(23),cf_u(9)),CEFixture(cf_u(7),cf_u(23),cf_u(9)),
+ cf_u(24),cf_u(24),ra_image(cf_u(9)),ra_image(t),ra_inputs(),ra_inputs(),
+ cf_yes(),cf_yes(),cf_yes(),abi,contracts,cases,cf_yes())
+example "TC162 matching gate control" {
+ assert(ra_gate(cf_u(9),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC162 different linked tail" {
+ assert(¬ra_gate(cf_u(8),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC162 changed call ABI" {
+ assert(¬ra_gate(cf_u(9),cf_no(),cf_yes(),cf_yes()))
+}
+example "TC162 missing protected call contract" {
+ assert(¬ra_gate(cf_u(9),cf_yes(),cf_no(),cf_yes()))
+}
+example "TC162 missing C evidence" {
+ assert(¬ra_gate(cf_u(9),cf_yes(),cf_yes(),cf_no()))
+}
+example "TC162 exact release for every accepted old extent" {
+ assert(∀ c : RACommit . ∀ k : BitVec(256) . ∀ e : BitVec64 . ∀ v : BitVec64 . ∀ q : BitVec64 .
+ ra_bound(c,RAHeld(k,e,RAClean,e,v,q),cf_yes()) →
+ ra_usage(ra_drop(c,RAHeld(k,e,RAClean,e,v,q)))=ra_refund(ra_usage(c),e))
+}
+example "TC162 no other transition can refund an incomplete prefix" {
+ assert(∀ c : RACommit . ∀ k : BitVec(256) . ∀ e : BitVec64 . ∀ p : RAPhase .
+ ∀ i : BitVec64 . ∀ v : BitVec64 . ∀ q : BitVec64 .
+ (p≠RAClean ∨ i≠e) → ra_drop(c,RAHeld(k,e,p,i,v,q))=c)
+}

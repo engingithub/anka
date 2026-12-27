@@ -1,5 +1,6 @@
 //! C malloc/free dispatch and bounded Undertaker service. No user-supplied owner.
 use super::*;
+mod realloc;
 use crate::anka64::core::HeapEventPermit;
 use crate::anka64::scoped_pointers::{
     ScopedPointer,
@@ -11,6 +12,8 @@ pub(super) struct HeapService {
     worker: ProcessKey,
     role: CleanupWorker,
     owner_limit: u64,
+    application_storage: Option<crate::anka64::scoped_pointers::heap::StorageAllowance>,
+    alignment_limit: u64,
     candidate_storage: Option<crate::anka64::scoped_pointers::heap::StorageAllowance>,
     cursor: usize,
 }
@@ -96,6 +99,8 @@ impl Kernel {
             worker,
             role,
             owner_limit,
+            application_storage: None,
+            alignment_limit: 4096,
             candidate_storage: None,
             cursor: 0,
         });
@@ -180,14 +185,7 @@ impl Kernel {
             return;
         }
         let result = (|| -> Result<(), HeapError> {
-            let service = self.heap_service_ready()?;
-            let account = match self.fabric.scoped_pointers.heap_account(owner) {
-                Some(account) => account,
-                None => self
-                    .fabric
-                    .scoped_pointers
-                    .admit_owner(owner, service.owner_limit)?,
-            };
+            let account = self.application_heap_account(owner)?;
             let reservation = self.fabric.scoped_pointers.reserve_heap(
                 account,
                 n,

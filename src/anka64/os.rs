@@ -82,6 +82,9 @@ pub const SYS_LOCALE_VALUE:u64=35;
 pub const SYS_STDIO_REF:u64=36;
 pub const SYS_STDIO_IO:u64=37;
 pub const SYS_NATIVE_EVENT:u64=38; // NE147 scalar native event/control multiplexer
+/// Protected replacement and Rust layout allocation. Neither is a scalar syscall.
+pub const SYS_REALLOC:u64=39;
+pub const SYS_ALLOC_LAYOUT:u64=40;
 pub const SYS_MALLOC: u64 = 21;
 pub const SYS_FREE: u64 = 22;
 pub const SYS_READ_BYTES: u64 = 20; // protected R2/R3 destination, R4 capacity
@@ -2903,6 +2906,7 @@ impl Kernel {
                 SYS_READ_BYTES => self.handle_protected_buffer_read(idx, words, kinds),
                 SYS_MALLOC => self.handle_malloc(idx, words, kinds),
                 SYS_FREE => self.handle_free(idx, words, kinds),
+                SYS_REALLOC | SYS_ALLOC_LAYOUT => self.handle_realloc(idx, words, kinds),
                 _ => self.finish_process(idx, ProcessResult::ProtectionFault),
             }
             return;

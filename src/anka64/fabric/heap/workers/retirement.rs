@@ -30,9 +30,14 @@ impl Fabric {
         // Repeat the full source/ledger census here. An earlier ready result
         // cannot authorize retirement, even at saturated common revision.
         let counts = self.heap_work_census(plan.reservation(), owner, object)?;
-        if counts.cpu != 0
-            || counts.dma != 0
-            || !self.heap_pool_is_private()
+        if counts.cpu != 0 || counts.dma != 0 { return Err(HeapError::Busy); }
+        self.check_heap_object_exclusion(object)
+    }
+
+    pub(in crate::anka64::fabric::heap) fn check_heap_object_exclusion(
+        &self, object: ObjectId,
+    ) -> Result<(), HeapError> {
+        if !self.heap_pool_is_private()
             || self.objects.contains_key(&object)
             || self.placement.contains_key(&object)
             || self.pointer_stack_objects.contains_key(&object)
