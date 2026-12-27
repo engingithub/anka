@@ -1,0 +1,91 @@
+import "anka110_c32_dispatch_core.kleis"
+define cct_alpha_input() = cct_name(cf_u(418364025953),cf_u(5),cf_u(6),cf_yes(),cf_yes())
+define cct_fn() = CACodeValue(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(11),cf_u(12))
+define cct_fn_entry() = CEntry(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(16),cf_u(11),cf_u(12))
+define cct_alpha_binding() = CBinding(CXAlpha,cct_fn_entry(),cct_predicate(),cf_u(9),cct_fn(),cf_yes())
+define cct_selected() = cct_resolve(cct_alpha_input(),cct_alpha_binding(),cf_yes(),cf_yes(),cf_yes())
+define cct_before() = CAControl(cf_u(20),cf_u(8),cf_u(1))
+example "TC163 resolve authenticated alpha" {
+ assert(cct_selected()=CCConverted(cct_fn()))
+}
+example "TC163 unknown yields typed null" {
+ assert(cct_resolve(CUnknown,cct_alpha_binding(),cf_yes(),cf_yes(),cf_yes())=CCConverted(CANull(cf_u(2))))
+}
+example "TC163 resolve denies fault" {
+ assert(cct_resolve(CUnreadable,cct_alpha_binding(),cf_yes(),cf_yes(),cf_yes())=CCReject)
+}
+example "TC163 resolve denies different class" {
+ assert(cct_resolve(CFound(CXDigit),cct_alpha_binding(),cf_yes(),cf_yes(),cf_yes())=CCReject)
+}
+example "TC163 resolve denies retired" {
+ assert(cct_resolve(cct_alpha_input(),cct_alpha_binding(),cf_no(),cf_yes(),cf_yes())=CCReject)
+}
+example "TC163 resolve denies execution denied" {
+ assert(cct_resolve(cct_alpha_input(),cct_alpha_binding(),cf_yes(),cf_no(),cf_yes())=CCReject)
+}
+example "TC163 resolve denies not entry" {
+ assert(cct_resolve(cct_alpha_input(),cct_alpha_binding(),cf_yes(),cf_yes(),cf_no())=CCReject)
+}
+example "TC163 resolve denies signature" {
+ assert(cct_resolve(cct_alpha_input(),CBinding(CXAlpha,cct_fn_entry(),cct_apply(cf_u(9)),cf_u(9),cct_fn(),cf_yes()),cf_yes(),cf_yes(),cf_yes())=CCReject)
+}
+example "TC163 resolve denies wrong scoped key" {
+ assert(cct_resolve(cct_alpha_input(),CBinding(CXAlpha,cct_fn_entry(),cct_predicate(),cf_u(10),cct_fn(),cf_yes()),cf_yes(),cf_yes(),cf_yes())=CCReject)
+}
+example "TC163 resolve denies raw address" {
+ assert(cct_resolve(cct_alpha_input(),CBinding(CXAlpha,cct_fn_entry(),cct_predicate(),cf_u(9),CAPlain(cf_u(4)),cf_yes()),cf_yes(),cf_yes(),cf_yes())=CCReject)
+}
+example "TC163 resolve denies typed null" {
+ assert(cct_resolve(cct_alpha_input(),CBinding(CXAlpha,cct_fn_entry(),cct_predicate(),cf_u(9),CANull(cf_u(2)),cf_yes()),cf_yes(),cf_yes(),cf_yes())=CCReject)
+}
+example "TC163 resolve denies unauthenticated" {
+ assert(cct_resolve(cct_alpha_input(),CBinding(CXAlpha,cct_fn_entry(),cct_predicate(),cf_u(9),cct_fn(),cf_no()),cf_yes(),cf_yes(),cf_yes())=CCReject)
+}
+example "TC163 lookup to PCALL" {
+ assert(cct_dispatch(cct_before(),cct_selected(),cct_alpha_binding(),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=CAControl(cf_u(4),cf_u(24),cf_u(2)))
+}
+example "TC163 dispatch refuses null" {
+ assert(cct_dispatch(cct_before(),CCConverted(CANull(cf_u(2))),cct_alpha_binding(),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cct_before())
+}
+example "TC163 dispatch refuses denied" {
+ assert(cct_dispatch(cct_before(),CCReject,cct_alpha_binding(),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cct_before())
+}
+example "TC163 dispatch refuses substitution" {
+ assert(cct_dispatch(cct_before(),CCConverted(CAPlain(cf_u(4))),cct_alpha_binding(),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cct_before())
+}
+example "TC163 dispatch refuses post lookup revocation" {
+ assert(cct_dispatch(cct_before(),cct_selected(),cct_alpha_binding(),CRoute(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cct_before())
+}
+example "TC163 dispatch refuses unverified site" {
+ assert(cct_dispatch(cct_before(),cct_selected(),cct_alpha_binding(),CRoute(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cct_before())
+}
+example "TC163 named true reply" {
+ assert(cct_named_result(cct_alpha_input(),cct_alpha_binding(),cct_fn(),cf_u(65),cf_no(),cf_id(0),cf_id(0),cf_yes(),CReplyInt(cf_u(42)),cf_u(3),cf_u(3),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC163 named false reply" {
+ assert(cct_named_result(cct_alpha_input(),cct_alpha_binding(),cct_fn(),cf_u(57),cf_no(),cf_id(0),cf_id(0),cf_yes(),CReplyInt(cf_u(0)),cf_u(3),cf_u(3),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC163 named result refuses class" {
+ assert(¬(cct_named_result(CFound(CXDigit),cct_alpha_binding(),cct_fn(),cf_u(65),cf_no(),cf_id(0),cf_id(0),cf_yes(),CReplyInt(cf_u(42)),cf_u(3),cf_u(3),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC163 named result refuses substitute" {
+ assert(¬(cct_named_result(cct_alpha_input(),cct_alpha_binding(),CAPlain(cf_u(4)),cf_u(65),cf_no(),cf_id(0),cf_id(0),cf_yes(),CReplyInt(cf_u(42)),cf_u(3),cf_u(3),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC163 named result refuses nonletter" {
+ assert(¬(cct_named_result(cct_alpha_input(),cct_alpha_binding(),cct_fn(),cf_u(57),cf_no(),cf_id(0),cf_id(0),cf_yes(),CReplyInt(cf_u(42)),cf_u(3),cf_u(3),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC163 named result refuses fault" {
+ assert(¬(cct_named_result(cct_alpha_input(),cct_alpha_binding(),cct_fn(),cf_u(65),cf_no(),cf_id(0),cf_id(0),cf_yes(),CReplyDenied,cf_u(3),cf_u(3),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC163 named result refuses errno" {
+ assert(¬(cct_named_result(cct_alpha_input(),cct_alpha_binding(),cct_fn(),cf_u(65),cf_no(),cf_id(0),cf_id(0),cf_yes(),CReplyInt(cf_u(42)),cf_u(3),cf_u(4),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC163 named result refuses stale" {
+ assert(¬(cct_named_result(cct_alpha_input(),cct_alpha_binding(),cct_fn(),cf_u(65),cf_no(),cf_id(0),cf_id(0),cf_yes(),CReplyInt(cf_u(42)),cf_u(3),cf_u(3),cf_no(),cf_yes(),cf_yes())))
+}
+example "TC163 named result refuses no permission" {
+ assert(¬(cct_named_result(cct_alpha_input(),cct_alpha_binding(),cct_fn(),cf_u(65),cf_no(),cf_id(0),cf_id(0),cf_yes(),CReplyInt(cf_u(42)),cf_u(3),cf_u(3),cf_yes(),cf_no(),cf_yes())))
+}
+example "TC163 named result refuses no entry" {
+ assert(¬(cct_named_result(cct_alpha_input(),cct_alpha_binding(),cct_fn(),cf_u(65),cf_no(),cf_id(0),cf_id(0),cf_yes(),CReplyInt(cf_u(42)),cf_u(3),cf_u(3),cf_yes(),cf_yes(),cf_no())))
+}

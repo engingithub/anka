@@ -1,0 +1,216 @@
+import "anka110_c32_calls_core.kleis"
+define cct_code() = CACodeValue(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(11),cf_u(12))
+define cct_data() = CADataValue(cf_u(7),bvconst(2,32),cf_u(4),cf_u(0),cf_u(16),cf_u(0))
+define cct_site() = CAControl(cf_u(20),cf_u(8),cf_u(1))
+define cct_entered() = CAControl(cf_u(4),cf_u(24),cf_u(2))
+define cct_target() = CEntry(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(16),cf_u(11),cf_u(12))
+define cct_route() = CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes())
+define cct_args() = CAFill(CAInteger(TDInt),cf_u(1),CAVoid)
+define cct_bad_sig() = CASignature(CAInteger(TDInt),cf_u(1),cf_no(),CAFill(CAInteger(TDUInt),cf_u(1),CAVoid))
+example "TC163 explicit null literal" {
+ assert(cct_null(CCLiteral(cf_u(0)),cf_yes())=CCConverted(CANull(cf_u(2))))
+}
+example "TC163 reject raw integer" {
+ assert(cct_null(CCLiteral(cf_u(7)),cf_yes())=CCReject)
+}
+example "TC163 reject computed zero" {
+ assert(cct_null(CCComputed(cf_u(0)),cf_yes())=CCReject)
+}
+example "TC163 reject object conversion" {
+ assert(cct_null(CCObject,cf_yes())=CCReject)
+}
+example "TC163 reject function retyping" {
+ assert(cct_null(CCFunction,cf_yes())=CCReject)
+}
+example "TC163 reject wrong destination" {
+ assert(cct_null(CCLiteral(cf_u(0)),cf_no())=CCReject)
+}
+example "TC163 all nonzero integers rejected" {
+ assert(∀ q : BitVec64 . q≠cf_u(0) → cct_null(CCLiteral(q),cf_yes())=CCReject)
+}
+example "TC163 predicate contract" {
+ assert(cct_link(cct_predicate(),cct_predicate(),cct_predicate(),cct_args(),cf_u(1),cf_u(1)))
+}
+example "TC163 predicate unsigned caller" {
+ assert(¬(cct_link(cct_predicate(),cct_bad_sig(),cct_predicate(),cct_args(),cf_u(1),cf_u(1))))
+}
+example "TC163 predicate unsigned provider" {
+ assert(¬(cct_link(cct_predicate(),cct_predicate(),cct_bad_sig(),cct_args(),cf_u(1),cf_u(1))))
+}
+example "TC163 predicate variadic provider" {
+ assert(¬(cct_link(cct_predicate(),cct_predicate(),CASignature(CAInteger(TDInt),cf_u(1),cf_yes(),cct_args()),cct_args(),cf_u(1),cf_u(1))))
+}
+example "TC163 predicate wrong result" {
+ assert(¬(cct_link(cct_predicate(),cct_predicate(),CASignature(CAData(cf_u(1)),cf_u(1),cf_no(),cct_args()),cct_args(),cf_u(1),cf_u(1))))
+}
+example "TC163 predicate arity" {
+ assert(¬(cct_link(cct_predicate(),cct_predicate(),cct_predicate(),cct_args(),cf_u(0),cf_u(1))))
+}
+example "TC163 predicate argument policy" {
+ assert(¬(cct_link(cct_predicate(),cct_predicate(),cct_predicate(),cct_args(),cf_u(1),cf_u(0))))
+}
+example "TC163 predicate hidden receiver" {
+ assert(¬(cct_link(cct_predicate(),cct_predicate(),cct_predicate(),CAFill(CAData(cf_u(1)),cf_u(1),CAVoid),cf_u(1),cf_u(1))))
+}
+example "TC163 get provider" {
+ assert(cct_link(cct_get(cf_u(5),cf_u(9)),cct_get(cf_u(5),cf_u(9)),cct_get(cf_u(5),cf_u(9)),CAFill(CAData(cf_u(5)),cf_u(1),CAVoid),cf_u(1),cf_u(1)))
+}
+example "TC163 get wrong type key" {
+ assert(¬(cct_link(cct_get(cf_u(5),cf_u(9)),cct_get(cf_u(5),cf_u(9)),cct_get(cf_u(6),cf_u(9)),CAFill(CAData(cf_u(5)),cf_u(1),CAVoid),cf_u(1),cf_u(1))))
+}
+example "TC163 apply provider" {
+ assert(cct_link(cct_apply(cf_u(9)),cct_apply(cf_u(9)),cct_apply(cf_u(9)),CAFill(CAInteger(TDInt),cf_u(1),CACode(cf_u(9))),cf_u(2),cf_u(2)))
+}
+example "TC163 apply wrong type key" {
+ assert(¬(cct_link(cct_apply(cf_u(9)),cct_apply(cf_u(9)),cct_apply(cf_u(8)),CAFill(CAInteger(TDInt),cf_u(1),CACode(cf_u(9))),cf_u(2),cf_u(2))))
+}
+example "TC163 data substituted for code" {
+ assert(¬(cct_link(cct_apply(cf_u(9)),cct_apply(cf_u(9)),cct_apply(cf_u(9)),CAFill(CAInteger(TDInt),cf_u(1),CAData(cf_u(9))),cf_u(2),cf_u(2))))
+}
+example "TC163 apply even pair" {
+ assert(cct_apply_layout(cf_u(2),cf_u(0)))
+}
+example "TC163 apply over argument policy" {
+ assert(¬(cct_apply_layout(cf_u(1),cf_u(128))))
+}
+example "TC163 displaced whole callback copy" {
+ assert(cct_copy(cct_code(),CANull(cf_u(2)),cf_u(16),cf_u(32),cf_u(32),cf_u(48),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes())=cct_code())
+}
+example "TC163 typed null copy" {
+ assert(cct_copy(CANull(cf_u(2)),cct_code(),cf_u(16),cf_u(32),cf_u(32),cf_u(48),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes())=CANull(cf_u(2)))
+}
+example "TC163 copy refuses data role" {
+ assert(cct_copy(cct_data(),CANull(cf_u(2)),cf_u(16),cf_u(32),cf_u(32),cf_u(48),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes())=CANull(cf_u(2)))
+}
+example "TC163 copy refuses serialized" {
+ assert(cct_copy(ca_byte_write(cf_u(4)),CANull(cf_u(2)),cf_u(16),cf_u(32),cf_u(32),cf_u(48),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes())=CANull(cf_u(2)))
+}
+example "TC163 copy refuses split source" {
+ assert(cct_copy(cct_code(),CANull(cf_u(2)),cf_u(8),cf_u(32),cf_u(32),cf_u(48),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes())=CANull(cf_u(2)))
+}
+example "TC163 copy refuses split destination" {
+ assert(cct_copy(cct_code(),CANull(cf_u(2)),cf_u(16),cf_u(24),cf_u(32),cf_u(48),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes())=CANull(cf_u(2)))
+}
+example "TC163 copy refuses short source" {
+ assert(cct_copy(cct_code(),CANull(cf_u(2)),cf_u(16),cf_u(32),cf_u(24),cf_u(48),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes())=CANull(cf_u(2)))
+}
+example "TC163 copy refuses eight left" {
+ assert(cct_copy(cct_code(),CANull(cf_u(2)),cf_u(16),cf_u(32),cf_u(32),cf_u(40),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes())=CANull(cf_u(2)))
+}
+example "TC163 copy refuses partial store" {
+ assert(cct_copy(cct_code(),CANull(cf_u(2)),cf_u(16),cf_u(32),cf_u(32),cf_u(48),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())=CANull(cf_u(2)))
+}
+example "TC163 copy refuses overwide" {
+ assert(cct_copy(cct_code(),CANull(cf_u(2)),cf_u(16),cf_u(32),cf_u(32),cf_u(48),cf_u(24),cf_yes(),cf_yes(),cf_yes(),cf_yes())=CANull(cf_u(2)))
+}
+example "TC163 copy refuses no read" {
+ assert(cct_copy(cct_code(),CANull(cf_u(2)),cf_u(16),cf_u(32),cf_u(32),cf_u(48),cf_u(16),cf_no(),cf_yes(),cf_yes(),cf_yes())=CANull(cf_u(2)))
+}
+example "TC163 copy refuses no write" {
+ assert(cct_copy(cct_code(),CANull(cf_u(2)),cf_u(16),cf_u(32),cf_u(32),cf_u(48),cf_u(16),cf_yes(),cf_no(),cf_yes(),cf_yes())=CANull(cf_u(2)))
+}
+example "TC163 copy refuses wrong layout" {
+ assert(cct_copy(cct_code(),CANull(cf_u(2)),cf_u(16),cf_u(32),cf_u(32),cf_u(48),cf_u(16),cf_yes(),cf_yes(),cf_no(),cf_yes())=CANull(cf_u(2)))
+}
+example "TC163 copy refuses unauthenticated" {
+ assert(cct_copy(cct_code(),CANull(cf_u(2)),cf_u(16),cf_u(32),cf_u(32),cf_u(48),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_no())=CANull(cf_u(2)))
+}
+example "TC163 partial copy preserves any destination" {
+ assert(∀ v : CAValue . ∀ d : CAValue . cct_copy(v,d,cf_u(16),cf_u(32),cf_u(32),cf_u(40),cf_u(16),cf_yes(),cf_yes(),cf_yes(),cf_yes())=d)
+}
+example "TC163 aligned offset wrap" {
+ assert(¬(cct_cell(bvsub(cf_max(),cf_u(15)),cf_max())))
+}
+example "TC163 protected indirect call" {
+ assert(cct_invoke(cct_site(),cct_code(),cct_target(),cct_predicate(),cf_u(9),cct_route(),cf_u(3))=cct_entered())
+}
+example "TC163 call refuses raw" {
+ assert(cct_invoke(cct_site(),CAPlain(cf_u(4)),cct_target(),cct_predicate(),cf_u(9),cct_route(),cf_u(3))=cct_site())
+}
+example "TC163 call refuses data" {
+ assert(cct_invoke(cct_site(),cct_data(),cct_target(),cct_predicate(),cf_u(9),cct_route(),cf_u(3))=cct_site())
+}
+example "TC163 call refuses null" {
+ assert(cct_invoke(cct_site(),CANull(cf_u(2)),cct_target(),cct_predicate(),cf_u(9),cct_route(),cf_u(3))=cct_site())
+}
+example "TC163 call refuses signature" {
+ assert(cct_invoke(cct_site(),cct_code(),cct_target(),cct_bad_sig(),cf_u(9),cct_route(),cf_u(3))=cct_site())
+}
+example "TC163 call refuses wrong resolved key" {
+ assert(cct_invoke(cct_site(),cct_code(),cct_target(),cct_predicate(),cf_u(8),cct_route(),cf_u(3))=cct_site())
+}
+example "TC163 call refuses depth" {
+ assert(cct_invoke(cct_site(),cct_code(),cct_target(),cct_predicate(),cf_u(9),cct_route(),cf_u(2))=cct_site())
+}
+example "TC163 target mismatch object" {
+ assert(cct_invoke(cct_site(),cct_code(),CEntry(cf_u(8),cf_u(2),cf_u(4),cf_u(9),cf_u(16),cf_u(11),cf_u(12)),cct_predicate(),cf_u(9),cct_route(),cf_u(3))=cct_site())
+}
+example "TC163 target mismatch epoch" {
+ assert(cct_invoke(cct_site(),cct_code(),CEntry(cf_u(7),cf_u(3),cf_u(4),cf_u(9),cf_u(16),cf_u(11),cf_u(12)),cct_predicate(),cf_u(9),cct_route(),cf_u(3))=cct_site())
+}
+example "TC163 target mismatch entry" {
+ assert(cct_invoke(cct_site(),cct_code(),CEntry(cf_u(7),cf_u(2),cf_u(8),cf_u(9),cf_u(16),cf_u(11),cf_u(12)),cct_predicate(),cf_u(9),cct_route(),cf_u(3))=cct_site())
+}
+example "TC163 target mismatch signature_extent" {
+ assert(cct_invoke(cct_site(),cct_code(),CEntry(cf_u(7),cf_u(2),cf_u(4),cf_u(5),cf_u(16),cf_u(11),cf_u(12)),cct_predicate(),cf_u(9),cct_route(),cf_u(3))=cct_site())
+}
+example "TC163 target mismatch code_extent" {
+ assert(cct_invoke(cct_site(),cct_code(),CEntry(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(7),cf_u(11),cf_u(12)),cct_predicate(),cf_u(9),cct_route(),cf_u(3))=cct_site())
+}
+example "TC163 target mismatch context" {
+ assert(cct_invoke(cct_site(),cct_code(),CEntry(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(16),cf_u(12),cf_u(12)),cct_predicate(),cf_u(9),cct_route(),cf_u(3))=cct_site())
+}
+example "TC163 target mismatch domain" {
+ assert(cct_invoke(cct_site(),cct_code(),CEntry(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(16),cf_u(11),cf_u(13)),cct_predicate(),cf_u(9),cct_route(),cf_u(3))=cct_site())
+}
+example "TC163 route refuses metadata" {
+ assert(cct_invoke(cct_site(),cct_code(),cct_target(),cct_predicate(),cf_u(9),CRoute(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cct_site())
+}
+example "TC163 route refuses current" {
+ assert(cct_invoke(cct_site(),cct_code(),cct_target(),cct_predicate(),cf_u(9),CRoute(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cct_site())
+}
+example "TC163 route refuses executable" {
+ assert(cct_invoke(cct_site(),cct_code(),cct_target(),cct_predicate(),cf_u(9),CRoute(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cct_site())
+}
+example "TC163 route refuses declared" {
+ assert(cct_invoke(cct_site(),cct_code(),cct_target(),cct_predicate(),cf_u(9),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cct_site())
+}
+example "TC163 route refuses target_pair" {
+ assert(cct_invoke(cct_site(),cct_code(),cct_target(),cct_predicate(),cf_u(9),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(10),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cct_site())
+}
+example "TC163 route refuses packet_pair" {
+ assert(cct_invoke(cct_site(),cct_code(),cct_target(),cct_predicate(),cf_u(9),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(8),cf_yes(),cf_yes()),cf_u(3))=cct_site())
+}
+example "TC163 route refuses empty_packet" {
+ assert(cct_invoke(cct_site(),cct_code(),cct_target(),cct_predicate(),cf_u(9),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_no(),cf_yes()),cf_u(3))=cct_site())
+}
+example "TC163 route refuses frame" {
+ assert(cct_invoke(cct_site(),cct_code(),cct_target(),cct_predicate(),cf_u(9),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_no()),cf_u(3))=cct_site())
+}
+example "TC163 null never transfers" {
+ assert(∀ c : CAControl . cct_invoke(c,CANull(cf_u(2)),cct_target(),cct_predicate(),cf_u(9),cct_route(),cf_u(3))=c)
+}
+example "TC163 return preserves exact int" {
+ assert(∀ v : BitVec64 . cct_finish(cct_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_u(0),v)=CReplyInt(v))
+}
+example "TC163 return refuses forged LR" {
+ assert(cct_finish(cct_entered(),cf_u(20),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_u(0),cf_max())=CReplyDenied)
+}
+example "TC163 return refuses caller" {
+ assert(cct_finish(cct_entered(),cf_u(24),cf_u(17),cf_u(18),cf_u(6),cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_u(0),cf_max())=CReplyDenied)
+}
+example "TC163 return refuses caller epoch" {
+ assert(cct_finish(cct_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(7),cf_yes(),cf_yes(),cf_yes(),cf_u(0),cf_max())=CReplyDenied)
+}
+example "TC163 return refuses stack" {
+ assert(cct_finish(cct_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_no(),cf_yes(),cf_yes(),cf_u(0),cf_max())=CReplyDenied)
+}
+example "TC163 return refuses unreleased frame" {
+ assert(cct_finish(cct_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_yes(),cf_no(),cf_yes(),cf_u(0),cf_max())=CReplyDenied)
+}
+example "TC163 return refuses revoked caller" {
+ assert(cct_finish(cct_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_yes(),cf_yes(),cf_no(),cf_u(0),cf_max())=CReplyDenied)
+}
+example "TC163 return refuses wrong register" {
+ assert(cct_finish(cct_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_u(1),cf_max())=CReplyDenied)
+}

@@ -1,0 +1,57 @@
+// TC163 R1. Canonical key resolution, symbol binding, seals and the current
+// entry table are trusted inputs. Runtime data cannot serve as this evidence.
+import "anka110_calls_targets_core.kleis"
+import "anka110_calls_signatures_core.kleis"
+import "anka110_calls_layout_core.kleis"
+
+// Deliberately narrow source rule. The parser certifies a literal integer zero
+// in a callback context. A failed conversion is distinct from typed null.
+data CCOperand = CCLiteral(value : BitVec64) | CCComputed(value : BitVec64) | CCObject | CCFunction
+data CCConversion = CCReject | CCConverted(value : CAValue)
+define cct_null(x : CCOperand,callback_type : Bool) =
+ if callback_type ∧ x=CCLiteral(cf_u(0)) then CCConverted(CANull(cf_u(2))) else CCReject
+define cct_predicate() = CASignature(CAInteger(TDInt),cf_u(1),cf_no(),CAFill(CAInteger(TDInt),cf_u(1),CAVoid))
+define cct_get(name_key : BitVec64,code_key : BitVec64) =
+ CASignature(CACode(code_key),cf_u(1),cf_no(),CAFill(CAData(name_key),cf_u(1),CAVoid))
+define cct_apply(code_key : BitVec64) =
+ CASignature(CAInteger(TDInt),cf_u(2),cf_no(),CAFill(CAInteger(TDInt),cf_u(1),CACode(code_key)))
+define cct_link(expected : CASignature,caller : CASignature,provider : CASignature,
+ actual : CATypes,count : BitVec64,limit : BitVec64) =
+ ca_compatible(expected,caller) ∧ ca_compatible(caller,provider) ∧ ca_arguments(caller,actual,count,limit)
+define cct_apply_layout(limit : BitVec64,packet : BitVec64) =
+ let start = CALayout(cf_u(0),cf_u(0),cf_u(0),cf_no()) in
+ let scalar = ca_place(start,cf_u(0),cf_no(),limit,packet) in
+ ca_place_ok(start,cf_u(0),cf_no(),limit,packet) ∧
+ ca_place_ok(scalar,cf_u(2),cf_no(),limit,packet) ∧ ca_register(scalar,cf_u(2))=cf_u(2) ∧
+ ca_place(scalar,cf_u(2),cf_no(),limit,packet)=CALayout(cf_u(4),cf_u(0),cf_u(2),cf_no())
+
+// One authenticated layout projection. Offsets are relative to an aligned base.
+// Compiler-recognized whole-cell moves retain the private kind, never raw writes.
+define cct_cell(offset : BitVec64,extent : BitVec64) =
+ ca_aligned(offset,cf_u(16)) ∧ cf_span(offset,cf_u(16),extent)
+define cct_copy(src : CAValue,dst : CAValue,from_at : BitVec64,to_at : BitVec64,
+ source_extent : BitVec64,dest_extent : BitVec64,width : BitVec64,readable : Bool,
+ writable : Bool,layout : Bool,authentic : Bool) =
+ if width=cf_u(16) ∧ layout ∧ cct_cell(from_at,source_extent) ∧ cct_cell(to_at,dest_extent)
+ then ca_typed_copy(src,dst,cf_u(2),readable,writable,authentic) else dst
+
+// The canonical signature key must resolve to the exact predicate type.
+// Target selection is independent of the class name. A C caller may pass
+// another live, contract-compatible function. It has no implicit receiver.
+data CEntry = CEntry(obj : BitVec64,epoch : BitVec64,pc : BitVec64,key : BitVec64,
+ bytes : BitVec64,context : BitVec64,domain : BitVec64)
+data CRoute = CRoute(metadata : Bool,current : Bool,execute : Bool,declared : Bool,
+ target_pair : BitVec64,packet_pair : BitVec64,empty_packet : Bool,reserved : Bool)
+define cct_invoke(c : CAControl,v : CAValue,t : CEntry,signature : CASignature,
+ resolved_key : BitVec64,route : CRoute,limit : BitVec64) =
+ match t { CEntry(o,g,e,k,n,x,d) => match route { CRoute(m,r,a,b,u,w,h,f) =>
+ if m ∧ k=resolved_key ∧ ca_compatible(cct_predicate(),signature) ∧ u=cf_u(8) ∧ w=cf_u(10)
+ then ca_invoke(c,v,o,g,e,k,n,x,d,r,a,b,h,f,limit) else c } }
+// Forward the actual int, preserving noncanonical true results. A failed
+// return denies publication even if the scalar result looked plausible.
+data CReply = CReplyDenied | CReplyInt(value : BitVec64)
+define cct_finish(c : CAControl,minted : BitVec64,owner : BitVec64,now : BitVec64,
+ epoch : BitVec64,current : BitVec64,auth : Bool,released : Bool,execute : Bool,
+ reg : BitVec64,value : BitVec64) =
+ if reg=cf_u(0) ∧ ca_return_ok(c,minted,owner,now,epoch,current,auth,released,execute)
+ then CReplyInt(value) else CReplyDenied

@@ -1,0 +1,36 @@
+// TC163 R1. Output and scratch share one allocation. Positions are byte
+// counts relative to its base, not absolute machine addresses.
+import "anka110_const_strings_resources_core.kleis"
+data CBuffer = CBuffer(front : BitVec64,scratch : BitVec64)
+define cct_buffer_fit(b : CBuffer,code : BitVec64,temp : BitVec64,capacity : BitVec64) =
+ match b { CBuffer(f,s) => capacity≠cf_u(0) ∧ ca_host(capacity) ∧ ca_aligned(capacity,cf_u(4096)) ∧
+ csi_room(f,s,capacity) ∧ csi_room(bvadd(f,s),code,capacity) ∧
+ csi_room(bvadd(bvadd(f,s),code),temp,capacity) }
+define cct_grow(b : CBuffer,code : BitVec64,temp : BitVec64,capacity : BitVec64) =
+ if cct_buffer_fit(b,code,temp,capacity) then match b {
+ CBuffer(f,s) => CBuffer(bvadd(f,code),bvadd(s,temp)) } else b
+// The replay also needs table and source backing after the output region.
+define cct_backing(base : BitVec64,capacity : BitVec64,tables : BitVec64,source : BitVec64,memory : BitVec64) =
+ ca_host(memory) ∧ cct_buffer_fit(CBuffer(cf_u(0),cf_u(0)),cf_u(0),cf_u(0),capacity) ∧
+ csi_room(base,capacity,memory) ∧ csi_room(bvadd(base,capacity),tables,memory) ∧
+ csi_room(bvadd(bvadd(base,capacity),tables),source,memory)
+// One invocation receipt. Only an authenticated, quiescent release consumes
+// it. The TC144 retained allocation and cumulative work stay charged.
+data CLease = CIdle(usage : CAUsage) | CHeld(usage : CAUsage,owner : BitVec64,
+ epoch : BitVec64,bytes : BitVec64,cells : BitVec64)
+define cct_idle_state(x : CLease) = match x { CIdle(u) => cf_yes() | CHeld(v,o,e,n,k) => cf_no() }
+define cct_open(x : CLease,p : CAPolicy,owner : BitVec64,epoch : BitVec64,bytes : BitVec64,
+ growth : BitVec64,cells : BitVec64,work : BitVec64,bound : Bool) = match x {
+ CHeld(u,o,e,n,k) => x | CIdle(u) =>
+ if bound ∧ owner≠cf_u(0) ∧ epoch≠cf_u(0) ∧ ca_reserve_ok(u,p,bytes,growth,cells,work)
+ then CHeld(ca_reserve(u,p,bytes,growth,cells,work),owner,epoch,bytes,cells) else x }
+define cct_close(x : CLease,owner : BitVec64,epoch : BitVec64,auth : Bool,quiet : Bool) =
+ match x { CIdle(u) => x | CHeld(u,o,e,n,k) =>
+ if auth ∧ quiet ∧ o=owner ∧ e=epoch ∧ o≠cf_u(0) ∧ e≠cf_u(0) ∧ ca_release(u,n,k)≠u
+ then CIdle(ca_release(u,n,k)) else x }
+// These flags denote independent receipts, never assertions by a producer.
+data CGates = CGates(first : Bool,second : Bool,lineage : Bool,abi : Bool,metadata : Bool,
+ publication : Bool,fresh : Bool)
+define cct_exact(a : CEBytes,b : CEBytes,n : BitVec64,m : BitVec64,x : CEArtifact,y : CEArtifact,
+ i : CEInputs,j : CEInputs,g : CGates) = match g { CGates(s,t,l,k,c,p,f) =>
+ p ∧ f ∧ csi_replay(a,b,n,m,x,y,i,j,s,t,l,k,c) }

@@ -1,0 +1,28 @@
+// TC163 R1. From checked lookup to a protected, declaration-bound target.
+// Binding is privileged evidence from the admitted provider and signature
+// graph. A name or equal instruction address alone cannot supply this record.
+import "anka110_c32_classes_core.kleis"
+import "anka110_c32_calls_core.kleis"
+data CBinding = CBinding(which : CXClass,target : CEntry,signature : CASignature,
+ resolved_key : BitVec64,provider : CAValue,authenticated : Bool)
+define cct_resolve(x : CName,binding : CBinding,current : Bool,execute : Bool,entry : Bool) =
+ match binding { CBinding(k,t,s,key,v,auth) => match t { CEntry(o,g,e,h,n,xid,d) =>
+ match cct_lookup(x,k,auth) {
+ CLookupFault => CCReject | CLookupNull => cct_null(CCLiteral(cf_u(0)),cf_yes()) |
+ CLookupProvider(found) =>
+ if found=k ∧ h=key ∧ ca_compatible(cct_predicate(),s) ∧ ca_callable(v,o,g,e,h,n,xid,d,current,execute,entry)
+ then CCConverted(v) else CCReject } } }
+// Recheck live authority at invocation. Lookup success is not an execution lease.
+define cct_dispatch(c : CAControl,selection : CCConversion,binding : CBinding,
+ route : CRoute,limit : BitVec64) = match selection {
+ CCReject => c | CCConverted(v) => match binding { CBinding(k,t,s,h,p,a) =>
+ if a ∧ v=p then cct_invoke(c,v,t,s,h,route,limit) else c } }
+// Semantic refinement for the twelve named providers only. A user callback
+// with the same ABI remains subject to cct_invoke but has its own behavior.
+define cct_named_result(x : CName,binding : CBinding,value : CAValue,ch : BitVec64,
+ utf : Bool,table : BitVec(256),actual : BitVec(256),verified : Bool,reply : CReply,
+ old_errno : BitVec64,new_errno : BitVec64,live : Bool,exec_ok : Bool,entry_ok : Bool) =
+ match binding { CBinding(k,t,s,h,p,a) => match reply {
+ CReplyDenied => cf_no() | CReplyInt(z) =>
+ x=CFound(k) ∧ cct_resolve(x,binding,live,exec_ok,entry_ok)=CCConverted(value) ∧
+ cct_observe(k,ch,utf,table,actual,verified,z,old_errno,new_errno) } }

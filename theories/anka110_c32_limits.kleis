@@ -1,0 +1,162 @@
+import "anka110_c32_limits_core.kleis"
+define cct_policy() = CAPolicy(cf_u(2),cf_u(64),cf_u(944),cf_u(64),cf_u(128),cf_u(2),cf_u(3),cf_u(10),cf_u(256))
+define cct_idle() = CIdle(CAUsage(cf_u(16),cf_u(32),cf_u(1),cf_u(1),cf_u(4)))
+define cct_held() = CHeld(CAUsage(cf_u(64),cf_u(64),cf_u(2),cf_u(2),cf_u(10)),cf_u(7),cf_u(9),cf_u(48),cf_u(1))
+define cct_closed() = CIdle(CAUsage(cf_u(16),cf_u(64),cf_u(1),cf_u(1),cf_u(10)))
+define cct_bytes() = CEFixture(cf_u(7),cf_u(23),cf_u(9))
+define cct_image() = CEArtifact(cct_bytes(),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143))
+define cct_input() = CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143))
+define cct_gates() = CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())
+example "TC163 output exact" {
+ assert(cct_buffer_fit(CBuffer(cf_u(1000),cf_u(3000)),cf_u(80),cf_u(16),cf_u(4096)))
+}
+example "TC163 output one over" {
+ assert(¬(cct_buffer_fit(CBuffer(cf_u(1000),cf_u(3000)),cf_u(80),cf_u(17),cf_u(4096))))
+}
+example "TC163 output bad page" {
+ assert(¬(cct_buffer_fit(CBuffer(cf_u(0),cf_u(0)),cf_u(1),cf_u(1),cf_u(4095))))
+}
+example "TC163 output overflow" {
+ assert(¬(cct_buffer_fit(CBuffer(cf_max(),cf_u(1)),cf_u(1),cf_u(1),cf_u(4096))))
+}
+example "TC163 output zero" {
+ assert(¬(cct_buffer_fit(CBuffer(cf_u(0),cf_u(0)),cf_u(0),cf_u(0),cf_u(0))))
+}
+example "TC163 output observed ABI request" {
+ assert(¬(cct_buffer_fit(CBuffer(cf_u(408888),cf_u(639680)),cf_u(56),cf_u(0),cf_u(1048576))))
+}
+example "TC163 output larger profile" {
+ assert(cct_buffer_fit(CBuffer(cf_u(408888),cf_u(639680)),cf_u(56),cf_u(0),cf_u(8388608)))
+}
+example "TC163 output observed final front" {
+ assert(cct_buffer_fit(CBuffer(cf_u(598936),cf_u(918608)),cf_u(0),cf_u(0),cf_u(8388608)))
+}
+example "TC163 growth commits both" {
+ assert(cct_grow(CBuffer(cf_u(1000),cf_u(3000)),cf_u(80),cf_u(16),cf_u(4096))=CBuffer(cf_u(1080),cf_u(3016)))
+}
+example "TC163 rejected growth atomic" {
+ assert(∀ b : CBuffer . ∀ n : BitVec64 . ∀ m : BitVec64 . ∀ cap : BitVec64 . ¬cct_buffer_fit(b,n,m,cap) → cct_grow(b,n,m,cap)=b)
+}
+example "TC163 transport fits" {
+ assert(cct_backing(cf_u(73728),cf_u(8388608),cf_u(1048576),cf_u(1108240),cf_u(16777216)))
+}
+example "TC163 transport exact" {
+ assert(cct_backing(cf_u(73728),cf_u(8388608),cf_u(1048576),cf_u(1108240),cf_u(10619152)))
+}
+example "TC163 transport short" {
+ assert(¬(cct_backing(cf_u(73728),cf_u(8388608),cf_u(1048576),cf_u(1108240),cf_u(10619151))))
+}
+example "TC163 reserve simultaneous peak" {
+ assert(cct_open(cct_idle(),cct_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(32),cf_u(1),cf_u(6),cf_yes())=cct_held())
+}
+example "TC163 reservation denies already held" {
+ assert(cct_open(cct_held(),cct_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(32),cf_u(1),cf_u(6),cf_yes())=cct_held())
+}
+example "TC163 reservation denies owner" {
+ assert(cct_open(cct_idle(),cct_policy(),cf_u(0),cf_u(9),cf_u(48),cf_u(32),cf_u(1),cf_u(6),cf_yes())=cct_idle())
+}
+example "TC163 reservation denies epoch" {
+ assert(cct_open(cct_idle(),cct_policy(),cf_u(7),cf_u(0),cf_u(48),cf_u(32),cf_u(1),cf_u(6),cf_yes())=cct_idle())
+}
+example "TC163 reservation denies live" {
+ assert(cct_open(cct_idle(),cct_policy(),cf_u(7),cf_u(9),cf_u(49),cf_u(32),cf_u(1),cf_u(6),cf_yes())=cct_idle())
+}
+example "TC163 reservation denies retained" {
+ assert(cct_open(cct_idle(),cct_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(97),cf_u(1),cf_u(6),cf_yes())=cct_idle())
+}
+example "TC163 reservation denies underbacked" {
+ assert(cct_open(cct_idle(),cct_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(31),cf_u(1),cf_u(6),cf_yes())=cct_idle())
+}
+example "TC163 reservation denies cells" {
+ assert(cct_open(cct_idle(),cct_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(32),cf_u(2),cf_u(6),cf_yes())=cct_idle())
+}
+example "TC163 reservation denies work" {
+ assert(cct_open(cct_idle(),cct_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(32),cf_u(1),cf_u(7),cf_yes())=cct_idle())
+}
+example "TC163 reservation denies free work" {
+ assert(cct_open(cct_idle(),cct_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(32),cf_u(1),cf_u(0),cf_yes())=cct_idle())
+}
+example "TC163 reservation denies policy" {
+ assert(cct_open(cct_idle(),cct_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(32),cf_u(1),cf_u(6),cf_no())=cct_idle())
+}
+example "TC163 retain capacity and work" {
+ assert(cct_close(cct_held(),cf_u(7),cf_u(9),cf_yes(),cf_yes())=cct_closed())
+}
+example "TC163 release denies wrong owner" {
+ assert(cct_close(cct_held(),cf_u(8),cf_u(9),cf_yes(),cf_yes())=cct_held())
+}
+example "TC163 release denies old epoch" {
+ assert(cct_close(cct_held(),cf_u(7),cf_u(8),cf_yes(),cf_yes())=cct_held())
+}
+example "TC163 release denies no authority" {
+ assert(cct_close(cct_held(),cf_u(7),cf_u(9),cf_no(),cf_yes())=cct_held())
+}
+example "TC163 release denies still active" {
+ assert(cct_close(cct_held(),cf_u(7),cf_u(9),cf_yes(),cf_no())=cct_held())
+}
+example "TC163 no second release" {
+ assert(∀ z : CAUsage . cct_close(CIdle(z),cf_u(7),cf_u(9),cf_yes(),cf_yes())=CIdle(z))
+}
+example "TC163 policy end to end" {
+ assert(ca_policy_chain(cct_policy(),cct_policy(),cct_policy(),cct_policy(),cct_policy(),cf_yes()))
+}
+example "TC163 policy drift" {
+ assert(¬(ca_policy_chain(cct_policy(),cct_policy(),cct_policy(),CAPolicy(cf_u(2),cf_u(64),cf_u(944),cf_u(64),cf_u(128),cf_u(2),cf_u(3),cf_u(11),cf_u(256)),cct_policy(),cf_yes())))
+}
+example "TC163 exact compiler fixed point" {
+ assert(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),cct_image(),cct_input(),cct_input(),cct_gates()))
+}
+example "TC163 replay refuses AOM byte" {
+ assert(¬(cct_exact(cct_bytes(),CEFixture(cf_u(7),cf_u(23),cf_u(8)),cf_u(24),cf_u(24),cct_image(),cct_image(),cct_input(),cct_input(),cct_gates())))
+}
+example "TC163 replay refuses AOM length" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(23),cct_image(),cct_image(),cct_input(),cct_input(),cct_gates())))
+}
+example "TC163 replay refuses source byte" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),cct_image(),cct_input(),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(7)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cct_gates())))
+}
+example "TC163 replay refuses input policy" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),cct_image(),cct_input(),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(3),cf_u(143)),cct_gates())))
+}
+example "TC163 image refuses image byte" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(8)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),cct_input(),cct_input(),cct_gates())))
+}
+example "TC163 image refuses length" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),CEArtifact(cct_bytes(),cf_u(32),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),cct_input(),cct_input(),cct_gates())))
+}
+example "TC163 image refuses code" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),CEArtifact(cct_bytes(),cf_u(24),cf_u(8),cf_u(16),cf_u(4),cf_u(143)),cct_input(),cct_input(),cct_gates())))
+}
+example "TC163 image refuses literal boundary" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),CEArtifact(cct_bytes(),cf_u(24),cf_u(12),cf_u(24),cf_u(4),cf_u(143)),cct_input(),cct_input(),cct_gates())))
+}
+example "TC163 image refuses entry" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),CEArtifact(cct_bytes(),cf_u(24),cf_u(12),cf_u(16),cf_u(8),cf_u(143)),cct_input(),cct_input(),cct_gates())))
+}
+example "TC163 image refuses layout" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),CEArtifact(cct_bytes(),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(142)),cct_input(),cct_input(),cct_gates())))
+}
+example "TC163 missing evidence first" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),cct_image(),cct_input(),cct_input(),CGates(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+example "TC163 missing evidence second" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),cct_image(),cct_input(),cct_input(),CGates(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+example "TC163 missing evidence lineage" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),cct_image(),cct_input(),cct_input(),CGates(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+example "TC163 missing evidence ABI" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),cct_image(),cct_input(),cct_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))))
+}
+example "TC163 missing evidence metadata" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),cct_image(),cct_input(),cct_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))))
+}
+example "TC163 missing evidence publication" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),cct_image(),cct_input(),cct_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))))
+}
+example "TC163 missing evidence fresh" {
+ assert(¬(cct_exact(cct_bytes(),cct_bytes(),cf_u(24),cf_u(24),cct_image(),cct_image(),cct_input(),cct_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))))
+}
+example "TC163 release preserves or consumes" {
+ assert(∀ z : CLease . ∀ o : BitVec64 . ∀ e : BitVec64 . ∀ auth : Bool . ∀ quiet : Bool . cct_close(z,o,e,auth,quiet)=z ∨ cct_idle_state(cct_close(z,o,e,auth,quiet)))
+}

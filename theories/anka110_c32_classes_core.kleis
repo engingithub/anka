@@ -1,0 +1,57 @@
+// TC163 R1. The name snapshot is authenticated, case sensitive and NUL
+// terminated. packed is a zero-extended little-endian prefix of at most six
+// bytes, with the exact length supplied separately. It is not a guest load.
+import "anka110_uchar_configuration_core.kleis"
+data CName = CUnreadable | CUnknown | CFound(which : CXClass)
+define cct_name(word : BitVec64,n : BitVec64,extent : BitVec64,readable : Bool,terminated : Bool) =
+ if ¬readable ∨ ¬terminated ∨ ¬bvult(n,extent) then CUnreadable
+ else if n=cf_u(5) ∧ word=cf_u(470121606241) then CFound(CXAlnum)
+ else if n=cf_u(5) ∧ word=cf_u(418364025953) then CFound(CXAlpha)
+ else if n=cf_u(5) ∧ word=cf_u(461413379170) then CFound(CXBlank)
+ else if n=cf_u(5) ∧ word=cf_u(465776701027) then CFound(CXControl)
+ else if n=cf_u(5) ∧ word=cf_u(499984591204) then CFound(CXDigit)
+ else if n=cf_u(5) ∧ word=cf_u(448562033255) then CFound(CXGraph)
+ else if n=cf_u(5) ∧ word=cf_u(491328597868) then CFound(CXLower)
+ else if n=cf_u(5) ∧ word=cf_u(500068610672) then CFound(CXPrint)
+ else if n=cf_u(5) ∧ word=cf_u(499884389744) then CFound(CXPunct)
+ else if n=cf_u(5) ∧ word=cf_u(435459027059) then CFound(CXSpace)
+ else if n=cf_u(5) ∧ word=cf_u(491328139381) then CFound(CXUpper)
+ else if n=cf_u(6) ∧ word=cf_u(127996055348344) then CFound(CXXdigit)
+ else CUnknown
+
+// A lookup identifies the required binding, never fabricates a code value.
+// For known names an authenticated provider for that exact class is required.
+data CLookup = CLookupFault | CLookupNull | CLookupProvider(which : CXClass)
+define cct_lookup(x : CName,provider : CXClass,linked : Bool) = match x {
+ CUnreadable => CLookupFault | CUnknown => CLookupNull |
+ CFound(k) => if linked ∧ k=provider then CLookupProvider(k) else CLookupFault }
+
+// Truth of a successful classifier, not a requirement that C return exactly 1.
+// TC142 supplies the scalar guard, ASCII classes and abstract Unicode tables.
+define cct_test(k : CXClass,c : BitVec64,utf : Bool,t : BitVec(256)) = wx_class(utf,t,k,c)
+define cct_profile(utf : Bool,selected : BitVec(256),actual : BitVec(256),verified : Bool) =
+ verified ∧ (¬utf ∨ cf_profile(selected,actual,verified))
+define cct_observe(k : CXClass,c : BitVec64,utf : Bool,t : BitVec(256),actual : BitVec(256),
+ verified : Bool,result : BitVec64,prior_errno : BitVec64,after_errno : BitVec64) =
+ cct_profile(utf,t,actual,verified) ∧ prior_errno=after_errno ∧
+ (if cct_test(k,c,utf,t) then result≠cf_u(0) else result=cf_u(0))
+// A native classifier does not establish all Gnulib replacement semantics.
+define cct_gnu(native : THFact,observed : Bool,byte_compat : Bool,utf_compat : Bool,unique : Bool,
+ lookup : Bool,apply : Bool) = lookup ∧ apply ∧ uc_gnu_working(native,observed,byte_compat,utf_compat,unique)
+
+// Visibility requires the right declaration before this call on the active
+// expansion path. Presence in a PP136 bundle and linkage are separate facts.
+data CVisibility = CInvisible | CDeclared | CLinked
+define cct_state_api(bound : Bool,active : Bool,decl_end : BitVec64,call_at : BitVec64,
+ exact_const_type : Bool,host : Bool,existing_provider : Bool,unique : Bool) =
+ if host ∨ ¬bound ∨ ¬active ∨ ¬bvule(decl_end,call_at) ∨ ¬exact_const_type then CInvisible
+ else if existing_provider ∧ unique then CLinked else CDeclared
+// The eight words mirror the TC142 public mbstate_t. No implicit dereference of NULL.
+data CState = CState(format : BitVec64,prefix : BitVec64,remaining : BitVec64,bounds : BitVec64,
+ p0 : BitVec64,p1 : BitVec64,p2 : BitVec64,p3 : BitVec64)
+data CInitial = CStateDenied | CInitialYes | CInitialNo
+define cct_initial(x : CState,is_null : Bool,readable : Bool) =
+ if is_null then CInitialYes else if ¬readable then CStateDenied else match x {
+ CState(f,p,r,b,a,c,d,e) =>
+ if f=cf_u(0) ∧ p=cf_u(0) ∧ r=cf_u(0) ∧ b=cf_u(0) ∧
+ a=cf_u(0) ∧ c=cf_u(0) ∧ d=cf_u(0) ∧ e=cf_u(0) then CInitialYes else CInitialNo }

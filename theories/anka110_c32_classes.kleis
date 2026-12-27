@@ -1,0 +1,278 @@
+import "anka110_c32_classes_core.kleis"
+
+example "TC163 lookup alnum" {
+ assert(cct_lookup(cct_name(cf_u(470121606241),cf_u(5),cf_u(6),cf_yes(),cf_yes()),CXAlnum,cf_yes())=CLookupProvider(CXAlnum))
+}
+example "TC163 c32isalnum accepts" {
+ assert(cct_test(CXAlnum,cf_u(57),cf_no(),cf_id(0)))
+}
+example "TC163 c32isalnum excludes" {
+ assert(¬(cct_test(CXAlnum,cf_u(33),cf_yes(),cf_id(1))))
+}
+example "TC163 lookup alpha" {
+ assert(cct_lookup(cct_name(cf_u(418364025953),cf_u(5),cf_u(6),cf_yes(),cf_yes()),CXAlpha,cf_yes())=CLookupProvider(CXAlpha))
+}
+example "TC163 c32isalpha accepts" {
+ assert(cct_test(CXAlpha,cf_u(65),cf_no(),cf_id(0)))
+}
+example "TC163 c32isalpha excludes" {
+ assert(¬(cct_test(CXAlpha,cf_u(57),cf_yes(),cf_id(1))))
+}
+example "TC163 lookup blank" {
+ assert(cct_lookup(cct_name(cf_u(461413379170),cf_u(5),cf_u(6),cf_yes(),cf_yes()),CXBlank,cf_yes())=CLookupProvider(CXBlank))
+}
+example "TC163 c32isblank accepts" {
+ assert(cct_test(CXBlank,cf_u(9),cf_no(),cf_id(0)))
+}
+example "TC163 c32isblank excludes" {
+ assert(¬(cct_test(CXBlank,cf_u(10),cf_yes(),cf_id(1))))
+}
+example "TC163 lookup cntrl" {
+ assert(cct_lookup(cct_name(cf_u(465776701027),cf_u(5),cf_u(6),cf_yes(),cf_yes()),CXControl,cf_yes())=CLookupProvider(CXControl))
+}
+example "TC163 c32iscntrl accepts" {
+ assert(cct_test(CXControl,cf_u(127),cf_no(),cf_id(0)))
+}
+example "TC163 c32iscntrl excludes" {
+ assert(¬(cct_test(CXControl,cf_u(32),cf_yes(),cf_id(1))))
+}
+example "TC163 lookup digit" {
+ assert(cct_lookup(cct_name(cf_u(499984591204),cf_u(5),cf_u(6),cf_yes(),cf_yes()),CXDigit,cf_yes())=CLookupProvider(CXDigit))
+}
+example "TC163 c32isdigit accepts" {
+ assert(cct_test(CXDigit,cf_u(48),cf_no(),cf_id(0)))
+}
+example "TC163 c32isdigit excludes" {
+ assert(¬(cct_test(CXDigit,cf_u(65),cf_yes(),cf_id(1))))
+}
+example "TC163 lookup graph" {
+ assert(cct_lookup(cct_name(cf_u(448562033255),cf_u(5),cf_u(6),cf_yes(),cf_yes()),CXGraph,cf_yes())=CLookupProvider(CXGraph))
+}
+example "TC163 c32isgraph accepts" {
+ assert(cct_test(CXGraph,cf_u(33),cf_no(),cf_id(0)))
+}
+example "TC163 c32isgraph excludes" {
+ assert(¬(cct_test(CXGraph,cf_u(32),cf_yes(),cf_id(1))))
+}
+example "TC163 lookup lower" {
+ assert(cct_lookup(cct_name(cf_u(491328597868),cf_u(5),cf_u(6),cf_yes(),cf_yes()),CXLower,cf_yes())=CLookupProvider(CXLower))
+}
+example "TC163 c32islower accepts" {
+ assert(cct_test(CXLower,cf_u(97),cf_no(),cf_id(0)))
+}
+example "TC163 c32islower excludes" {
+ assert(¬(cct_test(CXLower,cf_u(65),cf_yes(),cf_id(1))))
+}
+example "TC163 lookup print" {
+ assert(cct_lookup(cct_name(cf_u(500068610672),cf_u(5),cf_u(6),cf_yes(),cf_yes()),CXPrint,cf_yes())=CLookupProvider(CXPrint))
+}
+example "TC163 c32isprint accepts" {
+ assert(cct_test(CXPrint,cf_u(32),cf_no(),cf_id(0)))
+}
+example "TC163 c32isprint excludes" {
+ assert(¬(cct_test(CXPrint,cf_u(127),cf_yes(),cf_id(1))))
+}
+example "TC163 lookup punct" {
+ assert(cct_lookup(cct_name(cf_u(499884389744),cf_u(5),cf_u(6),cf_yes(),cf_yes()),CXPunct,cf_yes())=CLookupProvider(CXPunct))
+}
+example "TC163 c32ispunct accepts" {
+ assert(cct_test(CXPunct,cf_u(33),cf_no(),cf_id(0)))
+}
+example "TC163 c32ispunct excludes" {
+ assert(¬(cct_test(CXPunct,cf_u(65),cf_yes(),cf_id(1))))
+}
+example "TC163 lookup space" {
+ assert(cct_lookup(cct_name(cf_u(435459027059),cf_u(5),cf_u(6),cf_yes(),cf_yes()),CXSpace,cf_yes())=CLookupProvider(CXSpace))
+}
+example "TC163 c32isspace accepts" {
+ assert(cct_test(CXSpace,cf_u(10),cf_no(),cf_id(0)))
+}
+example "TC163 c32isspace excludes" {
+ assert(¬(cct_test(CXSpace,cf_u(65),cf_yes(),cf_id(1))))
+}
+example "TC163 lookup upper" {
+ assert(cct_lookup(cct_name(cf_u(491328139381),cf_u(5),cf_u(6),cf_yes(),cf_yes()),CXUpper,cf_yes())=CLookupProvider(CXUpper))
+}
+example "TC163 c32isupper accepts" {
+ assert(cct_test(CXUpper,cf_u(90),cf_no(),cf_id(0)))
+}
+example "TC163 c32isupper excludes" {
+ assert(¬(cct_test(CXUpper,cf_u(97),cf_yes(),cf_id(1))))
+}
+example "TC163 lookup xdigit" {
+ assert(cct_lookup(cct_name(cf_u(127996055348344),cf_u(6),cf_u(7),cf_yes(),cf_yes()),CXXdigit,cf_yes())=CLookupProvider(CXXdigit))
+}
+example "TC163 c32isxdigit accepts" {
+ assert(cct_test(CXXdigit,cf_u(102),cf_no(),cf_id(0)))
+}
+example "TC163 c32isxdigit excludes" {
+ assert(¬(cct_test(CXXdigit,cf_u(103),cf_yes(),cf_id(1))))
+}
+example "TC163 name uppercase" {
+ assert(cct_name(cf_u(418364025921),cf_u(5),cf_u(6),cf_yes(),cf_yes())=CUnknown)
+}
+example "TC163 name short" {
+ assert(cct_name(cf_u(1752198241),cf_u(4),cf_u(5),cf_yes(),cf_yes())=CUnknown)
+}
+example "TC163 name suffix" {
+ assert(cct_name(cf_u(132359759359073),cf_u(6),cf_u(7),cf_yes(),cf_yes())=CUnknown)
+}
+example "TC163 name prefix alone" {
+ assert(cct_name(cf_u(452706526328),cf_u(5),cf_u(6),cf_yes(),cf_yes())=CUnknown)
+}
+example "TC163 name long" {
+ assert(cct_name(cf_u(127996055348344),cf_u(7),cf_u(8),cf_yes(),cf_yes())=CUnknown)
+}
+example "TC163 name empty" {
+ assert(cct_name(cf_u(0),cf_u(0),cf_u(1),cf_yes(),cf_yes())=CUnknown)
+}
+example "TC163 name unreadable" {
+ assert(cct_name(cf_u(418364025953),cf_u(5),cf_u(6),cf_no(),cf_yes())=CUnreadable)
+}
+example "TC163 name missing NUL" {
+ assert(cct_name(cf_u(418364025953),cf_u(5),cf_u(6),cf_yes(),cf_no())=CUnreadable)
+}
+example "TC163 name NUL outside" {
+ assert(cct_name(cf_u(418364025953),cf_u(5),cf_u(5),cf_yes(),cf_yes())=CUnreadable)
+}
+example "TC163 lookup unknown" {
+ assert(cct_lookup(CUnknown,CXAlpha,cf_no())=CLookupNull)
+}
+example "TC163 lookup fault" {
+ assert(cct_lookup(CUnreadable,CXAlpha,cf_yes())=CLookupFault)
+}
+example "TC163 lookup provider absent" {
+ assert(cct_lookup(CFound(CXAlpha),CXAlpha,cf_no())=CLookupFault)
+}
+example "TC163 lookup wrong provider" {
+ assert(cct_lookup(CFound(CXDigit),CXAlpha,cf_yes())=CLookupFault)
+}
+example "TC163 no wrap in name evidence" {
+ assert(∀ w : BitVec64 . ∀ n : BitVec64 . cct_name(w,cf_max(),n,cf_yes(),cf_yes())=CUnreadable)
+}
+example "TC163 CXAlpha boundary 55296" {
+ assert(¬(cct_test(CXAlpha,cf_u(55296),cf_yes(),cf_id(1))))
+}
+example "TC163 CXPrint boundary 57343" {
+ assert(¬(cct_test(CXPrint,cf_u(57343),cf_yes(),cf_id(1))))
+}
+example "TC163 CXAlpha boundary 1114112" {
+ assert(¬(cct_test(CXAlpha,cf_u(1114112),cf_yes(),cf_id(1))))
+}
+example "TC163 CXGraph boundary wx_weof" {
+ assert(¬(cct_test(CXGraph,wx_weof(),cf_yes(),cf_id(1))))
+}
+example "TC163 CXDigit boundary 1633" {
+ assert(¬(cct_test(CXDigit,cf_u(1633),cf_yes(),cf_id(1))))
+}
+example "TC163 CXXdigit boundary 65313" {
+ assert(¬(cct_test(CXXdigit,cf_u(65313),cf_yes(),cf_id(1))))
+}
+example "TC163 C profile non ASCII" {
+ assert(¬(cct_test(CXAlpha,cf_u(233),cf_no(),cf_id(1))))
+}
+example "TC163 Unicode table delegation" {
+ assert(cct_test(CXAlpha,cf_u(233),cf_yes(),cf_id(7))=wx_property(WXTable(cf_id(7)),CXAlpha,cf_u(233)))
+}
+example "TC163 scalar ceiling" {
+ assert(wx_scalar(cf_u(1114111)))
+}
+example "TC163 GNU tokens remain distinct" {
+ assert(uc_gnu_byte_token(cf_u(57216)) ∧ ¬wx_scalar(cf_u(57216)))
+}
+example "TC163 noncanonical true preserves errno" {
+ assert(cct_observe(CXAlpha,cf_u(65),cf_yes(),cf_id(7),cf_id(7),cf_yes(),cf_u(42),cf_u(9),cf_u(9)))
+}
+example "TC163 errno changed" {
+ assert(¬(cct_observe(CXAlpha,cf_u(65),cf_yes(),cf_id(7),cf_id(7),cf_yes(),cf_u(42),cf_u(9),cf_u(10))))
+}
+example "TC163 table changed" {
+ assert(¬(cct_observe(CXAlpha,cf_u(65),cf_yes(),cf_id(7),cf_id(8),cf_yes(),cf_u(42),cf_u(9),cf_u(9))))
+}
+example "TC163 unverified table" {
+ assert(¬(cct_observe(CXAlpha,cf_u(65),cf_yes(),cf_id(7),cf_id(7),cf_no(),cf_u(42),cf_u(9),cf_u(9))))
+}
+example "TC163 wrong truth" {
+ assert(¬(cct_observe(CXAlpha,cf_u(65),cf_yes(),cf_id(7),cf_id(7),cf_yes(),cf_u(0),cf_u(9),cf_u(9))))
+}
+example "TC163 GNU evidence complete" {
+ assert(cct_gnu(THPresent,cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC163 GNU missing native" {
+ assert(¬(cct_gnu(THUnknown,cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC163 GNU missing wrapper" {
+ assert(¬(cct_gnu(THPresent,cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC163 GNU missing byte" {
+ assert(¬(cct_gnu(THPresent,cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC163 GNU missing utf8" {
+ assert(¬(cct_gnu(THPresent,cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC163 GNU missing unique" {
+ assert(¬(cct_gnu(THPresent,cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+example "TC163 GNU missing lookup" {
+ assert(¬(cct_gnu(THPresent,cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes())))
+}
+example "TC163 GNU missing apply" {
+ assert(¬(cct_gnu(THPresent,cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+example "TC163 existing mbsinit provider" {
+ assert(cct_state_api(cf_yes(),cf_yes(),cf_u(12),cf_u(13),cf_yes(),cf_no(),cf_yes(),cf_yes())=CLinked)
+}
+example "TC163 mbsinit unbound" {
+ assert(cct_state_api(cf_no(),cf_yes(),cf_u(12),cf_u(13),cf_yes(),cf_no(),cf_yes(),cf_yes())=CInvisible)
+}
+example "TC163 mbsinit bundle only" {
+ assert(cct_state_api(cf_yes(),cf_no(),cf_u(12),cf_u(13),cf_yes(),cf_no(),cf_yes(),cf_yes())=CInvisible)
+}
+example "TC163 mbsinit late declaration" {
+ assert(cct_state_api(cf_yes(),cf_yes(),cf_u(14),cf_u(13),cf_yes(),cf_no(),cf_yes(),cf_yes())=CInvisible)
+}
+example "TC163 mbsinit lost const" {
+ assert(cct_state_api(cf_yes(),cf_yes(),cf_u(12),cf_u(13),cf_no(),cf_no(),cf_yes(),cf_yes())=CInvisible)
+}
+example "TC163 mbsinit host" {
+ assert(cct_state_api(cf_yes(),cf_yes(),cf_u(12),cf_u(13),cf_yes(),cf_yes(),cf_yes(),cf_yes())=CInvisible)
+}
+example "TC163 mbsinit no provider" {
+ assert(cct_state_api(cf_yes(),cf_yes(),cf_u(12),cf_u(13),cf_yes(),cf_no(),cf_no(),cf_yes())=CDeclared)
+}
+example "TC163 mbsinit duplicate" {
+ assert(cct_state_api(cf_yes(),cf_yes(),cf_u(12),cf_u(13),cf_yes(),cf_no(),cf_yes(),cf_no())=CDeclared)
+}
+example "TC163 mbsinit nonzero field 0" {
+ assert(cct_initial(CState(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_yes())=CInitialNo)
+}
+example "TC163 mbsinit nonzero field 1" {
+ assert(cct_initial(CState(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_yes())=CInitialNo)
+}
+example "TC163 mbsinit nonzero field 2" {
+ assert(cct_initial(CState(cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_yes())=CInitialNo)
+}
+example "TC163 mbsinit nonzero field 3" {
+ assert(cct_initial(CState(cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_yes())=CInitialNo)
+}
+example "TC163 mbsinit nonzero field 4" {
+ assert(cct_initial(CState(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_yes())=CInitialNo)
+}
+example "TC163 mbsinit nonzero field 5" {
+ assert(cct_initial(CState(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0)),cf_no(),cf_yes())=CInitialNo)
+}
+example "TC163 mbsinit nonzero field 6" {
+ assert(cct_initial(CState(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0)),cf_no(),cf_yes())=CInitialNo)
+}
+example "TC163 mbsinit nonzero field 7" {
+ assert(cct_initial(CState(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1)),cf_no(),cf_yes())=CInitialNo)
+}
+example "TC163 mbsinit zero" {
+ assert(cct_initial(CState(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_yes())=CInitialYes)
+}
+example "TC163 mbsinit null" {
+ assert(∀ s : CState . cct_initial(s,cf_yes(),cf_no())=CInitialYes)
+}
+example "TC163 mbsinit denied" {
+ assert(∀ s : CState . cct_initial(s,cf_no(),cf_no())=CStateDenied)
+}
