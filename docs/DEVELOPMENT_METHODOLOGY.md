@@ -1,26 +1,16 @@
 # Development methodology: from hosted reference to standalone Anka64
 
-Decision, 2026-12-23. This is a future development direction, not a change
-to the current nano acceptance contract or a commitment to a particular
-hardware delivery date.
-
 ## Immediate milestone
 
-Finish GNU nano 9.3 on Anka64 using the existing Kleis-first, hosted Rust
-reference and self-hosted C toolchain workflow. The milestone requires
-actual AnkaCC dependency builds and a guest-built editor that opens, edits,
-saves, closes and reopens files with protected operations. Do not defer
-that result until QEMU, standalone boot, a guest kernel or FPGA is ready.
-The [nano roadmap](NANO_MILESTONE_ROADMAP.md) remains authoritative for
-that docket.
+**Deliver GNU nano 9.3 on both MCPUR2 and standalone QEMU.** The
+[nano roadmap](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
+defines one workload with a separate result on each machine. A pass
+on one machine leaves the other open.
 
-The shared [Hardware Interface Completeness workstream (HI01–HI07)](HARDWARE_INTERFACE_COMPLETENESS.md)
-was agreed on 2026-12-24. HI01 and HI02 may proceed as source-pinned
-research in Anka-Cranelift in parallel, without changing Anka or blocking
-nano. Reconcile that inventory after nano before accepting new
-architectural contracts. K4L.3b remains experimental until the required
-interfaces and semantics are established; native kernel launch is
-subsequent work.
+Advance the pinned GNU dependencies and the guest OS capabilities needed
+by nano together. Use the [hardware interface plan](HARDWARE_INTERFACE_COMPLETENESS.md)
+to identify missing operations and settle their Kleis contracts in Anka
+before changing machine semantics. FPGA delivery remains separate.
 
 Starting with the Rust reference made it possible to develop the machine,
 authority model, operating-system services and compiler together without
@@ -28,17 +18,34 @@ having to solve a second emulator and guest bootstrapping problem first.
 The reference is a valuable executable specification, not a disposable
 prototype.
 
-## Post-nano: progressively move development onto Anka64
+## MCPUR2 and QEMU as delivery targets
+
+Anka64 must run the guest OS on both machines with the host kernel bridge
+disabled. **QEMU integration is therefore an architectural delivery objective in its own right.**
+The same applies to MCPUR2. Regression speed is a separate measurement.
+
+Hosted MCPUR remains the reference for tracing and diagnosis. MCPUR2 is
+the standalone Rust machine. QEMU independently implements the machine
+contract. Emulators may use host code to model hardware. The guest kernel
+owns scheduling, system calls and process cleanup.
+
+A shared workload does not imply identical event semantics today. Preserve
+the execution profile with every result. Compare protected calls, TRAP
+entry, ERET, rejection and cleanup against the accepted Anka contract.
+Review experimental MCPUR2 transitions through Kleis before adopting them
+in the reference or QEMU. A successful replay of an application alone
+cannot establish guest compilation or native kernel ownership.
+
+## Progressively move development onto Anka64
 
 The long-term direction is to develop Anka64 system and application software
-on Anka64, including on a standalone QEMU implementation when ready. This
+on both MCPUR2 and standalone QEMU. This
 is a staged change in the development environment, not abandonment of Rust
 or a wholesale rewrite. Choose the environment according to the component
 being developed and the authority boundary under test.
 
-The Rust emulated processor in this repository (MCPUR) is a natural first
-standalone machine. It can implement architectural hardware semantics
-without requiring a second emulator first. A guest kernel should execute
+Use the Rust reference in this repository (MCPUR) to check architectural
+semantics as the two standalone implementations evolve. A guest kernel should execute
 Anka64 machine code and own operating-system policy. The machine implements
 the ISA, protected context transitions and Fabric enforcement; the kernel
 decides which authorized process or service to run. Hosted dispatch is
@@ -82,23 +89,22 @@ The HI01–HI07 workstream provides the shared cross-repository sequence.
 The following MCPUR stages remain implementation/evidence subdivisions,
 not a conflicting roadmap: HI01–HI03 cover MCPUR-01, HI04 covers
 MCPUR-02–04, HI05 covers MCPUR-05–07, and HI06/HI07 cover independent
-QEMU and FPGA conformance. Research inventory/classification can begin
-before nano; authoritative architecture implementation remains post-nano.
+QEMU and FPGA conformance. Prioritize the parts of HI01–HI06 needed
+for nano on MCPUR2 and QEMU. Keep broader conformance work separate.
 
-| Stage (post-nano) | Evidence required before moving on |
+| Stage | Evidence required before moving on |
 | --- | --- |
 | MCPUR-01 | Audit machine/software boundary and formalize entry/return, resource and failure contracts in Kleis; pin predecessors. |
 | MCPUR-02 | Introduce independently admitted protected kernel resources; prove ordinary user effects cannot substitute them. |
 | MCPUR-03/04 | Validate atomic TRAP entry and authenticated ERET, including hostile destination, stale/replayed events and containment. |
 | MCPUR-05/06 | Boot a minimal guest kernel; show a complete guest-controlled syscall through actual TRAP and ERET, with no Rust hosted syscall-policy dispatch on that path. |
 | MCPUR-07 | Guest-owned scheduling of two isolated preemptible processes, cancellation and bounded lifecycle/resource transitions. |
+| MCPUR2 | Boot the native guest and execute the full nano scenario under the accepted Anka contracts. Preserve separate evidence for experimental board behavior. |
 | QEMU | Independently implement the same machine contracts (see [anka-qemu](https://github.com/engingithub/anka-qemu)), run the same guest machine-code acceptance inputs, and compare architectural observations and adverse cases. Move appropriate guest software development onto Anka64 on QEMU. |
 | FPGA (separate track) | Implement the agreed architectural behavior and verify hardware-specific timing, isolation and device obligations. Emulator success alone does not prove these. |
 
-Stages describe intended evidence, not necessarily one PR each. Keep hosted
-execution working as a reference/regression path. Guest-first development
-can begin on MCPUR before the independent QEMU path is ready; the gradual
-QEMU transition should follow capability and evidence, rather than a date.
+These stages describe evidence. Bring up MCPUR2 and QEMU in parallel
+and retain hosted regression coverage throughout.
 
 ## Which environment?
 

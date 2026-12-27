@@ -1,5 +1,12 @@
 # Nano 9.3: concrete Anka gaps
 
+**Open delivery requirement.** Track the guest build, boot, terminal
+and protected storage gaps separately for MCPUR2 and standalone QEMU.
+For each blocker, identify whether it affects both machines or one
+implementation. Clearing a compiler diagnostic advances the build.
+[Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
+closes the milestone.
+
 **TC157 inline functions (2026-12-24)**
 
 The [focused laptop run](INLINE_FUNCTIONS_RUNTIME.md) passed the isolated

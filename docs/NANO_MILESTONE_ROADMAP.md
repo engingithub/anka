@@ -1,5 +1,11 @@
 # Anka64 milestone: upstream nano 9.3
 
+**Delivery priority — GNU nano 9.3 on MCPUR2 and standalone QEMU.**
+Both machines must pass the [same acceptance scenario](#nano-milestone-acceptance).
+Keep the pinned GNU builds moving while bringing up the guest kernel,
+terminal and storage on both machines. The dated records below describe
+earlier checkpoints. They do not establish delivery on either target.
+
 **TC157 inline functions (2026-12-24)**
 
 The [formal gate](INLINE_FUNCTIONS.md) and [full laptop regression](INLINE_FUNCTIONS_RUNTIME.md)
@@ -20,7 +26,7 @@ remaining compiler diagnostic to select the next nano task.
 
 **TC153 laptop guest checkpoint (2026-12-23):** developer-supplied `--guest-only` output confirms the exact complete-byte fixed point (777,896-byte AOM / 506,448-byte linked image), both compiler paths, missing-provider refusals and test-only linkage; one guest test passed in 642.07s. This does not establish real NLS translations or full dependency integration.
 
-Nano remains the immediate milestone. The [future development methodology](DEVELOPMENT_METHODOLOGY.md) plans standalone MCPUR and a gradual QEMU guest-development transition after nano; it adds no dependency to this docket.
+The [development methodology](DEVELOPMENT_METHODOLOGY.md) covers the two delivery targets and the hosted reference.
 
 **TC153 interface checkpoint (2026-12-23):** [target libintl.h](NLS_RUNTIME.md) and truthful target configuration passed 55 focused native checks with both compiler paths producing matching AOMs and a separate test-only provider linkage; missing provider is refused. The [pinned dependency audit](NLS_DEPENDENCY_AUDIT.md) moves GNU regex to `lib/regex_internal.h:127` (`uchar.h`); all 25 previously accepted units retain identical artifact hashes. NLS/UTF-8 remain enabled. Actual gettext translation and full dependency integration remain open; the protected guest header/linkage acceptance subsequently passed as recorded above. No compiler/kernel change or remote Rust build/test; use the change-impact testing policy.
 
@@ -278,7 +284,7 @@ are still open.
 
 ## Goal and starting point
 
-Build the supplied upstream nano 9.3 through Anka's guest preprocessing, compiler
+On each delivery target, build upstream nano 9.3 through Anka's guest preprocessing, compiler
 and linker, then run an interactive editor that opens, edits, saves, closes and
 reopens files through delegated file/directory authority. Use the documented
 browser/HTTP-terminal direction. A replacement toy editor, host-built executable
@@ -439,13 +445,35 @@ and keep tool regressions separate from Anka language/runtime failures.
 
 ## Nano milestone acceptance
 
-The milestone is complete when the pinned configured upstream source is guest
-preprocessed, compiled, linked, loaded and executed, and an authorized interactive
-session opens a file through delegated authority, edits it, saves it through the
-existing durable storage path, closes it and reopens the exact saved contents.
-Cover ordinary and multibyte text, required terminal input/resize behavior, and
-failure paths that preserve authority and existing file data. Confirm required
-state isolation and reference lifetime checks remain enforced.
+Use the [acceptance portability audit](ACCEPTANCE_PORTABILITY_AUDIT.md)
+to plan the MCPUR2 and standalone QEMU runs. It identifies which checks
+stay on the host, which guest workloads can be adapted and where the
+machines still need services or better observations.
+
+**Completion requires two passing runs**, one on MCPUR2 and one on
+standalone QEMU. Use the same pinned guest system image, nano sources,
+dependency configuration and workload. Identify each machine build and
+record its device configuration and resource limits separately.
+
+1. Boot the guest OS and sign in. The guest kernel handles process launch,
+   scheduling, system calls and cleanup. Disable the host kernel bridge.
+   The emulator enforces the machine and Fabric contracts.
+2. Use guest ankapp, AnkaCC and ankald to build the selected dependencies
+   and upstream nano. Run the resulting editor. Retain the effective input,
+   AOM and linked image identities. Preserve the exact compiler fixed point
+   and protected call checks for the selected compiler lineage.
+3. Through the authorized browser/HTTP terminal, open a file with delegated
+   authority. Edit ordinary and multibyte text, exercise input and resize,
+   save through durable storage, close, reopen and verify the exact bytes.
+4. Exercise denied access and a failed save. Verify that the original data
+   survives, authority stays within scope, and process exit releases resources.
+   Check isolation and reference lifetimes on each machine.
+
+Keep a separate record of each run and compare guest-visible results,
+failure behavior and cleanup. Investigate differences against the accepted
+Anka contract, including TRAP and ERET. Host timings may differ. A hosted
+MCPUR run, a QEMU session with a host kernel bridge or a replay of a
+prelinked editor supplies supporting evidence only.
 
 Record all remaining adaptations, disabled features and unsupported requirements.
 A stubbed runtime, host-assisted build or diagnostic reduced configuration must

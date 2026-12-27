@@ -60,9 +60,10 @@ See the [C23 convergence and protection policy](docs/C_COMPILER_CONVERGENCE.md),
 
 ## Current development priorities
 
-The next externally useful milestone is **GNU nano 9.3 built and executed by
-AnkaCC**, including interactive open, edit, save, close and reopen with
-protected file operations.
+**The priority is GNU nano 9.3 on both MCPUR2 and standalone QEMU.**
+On each machine, boot the guest OS, build the editor with the Anka64
+toolchain and use it to open, edit, save, close and reopen a file.
+[Delivery requires evidence from both machines](docs/NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance).
 
 The accepted foundations now include checked integer operations (TC146),
 native event/process control (NE147), the ordinary signal adapter (SA148),
@@ -147,11 +148,9 @@ acceptance remain on the docket.
 
 ## Development methodology
 
-Nano remains the immediate milestone. After it, development will gradually
-move onto standalone Anka64, starting with MCPUR (the Rust reference CPU)
-and later Anka64 on QEMU where appropriate. Host Rust development continues
-for machine semantics, reference work, verification and other tasks where
-it is the right environment. See the
+Develop the guest toolchain and native OS support for MCPUR2 and QEMU
+in parallel. Hosted MCPUR remains the Rust reference for machine semantics,
+tracing and regression checks. See the
 [development methodology and transition plan](docs/DEVELOPMENT_METHODOLOGY.md).
 
 ## Developer quick start

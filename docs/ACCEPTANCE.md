@@ -1,5 +1,16 @@
 # Acceptance records
 
+## GNU nano 9.3 delivery criteria
+
+[Interactive acceptance](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
+requires a separate result for **MCPUR2** and **standalone QEMU**.
+For each, record the machine revision, system image digest, guest build
+artifacts, selected limits, bridge status, terminal transcript, reopened
+file contents, rejection cases and cleanup. Report hosted MCPUR and
+bridged QEMU results separately. Both delivery results remain open here.
+
+## Prior acceptance records
+
 **TC157 laptop acceptance (2026-12-24)**
 
 The [formal gate](INLINE_FUNCTIONS.md) passed 351 positive witnesses, 351

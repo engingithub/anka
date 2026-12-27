@@ -5,24 +5,19 @@ Anka, Anka-QEMU and Anka-Cranelift discussions. This is a development
 decision, not an accepted ISA change or a claim that native kernel
 execution already works.
 
-## Keep nano on the critical path
+## Deliver nano on MCPUR2 and standalone QEMU
 
-GNU nano 9.3 remains the immediate implementation milestone in Anka.
-Finish the selected TC154 acceptance, investigate the observed PP136
-workspace consumption and continue the pinned dependency audit, actual
-library builds and interactive nano acceptance as recorded in the
-[nano roadmap](NANO_MILESTONE_ROADMAP.md). HI01 and HI02 may proceed as
-independent research in Anka-Cranelift against an explicitly pinned Anka
-source revision. Do not require those investigations for nano, modify the
-canonical Anka runtime from that research track, or introduce a competing
-ISA/Fabric definition. Reconcile their results against the then-current
-Anka source after nano, before accepting new architectural contracts.
+The [nano milestone](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
+requires interactive delivery on **both** machines. Work on the necessary
+guest interfaces proceeds alongside the pinned GNU dependency builds.
+Prioritize the path from boot and protected launch through terminal input,
+durable storage and process retirement.
 
-The existing hosted Rust reference remains a first-class development and
-regression environment. Move appropriate work onto standalone Anka64,
-initially MCPUR and subsequently QEMU, as the required architectural
-capabilities are accepted. The choice is component-dependent, not a
-wholesale abandonment of host Rust development.
+Reconcile source-pinned Anka-Cranelift research with current Anka.
+For each missing interface, agree on the Kleis contract in Anka, then
+compare the reference and the two standalone machines. Keep experimental
+TRAP and ERET behavior explicit. The hosted reference remains available
+for diagnosis. FPGA work proceeds separately.
 
 ## The question to answer
 
@@ -128,14 +123,14 @@ is pre-approved by this decision.
 | Stage | Scope and exit evidence |
 | --- | --- |
 | HI01 | Source-pinned interaction inventory in Anka-Cranelift; distinguish implemented mechanisms from native reachability. |
-| HI02 | Classify each interaction and resolve unknowns; reconcile research inventory against post-nano Anka; identify the minimal architectural operations needed without prematurely choosing encodings. |
+| HI02 | Classify each interaction and resolve unknowns; reconcile research inventory against current Anka; identify the minimal architectural operations needed without prematurely choosing encodings. |
 | HI03 | Anka Kleis contracts for the missing privileged transitions; prove authority, exact identity/generation, state/effect, rejection atomicity, bounded configurable resources, revocation and cleanup. Preserve existing contracts and pin predecessors. |
 | HI04 | Implement the agreed contract in authoritative MCPUR, preserving hosted reference operation and existing kernel, Fabric, ISA/ABI and exact compiler fixed-point acceptance. Use change-impact-based checks and hostile witnesses. |
 | HI05 | Minimal native kernel boot, protected process launch, guest-owned syscall handling through TRAP/ERET, preemption/resumption and retirement. Demonstrate at least two isolated preemptible processes and bounded lifecycle control. |
-| HI06 | Independent QEMU implementation; same machine-code inputs and architectural observations as MCPUR, including rejection and cleanup, with no host Rust kernel-policy bridge on the accepted path. Enable suitable guest-development tasks as capabilities mature. |
+| HI06 | MCPUR2 and independent QEMU execution, same machine-code inputs and architectural observations as MCPUR, including rejection and cleanup, with no host Rust kernel-policy bridge on the accepted path. Enable suitable guest-development tasks as capabilities mature. |
 | HI07 | FPGA conformance to the agreed architectural contract, including hardware-specific timing, isolation, device and resource obligations. Emulator success alone does not establish hardware proof. |
 
-This table coordinates the earlier MCPUR-01–07 post-nano plan; it does not
+This table coordinates the MCPUR-01–07 plan; it does not
 replace individual proofs or add a second independent roadmap. HI01–HI03
 cover its boundary audit and formal design (MCPUR-01); HI04 covers
 protected resources, TRAP and ERET (MCPUR-02–04); HI05 covers guest boot,

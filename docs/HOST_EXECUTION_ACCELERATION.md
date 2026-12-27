@@ -36,19 +36,13 @@ No JIT, cache or performance change was made for this log analysis.
 
 ## Direction and sequencing
 
-Growing compiler and regression workloads justify investigating faster host
-execution before the [nano milestone](NANO_MILESTONE_ROADMAP.md). First remove
-measured redundant test setup and refresh the profile. If instruction execution
-remains a significant cost, evaluate a small translator integrated with the
-existing Rust machine. Preserve the Rust interpreter as the reference and retain
-QEMU as an alternative for a portable, long-lived emulator.
-
-The provisional preference for an integrated translator follows our existing
-investment in tested Rust core, fabric, scheduler and acceptance paths. It is
-not a measured speed advantage over QEMU or a commitment to a handwritten ARM64
-emitter. Select an emitter/code-generation library and versions only after the
-prototype requirements are established. No implementation deadline or speedup is
-accepted from the supplied proposal.
+[Nano delivery](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
+requires both MCPUR2 and standalone QEMU regardless of relative speed.
+Keep the hosted Rust interpreter for tracing and comparison. Measure
+guest compiler execution separately from application replay. A faster
+hosted test harness can shorten development cycles while the two target
+runs establish delivery. Any integrated Rust translator remains a
+separate performance experiment.
 
 The [post-nano compiler optimization decision](NATIVE_COMPILER_OPTIMIZATION.md)
 still applies to general peepholes and register allocation. TC143 compact
