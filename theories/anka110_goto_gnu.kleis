@@ -1,0 +1,89 @@
+import "anka110_goto_gnu_core.kleis"
+
+define gj_row() =
+ let k = GJKey(cf_id(1),cf_id(17)) in
+ gj_fold(k,gj_fold(k,gj_empty(),k,GJUse),k,GJDef(cf_u(80),cf_u(2)))
+define gj_code() = GJCode(ce_branch(cf_u(15),cf_u(24),cf_u(96)),ce_branch(cf_u(15),cf_u(92),cf_u(160)),ce_branch(cf_u(15),cf_u(156),cf_u(80)))
+define gj_dest() = GJLoop(CFBody,cf_u(7),cf_u(0),cf_u(0))
+define gj_locals() =
+ let p = GJPermit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()) in
+ GJLocals(gj_change(gj_source(),cf_no(),p),gj_change(GJSlot(cf_id(3),CFLocalLife(cf_u(5),cf_no()),cf_no(),cf_no()),cf_yes(),p),
+ gj_change(GJSlot(cf_id(4),CFLocalLife(cf_u(7),cf_no()),cf_no(),cf_no()),cf_yes(),p))
+define gj_example() =
+ let x = gj_batch_step(GJBatch(cf_u(3),cf_u(2),cf_u(12),cf_no()),cf_u(2),cf_no(),cf_yes()) in
+ let a = gj_batch_step(x,cf_u(4),cf_yes(),cf_yes()) in
+ let b = gj_batch_step(a,cf_u(8),cf_yes(),cf_yes()) in
+ gj_observe(gj_row(),gj_step(GJWalk(cf_u(129),cf_u(385)),cf_u(256),cf_yes(),cf_yes()),b,gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3)))
+
+example "TC165 gnu complete GNU transfer" {
+ assert(gj_example())
+}
+example "TC165 gnu close forward definition" {
+ assert(gj_row()=GJRow(cf_u(1),CFLabel(cf_id(1),cf_u(80),cf_u(2))))
+}
+example "TC165 gnu unresolved destination" {
+ assert(¬gj_observe(GJRow(cf_u(1),CFNoTarget),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu foreign owner" {
+ assert(¬gj_observe(GJRow(cf_u(1),CFLabel(cf_id(2),cf_u(80),cf_u(2))),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu wrong label pc" {
+ assert(¬gj_observe(GJRow(cf_u(1),CFLabel(cf_id(1),cf_u(84),cf_u(2))),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu wrong lexical depth" {
+ assert(¬gj_observe(GJRow(cf_u(1),CFLabel(cf_id(1),cf_u(80),cf_u(1))),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu scope path incomplete" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(129),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu different sibling active" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(7),cf_u(7)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu scope step failed" {
+ assert(¬gj_observe(gj_row(),GJStop(cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu second target slot absent" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(5),cf_u(0),cf_u(8),cf_no()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu source wc still live" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(15),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu partial failure" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(5),cf_u(0),cf_u(8),cf_yes()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu source cell survived" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),GJLocals(gj_source(),gj_wc(),gj_p()),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu target wc initialized by jump" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),GJLocals(gj_gone(),GJSlot(cf_id(3),CFLocalLife(cf_u(6),cf_yes()),cf_yes(),cf_no()),gj_p()),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu target pointer inherits typed cell" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),GJLocals(gj_gone(),gj_wc(),GJSlot(cf_id(4),CFLocalLife(cf_u(8),cf_yes()),cf_no(),cf_yes())),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu jump bypasses activation" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),GJCode(ce_branch(cf_u(15),cf_u(24),cf_u(80)),ce_branch(cf_u(15),cf_u(92),cf_u(160)),ce_branch(cf_u(15),cf_u(156),cf_u(80))),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu jump becomes call" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),GJCode(ce_call(cf_u(24),cf_u(96)),ce_branch(cf_u(15),cf_u(92),cf_u(160)),ce_branch(cf_u(15),cf_u(156),cf_u(80))),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu initializer overwrites src idx" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),GJLoop(CFBody,cf_u(99),cf_u(1),cf_u(0)),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu first condition tested" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),GJLoop(CFDone,cf_u(7),cf_u(0),cf_u(1)),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu lost retained state" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),GJLoop(CFBody,cf_u(0),cf_u(0),cf_u(0)),gj_ctx(cf_u(80),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu wrong continuation pc" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(84),cf_u(100),cf_u(3))))
+}
+example "TC165 gnu changed return PC" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(28),cf_u(3))))
+}
+example "TC165 gnu spurious call depth" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),gj_dest(),gj_ctx(cf_u(80),cf_u(100),cf_u(4))))
+}
+example "TC165 gnu packet lease replaced" {
+ assert(¬gj_observe(gj_row(),GJWalk(cf_u(385),cf_u(385)),GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),gj_locals(),gj_code(),gj_dest(),GJContext(CAControl(cf_u(80),cf_u(100),cf_u(3)),cf_id(7),cf_id(8),CAPacket(cf_u(1),cf_u(2),cf_u(4),cf_u(32),cf_yes()))))
+}

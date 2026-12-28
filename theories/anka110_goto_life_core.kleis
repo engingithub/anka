@@ -1,0 +1,44 @@
+// TC165 R1. One nested automatic local. Lexical life is distinct from the
+// backing slot reserved by the enclosing function. Zeroed storage is unreadable
+// as an initialized value until a successful typed store.
+import "anka110_goto_paths_core.kleis"
+// TC138 stores a widened generation. ScopedPointer and Slot use u32.
+define gj_gen_max() = bvsub(bvshl(cf_u(1),cf_u(32)),cf_u(1))
+define gj_gen(g : BitVec64) = g≠cf_u(0) ∧ bvule(g,gj_gen_max())
+data GJSlot = GJSlot(identity : BitVec(256),life : CFLocalLife,initialized : Bool,cell : Bool)
+data GJPermit = GJPermit(owner : Bool,domain : Bool,image : Bool,local : Bool,
+ backing : Bool,quiet : Bool,tracking : Bool,revision : Bool)
+define gj_permit(p : GJPermit,activate : Bool) = match p { GJPermit(a,b,c,d,e,f,g,h) =>
+ a ∧ b ∧ c ∧ d ∧ e ∧ f ∧ (¬activate ∨ g) ∧ h }
+define gj_slot_ok(s : GJSlot,activate : Bool,p : GJPermit) = match s {
+ GJSlot(i,l,r,t) => match l { CFLocalLife(g,a) =>
+ i≠cf_id(0) ∧ gj_gen(g) ∧ gj_permit(p,activate) ∧
+ (if activate then ¬a ∧ bvult(g,gj_gen_max()) else a) } }
+define gj_change(s : GJSlot,activate : Bool,p : GJPermit) =
+ if gj_slot_ok(s,activate,p) then match s { GJSlot(i,l,r,t) =>
+ GJSlot(i,(if activate then cf_reenter(l) else cf_retire(l)),cf_no(),cf_no()) } else s
+define gj_access(s : GJSlot,v : CPValue,readable : Bool,auth : Bool) = match s {
+ GJSlot(i,l,r,t) => match l { CFLocalLife(g,a) =>
+ gj_gen(g) ∧ (¬readable ∨ r) ∧ cp_live(v,i,g,cf_u(16),cf_u(8),(if readable then cf_u(1) else cf_u(2)),a,auth) } }
+// Representative complete scalar assignment. Other stores need their own type rules.
+define gj_store(s : GJSlot,v : CPValue,auth : Bool) =
+ if gj_access(s,v,cf_no(),auth) then match s { GJSlot(i,l,r,t) => GJSlot(i,l,cf_yes(),cf_no()) } else s
+// A microstep receipt for one slot of a multi-slot transfer. The two ordered
+// sets use distinct slot IDs. The validated plan orders exits high to low and
+// entries low to high. A failed operation preserves all earlier committed effects.
+data GJBatch = GJBatch(active : BitVec64,exits : BitVec64,entries : BitVec64,failed : Bool) | GJClosed
+define gj_batch_ok(a : BitVec64,x : BitVec64,e : BitVec64) =
+ bvand(a,x)=x ∧ bvand(a,e)=cf_u(0)
+define gj_batch_step(b : GJBatch,k : BitVec64,enter : Bool,committed : Bool) =
+ match b { GJClosed => GJClosed | GJBatch(a,x,e,f) =>
+ if f then b else
+ if ¬gj_batch_ok(a,x,e) ∨ ¬committed ∨ ¬gj_bit(k) then GJBatch(a,x,e,cf_yes())
+ else if enter ∧ x=cf_u(0) ∧ gj_low(e)=k then GJBatch(bvor(a,k),x,gj_diff(e,k),cf_no())
+ else if ¬enter ∧ bvand(x,k)=k ∧ bvult(gj_diff(x,k),k)
+ then GJBatch(gj_diff(a,k),gj_diff(x,k),e,cf_no()) else GJBatch(a,x,e,cf_yes()) }
+define gj_land(b : GJBatch,expected : BitVec64) = match b { GJClosed => cf_no() |
+ GJBatch(a,x,e,f) => ¬f ∧ x=cf_u(0) ∧ e=cf_u(0) ∧ a=expected }
+// Teardown consumes authenticated whole-frame release for the actual live set.
+define gj_close(b : GJBatch,actual : BitVec64,auth : Bool,quiet : Bool) =
+ match b { GJClosed => GJClosed | GJBatch(a,x,e,f) =>
+ if f ∧ auth ∧ quiet ∧ a=actual then GJClosed else b }

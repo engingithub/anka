@@ -1,0 +1,131 @@
+import "anka110_goto_paths_core.kleis"
+
+// GNU projection. Root 1, source bits 2,4,8,16,32,64 and target loop/body 128,256.
+define gj_gnu() = gj_start(cf_u(127),cf_u(385),cf_u(0),cf_u(0),cf_yes())
+define gj_out(w : GJWalk,b : BitVec64) = gj_step(w,b,cf_no(),cf_yes())
+define gj_in(w : GJWalk,b : BitVec64) = gj_step(w,b,cf_yes(),cf_yes())
+define gj_left() = gj_out(gj_out(gj_out(gj_gnu(),cf_u(64)),cf_u(32)),cf_u(16))
+define gj_root() = gj_out(gj_out(gj_out(gj_left(),cf_u(8)),cf_u(4)),cf_u(2))
+define gj_for() = gj_in(gj_root(),cf_u(128))
+define gj_body() = gj_in(gj_for(),cf_u(256))
+
+example "TC165 paths same path ready" {
+ assert(gj_ready(gj_start(cf_u(7),cf_u(7),cf_u(0),cf_u(0),cf_yes())))
+}
+example "TC165 paths same depth siblings require work" {
+ assert(¬gj_ready(gj_start(cf_u(7),cf_u(11),cf_u(0),cf_u(0),cf_yes())))
+}
+example "TC165 paths retain outer block" {
+ assert(gj_out(GJWalk(cf_u(7),cf_u(11)),cf_u(4))=GJWalk(cf_u(3),cf_u(11)))
+}
+example "TC165 paths sibling enter" {
+ assert(gj_in(GJWalk(cf_u(3),cf_u(11)),cf_u(8))=GJWalk(cf_u(11),cf_u(11)))
+}
+example "TC165 paths outward exit" {
+ assert(gj_ready(gj_out(GJWalk(cf_u(11),cf_u(3)),cf_u(8))))
+}
+example "TC165 paths inward enter" {
+ assert(gj_ready(gj_in(GJWalk(cf_u(3),cf_u(7)),cf_u(4))))
+}
+example "TC165 paths invalid common child after divergence" {
+ assert(¬gj_paths(cf_u(11),cf_u(13)))
+}
+example "TC165 paths absent common root" {
+ assert(¬gj_paths(cf_u(2),cf_u(4)))
+}
+example "TC165 paths reject invented tree" {
+ assert(gj_start(cf_u(7),cf_u(7),cf_u(0),cf_u(0),cf_no())=GJStop(cf_u(7)))
+}
+example "TC165 paths fixed declarations may be skipped" {
+ assert(gj_scope(cf_u(1),cf_u(7),cf_u(0),cf_u(0),cf_yes()))
+}
+example "TC165 paths new VM declaration within same block" {
+ assert(¬gj_scope(cf_u(7),cf_u(7),cf_u(2),cf_u(6),cf_yes()))
+}
+example "TC165 paths leaving VM visibility" {
+ assert(gj_scope(cf_u(7),cf_u(3),cf_u(6),cf_u(2),cf_yes()))
+}
+example "TC165 paths different VM identity" {
+ assert(¬gj_scope(cf_u(7),cf_u(7),cf_u(2),cf_u(4),cf_yes()))
+}
+example "TC165 paths retire deepest first" {
+ assert(gj_out(gj_gnu(),cf_u(2))=GJStop(cf_u(127)))
+}
+example "TC165 paths cannot retire retained ancestor" {
+ assert(gj_out(GJWalk(cf_u(7),cf_u(11)),cf_u(2))=GJStop(cf_u(7)))
+}
+example "TC165 paths entry before exit denied" {
+ assert(gj_in(gj_gnu(),cf_u(128))=GJStop(cf_u(127)))
+}
+example "TC165 paths forbid merged steps" {
+ assert(gj_out(gj_gnu(),cf_u(96))=GJStop(cf_u(127)))
+}
+example "TC165 paths zero is not a step" {
+ assert(gj_in(gj_root(),cf_u(0))=GJStop(cf_u(1)))
+}
+example "TC165 paths wrong target block" {
+ assert(gj_in(gj_root(),cf_u(2))=GJStop(cf_u(1)))
+}
+example "TC165 paths skip enclosing loop denied" {
+ assert(gj_in(gj_root(),cf_u(256))=GJStop(cf_u(1)))
+}
+example "TC165 paths midway active set" {
+ assert(gj_left()=GJWalk(cf_u(15),cf_u(385)))
+}
+example "TC165 paths GNU retained src index scope" {
+ assert(gj_root()=GJWalk(cf_u(1),cf_u(385)))
+}
+example "TC165 paths GNU synthetic loop activated" {
+ assert(gj_for()=GJWalk(cf_u(129),cf_u(385)))
+}
+example "TC165 paths GNU destination body activated" {
+ assert(gj_body()=GJWalk(cf_u(385),cf_u(385)))
+}
+example "TC165 paths halt at partial operation" {
+ assert(gj_step(gj_for(),cf_u(256),cf_yes(),cf_no())=GJStop(cf_u(129)))
+}
+example "TC165 paths cannot resume failed transfer" {
+ assert(gj_in(GJStop(cf_u(129)),cf_u(256))=GJStop(cf_u(129)))
+}
+example "TC165 paths failure cannot land" {
+ assert(gj_landing(GJStop(cf_u(385)))=CFFaulted)
+}
+example "TC165 paths incomplete walk cannot land" {
+ assert(gj_landing(gj_for())=CFFaulted)
+}
+example "TC165 paths skip initializer and first test" {
+ assert(gj_loop(gj_body(),cf_yes(),cf_u(7),cf_u(99),cf_no())=GJLoop(CFBody,cf_u(7),cf_u(0),cf_u(0)))
+}
+example "TC165 paths ordinary entry tests false" {
+ assert(gj_loop(gj_body(),cf_no(),cf_u(7),cf_u(99),cf_no())=GJLoop(CFDone,cf_u(99),cf_u(1),cf_u(1)))
+}
+example "TC165 paths ordinary entry tests true" {
+ assert(gj_loop(gj_body(),cf_no(),cf_u(7),cf_u(99),cf_yes())=GJLoop(CFBody,cf_u(99),cf_u(1),cf_u(1)))
+}
+example "TC165 paths destination continue runs step" {
+ assert(cf_loop_next(CFFor,gj_landing(gj_body()),CFContinue)=CFStep)
+}
+example "TC165 paths step goes to test" {
+ assert(cf_loop_next(CFFor,CFStep,CFNormal)=CFTest)
+}
+example "TC165 paths destination break exits loop" {
+ assert(cf_loop_next(CFFor,gj_landing(gj_body()),CFBreak)=CFDone)
+}
+example "TC165 paths continue retires body" {
+ assert(gj_out(GJWalk(cf_u(385),cf_u(129)),cf_u(256))=GJWalk(cf_u(129),cf_u(129)))
+}
+example "TC165 paths break retires loop too" {
+ assert(gj_out(gj_out(GJWalk(cf_u(385),cf_u(1)),cf_u(256)),cf_u(128))=GJWalk(cf_u(1),cf_u(1)))
+}
+example "TC165 paths TC138 exit cannot enter deeper" {
+ assert(¬cf_exit_edge_ok(CFEdge(cf_id(1),CFLabel(cf_id(1),cf_u(16),cf_u(2)),cf_yes()),cf_u(1)))
+}
+example "TC165 paths named edge can go deeper" {
+ assert(cf_edge_ok(CFEdge(cf_id(1),CFLabel(cf_id(1),cf_u(16),cf_u(2)),cf_yes())) ∧ gj_scope(cf_u(1),cf_u(7),cf_u(0),cf_u(0),cf_yes()))
+}
+example "TC165 paths all failed walks deny landing" {
+ assert(∀ a : BitVec64 . ¬gj_ready(GJStop(a)))
+}
+example "TC165 paths retained index for any value" {
+ assert(∀ a : BitVec64 . gj_loop(GJWalk(cf_u(385),cf_u(385)),cf_yes(),a,cf_u(99),cf_no())=GJLoop(CFBody,a,cf_u(0),cf_u(0)))
+}

@@ -1,0 +1,176 @@
+import "anka110_goto_limits_core.kleis"
+
+define gj_limits() = GJLimits(cf_u(3),cf_u(5),cf_u(12),cf_u(4096))
+define gj_usage() = GJUsage(cf_u(2),cf_u(2),cf_u(4),CBuffer(cf_u(1004),cf_u(3000)))
+define gj_cost() = GJCost(cf_u(1),cf_u(3),cf_u(8),cf_u(52),cf_u(32))
+define gj_searched() = gj_charge(gj_limits(),gj_usage(),GJCost(cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0)))
+define gj_bytes() = CEFixture(cf_u(7),cf_u(23),cf_u(9))
+define gj_image() = CEArtifact(gj_bytes(),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143))
+define gj_input() = CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143))
+define gj_gates() = CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())
+
+example "TC165 limits exact quotas" {
+ assert(gj_fits(gj_limits(),gj_usage(),gj_cost()))
+}
+example "TC165 limits commit all counters" {
+ assert(gj_charge(gj_limits(),gj_usage(),gj_cost())=GJUsage(cf_u(3),cf_u(5),cf_u(12),CBuffer(cf_u(1056),cf_u(3032))))
+}
+example "TC165 limits no hidden label cap" {
+ assert(gj_fits(GJLimits(cf_u(12000),cf_u(5),cf_u(12),cf_u(4096)),GJUsage(cf_u(11999),cf_u(2),cf_u(4),CBuffer(cf_u(1004),cf_u(3000))),gj_cost()))
+}
+example "TC165 limits no hidden fixup cap" {
+ assert(gj_fits(GJLimits(cf_u(3),cf_u(40000),cf_u(12),cf_u(4096)),GJUsage(cf_u(2),cf_u(39997),cf_u(4),CBuffer(cf_u(1004),cf_u(3000))),gj_cost()))
+}
+example "TC165 limits one short definitions" {
+ assert(¬gj_fits(GJLimits(cf_u(2),cf_u(5),cf_u(12),cf_u(4096)),gj_usage(),gj_cost()))
+}
+example "TC165 limits one short fixups" {
+ assert(¬gj_fits(GJLimits(cf_u(3),cf_u(4),cf_u(12),cf_u(4096)),gj_usage(),gj_cost()))
+}
+example "TC165 limits one short cumulative work" {
+ assert(¬gj_fits(GJLimits(cf_u(3),cf_u(5),cf_u(11),cf_u(4096)),gj_usage(),gj_cost()))
+}
+example "TC165 limits scratch collision" {
+ assert(¬gj_fits(gj_limits(),GJUsage(cf_u(2),cf_u(2),cf_u(4),CBuffer(cf_u(1004),cf_u(3001))),gj_cost()))
+}
+example "TC165 limits safety gap included" {
+ assert(¬gj_fits(gj_limits(),gj_usage(),GJCost(cf_u(1),cf_u(3),cf_u(8),cf_u(52),cf_u(40))))
+}
+example "TC165 limits word misalignment" {
+ assert(¬gj_fits(gj_limits(),gj_usage(),GJCost(cf_u(1),cf_u(3),cf_u(8),cf_u(51),cf_u(32))))
+}
+example "TC165 limits scratch misalignment" {
+ assert(¬gj_fits(gj_limits(),gj_usage(),GJCost(cf_u(1),cf_u(3),cf_u(8),cf_u(52),cf_u(31))))
+}
+example "TC165 limits refusal retains completed work" {
+ assert(gj_charge(gj_limits(),gj_usage(),GJCost(cf_u(1),cf_u(3),cf_u(9),cf_u(52),cf_u(32)))=gj_usage())
+}
+example "TC165 limits denied attempt still charged lookup" {
+ assert(gj_searched()=GJUsage(cf_u(2),cf_u(2),cf_u(5),CBuffer(cf_u(1004),cf_u(3000))) ∧ gj_charge(gj_limits(),gj_searched(),gj_cost())=gj_searched())
+}
+example "TC165 limits no uncharged lookup" {
+ assert(¬gj_fits(gj_limits(),gj_usage(),GJCost(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0))))
+}
+example "TC165 limits no wrapped work" {
+ assert(¬gj_fits(gj_limits(),gj_usage(),GJCost(cf_u(0),cf_u(0),cf_max(),cf_u(0),cf_u(0))))
+}
+example "TC165 limits no wrapped records" {
+ assert(¬gj_fits(gj_limits(),gj_usage(),GJCost(cf_max(),cf_u(0),cf_u(1),cf_u(0),cf_u(0))))
+}
+example "TC165 limits no wrapped fixups" {
+ assert(¬gj_fits(gj_limits(),gj_usage(),GJCost(cf_u(0),cf_max(),cf_u(1),cf_u(0),cf_u(0))))
+}
+example "TC165 limits no wrapped scratch guard" {
+ assert(¬gj_fits(gj_limits(),gj_usage(),GJCost(cf_u(0),cf_u(0),cf_u(1),cf_u(0),bvsub(cf_max(),cf_u(7)))))
+}
+example "TC165 limits zero budget" {
+ assert(¬gj_fits(GJLimits(cf_u(0),cf_u(5),cf_u(12),cf_u(4096)),gj_usage(),gj_cost()))
+}
+example "TC165 limits negative transport budget" {
+ assert(¬gj_fits(GJLimits(cf_max(),cf_u(5),cf_u(12),cf_u(4096)),gj_usage(),gj_cost()))
+}
+example "TC165 limits depth exact" {
+ assert(gj_depth(cf_u(11),cf_u(1),cf_u(12)))
+}
+example "TC165 limits depth one short" {
+ assert(¬gj_depth(cf_u(11),cf_u(1),cf_u(11)))
+}
+example "TC165 limits depth wrap" {
+ assert(¬gj_depth(cf_max(),cf_u(1),cf_u(12)))
+}
+example "TC165 limits one branch four bytes" {
+ assert(gj_emit_cost(cf_u(1),cf_u(0),cf_u(4)))
+}
+example "TC165 limits two slots plus three jumps" {
+ assert(gj_emit_cost(cf_u(3),cf_u(2),cf_u(52)))
+}
+example "TC165 limits missing skip counted" {
+ assert(¬gj_emit_cost(cf_u(3),cf_u(2),cf_u(48)))
+}
+example "TC165 limits multiply overflow" {
+ assert(¬gj_emit_cost(cf_u(1),cf_max(),cf_u(4)))
+}
+example "TC165 limits addition overflow" {
+ assert(¬gj_emit_cost(bvlshr(cf_max(),cf_u(2)),cf_u(1),cf_u(16)))
+}
+example "TC165 limits stock observed final occupancy" {
+ assert(cct_buffer_fit(CBuffer(cf_u(601240),cf_u(927600)),cf_u(0),cf_u(8),cf_u(8388608)))
+}
+example "TC165 limits stock smaller profile cannot fit" {
+ assert(¬cct_buffer_fit(CBuffer(cf_u(601240),cf_u(927600)),cf_u(0),cf_u(8),cf_u(1048576)))
+}
+example "TC165 limits synthetic final occupancy" {
+ assert(cct_buffer_fit(CBuffer(cf_u(617140),cf_u(953640)),cf_u(0),cf_u(8),cf_u(8388608)))
+}
+example "TC165 limits preserve prior publication" {
+ assert(gj_publish(cf_id(1),cf_id(2),cf_yes(),cf_no(),cf_yes())=cf_id(1))
+}
+example "TC165 limits unresolved publication denied" {
+ assert(gj_publish(cf_id(1),cf_id(2),cf_no(),cf_yes(),cf_yes())=cf_id(1))
+}
+example "TC165 limits committed publication" {
+ assert(gj_publish(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes())=cf_id(2))
+}
+example "TC165 limits exact compiler replay" {
+ assert(gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),gj_input(),gj_gates(),cf_yes(),cf_yes()))
+}
+example "TC165 limits object byte changed" {
+ assert(¬gj_replay(gj_bytes(),CEFixture(cf_u(7),cf_u(23),cf_u(8)),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),gj_input(),gj_gates(),cf_yes(),cf_yes()))
+}
+example "TC165 limits object length differs" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(23),gj_image(),gj_image(),gj_input(),gj_input(),gj_gates(),cf_yes(),cf_yes()))
+}
+example "TC165 limits reject changed image" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(8)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),gj_input(),gj_input(),gj_gates(),cf_yes(),cf_yes()))
+}
+example "TC165 limits reject changed backing" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),CEArtifact(gj_bytes(),cf_u(32),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),gj_input(),gj_input(),gj_gates(),cf_yes(),cf_yes()))
+}
+example "TC165 limits reject changed code" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),CEArtifact(gj_bytes(),cf_u(24),cf_u(8),cf_u(16),cf_u(4),cf_u(143)),gj_input(),gj_input(),gj_gates(),cf_yes(),cf_yes()))
+}
+example "TC165 limits reject changed literal boundary" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),CEArtifact(gj_bytes(),cf_u(24),cf_u(12),cf_u(20),cf_u(4),cf_u(143)),gj_input(),gj_input(),gj_gates(),cf_yes(),cf_yes()))
+}
+example "TC165 limits reject changed entry" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),CEArtifact(gj_bytes(),cf_u(24),cf_u(12),cf_u(16),cf_u(8),cf_u(143)),gj_input(),gj_input(),gj_gates(),cf_yes(),cf_yes()))
+}
+example "TC165 limits reject changed format" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),CEArtifact(gj_bytes(),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(144)),gj_input(),gj_input(),gj_gates(),cf_yes(),cf_yes()))
+}
+example "TC165 limits input source differs" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(7)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),gj_gates(),cf_yes(),cf_yes()))
+}
+example "TC165 limits input policy differs" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(3),cf_u(143)),gj_gates(),cf_yes(),cf_yes()))
+}
+example "TC165 limits missing first build" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),gj_input(),CGates(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes()))
+}
+example "TC165 limits missing second build" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),gj_input(),CGates(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes()))
+}
+example "TC165 limits missing lineage" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),gj_input(),CGates(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes()))
+}
+example "TC165 limits missing ABI" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),gj_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes()))
+}
+example "TC165 limits missing metadata" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),gj_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()),cf_yes(),cf_yes()))
+}
+example "TC165 limits missing publication" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),gj_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()),cf_yes(),cf_yes()))
+}
+example "TC165 limits missing freshness" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),gj_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes()))
+}
+example "TC165 limits missing Stage-3 evidence" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),gj_input(),gj_gates(),cf_no(),cf_yes()))
+}
+example "TC165 limits missing ABI-2 evidence" {
+ assert(¬gj_replay(gj_bytes(),gj_bytes(),cf_u(24),cf_u(24),gj_image(),gj_image(),gj_input(),gj_input(),gj_gates(),cf_yes(),cf_no()))
+}
+example "TC165 limits refused candidate never replaces prior" {
+ assert(∀ a : BitVec(256) . gj_publish(a,cf_id(2),cf_yes(),cf_no(),cf_yes())=a)
+}

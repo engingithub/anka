@@ -1,0 +1,139 @@
+import "anka110_goto_branches_core.kleis"
+
+define gj_frame() = GJFrame(cf_id(1),cf_u(16),cf_u(128))
+define gj_b(p : BitVec64,t : BitVec64) = ce_branch(cf_u(15),p,t)
+define gj_distance(p : BitVec64,t : BitVec64) =
+ gj_branch(GJFrame(cf_id(1),cf_u(0),cf_u(16777216)),p,t,gj_b(p,t))
+define gj_fix(o : BitVec64,w : BitVec64,s : Bool,u : Bool,f : Bool,l : Bool) =
+ gj_patch(gj_frame(),cf_u(24),cf_u(80),o,w,s,u,f,l)
+define gj_pending() = gj_b(cf_u(24),cf_u(24))
+define gj_final() = gj_b(cf_u(24),cf_u(80))
+define gj_ctr(p : BitVec64) = GJContext(CAControl(p,cf_u(100),cf_u(3)),cf_id(7),cf_id(8),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()))
+define gj_ref() = CPPointer(cf_id(1),cf_u(3),cf_u(0),cf_u(16),cf_u(0),cf_u(3))
+
+example "TC165 branches self loop" {
+ assert(gj_distance(cf_u(4),cf_u(4)))
+}
+example "TC165 branches forward maximum" {
+ assert(gj_distance(cf_u(4),cf_u(8388608)))
+}
+example "TC165 branches backward minimum" {
+ assert(gj_distance(cf_u(8388612),cf_u(4)))
+}
+example "TC165 branches forward one word too far" {
+ assert(¬gj_distance(cf_u(4),cf_u(8388612)))
+}
+example "TC165 branches backward one word too far" {
+ assert(¬gj_distance(cf_u(8388616),cf_u(4)))
+}
+example "TC165 branches unaligned site" {
+ assert(¬gj_distance(cf_u(6),cf_u(16)))
+}
+example "TC165 branches unaligned target" {
+ assert(¬gj_distance(cf_u(16),cf_u(10)))
+}
+example "TC165 branches no wrapping distance" {
+ assert(¬ce_distance_ok(bvsub(cf_max(),cf_u(3)),cf_u(4)))
+}
+example "TC165 branches origin at current instruction" {
+ assert(ce_target(cf_u(24),gj_final())=cf_u(80))
+}
+example "TC165 branches back edge signed decode" {
+ assert(ce_target(cf_u(80),gj_b(cf_u(80),cf_u(24)))=cf_u(24))
+}
+example "TC165 branches entry forbidden" {
+ assert(¬gj_branch(gj_frame(),cf_u(24),cf_u(16),gj_b(cf_u(24),cf_u(16))))
+}
+example "TC165 branches exclusive end forbidden" {
+ assert(¬gj_branch(gj_frame(),cf_u(24),cf_u(128),gj_b(cf_u(24),cf_u(128))))
+}
+example "TC165 branches site outside frame" {
+ assert(¬gj_branch(gj_frame(),cf_u(4),cf_u(80),gj_b(cf_u(4),cf_u(80))))
+}
+example "TC165 branches unaligned frame" {
+ assert(¬gj_inside(GJFrame(cf_id(1),cf_u(2),cf_u(128)),cf_u(24)))
+}
+example "TC165 branches tail label points at unframe" {
+ assert(gj_branch(gj_frame(),cf_u(24),cf_u(120),gj_b(cf_u(24),cf_u(120))))
+}
+example "TC165 branches owned resolved patch" {
+ assert(gj_fix(gj_pending(),gj_final(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC165 branches reject call placeholder" {
+ assert(¬gj_fix(ce_call(cf_u(24),cf_u(24)),gj_final(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC165 branches reject call opcode" {
+ assert(¬gj_fix(gj_pending(),ce_call(cf_u(24),cf_u(80)),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC165 branches reject conditional" {
+ assert(¬gj_fix(gj_pending(),ce_branch(cf_u(0),cf_u(24),cf_u(80)),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC165 branches stale layout" {
+ assert(¬gj_fix(gj_pending(),gj_b(cf_u(24),cf_u(76)),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC165 branches sealed" {
+ assert(¬gj_fix(gj_pending(),gj_final(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC165 branches unowned" {
+ assert(¬gj_fix(gj_pending(),gj_final(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+example "TC165 branches unresolved layout" {
+ assert(¬gj_fix(gj_pending(),gj_final(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+example "TC165 branches illegal interior target" {
+ assert(¬gj_fix(gj_pending(),gj_final(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+example "TC165 branches protected terminal pair" {
+ assert(gj_exit(gj_frame(),cf_u(46),cf_u(56),cf_yes(),cf_yes()))
+}
+example "TC165 branches missing unframe" {
+ assert(¬gj_exit(gj_frame(),cf_u(63),cf_u(56),cf_yes(),cf_yes()))
+}
+example "TC165 branches terminal branch forbidden" {
+ assert(¬gj_exit(gj_frame(),cf_u(46),cf_u(48),cf_yes(),cf_yes()))
+}
+example "TC165 branches unlisted exit" {
+ assert(¬gj_exit(gj_frame(),cf_u(46),cf_u(56),cf_no(),cf_yes()))
+}
+example "TC165 branches trailing scaffolding" {
+ assert(¬gj_exit(gj_frame(),cf_u(46),cf_u(56),cf_yes(),cf_no()))
+}
+example "TC165 branches cleanup bypass" {
+ assert(gj_stub(gj_frame(),cf_u(24),cf_u(96),cf_u(120),cf_u(80),gj_b(cf_u(24),cf_u(96)),gj_b(cf_u(92),cf_u(120)),gj_b(cf_u(116),cf_u(80))))
+}
+example "TC165 branches fallthrough into cleanup" {
+ assert(¬gj_stub(gj_frame(),cf_u(24),cf_u(96),cf_u(120),cf_u(80),gj_b(cf_u(24),cf_u(96)),gj_b(cf_u(92),cf_u(96)),gj_b(cf_u(116),cf_u(80))))
+}
+example "TC165 branches label inside stub denied" {
+ assert(¬gj_stub(gj_frame(),cf_u(24),cf_u(96),cf_u(120),cf_u(100),gj_b(cf_u(24),cf_u(96)),gj_b(cf_u(92),cf_u(120)),gj_b(cf_u(116),cf_u(100))))
+}
+example "TC165 branches preserve private return and packet" {
+ assert(gj_move(gj_ctr(cf_u(24)),gj_frame(),cf_u(80),gj_final(),cf_yes())=gj_ctr(cf_u(80)))
+}
+example "TC165 branches deny unauthorized transfer" {
+ assert(gj_move(gj_ctr(cf_u(24)),gj_frame(),cf_u(80),gj_final(),cf_no())=gj_ctr(cf_u(24)))
+}
+example "TC165 branches branch cannot push return" {
+ assert(gj_move(gj_ctr(cf_u(24)),gj_frame(),cf_u(80),ce_call(cf_u(24),cf_u(80)),cf_yes())=gj_ctr(cf_u(24)))
+}
+example "TC165 branches plain local label is not callable" {
+ assert(¬ca_callable(CAPlain(cf_u(80)),cf_u(1),cf_u(2),cf_u(80),cf_u(3),cf_u(128),cf_u(1),cf_u(2),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC165 branches unchanged private return valid" {
+ assert(ca_return_ok(CAControl(cf_u(80),cf_u(100),cf_u(3)),cf_u(100),cf_u(5),cf_u(5),cf_u(7),cf_u(7),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC165 branches forged LR refused" {
+ assert(¬ca_return_ok(CAControl(cf_u(80),cf_u(80),cf_u(3)),cf_u(100),cf_u(5),cf_u(5),cf_u(7),cf_u(7),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC165 branches consistent back edge" {
+ assert(gj_join(gj_ref(),gj_ref(),cf_id(1),cf_id(1),cf_yes()))
+}
+example "TC165 branches stack field mismatch" {
+ assert(¬gj_join(gj_ref(),gj_ref(),cf_id(1),cf_id(2),cf_yes()))
+}
+example "TC165 branches lost protected kind" {
+ assert(¬gj_join(gj_ref(),CPBytes(cf_id(1)),cf_id(1),cf_id(1),cf_yes()))
+}
+example "TC165 branches revoked reference" {
+ assert(¬gj_join(gj_ref(),gj_ref(),cf_id(1),cf_id(1),cf_no()))
+}

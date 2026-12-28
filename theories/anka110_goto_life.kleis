@@ -1,0 +1,159 @@
+import "anka110_goto_life_core.kleis"
+
+define gj_ok() = GJPermit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())
+define gj_old() = GJSlot(cf_id(8),CFLocalLife(cf_u(5),cf_yes()),cf_yes(),cf_yes())
+define gj_dead() = GJSlot(cf_id(8),CFLocalLife(cf_u(5),cf_no()),cf_no(),cf_no())
+define gj_fresh() = GJSlot(cf_id(8),CFLocalLife(cf_u(6),cf_yes()),cf_no(),cf_no())
+define gj_cap(g : BitVec64) = CPPointer(cf_id(8),g,cf_u(0),cf_u(16),cf_u(0),cf_u(3))
+define gj_begin() = GJBatch(cf_u(3),cf_u(2),cf_u(12),cf_no())
+define gj_retired() = gj_batch_step(gj_begin(),cf_u(2),cf_no(),cf_yes())
+define gj_first() = gj_batch_step(gj_retired(),cf_u(4),cf_yes(),cf_yes())
+define gj_failed() = gj_batch_step(gj_first(),cf_u(8),cf_yes(),cf_no())
+
+example "TC165 life retirement clears cell" {
+ assert(gj_change(gj_old(),cf_no(),gj_ok())=gj_dead())
+}
+example "TC165 life activation fresh generation" {
+ assert(gj_change(gj_dead(),cf_yes(),gj_ok())=gj_fresh())
+}
+example "TC165 life retain initialized outer reference" {
+ assert(gj_access(gj_old(),gj_cap(cf_u(5)),cf_yes(),cf_yes()))
+}
+example "TC165 life retired reference denied" {
+ assert(¬gj_access(gj_dead(),gj_cap(cf_u(5)),cf_yes(),cf_yes()))
+}
+example "TC165 life escaped pointer after reentry" {
+ assert(¬gj_access(gj_fresh(),gj_cap(cf_u(5)),cf_no(),cf_yes()))
+}
+example "TC165 life skipped initializer unreadable" {
+ assert(¬gj_access(gj_fresh(),gj_cap(cf_u(6)),cf_yes(),cf_yes()))
+}
+example "TC165 life fresh write possible" {
+ assert(gj_access(gj_fresh(),gj_cap(cf_u(6)),cf_no(),cf_yes()))
+}
+example "TC165 life assignment restores readability" {
+ assert(gj_access(gj_store(gj_fresh(),gj_cap(cf_u(6)),cf_yes()),gj_cap(cf_u(6)),cf_yes(),cf_yes()))
+}
+example "TC165 life stale write preserves target" {
+ assert(gj_store(gj_fresh(),gj_cap(cf_u(5)),cf_yes())=gj_fresh())
+}
+example "TC165 life typed reference cannot be flattened" {
+ assert(¬gj_access(gj_old(),CPBytes(cf_id(8)),cf_yes(),cf_yes()))
+}
+example "TC165 life reference to other wc" {
+ assert(¬gj_access(gj_old(),CPPointer(cf_id(7),cf_u(5),cf_u(0),cf_u(16),cf_u(0),cf_u(3)),cf_yes(),cf_yes()))
+}
+example "TC165 life read only reference" {
+ assert(¬gj_access(gj_fresh(),CPPointer(cf_id(8),cf_u(6),cf_u(0),cf_u(16),cf_u(0),cf_u(1)),cf_no(),cf_yes()))
+}
+example "TC165 life truncated range" {
+ assert(¬gj_access(gj_old(),CPPointer(cf_id(8),cf_u(5),cf_u(0),cf_u(16),cf_u(9),cf_u(3)),cf_yes(),cf_yes()))
+}
+example "TC165 life unauthenticated pointer" {
+ assert(¬gj_access(gj_old(),gj_cap(cf_u(5)),cf_yes(),cf_no()))
+}
+example "TC165 life no reactivation of retained local" {
+ assert(¬gj_slot_ok(gj_old(),cf_yes(),gj_ok()))
+}
+example "TC165 life duplicate retirement rejected" {
+ assert(¬gj_slot_ok(gj_dead(),cf_no(),gj_ok()))
+}
+example "TC165 life generation never wraps" {
+ assert(¬gj_slot_ok(GJSlot(cf_id(8),CFLocalLife(cf_max(),cf_no()),cf_no(),cf_no()),cf_yes(),gj_ok()))
+}
+example "TC165 life last representable activation" {
+ assert(gj_change(GJSlot(cf_id(8),CFLocalLife(cf_u(4294967294),cf_no()),cf_no(),cf_no()),cf_yes(),gj_ok())=GJSlot(cf_id(8),CFLocalLife(cf_u(4294967295),cf_yes()),cf_no(),cf_no()))
+}
+example "TC165 life u32 exhaustion stops activation" {
+ assert(¬gj_slot_ok(GJSlot(cf_id(8),CFLocalLife(cf_u(4294967295),cf_no()),cf_no(),cf_no()),cf_yes(),gj_ok()))
+}
+example "TC165 life retirement requires no increment" {
+ assert(gj_change(GJSlot(cf_id(8),CFLocalLife(cf_u(4294967295),cf_yes()),cf_yes(),cf_yes()),cf_no(),gj_ok())=GJSlot(cf_id(8),CFLocalLife(cf_u(4294967295),cf_no()),cf_no(),cf_no()))
+}
+example "TC165 life no truncated authority" {
+ assert(¬gj_access(GJSlot(cf_id(8),CFLocalLife(cf_u(4294967296),cf_yes()),cf_yes(),cf_no()),gj_cap(cf_u(4294967296)),cf_yes(),cf_yes()))
+}
+example "TC165 life zero generation rejected" {
+ assert(¬gj_slot_ok(GJSlot(cf_id(8),CFLocalLife(cf_u(0),cf_no()),cf_no(),cf_no()),cf_yes(),gj_ok()))
+}
+example "TC165 life deny owner" {
+ assert(gj_change(gj_dead(),cf_yes(),GJPermit(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=gj_dead())
+}
+example "TC165 life deny domain" {
+ assert(gj_change(gj_dead(),cf_yes(),GJPermit(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=gj_dead())
+}
+example "TC165 life deny suspended image" {
+ assert(gj_change(gj_dead(),cf_yes(),GJPermit(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=gj_dead())
+}
+example "TC165 life deny manifest index" {
+ assert(gj_change(gj_dead(),cf_yes(),GJPermit(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=gj_dead())
+}
+example "TC165 life deny backing" {
+ assert(gj_change(gj_dead(),cf_yes(),GJPermit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))=gj_dead())
+}
+example "TC165 life deny pending overlap" {
+ assert(gj_change(gj_dead(),cf_yes(),GJPermit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))=gj_dead())
+}
+example "TC165 life deny tracking budget" {
+ assert(gj_change(gj_dead(),cf_yes(),GJPermit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))=gj_dead())
+}
+example "TC165 life deny revision" {
+ assert(gj_change(gj_dead(),cf_yes(),GJPermit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))=gj_dead())
+}
+example "TC165 life pending exit unchanged" {
+ assert(gj_change(gj_old(),cf_no(),GJPermit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))=gj_old())
+}
+example "TC165 life failed exit no commit" {
+ assert(gj_batch_step(gj_begin(),cf_u(2),cf_no(),cf_no())=GJBatch(cf_u(3),cf_u(2),cf_u(12),cf_yes()))
+}
+example "TC165 life entered before retired" {
+ assert(gj_batch_step(gj_begin(),cf_u(4),cf_yes(),cf_yes())=GJBatch(cf_u(3),cf_u(2),cf_u(12),cf_yes()))
+}
+example "TC165 life exit prefix committed" {
+ assert(gj_retired()=GJBatch(cf_u(1),cf_u(0),cf_u(12),cf_no()))
+}
+example "TC165 life first activation committed" {
+ assert(gj_first()=GJBatch(cf_u(5),cf_u(0),cf_u(8),cf_no()))
+}
+example "TC165 life second activation fails" {
+ assert(gj_failed()=GJBatch(cf_u(5),cf_u(0),cf_u(8),cf_yes()))
+}
+example "TC165 life no partial landing" {
+ assert(¬gj_land(gj_failed(),cf_u(5)))
+}
+example "TC165 life no continuation after fault" {
+ assert(gj_batch_step(gj_failed(),cf_u(8),cf_yes(),cf_yes())=gj_failed())
+}
+example "TC165 life all slots required" {
+ assert(¬gj_land(gj_first(),cf_u(5)))
+}
+example "TC165 life completed batch" {
+ assert(gj_land(gj_batch_step(gj_first(),cf_u(8),cf_yes(),cf_yes()),cf_u(13)))
+}
+example "TC165 life wrong live set" {
+ assert(¬gj_land(GJBatch(cf_u(13),cf_u(0),cf_u(0),cf_no()),cf_u(5)))
+}
+example "TC165 life original mask cannot clean up" {
+ assert(gj_close(gj_failed(),cf_u(3),cf_yes(),cf_yes())=gj_failed())
+}
+example "TC165 life destination mask cannot clean up" {
+ assert(gj_close(gj_failed(),cf_u(13),cf_yes(),cf_yes())=gj_failed())
+}
+example "TC165 life teardown needs authority" {
+ assert(gj_close(gj_failed(),cf_u(5),cf_no(),cf_yes())=gj_failed())
+}
+example "TC165 life teardown requires quiescence" {
+ assert(gj_close(gj_failed(),cf_u(5),cf_yes(),cf_no())=gj_failed())
+}
+example "TC165 life release actual partial state" {
+ assert(gj_close(gj_failed(),cf_u(5),cf_yes(),cf_yes())=GJClosed)
+}
+example "TC165 life closed cannot execute" {
+ assert(¬gj_land(GJClosed,cf_u(0)))
+}
+example "TC165 life closed cannot reactivate" {
+ assert(gj_batch_step(GJClosed,cf_u(4),cf_yes(),cf_yes())=GJClosed)
+}
+example "TC165 life fault excludes all landing sets" {
+ assert(∀ a : BitVec64 . ¬gj_land(GJBatch(a,cf_u(0),cf_u(0),cf_yes()),a))
+}

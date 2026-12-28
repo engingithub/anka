@@ -1,0 +1,25 @@
+// TC165 R1. Composed offsets_needed observation. PCs are a small protected
+// layout, not offsets in GNU source. Project one departing wc and two entering
+// slots. Other automatic locals must be handled by the same per-slot rules.
+import "anka110_goto_names_core.kleis"
+import "anka110_goto_life_core.kleis"
+import "anka110_goto_branches_core.kleis"
+data GJLocals = GJLocals(source : GJSlot,wc : GJSlot,pointer : GJSlot)
+data GJCode = GJCode(jump : BitVec64,skip : BitVec64,tail : BitVec64)
+define gj_ctx(pc : BitVec64,lr : BitVec64,depth : BitVec64) =
+ GJContext(CAControl(pc,lr,depth),cf_id(7),cf_id(8),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()))
+define gj_source() = GJSlot(cf_id(2),CFLocalLife(cf_u(3),cf_yes()),cf_yes(),cf_no())
+define gj_gone() = GJSlot(cf_id(2),CFLocalLife(cf_u(3),cf_no()),cf_no(),cf_no())
+define gj_wc() = GJSlot(cf_id(3),CFLocalLife(cf_u(6),cf_yes()),cf_no(),cf_no())
+define gj_p() = GJSlot(cf_id(4),CFLocalLife(cf_u(8),cf_yes()),cf_no(),cf_no())
+define gj_observe(row : GJRow,w : GJWalk,b : GJBatch,slots : GJLocals,
+ words : GJCode,loopstate : GJLoop,after : GJContext) =
+ let k = GJKey(cf_id(1),cf_id(17)) in
+ let f = GJFrame(cf_id(1),cf_u(16),cf_u(168)) in
+ match words { GJCode(j,s,t) =>
+ gj_bound(k,row,k,CFLabel(cf_id(1),cf_u(80),cf_u(2))) ∧
+ w=GJWalk(cf_u(385),cf_u(385)) ∧ gj_land(b,cf_u(13)) ∧
+ slots=GJLocals(gj_gone(),gj_wc(),gj_p()) ∧
+ gj_stub(f,cf_u(24),cf_u(96),cf_u(160),cf_u(80),j,s,t) ∧
+ loopstate=gj_loop(w,cf_yes(),cf_u(7),cf_u(99),cf_no()) ∧
+ after=gj_move(gj_ctx(cf_u(156),cf_u(100),cf_u(3)),f,cf_u(80),t,gj_ready(w)) }

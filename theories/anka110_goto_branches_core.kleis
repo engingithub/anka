@@ -1,0 +1,35 @@
+// TC165 R1. Absolute byte PCs within one admitted code image.
+// Reuse TC143 B encoding and TC144 private continuation discipline.
+import "anka110_compact_relocations_core.kleis"
+import "anka110_calls_targets_core.kleis"
+data GJFrame = GJFrame(owner : BitVec(256),entry : BitVec64,limit : BitVec64)
+define gj_inside(f : GJFrame,p : BitVec64) = match f { GJFrame(i,a,z) =>
+ i≠cf_id(0) ∧ ce_aligned(a,cf_u(4)) ∧ ce_aligned(z,cf_u(4)) ∧ bvult(a,p) ∧ ce_instruction(p,z) }
+define gj_branch(f : GJFrame,p : BitVec64,t : BitVec64,w : BitVec64) =
+ gj_inside(f,p) ∧ gj_inside(f,t) ∧ ce_distance_ok(p,t) ∧
+ w=ce_branch(cf_u(15),p,t) ∧ ce_target(p,w)=t
+// Patch a uniquely owned placeholder before sealing. Both endpoints are final.
+define gj_patch(f : GJFrame,p : BitVec64,t : BitVec64,old : BitVec64,w : BitVec64,
+ sealed : Bool,owned : Bool,finalized : Bool,continuation : Bool) =
+ match f { GJFrame(i,a,z) => ce_patch_ok(p,z,old,sealed,owned) ∧
+ old=ce_branch(cf_u(15),p,p) ∧ finalized ∧ continuation ∧ gj_branch(f,p,t,w) }
+// Q52 keeps this structural exit even when unreachable. Opcodes are decoded.
+define gj_exit(f : GJFrame,unframe : BitVec64,ret : BitVec64,listed : Bool,last : Bool) =
+ match f { GJFrame(i,a,z) => bvule(cf_u(12),z) ∧ gj_inside(f,bvsub(z,cf_u(8))) ∧
+ unframe=cf_u(46) ∧ ret=cf_u(56) ∧ listed ∧ last }
+// The skip branches over the entire out-of-line range [lo,hi). The final
+// branch in this single-stub fixture transfers to a source continuation.
+define gj_stub(f : GJFrame,site : BitVec64,lo : BitVec64,hi : BitVec64,target : BitVec64,
+ first : BitVec64,skip : BitVec64,back : BitVec64) =
+ bvult(cf_u(4),lo) ∧ bvult(lo,hi) ∧ bvult(site,bvsub(lo,cf_u(4))) ∧
+ bvult(target,lo) ∧ gj_branch(f,site,lo,first) ∧
+ gj_branch(f,bvsub(lo,cf_u(4)),hi,skip) ∧ gj_branch(f,bvsub(hi,cf_u(4)),target,back)
+// A direct branch changes PC only. Denial here withholds the transfer.
+// Runtime faults separately stop execution, they never retry a rejected step.
+data GJContext = GJContext(control : CAControl,stack : BitVec(256),signature : BitVec(256),packet : CAPacket)
+define gj_move(c : GJContext,f : GJFrame,t : BitVec64,w : BitVec64,legal : Bool) =
+ match c { GJContext(a,s,k,p) =>
+ if legal ∧ gj_branch(f,ca_pc(a),t,w) then
+ GJContext(CAControl(t,ca_lr(a),ca_depth(a)),s,k,p) else c }
+define gj_join(saved : CPValue,arrival : CPValue,stack : BitVec(256),actual : BitVec(256),live : Bool) =
+ live ∧ cp_pointer(saved) ∧ saved=arrival ∧ cf_profile(stack,actual,cf_yes())

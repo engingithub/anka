@@ -1,0 +1,29 @@
+// TC165 R1. Explicit selected capacities, charges and compiler replay.
+// All additions checked before narrowing. The 8-byte gap protects the shared
+// output/scratch frontier. Only committed allocation counts consume that gap.
+import "anka110_c32_limits_core.kleis"
+data GJLimits = GJLimits(labels : BitVec64,patches : BitVec64,work : BitVec64,capacity : BitVec64)
+data GJUsage = GJUsage(labels : BitVec64,patches : BitVec64,work : BitVec64,buffer : CBuffer)
+data GJCost = GJCost(labels : BitVec64,patches : BitVec64,work : BitVec64,code : BitVec64,temp : BitVec64)
+define gj_budget(n : BitVec64) = n≠cf_u(0) ∧ ca_host(n)
+define gj_depth(a : BitVec64,b : BitVec64,n : BitVec64) = gj_budget(n) ∧ ca_add(a,b,n)
+define gj_fits(p : GJLimits,u : GJUsage,c : GJCost) = match p { GJLimits(x,y,z,n) =>
+ match u { GJUsage(a,b,d,s) => match c { GJCost(l,k,w,f,t) =>
+ gj_depth(a,l,x) ∧ gj_depth(b,k,y) ∧ gj_depth(d,w,z) ∧ w≠cf_u(0) ∧
+ ca_aligned(f,cf_u(4)) ∧ ca_aligned(t,cf_u(8)) ∧ ca_add(t,cf_u(8),n) ∧
+ cct_buffer_fit(s,f,bvadd(t,cf_u(8)),n) } } }
+define gj_charge(p : GJLimits,u : GJUsage,c : GJCost) =
+ if gj_fits(p,u,c) then match p { GJLimits(x,y,z,n) =>
+ match u { GJUsage(a,b,d,s) => match c { GJCost(l,k,w,f,t) =>
+ GJUsage(bvadd(a,l),bvadd(b,k),bvadd(d,w),cct_grow(s,f,t,n)) } } } else u
+// Each protected qcfalive is five words. Shared skips count only once.
+// Arithmetic safety and the actual selected budget are separate gates.
+define gj_emit_cost(jumps : BitVec64,slots : BitVec64,bytes : BitVec64) =
+ bvule(jumps,bvudiv(cf_max(),cf_u(4))) ∧ bvule(slots,bvudiv(cf_max(),cf_u(20))) ∧
+ ca_add(bvmul(jumps,cf_u(4)),bvmul(slots,cf_u(20)),cf_max()) ∧
+ bytes=bvadd(bvmul(jumps,cf_u(4)),bvmul(slots,cf_u(20)))
+define gj_publish(prior : BitVec(256),candidate : BitVec(256),resolved : Bool,fit : Bool,admitted : Bool) =
+ if resolved ∧ fit ∧ admitted ∧ candidate≠cf_id(0) then candidate else prior
+define gj_replay(a : CEBytes,b : CEBytes,n : BitVec64,m : BitVec64,x : CEArtifact,y : CEArtifact,
+ i : CEInputs,j : CEInputs,g : CGates,stage : Bool,service : Bool) =
+ stage ∧ service ∧ cct_exact(a,b,n,m,x,y,i,j,g)

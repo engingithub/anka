@@ -1,0 +1,36 @@
+// TC165 R1. Exact lexical recognition, then a fold per function and interned name.
+import "anka110_control_core.kleis"
+// First four unsigned source bytes, after preprocessing. Size is the whole token.
+define gj_keyword(n : BitVec64,a : BitVec64,b : BitVec64,c : BitVec64,d : BitVec64) =
+ n=cf_u(4) ∧ a=cf_u(103) ∧ b=cf_u(111) ∧ c=cf_u(116) ∧ d=cf_u(111)
+define gj_identifier(n : BitVec64,a : BitVec64,b : BitVec64,c : BitVec64,d : BitVec64,lexical : Bool) =
+ lexical ∧ n≠cf_u(0) ∧ ¬gj_keyword(n,a,b,c,d)
+data GJHead = GJJump | GJLabel | GJDeclaration | GJOther
+define gj_head(start : Bool,keyword : Bool,ident : Bool,colon : Bool,alias : Bool) =
+ if ¬start then GJOther else if keyword then GJJump else
+ if ident ∧ colon then GJLabel else if alias then GJDeclaration else GJOther
+define gj_direct(head : GJHead,ident : Bool,semicolon : Bool,indirect : Bool) =
+ head=GJJump ∧ ident ∧ semicolon ∧ ¬indirect
+data GJAfter = GJStatement | GJMoreLabels | GJDeclItem | GJClosingBrace | GJBroken
+define gj_follow(item : GJAfter,compound : Bool) =
+ item=GJStatement ∨ item=GJMoreLabels ∨ (compound ∧ (item=GJDeclItem ∨ item=GJClosingBrace))
+// Spelling identity is obtained by exact interning, not hash equality.
+// One projection of a function table. Fold every occurrence, including dead code.
+data GJKey = GJKey(owner : BitVec(256),spelling : BitVec(256))
+data GJEvent = GJUse | GJDef(pc : BitVec64,scope : BitVec64) | GJOrdinary
+data GJRow = GJRow(uses : BitVec64,target : CFTarget) | GJBad
+define gj_empty() = GJRow(cf_u(0),CFNoTarget)
+define gj_good(k : GJKey) = match k { GJKey(f,s) => f≠cf_id(0) ∧ s≠cf_id(0) }
+define gj_fold(key : GJKey,row : GJRow,other : GJKey,ev : GJEvent) =
+ if ¬gj_good(key) then GJBad else if key≠other then row else match row {
+ GJBad => GJBad | GJRow(u,t) => match ev {
+ GJOrdinary => row | GJUse => if u=cf_max() then GJBad else GJRow(bvadd(u,cf_u(1)),t) |
+ GJDef(p,d) => match key { GJKey(f,s) =>
+ if t=CFNoTarget then GJRow(u,CFLabel(f,p,d)) else GJBad } } }
+define gj_closed(k : GJKey,row : GJRow) = match k { GJKey(f,s) =>
+ gj_good(k) ∧ (match row { GJBad => cf_no() | GJRow(u,t) =>
+ (u=cf_u(0) ∧ t=CFNoTarget) ∨ cf_edge_ok(CFEdge(f,t,cf_yes())) }) }
+// Resolve against the queried key. The candidate must be the actual binding.
+define gj_bound(k : GJKey,row : GJRow,usekey : GJKey,dest : CFTarget) =
+ k=usekey ∧ gj_closed(k,row) ∧ (match row {
+ GJBad => cf_no() | GJRow(u,t) => u≠cf_u(0) ∧ t=dest ∧ t≠CFNoTarget })

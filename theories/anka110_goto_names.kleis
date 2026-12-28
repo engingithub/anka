@@ -1,0 +1,144 @@
+import "anka110_goto_names_core.kleis"
+
+define gj_k() = GJKey(cf_id(1),cf_id(7))
+define gj_q() = GJKey(cf_id(2),cf_id(7))
+define gj_other() = GJKey(cf_id(1),cf_id(8))
+define gj_t() = CFLabel(cf_id(1),cf_u(80),cf_u(2))
+define gj_add(r : GJRow,e : GJEvent) = gj_fold(gj_k(),r,gj_k(),e)
+define gj_def() = GJDef(cf_u(80),cf_u(2))
+define gj_use() = gj_add(gj_empty(),GJUse)
+define gj_defined() = gj_add(gj_empty(),gj_def())
+define gj_fwd() = gj_add(gj_use(),gj_def())
+
+example "TC165 names lowercase keyword" {
+ assert(gj_keyword(cf_u(4),cf_u(103),cf_u(111),cf_u(116),cf_u(111)))
+}
+example "TC165 names goto count stays an identifier" {
+ assert(¬gj_keyword(cf_u(10),cf_u(103),cf_u(111),cf_u(116),cf_u(111)))
+}
+example "TC165 names short prefix" {
+ assert(¬gj_keyword(cf_u(3),cf_u(103),cf_u(111),cf_u(116),cf_u(111)))
+}
+example "TC165 names case sensitive" {
+ assert(¬gj_keyword(cf_u(4),cf_u(71),cf_u(111),cf_u(116),cf_u(111)))
+}
+example "TC165 names different fourth byte" {
+ assert(¬gj_keyword(cf_u(4),cf_u(103),cf_u(111),cf_u(116),cf_u(97)))
+}
+example "TC165 names keyword never a label" {
+ assert(gj_head(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GJJump)
+}
+example "TC165 names post expansion identifier" {
+ assert(gj_head(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_no())=GJLabel)
+}
+example "TC165 names label ahead of typedef" {
+ assert(gj_head(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes())=GJLabel)
+}
+example "TC165 names preserve typedef declaration" {
+ assert(gj_head(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_yes())=GJDeclaration)
+}
+example "TC165 names preserve conditional colon" {
+ assert(gj_head(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_no())=GJOther)
+}
+example "TC165 names case and default remain separate" {
+ assert(gj_head(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_no())=GJOther)
+}
+example "TC165 names direct jump" {
+ assert(gj_direct(GJJump,cf_yes(),cf_yes(),cf_no()))
+}
+example "TC165 names no target" {
+ assert(¬gj_direct(GJJump,cf_no(),cf_yes(),cf_no()))
+}
+example "TC165 names missing semicolon" {
+ assert(¬gj_direct(GJJump,cf_yes(),cf_no(),cf_no()))
+}
+example "TC165 names computed jump excluded" {
+ assert(¬gj_direct(GJJump,cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC165 names single statement" {
+ assert(gj_follow(GJStatement,cf_no()))
+}
+example "TC165 names chain" {
+ assert(gj_follow(GJMoreLabels,cf_yes()))
+}
+example "TC165 names C23 declaration" {
+ assert(gj_follow(GJDeclItem,cf_yes()))
+}
+example "TC165 names C23 trailing label" {
+ assert(gj_follow(GJClosingBrace,cf_yes()))
+}
+example "TC165 names no bare declaration arm" {
+ assert(¬gj_follow(GJDeclItem,cf_no()))
+}
+example "TC165 names no unbraced closing item" {
+ assert(¬gj_follow(GJClosingBrace,cf_no()))
+}
+example "TC165 names malformed chain" {
+ assert(¬gj_follow(GJBroken,cf_yes()))
+}
+example "TC165 names empty function" {
+ assert(gj_closed(gj_k(),gj_empty()))
+}
+example "TC165 names forward use resolved" {
+ assert(gj_bound(gj_k(),gj_fwd(),gj_k(),gj_t()))
+}
+example "TC165 names backward use" {
+ assert(gj_add(gj_defined(),GJUse)=gj_fwd())
+}
+example "TC165 names unused definition allowed" {
+ assert(gj_closed(gj_k(),gj_defined()))
+}
+example "TC165 names unused cannot mint edge" {
+ assert(¬gj_bound(gj_k(),gj_defined(),gj_k(),gj_t()))
+}
+example "TC165 names unresolved dead use" {
+ assert(¬gj_closed(gj_k(),gj_use()))
+}
+example "TC165 names duplicate in sibling block" {
+ assert(gj_add(gj_defined(),GJDef(cf_u(96),cf_u(2)))=GJBad)
+}
+example "TC165 names duplicate at same pc" {
+ assert(gj_add(gj_fwd(),gj_def())=GJBad)
+}
+example "TC165 names error sticky" {
+ assert(gj_add(GJBad,GJUse)=GJBad)
+}
+example "TC165 names shared spelling with object" {
+ assert(gj_add(gj_fwd(),GJOrdinary)=gj_fwd())
+}
+example "TC165 names independent function namespace" {
+ assert(gj_fold(gj_k(),gj_defined(),gj_q(),gj_def())=gj_defined())
+}
+example "TC165 names another function cannot resolve use" {
+ assert(¬gj_closed(gj_k(),gj_fold(gj_k(),gj_use(),gj_q(),gj_def())))
+}
+example "TC165 names foreign use" {
+ assert(¬gj_bound(gj_k(),gj_fwd(),gj_q(),gj_t()))
+}
+example "TC165 names different exact spelling" {
+ assert(¬gj_bound(gj_k(),gj_fwd(),gj_other(),gj_t()))
+}
+example "TC165 names different target pc" {
+ assert(¬gj_bound(gj_k(),gj_fwd(),gj_k(),CFLabel(cf_id(1),cf_u(84),cf_u(2))))
+}
+example "TC165 names wrong function in row" {
+ assert(¬gj_closed(gj_q(),gj_fwd()))
+}
+example "TC165 names anonymous owner" {
+ assert(¬gj_closed(GJKey(cf_id(0),cf_id(7)),gj_empty()))
+}
+example "TC165 names missing spelling" {
+ assert(¬gj_good(GJKey(cf_id(1),cf_id(0))))
+}
+example "TC165 names many incoming transfers" {
+ assert(gj_add(GJRow(cf_u(33),gj_t()),GJUse)=GJRow(cf_u(34),gj_t()))
+}
+example "TC165 names no counter wrap" {
+ assert(gj_add(GJRow(cf_max(),gj_t()),GJUse)=GJBad)
+}
+example "TC165 names reject int goto" {
+ assert(¬gj_identifier(cf_u(4),cf_u(103),cf_u(111),cf_u(116),cf_u(111),cf_yes()))
+}
+example "TC165 names accept goto count" {
+ assert(gj_identifier(cf_u(10),cf_u(103),cf_u(111),cf_u(116),cf_u(111),cf_yes()))
+}

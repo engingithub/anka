@@ -1,0 +1,37 @@
+// TC165 R1. Bounded projection of two canonical paths in ONE lexical tree.
+// Root is bit zero. Distinct blocks have distinct bits ordered parent before
+// child. The compiler must authenticate these paths independently of a jump.
+// 64 bits bound this observation only. Production can walk parent records.
+import "anka110_control_loops_core.kleis"
+define gj_diff(a : BitVec64,b : BitVec64) = bvand(a,bvnot(b))
+define gj_low(a : BitVec64) = bvand(a,bvsub(cf_u(0),a))
+define gj_bit(a : BitVec64) = a≠cf_u(0) ∧ gj_low(a)=a
+define gj_prefix(common : BitVec64,rest : BitVec64) =
+ rest=cf_u(0) ∨ bvult(common,gj_low(rest))
+define gj_paths(s : BitVec64,t : BitVec64) =
+ let k = bvand(s,t) in bvand(k,cf_u(1))=cf_u(1) ∧
+ gj_prefix(k,gj_diff(s,t)) ∧ gj_prefix(k,gj_diff(t,s))
+// VM visibility uses declaration IDs independently of block identity.
+define gj_scope(s : BitVec64,t : BitVec64,fromvm : BitVec64,tovm : BitVec64,tree : Bool) =
+ tree ∧ gj_paths(s,t) ∧ gj_diff(tovm,fromvm)=cf_u(0)
+data GJWalk = GJWalk(active : BitVec64,goal : BitVec64) | GJStop(actual : BitVec64)
+define gj_start(s : BitVec64,t : BitVec64,a : BitVec64,b : BitVec64,tree : Bool) =
+ if gj_scope(s,t,a,b,tree) then GJWalk(s,t) else GJStop(s)
+define gj_ready(w : GJWalk) = match w {
+ GJStop(s) => cf_no() | GJWalk(s,t) => s=t ∧ gj_paths(s,t) }
+// A block step commits only on completion of all its slot operations.
+// Partial slot state is separately tracked in the lifetime suite.
+define gj_step(w : GJWalk,block : BitVec64,enter : Bool,complete : Bool) =
+ match w { GJStop(a) => w | GJWalk(s,t) =>
+ let leave = gj_diff(s,t) in
+ let join = gj_diff(t,s) in
+ if ¬complete ∨ ¬gj_bit(block) ∨ ¬gj_paths(s,t) then GJStop(s)
+ else if enter ∧ leave=cf_u(0) ∧ block=gj_low(join) then GJWalk(bvor(s,block),t)
+ else if ¬enter ∧ bvand(block,leave)=block ∧ bvult(gj_diff(leave,block),block)
+ then GJWalk(gj_diff(s,block),t) else GJStop(s) }
+define gj_landing(w : GJWalk) = if gj_ready(w) then CFBody else CFFaulted
+// One retained value and observable initializer count at loop entry.
+data GJLoop = GJLoop(phase : CFPhase,index : BitVec64,inits : BitVec64,tests : BitVec64)
+define gj_loop(w : GJWalk,jump : Bool,prior : BitVec64,init : BitVec64,test : Bool) =
+ if jump then GJLoop(gj_landing(w),prior,cf_u(0),cf_u(0))
+ else GJLoop(cf_loop_next(CFFor,CFTest,cf_for_test(cf_yes(),test)),init,cf_u(1),cf_u(1))
