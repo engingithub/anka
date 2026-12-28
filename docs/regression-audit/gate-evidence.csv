@@ -1,0 +1,52 @@
+full_order,archive,log,evidence,start_cst,next_gate_delta_s,rust_s,bytes
+1,20261227-120334-fQH1bs,kleis.log,earlier pass before storage fix,,,,2273
+2,20261227-120334-fQH1bs,native.log,earlier pass before storage fix,,,,7840
+3,20261227-120334-fQH1bs,calls.log,earlier pass before storage fix,,,,3079
+4,20261227-120334-fQH1bs,casts.log,earlier pass before storage fix,,,,1103
+5,20261227-120334-fQH1bs,uchar.log,earlier pass before storage fix,,,,1287
+6,20261227-120334-fQH1bs,bootstrap.log,earlier pass before storage fix,,,,4809
+7,20261227-120334-fQH1bs,gnu.log,earlier pass before storage fix,,,,5137
+8,20261227-131730-ynSR1T,storage.log,pass,,,,38320
+9,20261227-131730-ynSR1T,batch.log,pass,,,,22181
+10,20261227-120334-fQH1bs,contracts.log,earlier pass before storage fix,,,,21500
+11,20261227-120334-fQH1bs,retired.log,earlier pass before storage fix,,,,21074
+12,20261227-120334-fQH1bs,cells.log,earlier pass before storage fix,,,,21080
+13,20261227-131730-ynSR1T,guest.log,pass,,,,828809
+14,20261227-145202-As8prl,predecessors/kleis.log,pass,14:52:02,25,,571
+15,20261227-145202-As8prl,predecessors/native.log,pass,14:52:27,2,,1950
+16,20261227-145202-As8prl,predecessors/calls.log,pass,14:52:29,1,,3079
+17,20261227-145202-As8prl,predecessors/casts.log,pass,14:52:30,2,,1103
+18,20261227-145202-As8prl,predecessors/bootstrap.log,pass,14:52:32,1,,4822
+19,20261227-145202-As8prl,predecessors/heap.log,pass,14:52:33,0,0.00,23305
+20,20261227-145202-As8prl,predecessors/cleanup.log,pass,14:52:33,0,0.00,23527
+21,20261227-145202-As8prl,predecessors/contracts.log,pass,14:52:33,0,0.00,21442
+22,20261227-145202-As8prl,predecessors/storage.log,pass,14:52:33,0,0.01,26649
+23,20261227-145202-As8prl,predecessors/guest.log,pass,14:52:33,680,679.83,170583
+24,20261227-145202-As8prl,predecessors/casts_guest.log,pass,15:03:53,591,591.08,128287
+25,20261227-145202-As8prl,predecessors/partial_store.log,pass,15:13:44,600,599.83,104025
+26,20261227-145202-As8prl,predecessors/predecessors/generated.log,pass,15:23:44,0,,413
+27,20261227-145202-As8prl,predecessors/predecessors/inventory.log,pass,15:23:44,0,,665
+28,20261227-145202-As8prl,predecessors/predecessors/library.log,pass,15:23:44,0,,880
+29,20261227-145202-As8prl,predecessors/predecessors/tc159.log,pass,15:23:44,2,,1440
+30,20261227-145202-As8prl,predecessors/predecessors/strings.log,pass,15:23:46,2,,959
+31,20261227-145202-As8prl,predecessors/predecessors/bytes.log,pass,15:23:48,2,,600
+32,20261227-145202-As8prl,predecessors/predecessors/preprocessing.log,pass,15:23:50,1,,2011
+33,20261227-145202-As8prl,predecessors/predecessors/types.log,pass,15:23:51,1,,1182
+34,20261227-145202-As8prl,predecessors/predecessors/tc127.log,pass,15:23:52,1,,186
+35,20261227-145202-As8prl,predecessors/predecessors/bool.log,pass,15:23:53,2,,1687
+36,20261227-145202-As8prl,predecessors/predecessors/calls.log,pass,15:23:55,1,,3079
+37,20261227-145202-As8prl,predecessors/predecessors/inline.log,pass,15:23:56,2,,1345
+38,20261227-145202-As8prl,predecessors/predecessors/bootstrap.log,pass,15:23:58,1,,4835
+39,20261227-145202-As8prl,predecessors/predecessors/build.log,pass,15:23:59,0,,20858
+40,20261227-145202-As8prl,predecessors/predecessors/tc159_storage_preflight.log,pass,15:23:59,0,0.01,31631
+41,20261227-145202-As8prl,predecessors/predecessors/tc159_qualifiers_survive_link_admission.log,pass,15:23:59,0,0.00,21070
+42,20261227-145202-As8prl,predecessors/predecessors/tc158_boolean_argument_words.log,pass,15:23:59,0,0.00,21035
+43,20261227-145202-As8prl,predecessors/predecessors/tc144_layout_register_boundary_sticky_spill_and_selected_capacity.log,pass,15:23:59,0,0.00,21073
+44,20261227-145202-As8prl,predecessors/predecessors/tc144_all_native_modules_pass_actual_rust_admission.log,pass,15:23:59,0,0.00,21059
+45,20261227-145202-As8prl,predecessors/predecessors/tc144_call_contract_mutations_and_limits_fail_closed.log,pass,15:23:59,0,0.00,21060
+46,20261227-145202-As8prl,predecessors/predecessors/p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address.log,pass,15:23:59,762,761.86,580098
+47,20261227-145202-As8prl,predecessors/predecessors/tc159_guest_fixed_point_and_both_compilers.log,pass,15:36:41,2723,2722.99,445018
+48,20261227-145202-As8prl,predecessors/predecessors/ba155_guest_fixed_point_and_both_compilers.log,pass,16:22:04,1277,1248.42,203319
+49,20261227-145202-As8prl,predecessors/predecessors/tc158_guest_fixed_point_and_both_compilers.log,pass,16:43:21,663,662.35,176245
+50,20261227-145202-As8prl,predecessors/predecessors/tc144_guest_fixed_point_and_both_compilers.log,pass,16:54:24,653,653.29,109049
+51,20261227-145202-As8prl,predecessors/predecessors/regression.log,pass,17:05:17,3107,3108.02,300354
