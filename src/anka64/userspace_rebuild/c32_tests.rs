@@ -20,7 +20,7 @@ const HEADERS: &[(&str, &[u8])] = &[
     ("stdint.h", include_bytes!("../../../userspace/include/stdint.h")),
 ];
 
-fn bundle(source: &[u8]) -> SourceBundle {
+pub(super) fn bundle(source: &[u8]) -> SourceBundle {
     let mut members = vec![SourceBundleMember::new("/main.c", source.to_vec()).unwrap()];
     let mut bindings = Vec::new();
     for &(name, data) in HEADERS {
@@ -147,9 +147,15 @@ fn tc163_storage_preflight() {
 // simultaneous obligations for the single largest link before paying for
 // bootstrap. All byte counts below are regression witnesses, never policy.
 fn check_batch() {
+    check_publication_batch(CASES);
+}
+
+// Both suites link the TC142 wide-character implementation and its tables.
+// Use the actual bundle count for the selected suite.
+pub(super) fn check_publication_batch(cases: &[Case]) {
     use crate::anka64::os::compiler_retry::service::storage_checks;
     const MIB: u64 = 1 << 20;
-    let sources = CASES.iter().max_by_key(|case| case.2.len()).unwrap().2;
+    let sources = cases.iter().max_by_key(|case| case.2.len()).unwrap().2;
     let inputs: Vec<_> = sources.iter().map(|s| bundle(s)).collect();
     // 20261227-120334-fQH1bs. Boot was 70 MiB and the custodian retained
     // 401461248 bytes after 17 modules. The realm charges its own boot.
@@ -160,7 +166,7 @@ fn check_batch() {
     // descriptors and image. Model one live link at a time. Execution covers
     // the 96 MiB machine, 32x a 2 MiB image and trace/report headroom.
     storage_checks::preflight_publication_batch(&inputs, retained, 64 * MIB, 176 * MIB)
-        .expect("TC163 batch preflight failed before bootstrap. Check the selected service and storage profiles");
+        .expect("C32 batch preflight failed before bootstrap. Check the selected service and storage profiles");
 }
 
 #[test]

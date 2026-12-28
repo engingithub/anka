@@ -1,0 +1,60 @@
+// TC164 R1. Component-relative offsets in protected immutable storage.
+import "anka110_c32case_values_core.kleis"
+import "anka110_unicode_tables_core.kleis"
+import "anka110_calls_core.kleis"
+data CVView = CVView(base : BitVec64,bytes : BitVec64,rows : BitVec64,stride : BitVec64,
+ alignment : BitVec64,readable : Bool,immutable : Bool,initialized : Bool,local_owner : Bool)
+data CVAccess = CVSkip | CVFault | CVRead(offset : BitVec64)
+define cv_at(v : CVView,i : BitVec64,policy : BitVec64,wire : BitVec64) =
+ match v { CVView(b,n,r,s,a,p,f,z,o) =>
+ if p ∧ f ∧ z ∧ o ∧ ca_aligned(b,a) ∧ ca_aligned(s,a) ∧ ca_add(b,n,cf_max()) ∧
+ ut_access(i,r,s,n,policy,wire)
+ then CVRead(bvmul(i,s)) else CVFault }
+// Explicit trusted observations of the selected layer one and two entries.
+// Offsets in the generated C data are in elements. A negative entry means
+// no mapping. Check each component before forming the next subscript.
+data CVPath = CVInvalid | CVIdentity | CVLeaf(index : BitVec64)
+define cv_count(lower : Bool) = if lower then cf_u(4736) else cf_u(5632)
+define cv_scalar(c : BitVec64) = wx_scalar(c)
+define cv_plane(c : BitVec64) = bvlshr(c,cf_u(16))
+define cv_page(c : BitVec64) = bvand(bvlshr(c,cf_u(7)),cf_u(511))
+define cv_slot(c : BitVec64) = bvand(c,cf_u(127))
+define cv_route(lower : Bool,c : BitVec64,first : BitVec64,second : BitVec64) =
+ if ¬cv_scalar(c) ∨ ¬bvult(cv_plane(c),cf_u(2)) then CVIdentity
+ else if first=cf_max() then CVIdentity
+ else if ¬ca_aligned(first,cf_u(512)) ∨ ¬cf_span(first,cf_u(512),cf_u(1024)) then CVInvalid
+ else if second=cf_max() then CVIdentity
+ else if ¬ca_aligned(second,cf_u(128)) ∨ ¬cf_span(second,cf_u(128),cv_count(lower)) then CVInvalid
+ else CVLeaf(bvadd(second,cv_slot(c)))
+// Reject a row for the wrong key or an unread component. Tail planes
+// never read either table. Calls pass only authenticated component data.
+define cv_trace(lower : Bool,c : BitVec64,i : BitVec64,first : BitVec64,j : BitVec64,second : BitVec64,
+ first_read : Bool,second_read : Bool) =
+ if ¬cv_scalar(c) ∨ ¬bvult(cv_plane(c),cf_u(2)) then CVIdentity
+ else if ¬first_read ∨ i≠cv_plane(c) then CVInvalid
+ else if first=cf_max() then CVIdentity
+ else if ¬ca_aligned(first,cf_u(512)) ∨ ¬cf_span(first,cf_u(512),cf_u(1024)) then CVInvalid
+ else if ¬second_read ∨ j≠bvadd(first,cv_page(c)) then CVInvalid
+ else cv_route(lower,c,first,second)
+// A signed displacement uses two's-complement addition. Reject overflow
+// in either direction and a non-scalar result before returning a value.
+define cv_delta(c : BitVec64,d : BitVec64,m : BitVec64) =
+ cv_scalar(c) ∧ cv_scalar(m) ∧ m=bvadd(c,d) ∧
+ (if bvult(d,bvshl(cf_u(1),cf_u(63))) then bvule(c,m) else bvult(m,c))
+define cv_leaf_ok(path : CVPath,read : CVAccess,c : BitVec64,d : BitVec64,m : BitVec64) =
+ match path { CVInvalid => cf_no() | CVIdentity => read=CVSkip ∧ c=m |
+ CVLeaf(k) => bvult(k,cf_u(5632)) ∧ read=CVRead(bvmul(k,td_bytes(TDInt))) ∧ cv_delta(c,d,m) }
+// No static read can manufacture a leaf receipt by choosing another stride.
+define cv_component(lower : Bool,path : CVPath,v : CVView,policy : BitVec64,wire : BitVec64) =
+ match path { CVInvalid => CVFault | CVIdentity => CVSkip | CVLeaf(k) =>
+ match v { CVView(b,n,r,s,a,p,f,z,o) =>
+ if r=cv_count(lower) ∧ s=td_bytes(TDInt) ∧ a=td_bytes(TDInt) ∧ n=bvmul(r,s)
+ then cv_at(v,k,policy,wire) else CVFault } }
+// Combine a signed delta and checked row address with the current profile.
+// The path comes from cv_trace with authenticated observations. The
+// selected receipt also covers the actual immutable leaf value or absence.
+define cv_apply_table(loc : CVLocale,lower : Bool,c : BitVec64,t : BitVec(256),actual : BitVec(256),
+ path : CVPath,v : CVView,policy : BitVec64,wire : BitVec64,d : BitVec64,m : BitVec64,verified : Bool) =
+ let access = cv_component(lower,path,v,policy,wire) in
+ if verified ∧ cv_leaf_ok(path,access,c,d,m)
+ then cv_select(loc,t,lower,c,CVRow(actual,lower,c,m,verified)) else CVDenied

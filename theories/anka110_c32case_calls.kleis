@@ -1,0 +1,178 @@
+import "anka110_c32case_calls_core.kleis"
+define cv_args() = CAFill(CAInteger(TDInt),cf_u(1),CAVoid)
+define cv_unsigned() = CAFill(CAInteger(TDUInt),cf_u(1),CAVoid)
+define cv_upper() = CVSupply(CVUpper,cf_u(1),cf_yes(),cf_yes(),cf_no(),cf_u(10),cf_u(20),cf_yes())
+define cv_token() = CACodeValue(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(11),cf_u(12))
+define cv_entry() = CEntry(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(16),cf_u(11),cf_u(12))
+define cv_named() = CVBound(cv_upper(),cv_token(),cv_entry(),cf_u(9),cv_sig())
+define cv_route_ok() = CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes())
+define cv_site() = CAControl(cf_u(20),cf_u(8),cf_u(1))
+define cv_start(v : CAValue,r : CRoute,d : BitVec64) =
+ cv_enter(cf_no(),cv_named(),cv_site(),v,r,cv_sig(),cv_args(),cf_u(1),cf_u(1),d)
+define cv_entered() = cv_start(cv_token(),cv_route_ok(),cf_u(3))
+define cv_done() = cct_finish(cv_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_u(0),cf_u(65))
+example "TC164 calls same structural signature" {
+ assert(ca_compatible(cv_sig(),cct_predicate()))
+}
+example "TC164 calls provider denies classifier has same ABI" {
+ assert(¬(cv_provider(cf_no(),CVSupply(CVClassifier,cf_u(1),cf_yes(),cf_yes(),cf_no(),cf_u(10),cf_u(20),cf_yes()))))
+}
+example "TC164 calls provider denies wrong direction" {
+ assert(¬(cv_provider(cf_no(),CVSupply(CVLower,cf_u(1),cf_yes(),cf_yes(),cf_no(),cf_u(10),cf_u(20),cf_yes()))))
+}
+example "TC164 calls provider denies absent" {
+ assert(¬(cv_provider(cf_no(),CVSupply(CVUpper,cf_u(0),cf_yes(),cf_yes(),cf_no(),cf_u(10),cf_u(20),cf_yes()))))
+}
+example "TC164 calls provider denies duplicate" {
+ assert(¬(cv_provider(cf_no(),CVSupply(CVUpper,cf_u(2),cf_yes(),cf_yes(),cf_no(),cf_u(10),cf_u(20),cf_yes()))))
+}
+example "TC164 calls provider denies inactive" {
+ assert(¬(cv_provider(cf_no(),CVSupply(CVUpper,cf_u(1),cf_no(),cf_yes(),cf_no(),cf_u(10),cf_u(20),cf_yes()))))
+}
+example "TC164 calls provider denies unauthorized" {
+ assert(¬(cv_provider(cf_no(),CVSupply(CVUpper,cf_u(1),cf_yes(),cf_no(),cf_no(),cf_u(10),cf_u(20),cf_yes()))))
+}
+example "TC164 calls provider denies host fallback" {
+ assert(¬(cv_provider(cf_no(),CVSupply(CVUpper,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_u(10),cf_u(20),cf_yes()))))
+}
+example "TC164 calls provider denies declaration too late" {
+ assert(¬(cv_provider(cf_no(),CVSupply(CVUpper,cf_u(1),cf_yes(),cf_yes(),cf_no(),cf_u(21),cf_u(20),cf_yes()))))
+}
+example "TC164 calls provider denies unauthenticated" {
+ assert(¬(cv_provider(cf_no(),CVSupply(CVUpper,cf_u(1),cf_yes(),cf_yes(),cf_no(),cf_u(10),cf_u(20),cf_no()))))
+}
+example "TC164 calls declaration alone" {
+ assert(cv_visible(CVSupply(CVUpper,cf_u(0),cf_yes(),cf_yes(),cf_no(),cf_u(10),cf_u(20),cf_yes())))
+}
+example "TC164 calls lower linked" {
+ assert(cv_provider(cf_yes(),CVSupply(CVLower,cf_u(1),cf_yes(),cf_yes(),cf_no(),cf_u(10),cf_u(20),cf_yes())))
+}
+example "TC164 calls admit signed" {
+ assert(cv_admit(cf_no(),cv_upper(),cv_sig(),cv_sig(),cv_args(),cf_u(1),cf_u(1),cf_u(0)))
+}
+example "TC164 calls deny caller unsigned result" {
+ assert(¬(cv_admit(cf_no(),cv_upper(),CASignature(CAInteger(TDUInt),cf_u(1),cf_no(),cv_args()),cv_sig(),cv_args(),cf_u(1),cf_u(1),cf_u(0))))
+}
+example "TC164 calls deny provider unsigned parameter" {
+ assert(¬(cv_admit(cf_no(),cv_upper(),cv_sig(),CASignature(CAInteger(TDInt),cf_u(1),cf_no(),cv_unsigned()),cv_args(),cf_u(1),cf_u(1),cf_u(0))))
+}
+example "TC164 calls deny variadic" {
+ assert(¬(cv_admit(cf_no(),cv_upper(),cv_sig(),CASignature(CAInteger(TDInt),cf_u(1),cf_yes(),cv_args()),cv_args(),cf_u(1),cf_u(1),cf_u(0))))
+}
+example "TC164 calls deny wrong promoted argument" {
+ assert(¬(cv_admit(cf_no(),cv_upper(),cv_sig(),cv_sig(),cv_unsigned(),cf_u(1),cf_u(1),cf_u(0))))
+}
+example "TC164 calls deny code as argument" {
+ assert(¬(cv_admit(cf_no(),cv_upper(),cv_sig(),cv_sig(),CAFill(CACode(cf_u(9)),cf_u(1),CAVoid),cf_u(1),cf_u(1),cf_u(0))))
+}
+example "TC164 calls deny no argument" {
+ assert(¬(cv_admit(cf_no(),cv_upper(),cv_sig(),cv_sig(),cv_args(),cf_u(0),cf_u(1),cf_u(0))))
+}
+example "TC164 calls deny extra argument" {
+ assert(¬(cv_admit(cf_no(),cv_upper(),cv_sig(),cv_sig(),cv_args(),cf_u(2),cf_u(1),cf_u(0))))
+}
+example "TC164 calls deny budget below arity" {
+ assert(¬(cv_admit(cf_no(),cv_upper(),cv_sig(),cv_sig(),cv_args(),cf_u(1),cf_u(0),cf_u(0))))
+}
+example "TC164 calls actual entry and link register" {
+ assert(cv_entered()=CAControl(cf_u(4),cf_u(24),cf_u(2)))
+}
+example "TC164 calls revoke metadata" {
+ assert(cv_start(cv_token(),CRoute(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cv_site())
+}
+example "TC164 calls revoke expired" {
+ assert(cv_start(cv_token(),CRoute(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cv_site())
+}
+example "TC164 calls revoke execute" {
+ assert(cv_start(cv_token(),CRoute(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cv_site())
+}
+example "TC164 calls revoke entry" {
+ assert(cv_start(cv_token(),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_u(8),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cv_site())
+}
+example "TC164 calls revoke target pair" {
+ assert(cv_start(cv_token(),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(6),cf_u(10),cf_yes(),cf_yes()),cf_u(3))=cv_site())
+}
+example "TC164 calls revoke packet pair" {
+ assert(cv_start(cv_token(),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(8),cf_yes(),cf_yes()),cf_u(3))=cv_site())
+}
+example "TC164 calls revoke nonempty packet" {
+ assert(cv_start(cv_token(),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_no(),cf_yes()),cf_u(3))=cv_site())
+}
+example "TC164 calls revoke frame" {
+ assert(cv_start(cv_token(),CRoute(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(10),cf_yes(),cf_no()),cf_u(3))=cv_site())
+}
+example "TC164 calls raw refused" {
+ assert(cv_start(CAPlain(cf_u(4)),cv_route_ok(),cf_u(3))=cv_site())
+}
+example "TC164 calls null refused" {
+ assert(cv_start(CANull(cf_u(2)),cv_route_ok(),cf_u(3))=cv_site())
+}
+example "TC164 calls data refused" {
+ assert(cv_start(CADataValue(cf_u(7),bvconst(2,32),cf_u(4),cf_u(0),cf_u(16),cf_u(0)),cv_route_ok(),cf_u(3))=cv_site())
+}
+example "TC164 calls different domain refused" {
+ assert(cv_start(CACodeValue(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(11),cf_u(13)),cv_route_ok(),cf_u(3))=cv_site())
+}
+example "TC164 calls exclusive depth" {
+ assert(cv_start(cv_token(),cv_route_ok(),cf_u(2))=cv_site())
+}
+example "TC164 calls entry generation" {
+ assert(cv_enter(cf_no(),CVBound(cv_upper(),cv_token(),CEntry(cf_u(7),cf_u(3),cf_u(4),cf_u(9),cf_u(16),cf_u(11),cf_u(12)),cf_u(9),cv_sig()),cv_site(),cv_token(),cv_route_ok(),cv_sig(),cv_args(),cf_u(1),cf_u(1),cf_u(3))=cv_site())
+}
+example "TC164 calls entry alignment" {
+ assert(cv_enter(cf_no(),CVBound(cv_upper(),cv_token(),CEntry(cf_u(7),cf_u(2),cf_u(6),cf_u(9),cf_u(16),cf_u(11),cf_u(12)),cf_u(9),cv_sig()),cv_site(),cv_token(),cv_route_ok(),cv_sig(),cv_args(),cf_u(1),cf_u(1),cf_u(3))=cv_site())
+}
+example "TC164 calls entry signature key" {
+ assert(cv_enter(cf_no(),CVBound(cv_upper(),cv_token(),CEntry(cf_u(7),cf_u(2),cf_u(4),cf_u(8),cf_u(16),cf_u(11),cf_u(12)),cf_u(9),cv_sig()),cv_site(),cv_token(),cv_route_ok(),cv_sig(),cv_args(),cf_u(1),cf_u(1),cf_u(3))=cv_site())
+}
+example "TC164 calls entry span" {
+ assert(cv_enter(cf_no(),CVBound(cv_upper(),cv_token(),CEntry(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(7),cf_u(11),cf_u(12)),cf_u(9),cv_sig()),cv_site(),cv_token(),cv_route_ok(),cv_sig(),cv_args(),cf_u(1),cf_u(1),cf_u(3))=cv_site())
+}
+example "TC164 calls entry context" {
+ assert(cv_enter(cf_no(),CVBound(cv_upper(),cv_token(),CEntry(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(16),cf_u(10),cf_u(12)),cf_u(9),cv_sig()),cv_site(),cv_token(),cv_route_ok(),cv_sig(),cv_args(),cf_u(1),cf_u(1),cf_u(3))=cv_site())
+}
+example "TC164 calls entry domain" {
+ assert(cv_enter(cf_no(),CVBound(cv_upper(),cv_token(),CEntry(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(16),cf_u(11),cf_u(13)),cf_u(9),cv_sig()),cv_site(),cv_token(),cv_route_ok(),cv_sig(),cv_args(),cf_u(1),cf_u(1),cf_u(3))=cv_site())
+}
+example "TC164 calls return LR" {
+ assert(cct_finish(cv_entered(),cf_u(20),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_u(0),cf_u(65))=CReplyDenied)
+}
+example "TC164 calls return owner" {
+ assert(cct_finish(cv_entered(),cf_u(24),cf_u(17),cf_u(18),cf_u(6),cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_u(0),cf_u(65))=CReplyDenied)
+}
+example "TC164 calls return generation" {
+ assert(cct_finish(cv_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(7),cf_yes(),cf_yes(),cf_yes(),cf_u(0),cf_u(65))=CReplyDenied)
+}
+example "TC164 calls return authenticity" {
+ assert(cct_finish(cv_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_no(),cf_yes(),cf_yes(),cf_u(0),cf_u(65))=CReplyDenied)
+}
+example "TC164 calls return release" {
+ assert(cct_finish(cv_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_yes(),cf_no(),cf_yes(),cf_u(0),cf_u(65))=CReplyDenied)
+}
+example "TC164 calls return execute" {
+ assert(cct_finish(cv_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_yes(),cf_yes(),cf_no(),cf_u(0),cf_u(65))=CReplyDenied)
+}
+example "TC164 calls return wrong lane" {
+ assert(cct_finish(cv_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_u(1),cf_u(65))=CReplyDenied)
+}
+example "TC164 calls return WEOF" {
+ assert(cct_finish(cv_entered(),cf_u(24),cf_u(17),cf_u(17),cf_u(6),cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_u(0),cf_max())=CReplyInt(cf_max()))
+}
+example "TC164 calls publish uppercase A" {
+ assert(cv_publish(cv_site(),cv_entered(),cv_select(CVLocale(lx_c(),cf_id(1),cf_id(1),cf_yes()),cf_id(0),cf_no(),cf_u(97),CVRow(cf_id(0),cf_no(),cf_u(0),cf_u(0),cf_no())),cv_done(),cf_u(13),cf_u(13)))
+}
+example "TC164 calls withhold no transfer" {
+ assert(¬(cv_publish(cv_site(),cv_site(),cv_select(CVLocale(lx_c(),cf_id(1),cf_id(1),cf_yes()),cf_id(0),cf_no(),cf_u(97),CVRow(cf_id(0),cf_no(),cf_u(0),cf_u(0),cf_no())),cv_done(),cf_u(13),cf_u(13))))
+}
+example "TC164 calls withhold locale denied" {
+ assert(¬(cv_publish(cv_site(),cv_entered(),CVDenied,cv_done(),cf_u(13),cf_u(13))))
+}
+example "TC164 calls withhold classifier truth" {
+ assert(¬(cv_publish(cv_site(),cv_entered(),cv_select(CVLocale(lx_c(),cf_id(1),cf_id(1),cf_yes()),cf_id(0),cf_no(),cf_u(97),CVRow(cf_id(0),cf_no(),cf_u(0),cf_u(0),cf_no())),CReplyInt(cf_u(1)),cf_u(13),cf_u(13))))
+}
+example "TC164 calls withhold return denied" {
+ assert(¬(cv_publish(cv_site(),cv_entered(),cv_select(CVLocale(lx_c(),cf_id(1),cf_id(1),cf_yes()),cf_id(0),cf_no(),cf_u(97),CVRow(cf_id(0),cf_no(),cf_u(0),cf_u(0),cf_no())),CReplyDenied,cf_u(13),cf_u(13))))
+}
+example "TC164 calls withhold errno changed" {
+ assert(¬(cv_publish(cv_site(),cv_entered(),cv_select(CVLocale(lx_c(),cf_id(1),cf_id(1),cf_yes()),cf_id(0),cf_no(),cf_u(97),CVRow(cf_id(0),cf_no(),cf_u(0),cf_u(0),cf_no())),cv_done(),cf_u(13),cf_u(14))))
+}

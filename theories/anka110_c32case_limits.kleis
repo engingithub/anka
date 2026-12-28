@@ -1,0 +1,181 @@
+import "anka110_c32case_limits_core.kleis"
+define cvx_policy() = CAPolicy(cf_u(2),cf_u(64),cf_u(944),cf_u(64),cf_u(128),cf_u(2),cf_u(3),cf_u(10),cf_u(256))
+define cvx_idle() = CIdle(CAUsage(cf_u(16),cf_u(32),cf_u(1),cf_u(1),cf_u(4)))
+define cvx_held() = CHeld(CAUsage(cf_u(64),cf_u(64),cf_u(2),cf_u(2),cf_u(10)),cf_u(7),cf_u(9),cf_u(48),cf_u(1))
+define cvx_closed() = CIdle(CAUsage(cf_u(16),cf_u(64),cf_u(1),cf_u(1),cf_u(10)))
+define cvx_bytes() = CEFixture(cf_u(7),cf_u(23),cf_u(9))
+define cvx_image() = CEArtifact(cvx_bytes(),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143))
+define cvx_input() = CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143))
+define cvx_gates() = CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())
+define cv_empty() = CVCharge(cf_u(0),cf_u(0),cf_u(0))
+define cv_budget() = CVBudget(cf_u(12432),cf_u(16),cf_u(9))
+define cv_loaded() = CVCharge(cf_u(12432),cf_u(16),cf_u(9))
+define cv_cached() = CVCharge(cf_u(12432),cf_u(0),cf_u(0))
+example "TC164 limits large table only pointer in frame" {
+ assert(cv_reference(cv_empty(),cv_budget(),cf_u(12432),cf_u(16),cf_u(9),cf_no(),cf_no(),cf_yes())=cv_loaded())
+}
+example "TC164 limits second borrow no extra static charge" {
+ assert(cv_reference(cv_cached(),cv_budget(),cf_u(12432),cf_u(16),cf_u(9),cf_yes(),cf_yes(),cf_yes())=cv_loaded())
+}
+example "TC164 limits deny statics" {
+ assert(cv_reference(cv_empty(),CVBudget(cf_u(12431),cf_u(16),cf_u(9)),cf_u(12432),cf_u(16),cf_u(9),cf_no(),cf_no(),cf_yes())=cv_empty())
+}
+example "TC164 limits deny frame" {
+ assert(cv_reference(cv_empty(),CVBudget(cf_u(12432),cf_u(15),cf_u(9)),cf_u(12432),cf_u(16),cf_u(9),cf_no(),cf_no(),cf_yes())=cv_empty())
+}
+example "TC164 limits deny work" {
+ assert(cv_reference(cv_empty(),CVBudget(cf_u(12432),cf_u(16),cf_u(8)),cf_u(12432),cf_u(16),cf_u(9),cf_no(),cf_no(),cf_yes())=cv_empty())
+}
+example "TC164 limits deny empty" {
+ assert(cv_reference(cv_empty(),cv_budget(),cf_u(0),cf_u(16),cf_u(9),cf_no(),cf_no(),cf_yes())=cv_empty())
+}
+example "TC164 limits deny overflow" {
+ assert(cv_reference(cv_empty(),cv_budget(),cf_max(),cf_u(16),cf_u(9),cf_no(),cf_no(),cf_yes())=cv_empty())
+}
+example "TC164 limits deny incomplete pointer" {
+ assert(cv_reference(cv_empty(),cv_budget(),cf_u(12432),cf_u(8),cf_u(9),cf_no(),cf_no(),cf_yes())=cv_empty())
+}
+example "TC164 limits deny zero work" {
+ assert(cv_reference(cv_empty(),cv_budget(),cf_u(12432),cf_u(16),cf_u(0),cf_no(),cf_no(),cf_yes())=cv_empty())
+}
+example "TC164 limits deny unknown resident" {
+ assert(cv_reference(cv_empty(),cv_budget(),cf_u(12432),cf_u(16),cf_u(9),cf_yes(),cf_no(),cf_yes())=cv_empty())
+}
+example "TC164 limits deny unsealed" {
+ assert(cv_reference(cv_empty(),cv_budget(),cf_u(12432),cf_u(16),cf_u(9),cf_no(),cf_no(),cf_no())=cv_empty())
+}
+example "TC164 limits resident needs existing charge" {
+ assert(cv_reference(cv_empty(),cv_budget(),cf_u(12432),cf_u(16),cf_u(9),cf_yes(),cf_yes(),cf_yes())=cv_empty())
+}
+example "TC164 limits first GNU audit output ceiling" {
+ assert(¬cct_buffer_fit(CBuffer(cf_u(0),cf_u(0)),cf_u(1048624),cf_u(0),cf_u(1048576)))
+}
+example "TC164 limits selected GNU diagnostic ceiling" {
+ assert(cct_buffer_fit(CBuffer(cf_u(0),cf_u(0)),cf_u(1048624),cf_u(0),cf_u(8388608)))
+}
+example "TC164 limits no work after exhaustion" {
+ assert(cv_charge(cv_loaded(),cv_budget(),cf_u(0),cf_u(0),cf_u(1))=cv_loaded())
+}
+example "TC164 limits reserve simultaneous peak" {
+ assert(cct_open(cvx_idle(),cvx_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(32),cf_u(1),cf_u(6),cf_yes())=cvx_held())
+}
+example "TC164 limits reservation denies already held" {
+ assert(cct_open(cvx_held(),cvx_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(32),cf_u(1),cf_u(6),cf_yes())=cvx_held())
+}
+example "TC164 limits reservation denies owner" {
+ assert(cct_open(cvx_idle(),cvx_policy(),cf_u(0),cf_u(9),cf_u(48),cf_u(32),cf_u(1),cf_u(6),cf_yes())=cvx_idle())
+}
+example "TC164 limits reservation denies epoch" {
+ assert(cct_open(cvx_idle(),cvx_policy(),cf_u(7),cf_u(0),cf_u(48),cf_u(32),cf_u(1),cf_u(6),cf_yes())=cvx_idle())
+}
+example "TC164 limits reservation denies live" {
+ assert(cct_open(cvx_idle(),cvx_policy(),cf_u(7),cf_u(9),cf_u(49),cf_u(32),cf_u(1),cf_u(6),cf_yes())=cvx_idle())
+}
+example "TC164 limits reservation denies retained" {
+ assert(cct_open(cvx_idle(),cvx_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(97),cf_u(1),cf_u(6),cf_yes())=cvx_idle())
+}
+example "TC164 limits reservation denies underbacked" {
+ assert(cct_open(cvx_idle(),cvx_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(31),cf_u(1),cf_u(6),cf_yes())=cvx_idle())
+}
+example "TC164 limits reservation denies cells" {
+ assert(cct_open(cvx_idle(),cvx_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(32),cf_u(2),cf_u(6),cf_yes())=cvx_idle())
+}
+example "TC164 limits reservation denies work" {
+ assert(cct_open(cvx_idle(),cvx_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(32),cf_u(1),cf_u(7),cf_yes())=cvx_idle())
+}
+example "TC164 limits reservation denies free work" {
+ assert(cct_open(cvx_idle(),cvx_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(32),cf_u(1),cf_u(0),cf_yes())=cvx_idle())
+}
+example "TC164 limits reservation denies policy" {
+ assert(cct_open(cvx_idle(),cvx_policy(),cf_u(7),cf_u(9),cf_u(48),cf_u(32),cf_u(1),cf_u(6),cf_no())=cvx_idle())
+}
+example "TC164 limits retain capacity and work" {
+ assert(cct_close(cvx_held(),cf_u(7),cf_u(9),cf_yes(),cf_yes())=cvx_closed())
+}
+example "TC164 limits release denies wrong owner" {
+ assert(cct_close(cvx_held(),cf_u(8),cf_u(9),cf_yes(),cf_yes())=cvx_held())
+}
+example "TC164 limits release denies old epoch" {
+ assert(cct_close(cvx_held(),cf_u(7),cf_u(8),cf_yes(),cf_yes())=cvx_held())
+}
+example "TC164 limits release denies no authority" {
+ assert(cct_close(cvx_held(),cf_u(7),cf_u(9),cf_no(),cf_yes())=cvx_held())
+}
+example "TC164 limits release denies still active" {
+ assert(cct_close(cvx_held(),cf_u(7),cf_u(9),cf_yes(),cf_no())=cvx_held())
+}
+example "TC164 limits no second release" {
+ assert(∀ z : CAUsage . cct_close(CIdle(z),cf_u(7),cf_u(9),cf_yes(),cf_yes())=CIdle(z))
+}
+example "TC164 limits policy end to end" {
+ assert(ca_policy_chain(cvx_policy(),cvx_policy(),cvx_policy(),cvx_policy(),cvx_policy(),cf_yes()))
+}
+example "TC164 limits policy drift" {
+ assert(¬(ca_policy_chain(cvx_policy(),cvx_policy(),cvx_policy(),CAPolicy(cf_u(2),cf_u(64),cf_u(944),cf_u(64),cf_u(128),cf_u(2),cf_u(3),cf_u(11),cf_u(256)),cvx_policy(),cf_yes())))
+}
+example "TC164 limits exact compiler fixed point" {
+ assert(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),cvx_input(),cvx_gates(),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC164 limits build missing upper" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),cvx_input(),cvx_gates(),cf_no(),cf_yes(),cf_yes())))
+}
+example "TC164 limits build missing lower" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),cvx_input(),cvx_gates(),cf_yes(),cf_no(),cf_yes())))
+}
+example "TC164 limits build missing policy" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),cvx_input(),cvx_gates(),cf_yes(),cf_yes(),cf_no())))
+}
+example "TC164 limits replay refuses AOM byte" {
+ assert(¬(cv_accept_build(cvx_bytes(),CEFixture(cf_u(7),cf_u(23),cf_u(8)),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),cvx_input(),cvx_gates(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits replay refuses AOM length" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(23),cvx_image(),cvx_image(),cvx_input(),cvx_input(),cvx_gates(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits replay refuses source byte" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(7)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),cvx_gates(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits replay refuses input policy" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(3),cf_u(143)),cvx_gates(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits image refuses image byte" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(8)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),cvx_input(),cvx_input(),cvx_gates(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits image refuses length" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),CEArtifact(cvx_bytes(),cf_u(32),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),cvx_input(),cvx_input(),cvx_gates(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits image refuses code" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),CEArtifact(cvx_bytes(),cf_u(24),cf_u(8),cf_u(16),cf_u(4),cf_u(143)),cvx_input(),cvx_input(),cvx_gates(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits image refuses literal boundary" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),CEArtifact(cvx_bytes(),cf_u(24),cf_u(12),cf_u(24),cf_u(4),cf_u(143)),cvx_input(),cvx_input(),cvx_gates(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits image refuses entry" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),CEArtifact(cvx_bytes(),cf_u(24),cf_u(12),cf_u(16),cf_u(8),cf_u(143)),cvx_input(),cvx_input(),cvx_gates(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits image refuses layout" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),CEArtifact(cvx_bytes(),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(142)),cvx_input(),cvx_input(),cvx_gates(),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits missing evidence first" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),cvx_input(),CGates(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits missing evidence second" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),cvx_input(),CGates(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits missing evidence lineage" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),cvx_input(),CGates(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits missing evidence ABI" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),cvx_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits missing evidence metadata" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),cvx_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits missing evidence publication" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),cvx_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits missing evidence fresh" {
+ assert(¬(cv_accept_build(cvx_bytes(),cvx_bytes(),cf_u(24),cf_u(24),cvx_image(),cvx_image(),cvx_input(),cvx_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 limits release preserves or consumes" {
+ assert(∀ z : CLease . ∀ o : BitVec64 . ∀ e : BitVec64 . ∀ auth : Bool . ∀ quiet : Bool . cct_close(z,o,e,auth,quiet)=z ∨ cct_idle_state(cct_close(z,o,e,auth,quiet)))
+}

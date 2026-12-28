@@ -1,0 +1,29 @@
+// TC164 R1. These are signed wint_t bit patterns. A denied request never
+// publishes a sentinel which could be mistaken for a successful WEOF.
+import "anka110_wide_character_core.kleis"
+import "anka110_locale_selection_core.kleis"
+data CVReply = CVDenied | CVScalar(value : BitVec64)
+data CVLocale = CVLocale(selection : LXSelection,identity : BitVec(256),pinned : BitVec(256),live : Bool)
+data CVRow = CVRow(table : BitVec(256),lower : Bool,key : BitVec64,mapped : BitVec64,verified : Bool)
+// A verified row represents one simple mapping, including identity for an
+// absent page. Its evidence binds source, direction and immutable table.
+// The trusted locale resolver binds the selected categories to identity.
+define cv_select(loc : CVLocale,table : BitVec(256),lower : Bool,c : BitVec64,row : CVRow) =
+ match loc { CVLocale(s,i,p,v) =>
+ if ¬lx_known(s) ∨ ¬lx_snapshot(i,p,v) then CVDenied
+ else if ¬wx_scalar(c) ∨ bvult(c,cf_u(128)) ∨ lx_get(s,LXCtype)=cf_u(1)
+ then CVScalar(wx_map(cf_no(),cf_id(0),lower,c))
+ else match row { CVRow(t,d,k,m,a) =>
+ if cf_profile(table,t,a) ∧ lower=d ∧ c=k ∧ wx_scalar(m) then CVScalar(m) else CVDenied } }
+// TC142 reference equality under the abstract mapping interpretation.
+// Bad receipts and corrupt rows are outside successful observations.
+define cv_wide(lower : Bool,c : BitVec64,t : BitVec(256),m : BitVec64) =
+ t≠cf_id(0) ∧ wx_scalar(c) ∧ bvule(cf_u(128),c) ∧ wx_scalar(m) ∧
+ wx_mapping(WXTable(t),lower,c)=m
+define cv_accept(x : CVReply,count : BitVec64,result : BitVec64,prior : BitVec64,after : BitVec64) =
+ match x { CVDenied => cf_no() | CVScalar(c) => count=cf_u(1) ∧ c=result ∧ prior=after }
+// Guest byte tokens beyond the Unicode range remain outside the mapping.
+define cv_shared(c : BitVec64,observed : CVReply,rust_count : BitVec64,first : BitVec64,
+ same_version : Bool,same_rule : Bool,unicode_profile : Bool) =
+ same_version ∧ same_rule ∧ unicode_profile ∧ wx_scalar(c) ∧ wx_scalar(first) ∧
+ rust_count=cf_u(1) ∧ observed=CVScalar(first)

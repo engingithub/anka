@@ -1,0 +1,35 @@
+// TC164 R1. A signed wint_t -> wint_t has the same TC144 shape as a
+// classifier. The named operation is a separate authenticated binding.
+import "anka110_c32_calls_core.kleis"
+import "anka110_c32case_values_core.kleis"
+data CVSymbol = CVUpper | CVLower | CVClassifier
+data CVSupply = CVSupply(symbol : CVSymbol,providers : BitVec64,active : Bool,authorized : Bool,
+ host : Bool,decl_end : BitVec64,call_at : BitVec64,authenticated : Bool)
+define cv_sig() = CASignature(CAInteger(wx_wint()),cf_u(1),cf_no(),CAFill(CAInteger(wx_wint()),cf_u(1),CAVoid))
+define cv_visible(s : CVSupply) = match s { CVSupply(k,n,a,p,h,e,c,v) =>
+ a ∧ p ∧ ¬h ∧ bvule(e,c) }
+define cv_provider(lower : Bool,s : CVSupply) = match s { CVSupply(k,n,a,p,h,e,c,v) =>
+ cv_visible(s) ∧ v ∧ n=cf_u(1) ∧ k=(if lower then CVLower else CVUpper) }
+define cv_layout(limit : BitVec64,packet : BitVec64) =
+ let start = CALayout(cf_u(0),cf_u(0),cf_u(0),cf_no()) in
+ ca_place_ok(start,cf_u(0),cf_no(),limit,packet) ∧ ca_register(start,cf_u(0))=cf_u(0) ∧
+ ca_place(start,cf_u(0),cf_no(),limit,packet)=CALayout(cf_u(1),cf_u(0),cf_u(1),cf_no())
+define cv_admit(lower : Bool,s : CVSupply,caller : CASignature,provider : CASignature,
+ actual : CATypes,n : BitVec64,limit : BitVec64,packet : BitVec64) =
+ cv_provider(lower,s) ∧ cv_layout(limit,packet) ∧ cct_link(cv_sig(),caller,provider,actual,n,limit)
+// token and actual entry are captured by the privileged binding, never
+// supplied as authority by a name lookup in guest data.
+data CVBound = CVBound(supply : CVSupply,token : CAValue,target : CEntry,key : BitVec64,sig : CASignature)
+define cv_enter(lower : Bool,binding : CVBound,site : CAControl,arg : CAValue,route : CRoute,
+ caller : CASignature,actual : CATypes,n : BitVec64,limit : BitVec64,depth : BitVec64) =
+ match binding { CVBound(s,v,t,h,f) =>
+ if arg=v ∧ cv_admit(lower,s,caller,f,actual,n,limit,cf_u(0))
+ then cct_invoke(site,arg,t,f,h,route,depth) else site }
+// Preserve all result bits including zero and WEOF. Publication needs
+// successful transfer and private return validation as well as the value.
+define cv_publish(before : CAControl,entered : CAControl,expected : CVReply,reply : CReply,
+ prior : BitVec64,after : BitVec64) =
+ match reply { CReplyDenied => cf_no() | CReplyInt(z) =>
+ ca_add(ca_depth(before),cf_u(1),cf_max()) ∧ ca_depth(entered)=bvadd(ca_depth(before),cf_u(1)) ∧
+ ca_add(ca_pc(before),cf_u(4),cf_max()) ∧ ca_lr(entered)=bvadd(ca_pc(before),cf_u(4)) ∧
+ cv_accept(expected,cf_u(1),z,prior,after) }

@@ -154,6 +154,12 @@ def generate(*,selected=None,compiler_images=None,bindings=(),mode='diagnostic')
                       'userspace/lib/errno.c','userspace/lib/stat.c','userspace/include/anka/metadata.h','userspace/system/compiler/ankacc2_stage3.c','userspace/system/compiler/ankacc2_abi2.c',
                       'userspace/system/compiler/ankapp.c','userspace/system/compiler/ankald.c',
                       'scripts/anka_target_headers.py','config/nano-target.json','config/preprocessing.conf','userspace/lib/unicode/profile.json','config/locale.conf'))
+    # TC164. Include the implementation and mapping inputs in the receipt.
+    # A HAVE_UCHAR_H fact alone makes no claims about provider availability.
+    providers.update(('config/c32case-providers.json','userspace/lib/c32_case.c','userspace/include/wctype.h',
+                      'userspace/lib/ctype.c','userspace/lib/locale.c',
+                      'userspace/lib/unicode/toupper.c','userspace/lib/unicode/tolower.c',
+                      'userspace/lib/unicode/manifest.json','third_party/gnu-unicode/build.json'))
     identities={n:sha((ROOT/n).read_bytes()) for n in sorted(providers)}
     edges=[list(e) for e in bindings]
     if edges!=sorted(edges) or len(edges)!=len(set(tuple(e) for e in edges)):raise ValueError('binding identity must be uniquely sorted')

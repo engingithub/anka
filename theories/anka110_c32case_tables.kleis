@@ -1,0 +1,242 @@
+import "anka110_c32case_tables_core.kleis"
+define cv_keys() = CVView(cf_u(4096),cf_u(12432),cf_u(1554),cf_u(8),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes())
+define cv_upper_data() = CVView(cf_u(0),cf_u(45056),cf_u(5632),cf_u(8),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())
+define cv_lower_data() = CVView(cf_u(0),cf_u(37888),cf_u(4736),cf_u(8),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())
+define cv_latin_path() = cv_trace(cf_no(),cf_u(233),cf_u(0),cf_u(0),cf_u(1),cf_u(128),cf_yes(),cf_yes())
+define cv_latin(t : BitVec(256),path : CVPath,v : CVView,limit : BitVec64,m : BitVec64,auth : Bool) =
+ cv_apply_table(CVLocale(lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_id(1),cf_yes()),
+ cf_no(),cf_u(233),cf_id(3),t,path,v,limit,cf_u(5632),bvsub(cf_u(0),cf_u(32)),m,auth)
+example "TC164 tables Cranelift key 0" {
+ assert(cv_at(cv_keys(),cf_u(0),cf_u(1554),cf_u(1554))=CVRead(cf_u(0)))
+}
+example "TC164 tables Cranelift key 511" {
+ assert(cv_at(cv_keys(),cf_u(511),cf_u(1554),cf_u(1554))=CVRead(cf_u(4088)))
+}
+example "TC164 tables Cranelift key 512" {
+ assert(cv_at(cv_keys(),cf_u(512),cf_u(1554),cf_u(1554))=CVRead(cf_u(4096)))
+}
+example "TC164 tables Cranelift key 513" {
+ assert(cv_at(cv_keys(),cf_u(513),cf_u(1554),cf_u(1554))=CVRead(cf_u(4104)))
+}
+example "TC164 tables Cranelift key 1553" {
+ assert(cv_at(cv_keys(),cf_u(1553),cf_u(1554),cf_u(1554))=CVRead(cf_u(12424)))
+}
+example "TC164 tables Cranelift key 1554" {
+ assert(cv_at(cv_keys(),cf_u(1554),cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables unaligned" {
+ assert(cv_at(CVView(cf_u(4097),cf_u(12432),cf_u(1554),cf_u(8),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(0),cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables wrapped base" {
+ assert(cv_at(CVView(bvsub(cf_max(),cf_u(7)),cf_u(12432),cf_u(1554),cf_u(8),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(0),cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables short last row" {
+ assert(cv_at(CVView(cf_u(4096),cf_u(12431),cf_u(1554),cf_u(8),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(0),cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables empty" {
+ assert(cv_at(CVView(cf_u(4096),cf_u(12432),cf_u(0),cf_u(8),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(0),cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables zero stride" {
+ assert(cv_at(CVView(cf_u(4096),cf_u(12432),cf_u(1554),cf_u(0),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(0),cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables bad alignment" {
+ assert(cv_at(CVView(cf_u(4096),cf_u(12432),cf_u(1554),cf_u(8),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(0),cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables read denied" {
+ assert(cv_at(CVView(cf_u(4096),cf_u(12432),cf_u(1554),cf_u(8),cf_u(4),cf_no(),cf_yes(),cf_yes(),cf_yes()),cf_u(0),cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables mutable" {
+ assert(cv_at(CVView(cf_u(4096),cf_u(12432),cf_u(1554),cf_u(8),cf_u(4),cf_yes(),cf_no(),cf_yes(),cf_yes()),cf_u(0),cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables partial init" {
+ assert(cv_at(CVView(cf_u(4096),cf_u(12432),cf_u(1554),cf_u(8),cf_u(4),cf_yes(),cf_yes(),cf_no(),cf_yes()),cf_u(0),cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables wrong owner" {
+ assert(cv_at(CVView(cf_u(4096),cf_u(12432),cf_u(1554),cf_u(8),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_u(0),cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables index shift wrap" {
+ assert(cv_at(cv_keys(),bvshl(cf_u(1),cf_u(61)),cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables count multiplication wrap" {
+ assert(cv_at(CVView(cf_u(0),cf_u(65536),bvshl(cf_u(1),cf_u(61)),cf_u(8),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(1),cf_max(),cf_max())=CVFault)
+}
+example "TC164 tables row budget" {
+ assert(cv_at(cv_keys(),cf_u(0),cf_u(1553),cf_u(1554))=CVFault)
+}
+example "TC164 tables wire bound" {
+ assert(cv_at(cv_keys(),cf_u(0),cf_u(1554),cf_u(1553))=CVFault)
+}
+example "TC164 tables Rust expansions last" {
+ assert(cv_at(CVView(cf_u(0),cf_u(1224),cf_u(102),cf_u(12),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(101),cf_u(102),cf_u(102))=CVRead(cf_u(1212)))
+}
+example "TC164 tables Rust expansions one past" {
+ assert(cv_at(CVView(cf_u(0),cf_u(1224),cf_u(102),cf_u(12),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(102),cf_u(102),cf_u(102))=CVFault)
+}
+example "TC164 tables Rust lower keys last" {
+ assert(cv_at(CVView(cf_u(0),cf_u(11696),cf_u(1462),cf_u(8),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(1461),cf_u(1462),cf_u(1462))=CVRead(cf_u(11688)))
+}
+example "TC164 tables Rust lower keys one past" {
+ assert(cv_at(CVView(cf_u(0),cf_u(11696),cf_u(1462),cf_u(8),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(1462),cf_u(1462),cf_u(1462))=CVFault)
+}
+example "TC164 tables C level one last" {
+ assert(cv_at(CVView(cf_u(0),cf_u(16),cf_u(2),cf_u(8),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(1),cf_u(2),cf_u(2))=CVRead(cf_u(8)))
+}
+example "TC164 tables C level one one past" {
+ assert(cv_at(CVView(cf_u(0),cf_u(16),cf_u(2),cf_u(8),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(2),cf_u(2),cf_u(2))=CVFault)
+}
+example "TC164 tables C level two last" {
+ assert(cv_at(CVView(cf_u(0),cf_u(2048),cf_u(1024),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(1023),cf_u(1024),cf_u(1024))=CVRead(cf_u(2046)))
+}
+example "TC164 tables C level two one past" {
+ assert(cv_at(CVView(cf_u(0),cf_u(2048),cf_u(1024),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(1024),cf_u(1024),cf_u(1024))=CVFault)
+}
+example "TC164 tables C upper deltas last" {
+ assert(cv_at(CVView(cf_u(0),cf_u(45056),cf_u(5632),cf_u(8),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(5631),cf_u(5632),cf_u(5632))=CVRead(cf_u(45048)))
+}
+example "TC164 tables C upper deltas one past" {
+ assert(cv_at(CVView(cf_u(0),cf_u(45056),cf_u(5632),cf_u(8),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(5632),cf_u(5632),cf_u(5632))=CVFault)
+}
+example "TC164 tables C lower deltas last" {
+ assert(cv_at(CVView(cf_u(0),cf_u(37888),cf_u(4736),cf_u(8),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(4735),cf_u(4736),cf_u(4736))=CVRead(cf_u(37880)))
+}
+example "TC164 tables C lower deltas one past" {
+ assert(cv_at(CVView(cf_u(0),cf_u(37888),cf_u(4736),cf_u(8),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_u(4736),cf_u(4736),cf_u(4736))=CVFault)
+}
+example "TC164 tables Anka element widths" {
+ assert(td_bytes(TDShort)=cf_u(2) ∧ td_bytes(TDInt)=cf_u(8))
+}
+example "TC164 tables trace Latin upper" {
+ assert(cv_trace(cf_no(),cf_u(233),cf_u(0),cf_u(0),cf_u(1),cf_u(128),cf_yes(),cf_yes())=CVLeaf(cf_u(233)))
+}
+example "TC164 tables trace supplementary address" {
+ assert(cv_trace(cf_no(),cf_u(66600),cf_u(1),cf_u(512),cf_u(520),cf_u(128),cf_yes(),cf_yes())=CVLeaf(cf_u(168)))
+}
+example "TC164 tables trace bad plane" {
+ assert(cv_trace(cf_no(),cf_u(66600),cf_u(0),cf_u(512),cf_u(520),cf_u(128),cf_yes(),cf_yes())=CVInvalid)
+}
+example "TC164 tables trace bad page" {
+ assert(cv_trace(cf_no(),cf_u(233),cf_u(0),cf_u(0),cf_u(0),cf_u(128),cf_yes(),cf_yes())=CVInvalid)
+}
+example "TC164 tables trace denied first" {
+ assert(cv_trace(cf_no(),cf_u(233),cf_u(0),cf_u(0),cf_u(1),cf_u(128),cf_no(),cf_yes())=CVInvalid)
+}
+example "TC164 tables trace denied second" {
+ assert(cv_trace(cf_no(),cf_u(233),cf_u(0),cf_u(0),cf_u(1),cf_u(128),cf_yes(),cf_no())=CVInvalid)
+}
+example "TC164 tables trace early identity" {
+ assert(cv_trace(cf_no(),cf_u(233),cf_u(0),cf_max(),cf_u(0),cf_u(0),cf_yes(),cf_no())=CVIdentity)
+}
+example "TC164 tables trace absent block" {
+ assert(cv_trace(cf_no(),cf_u(233),cf_u(0),cf_u(0),cf_u(1),cf_max(),cf_yes(),cf_yes())=CVIdentity)
+}
+example "TC164 tables trace malformed first" {
+ assert(cv_trace(cf_no(),cf_u(233),cf_u(0),cf_u(1),cf_u(2),cf_u(128),cf_yes(),cf_yes())=CVInvalid)
+}
+example "TC164 tables trace first over" {
+ assert(cv_trace(cf_no(),cf_u(233),cf_u(0),cf_u(1024),cf_u(1025),cf_u(128),cf_yes(),cf_yes())=CVInvalid)
+}
+example "TC164 tables trace bad block alignment" {
+ assert(cv_trace(cf_no(),cf_u(233),cf_u(0),cf_u(0),cf_u(1),cf_u(129),cf_yes(),cf_yes())=CVInvalid)
+}
+example "TC164 tables trace second over" {
+ assert(cv_trace(cf_no(),cf_u(233),cf_u(0),cf_u(0),cf_u(1),cf_u(5632),cf_yes(),cf_yes())=CVInvalid)
+}
+example "TC164 tables trace outside table planes" {
+ assert(cv_trace(cf_no(),cf_u(131072),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no())=CVIdentity)
+}
+example "TC164 tables trace surrogate no read" {
+ assert(cv_trace(cf_no(),cf_u(55296),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no())=CVIdentity)
+}
+example "TC164 tables lower direction smaller extent" {
+ assert(cv_route(cf_yes(),cf_u(233),cf_u(0),cf_u(4736))=CVInvalid)
+}
+example "TC164 tables upper direction larger extent" {
+ assert(cv_route(cf_no(),cf_u(233),cf_u(0),cf_u(4736))=CVLeaf(cf_u(4841)))
+}
+example "TC164 tables component upper" {
+ assert(cv_component(cf_no(),CVLeaf(cf_u(233)),cv_upper_data(),cf_u(5632),cf_u(5632))=CVRead(cf_u(1864)))
+}
+example "TC164 tables component lower" {
+ assert(cv_component(cf_yes(),CVLeaf(cf_u(233)),cv_lower_data(),cf_u(5632),cf_u(5632))=CVRead(cf_u(1864)))
+}
+example "TC164 tables component wrong vector" {
+ assert(cv_component(cf_yes(),CVLeaf(cf_u(233)),cv_upper_data(),cf_u(5632),cf_u(5632))=CVFault)
+}
+example "TC164 tables component past" {
+ assert(cv_component(cf_no(),CVLeaf(cf_u(5632)),cv_upper_data(),cf_u(5632),cf_u(5632))=CVFault)
+}
+example "TC164 tables component no lookup" {
+ assert(cv_component(cf_no(),CVIdentity,cv_upper_data(),cf_u(5632),cf_u(5632))=CVSkip)
+}
+example "TC164 tables component denied lookup" {
+ assert(cv_component(cf_no(),CVInvalid,cv_upper_data(),cf_u(5632),cf_u(5632))=CVFault)
+}
+example "TC164 tables upper delta" {
+ assert(cv_leaf_ok(CVLeaf(cf_u(233)),CVRead(cf_u(1864)),cf_u(233),bvsub(cf_u(0),cf_u(32)),cf_u(201)))
+}
+example "TC164 tables lower delta" {
+ assert(cv_leaf_ok(CVLeaf(cf_u(201)),CVRead(cf_u(1608)),cf_u(201),cf_u(32),cf_u(233)))
+}
+example "TC164 tables mismatched offset" {
+ assert(¬(cv_leaf_ok(CVLeaf(cf_u(201)),CVRead(cf_u(1616)),cf_u(201),cf_u(32),cf_u(233))))
+}
+example "TC164 tables identity" {
+ assert(cv_leaf_ok(CVIdentity,CVSkip,cf_u(233),cf_u(0),cf_u(233)))
+}
+example "TC164 tables fault cannot mean identity" {
+ assert(¬(cv_leaf_ok(CVIdentity,CVFault,cf_u(233),cf_u(0),cf_u(233))))
+}
+example "TC164 tables rejected" {
+ assert(¬(cv_leaf_ok(CVInvalid,CVSkip,cf_u(233),cf_u(0),cf_u(233))))
+}
+example "TC164 tables delta to surrogate" {
+ assert(¬(cv_delta(cf_u(55295),cf_u(1),cf_u(55296))))
+}
+example "TC164 tables delta above range" {
+ assert(¬(cv_delta(cf_u(1114111),cf_u(1),cf_u(1114112))))
+}
+example "TC164 tables delta underflow" {
+ assert(¬(cv_delta(cf_u(0),cf_max(),cf_max())))
+}
+example "TC164 tables identity chain" {
+ assert(ut_identity(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(4),cf_id(5),cf_id(5)))
+}
+example "TC164 tables source drift" {
+ assert(¬(ut_identity(cf_id(1),cf_id(9),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(4),cf_id(5),cf_id(5))))
+}
+example "TC164 tables Unicode drift" {
+ assert(¬(ut_identity(cf_id(1),cf_id(1),cf_id(2),cf_id(9),cf_id(3),cf_id(3),cf_id(4),cf_id(4),cf_id(5),cf_id(5))))
+}
+example "TC164 tables ABI drift" {
+ assert(¬(ut_identity(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(9),cf_id(4),cf_id(4),cf_id(5),cf_id(5))))
+}
+example "TC164 tables generator drift" {
+ assert(¬(ut_identity(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(9),cf_id(5),cf_id(5))))
+}
+example "TC164 tables payload drift" {
+ assert(¬(ut_identity(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(4),cf_id(5),cf_id(9))))
+}
+example "TC164 tables all one past and larger" {
+ assert(∀ k : BitVec64 . bvule(cf_u(1554),k) → cv_at(cv_keys(),k,cf_u(1554),cf_u(1554))=CVFault)
+}
+example "TC164 tables end to end Latin capital" {
+ assert(cv_latin(cf_id(3),cv_latin_path(),cv_upper_data(),cf_u(5632),cf_u(201),cf_yes())=CVScalar(cf_u(201)))
+}
+example "TC164 tables end to end false receipt" {
+ assert(cv_latin(cf_id(3),cv_latin_path(),cv_upper_data(),cf_u(5632),cf_u(201),cf_no())=CVDenied)
+}
+example "TC164 tables end to end stale profile" {
+ assert(cv_latin(cf_id(4),cv_latin_path(),cv_upper_data(),cf_u(5632),cf_u(201),cf_yes())=CVDenied)
+}
+example "TC164 tables end to end invalid trace" {
+ assert(cv_latin(cf_id(3),CVInvalid,cv_upper_data(),cf_u(5632),cf_u(201),cf_yes())=CVDenied)
+}
+example "TC164 tables end to end direction geometry" {
+ assert(cv_latin(cf_id(3),cv_latin_path(),cv_lower_data(),cf_u(5632),cf_u(201),cf_yes())=CVDenied)
+}
+example "TC164 tables end to end policy" {
+ assert(cv_latin(cf_id(3),cv_latin_path(),cv_upper_data(),cf_u(5631),cf_u(201),cf_yes())=CVDenied)
+}
+example "TC164 tables end to end bad delta" {
+ assert(cv_latin(cf_id(3),cv_latin_path(),cv_upper_data(),cf_u(5632),cf_u(200),cf_yes())=CVDenied)
+}

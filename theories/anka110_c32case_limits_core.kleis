@@ -1,0 +1,25 @@
+// TC164 R1. Separate budgets for immutable storage, protected frame,
+// compiler output/scratch and cumulative work. Charges are bytes unless
+// explicitly identified as work. Select every budget before admission.
+import "anka110_c32_limits_core.kleis"
+data CVBudget = CVBudget(statics : BitVec64,frame : BitVec64,steps : BitVec64)
+data CVCharge = CVCharge(retained : BitVec64,live : BitVec64,spent : BitVec64)
+define cv_fits(u : CVCharge,p : CVBudget,table : BitVec64,slot : BitVec64,work : BitVec64) =
+ match u { CVCharge(a,b,c) => match p { CVBudget(x,y,z) =>
+ ca_host(x) ∧ ca_host(y) ∧ ca_host(z) ∧ ca_add(a,table,x) ∧ ca_add(b,slot,y) ∧
+ work≠cf_u(0) ∧ ca_add(c,work,z) } }
+define cv_charge(u : CVCharge,p : CVBudget,table : BitVec64,slot : BitVec64,work : BitVec64) =
+ if cv_fits(u,p,table,slot,work) then match u { CVCharge(a,b,c) =>
+ CVCharge(bvadd(a,table),bvadd(b,slot),bvadd(c,work)) } else u
+// This path is specifically the reference-cell fixture. A direct C lookup
+// can have a different frame requirement. Identity includes policy and image.
+define cv_resident(u : CVCharge,n : BitVec64) = match u { CVCharge(a,b,c) => bvule(n,a) }
+define cv_reference(u : CVCharge,p : CVBudget,bytes : BitVec64,slot : BitVec64,work : BitVec64,
+ resident : Bool,same : Bool,sealed : Bool) =
+ if sealed ∧ bytes≠cf_u(0) ∧ slot=cf_u(16) ∧ (¬resident ∨ (same ∧ cv_resident(u,bytes)))
+ then cv_charge(u,p,(if resident then cf_u(0) else bytes),slot,work) else u
+// No normalized object comparison. The TC163 exact predicate includes
+// full artifact, effective inputs, geometry and publication evidence.
+define cv_accept_build(a : CEBytes,b : CEBytes,n : BitVec64,m : BitVec64,x : CEArtifact,y : CEArtifact,
+ i : CEInputs,j : CEInputs,g : CGates,upper : Bool,lower : Bool,policy : Bool) =
+ upper ∧ lower ∧ policy ∧ cct_exact(a,b,n,m,x,y,i,j,g)

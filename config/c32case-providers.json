@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "profile": "anka-c32-simple",
+  "symbols": {
+    "c32toupper": "userspace/lib/c32_case.c",
+    "c32tolower": "userspace/lib/c32_case.c"
+  },
+  "exclude": [
+    "lib/c32toupper.c",
+    "lib/c32tolower.c"
+  ],
+  "sha256": {
+    "userspace/lib/c32_case.c": "39a03eb071746027cb1c03ca3d42ea2b84dc28c91cc0aa012788d08ef6db64b2",
+    "userspace/lib/wctype.c": "b8e7015d45583c617e6b7bd8eae48cda17e17343721cbaafbefa18bdbd68a6ed",
+    "userspace/lib/locale.c": "83bc6b8a97151692d0012d5e4ab2684cc0218333c0ac7f984384ad0d0c5216a4",
+    "userspace/lib/ctype.c": "987072aa877a3879db0734ae773d99ebc44ab579413717180b1be693c86f7ad8",
+    "userspace/lib/unicode/toupper.c": "3d0c6f4e20f6fe269f3659f90749e1cf4a80cbe21bd787e9c9e80ab08ffcac47",
+    "userspace/lib/unicode/tolower.c": "1a36985cd699869810b036dbda974236962e299603304ff070340731cc73ad34"
+  }
+}

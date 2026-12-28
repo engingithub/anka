@@ -524,3 +524,6 @@ mod realloc_tests;
 
 #[cfg(test)]
 mod c32_tests;
+
+#[cfg(test)]
+mod c32case_tests;

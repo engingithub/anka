@@ -1,0 +1,251 @@
+import "anka110_c32case_values_core.kleis"
+define cv_c() = CVLocale(lx_c(),cf_id(1),cf_id(1),cf_yes())
+define cv_utf() = CVLocale(lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(2),cf_id(2),cf_yes())
+define cv_absent() = CVRow(cf_id(0),cf_no(),cf_u(0),cf_u(0),cf_no())
+define cv_sample(lower : Bool,c : BitVec64,m : BitVec64) =
+ cv_select(cv_utf(),cf_id(3),lower,c,CVRow(cf_id(3),lower,c,m,cf_yes()))
+define cv_pinned(lower : Bool,c : BitVec64,delta : BitVec64,m : BitVec64) =
+ cv_sample(lower,c,bvadd(c,delta))=CVScalar(m)
+example "TC164 values target width and signedness" {
+ assert(wx_wint()=TDInt ∧ wx_char32()=TDUInt ∧ td_bytes(wx_wint())=cf_u(8))
+}
+example "TC164 values C upper 97" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(97),cv_absent())=CVScalar(cf_u(65)))
+}
+example "TC164 values UTF upper 97" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_no(),cf_u(97),cv_absent())=CVScalar(cf_u(65)))
+}
+example "TC164 values C lower 65" {
+ assert(cv_select(cv_c(),cf_id(3),cf_yes(),cf_u(65),cv_absent())=CVScalar(cf_u(97)))
+}
+example "TC164 values UTF lower 65" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_yes(),cf_u(65),cv_absent())=CVScalar(cf_u(97)))
+}
+example "TC164 values C upper 109" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(109),cv_absent())=CVScalar(cf_u(77)))
+}
+example "TC164 values UTF upper 109" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_no(),cf_u(109),cv_absent())=CVScalar(cf_u(77)))
+}
+example "TC164 values C lower 77" {
+ assert(cv_select(cv_c(),cf_id(3),cf_yes(),cf_u(77),cv_absent())=CVScalar(cf_u(109)))
+}
+example "TC164 values UTF lower 77" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_yes(),cf_u(77),cv_absent())=CVScalar(cf_u(109)))
+}
+example "TC164 values C upper 122" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(122),cv_absent())=CVScalar(cf_u(90)))
+}
+example "TC164 values UTF upper 122" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_no(),cf_u(122),cv_absent())=CVScalar(cf_u(90)))
+}
+example "TC164 values C lower 90" {
+ assert(cv_select(cv_c(),cf_id(3),cf_yes(),cf_u(90),cv_absent())=CVScalar(cf_u(122)))
+}
+example "TC164 values UTF lower 90" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_yes(),cf_u(90),cv_absent())=CVScalar(cf_u(122)))
+}
+example "TC164 values C identity 0" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(0),cv_absent())=CVScalar(cf_u(0)))
+}
+example "TC164 values C identity 48" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(48),cv_absent())=CVScalar(cf_u(48)))
+}
+example "TC164 values C identity 64" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(64),cv_absent())=CVScalar(cf_u(64)))
+}
+example "TC164 values C identity 91" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(91),cv_absent())=CVScalar(cf_u(91)))
+}
+example "TC164 values C identity 96" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(96),cv_absent())=CVScalar(cf_u(96)))
+}
+example "TC164 values C identity 123" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(123),cv_absent())=CVScalar(cf_u(123)))
+}
+example "TC164 values C identity 127" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(127),cv_absent())=CVScalar(cf_u(127)))
+}
+example "TC164 values C identity 128" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(128),cv_absent())=CVScalar(cf_u(128)))
+}
+example "TC164 values C identity 233" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(233),cv_absent())=CVScalar(cf_u(233)))
+}
+example "TC164 values C identity 304" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(304),cv_absent())=CVScalar(cf_u(304)))
+}
+example "TC164 values C identity 55295" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(55295),cv_absent())=CVScalar(cf_u(55295)))
+}
+example "TC164 values C identity 55296" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(55296),cv_absent())=CVScalar(cf_u(55296)))
+}
+example "TC164 values C identity 57343" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(57343),cv_absent())=CVScalar(cf_u(57343)))
+}
+example "TC164 values C identity 57344" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(57344),cv_absent())=CVScalar(cf_u(57344)))
+}
+example "TC164 values C identity 1114111" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(1114111),cv_absent())=CVScalar(cf_u(1114111)))
+}
+example "TC164 values C identity 1114112" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(1114112),cv_absent())=CVScalar(cf_u(1114112)))
+}
+example "TC164 values C identity WEOF" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),wx_weof(),cv_absent())=CVScalar(wx_weof()))
+}
+example "TC164 values C identity negative two" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),bvsub(cf_max(),cf_u(1)),cv_absent())=CVScalar(bvsub(cf_max(),cf_u(1))))
+}
+example "TC164 values UTF guard 55296" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_yes(),cf_u(55296),cv_absent())=CVScalar(cf_u(55296)))
+}
+example "TC164 values UTF guard 57343" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_yes(),cf_u(57343),cv_absent())=CVScalar(cf_u(57343)))
+}
+example "TC164 values UTF guard 1114112" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_yes(),cf_u(1114112),cv_absent())=CVScalar(cf_u(1114112)))
+}
+example "TC164 values UTF guard WEOF" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_yes(),wx_weof(),cv_absent())=CVScalar(wx_weof()))
+}
+example "TC164 values simple upper 233" {
+ assert(cv_pinned(cf_no(),cf_u(233),bvsub(cf_u(0),cf_u(32)),cf_u(201)))
+}
+example "TC164 values simple lower 201" {
+ assert(cv_pinned(cf_yes(),cf_u(201),cf_u(32),cf_u(233)))
+}
+example "TC164 values simple upper 223" {
+ assert(cv_pinned(cf_no(),cf_u(223),cf_u(0),cf_u(223)))
+}
+example "TC164 values simple lower 304" {
+ assert(cv_pinned(cf_yes(),cf_u(304),bvsub(cf_u(0),cf_u(199)),cf_u(105)))
+}
+example "TC164 values simple upper 305" {
+ assert(cv_pinned(cf_no(),cf_u(305),bvsub(cf_u(0),cf_u(232)),cf_u(73)))
+}
+example "TC164 values simple lower 7838" {
+ assert(cv_pinned(cf_yes(),cf_u(7838),bvsub(cf_u(0),cf_u(7615)),cf_u(223)))
+}
+example "TC164 values simple upper 962" {
+ assert(cv_pinned(cf_no(),cf_u(962),bvsub(cf_u(0),cf_u(31)),cf_u(931)))
+}
+example "TC164 values simple upper 963" {
+ assert(cv_pinned(cf_no(),cf_u(963),bvsub(cf_u(0),cf_u(32)),cf_u(931)))
+}
+example "TC164 values simple lower 931" {
+ assert(cv_pinned(cf_yes(),cf_u(931),cf_u(32),cf_u(963)))
+}
+example "TC164 values simple upper 1072" {
+ assert(cv_pinned(cf_no(),cf_u(1072),bvsub(cf_u(0),cf_u(32)),cf_u(1040)))
+}
+example "TC164 values simple lower 1040" {
+ assert(cv_pinned(cf_yes(),cf_u(1040),cf_u(32),cf_u(1072)))
+}
+example "TC164 values simple upper 64259" {
+ assert(cv_pinned(cf_no(),cf_u(64259),cf_u(0),cf_u(64259)))
+}
+example "TC164 values simple upper 66600" {
+ assert(cv_pinned(cf_no(),cf_u(66600),bvsub(cf_u(0),cf_u(40)),cf_u(66560)))
+}
+example "TC164 values simple lower 66560" {
+ assert(cv_pinned(cf_yes(),cf_u(66560),cf_u(40),cf_u(66600)))
+}
+example "TC164 values simple upper 128512" {
+ assert(cv_pinned(cf_no(),cf_u(128512),cf_u(0),cf_u(128512)))
+}
+example "TC164 values simple lower 1114111" {
+ assert(cv_pinned(cf_yes(),cf_u(1114111),cf_u(0),cf_u(1114111)))
+}
+example "TC164 values simple upper 55295" {
+ assert(cv_pinned(cf_no(),cf_u(55295),cf_u(0),cf_u(55295)))
+}
+example "TC164 values simple lower 57344" {
+ assert(cv_pinned(cf_yes(),cf_u(57344),cf_u(0),cf_u(57344)))
+}
+example "TC164 values reject unverified" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_no(),cf_u(233),CVRow(cf_id(3),cf_no(),cf_u(233),cf_u(201),cf_no()))=CVDenied)
+}
+example "TC164 values reject wrong table" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_no(),cf_u(233),CVRow(cf_id(4),cf_no(),cf_u(233),cf_u(201),cf_yes()))=CVDenied)
+}
+example "TC164 values reject direction" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_no(),cf_u(233),CVRow(cf_id(3),cf_yes(),cf_u(233),cf_u(201),cf_yes()))=CVDenied)
+}
+example "TC164 values reject key" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_no(),cf_u(233),CVRow(cf_id(3),cf_no(),cf_u(234),cf_u(201),cf_yes()))=CVDenied)
+}
+example "TC164 values reject surrogate result" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_no(),cf_u(233),CVRow(cf_id(3),cf_no(),cf_u(233),cf_u(55296),cf_yes()))=CVDenied)
+}
+example "TC164 values reject out of range" {
+ assert(cv_select(cv_utf(),cf_id(3),cf_no(),cf_u(233),CVRow(cf_id(3),cf_no(),cf_u(233),cf_u(1114112),cf_yes()))=CVDenied)
+}
+example "TC164 values reject stale" {
+ assert(cv_select(CVLocale(lx_c(),cf_id(1),cf_id(1),cf_no()),cf_id(3),cf_no(),cf_u(97),cv_absent())=CVDenied)
+}
+example "TC164 values reject mismatch" {
+ assert(cv_select(CVLocale(lx_c(),cf_id(1),cf_id(2),cf_yes()),cf_id(3),cf_no(),cf_u(97),cv_absent())=CVDenied)
+}
+example "TC164 values reject unauthorized" {
+ assert(cv_select(CVLocale(lx_c(),cf_id(0),cf_id(0),cf_yes()),cf_id(3),cf_no(),cf_u(97),cv_absent())=CVDenied)
+}
+example "TC164 values reject unknown category" {
+ assert(cv_select(CVLocale(lx_replace(lx_c(),LXCtype,cf_u(3)),cf_id(1),cf_id(1),cf_yes()),cf_id(3),cf_no(),cf_u(97),cv_absent())=CVDenied)
+}
+example "TC164 values LC numeric does not select Unicode" {
+ assert(cv_select(CVLocale(lx_replace(lx_c(),LXNumeric,cf_u(2)),cf_id(3),cf_id(3),cf_yes()),cf_id(3),cf_no(),cf_u(233),cv_absent())=CVScalar(cf_u(233)))
+}
+example "TC164 values live locale switch" {
+ assert(cv_select(cv_c(),cf_id(3),cf_no(),cf_u(233),cv_absent())=CVScalar(cf_u(233)) ∧ cv_sample(cf_no(),cf_u(233),cf_u(201))=CVScalar(cf_u(201)))
+}
+example "TC164 values Rust agreement" {
+ assert(cv_shared(cf_u(233),CVScalar(cf_u(201)),cf_u(1),cf_u(201),cf_yes(),cf_yes(),cf_yes()))
+}
+example "TC164 values Rust sharp s expansion" {
+ assert(¬(cv_shared(cf_u(223),CVScalar(cf_u(223)),cf_u(2),cf_u(83),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 values Rust dotted I even first matches" {
+ assert(¬(cv_shared(cf_u(304),CVScalar(cf_u(105)),cf_u(2),cf_u(105),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 values Rust ligature FFI" {
+ assert(¬(cv_shared(cf_u(64259),CVScalar(cf_u(64259)),cf_u(3),cf_u(70),cf_yes(),cf_yes(),cf_yes())))
+}
+example "TC164 values Rust version mismatch" {
+ assert(¬(cv_shared(cf_u(233),CVScalar(cf_u(201)),cf_u(1),cf_u(201),cf_no(),cf_yes(),cf_yes())))
+}
+example "TC164 values Rust rule mismatch" {
+ assert(¬(cv_shared(cf_u(233),CVScalar(cf_u(201)),cf_u(1),cf_u(201),cf_yes(),cf_no(),cf_yes())))
+}
+example "TC164 values Rust C locale" {
+ assert(¬(cv_shared(cf_u(233),CVScalar(cf_u(233)),cf_u(1),cf_u(233),cf_yes(),cf_yes(),cf_no())))
+}
+example "TC164 values observation exact" {
+ assert(cv_accept(CVScalar(cf_u(201)),cf_u(1),cf_u(201),cf_u(5),cf_u(5)))
+}
+example "TC164 values observation errno" {
+ assert(¬(cv_accept(CVScalar(cf_u(201)),cf_u(1),cf_u(201),cf_u(5),cf_u(7))))
+}
+example "TC164 values observation truncated" {
+ assert(¬(cv_accept(CVScalar(cf_u(201)),cf_u(1),cf_u(1),cf_u(5),cf_u(5))))
+}
+example "TC164 values observation expansion" {
+ assert(¬(cv_accept(CVScalar(cf_u(201)),cf_u(2),cf_u(201),cf_u(5),cf_u(5))))
+}
+example "TC164 values observation zero length" {
+ assert(¬(cv_accept(CVScalar(cf_u(201)),cf_u(0),cf_u(201),cf_u(5),cf_u(5))))
+}
+example "TC164 values denial cannot publish WEOF" {
+ assert(¬cv_accept(CVDenied,cf_u(1),wx_weof(),cf_u(0),cf_u(0)))
+}
+example "TC164 values all invalid values unchanged" {
+ assert(∀ c : BitVec64 . ¬wx_scalar(c) → cv_select(cv_utf(),cf_id(3),cf_yes(),c,cv_absent())=CVScalar(c))
+}
+example "TC164 values upper agrees with TC142 for witnessed scalar" {
+ assert(∀ m : BitVec64 . cv_wide(cf_no(),cf_u(233),cf_id(3),m) → cv_sample(cf_no(),cf_u(233),m)=CVScalar(wx_map(cf_yes(),cf_id(3),cf_no(),cf_u(233))))
+}
+example "TC164 values lower agrees with TC142 for witnessed scalar" {
+ assert(∀ m : BitVec64 . cv_wide(cf_yes(),cf_u(304),cf_id(3),m) → cv_sample(cf_yes(),cf_u(304),m)=CVScalar(wx_map(cf_yes(),cf_id(3),cf_yes(),cf_u(304))))
+}

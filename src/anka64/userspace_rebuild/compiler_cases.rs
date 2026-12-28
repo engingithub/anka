@@ -66,6 +66,8 @@ pub(super) fn run_cases(suite: &str, debug_label: &'static str, cases: &[Case], 
         include_bytes!("../../../userspace/system/compiler/ankald.c"),
     ).unwrap();
     assert_eq!(lineage.aom_1, lineage.aom_2);
+    assert_ne!(lineage.cc2_1_key.object, lineage.cc2_2_key.object);
+    lineage.application_tools().expect("both fixed-point publications must still be sealed");
     assert!(crate::anka64::cc2_fixed_point::linked_compilers_identical(&lineage.cc2_1, &lineage.cc2_2));
     eprintln!("{suite} exact fixed point AOM={} image={} code={} lit={} entry={} elapsed={:?}",
         lineage.aom_1.len(), lineage.cc2_1.bytes.len(), lineage.cc2_1.code_size,
