@@ -451,6 +451,7 @@ pub enum FaultReason {
     ///
     /// `offset + length` or `physical + length` would wrap.
     InvalidSpan,
+    AtomicRankExhausted,
 }
 
 impl fmt::Display for FaultReason {
@@ -469,6 +470,7 @@ impl fmt::Display for FaultReason {
             Self::ArithmeticShift => write!(f, "ArithmeticShift"),
             Self::ArithmeticOperandKind => write!(f, "ArithmeticOperandKind"),
             Self::LengthMismatch => write!(f, "LengthMismatch"),
+            Self::AtomicRankExhausted => write!(f,"AtomicRankExhausted"),
             Self::InvalidSpan => write!(f, "InvalidSpan"),
         }
     }

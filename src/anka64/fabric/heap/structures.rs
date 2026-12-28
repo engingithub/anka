@@ -10,7 +10,7 @@ impl Fabric {
             || (write && live.row.planned_rights!=Permissions::RW) {return Err(());}
         let base=live.row.extents.physical.base.checked_add(live.pointer.position()).ok_or(())?;
         let end=base.checked_add(length).ok_or(())?;
-        if end>self.memory.len() as u64 {return Err(());}
+        if self.atomic_overlap(base,length) || end>self.memory.len() as u64 {return Err(());}
         let heap=self.private_heap.as_ref().ok_or(())?;
         let first=heap.shadow_index(base & !15).ok_or(())?;
         let last=heap.shadow_index((end-1)&!15).ok_or(())?;

@@ -640,3 +640,53 @@ fn a233_scalar_write_chunk_limit_is_independent_of_allocation_size() {
         f.load_heap_pointer_cell(owner, CPU, p)
     });
 }
+
+#[test]
+fn pat_private_accounting_expiry_and_no_public_path() {
+    use crate::anka64::{atomic::{Error,Instruction,Limits,Op},core::AddressMap,
+        fabric::{AtomicContext,AtomicData,AtomicOperands}};
+    use AtomicData::{Word,Pointer};
+    let (mut f,owner,account,_,object,p)=setup(48);
+    let (_,_,other)=live(&mut f,owner,account,16);
+    let map=AddressMap::new();
+    let ctx=AtomicContext{owner:Some(owner),agent:CPU,context:owner.context,domain:owner.domain,map:&map};
+    let at=fixture::at(p,16);
+    f.configure_protected_atomics(Limits{cells:2,ranks:12,
+        storage_bytes:Fabric::protected_atomic_bytes(2).unwrap()}).unwrap();
+    let add=Instruction{op:Op::Add,bytes:8,address:0,result:Some(4),input:Some(6),extra:None,flag:None};
+    let args=AtomicOperands{address:p,input:Word(7),extra:AtomicData::None};
+    assert!(f.execute_atomic(ctx,add,args).is_err());
+    assert!(f.grant(owner.domain,object,0,8,Permissions(11)).is_none());
+    assert!(f.reserve_pat(ctx,p,8,3,true).is_err());
+    let counter=no_alloc(||f.reserve_pat(ctx,p,8,11,true)).unwrap();
+    let cell=no_alloc(||f.reserve_pat(ctx,at,16,11,false)).unwrap();
+    assert_eq!(f.reserve_pat(ctx,fixture::at(p,32),8,11,true),Err(Error::Capacity));
+    assert!(f.reserve_pat(ctx,fixture::at(p,48),8,11,true).is_err());
+    let charged=f.scoped_pointers.total_reserved_bytes();
+    assert_eq!(no_alloc(||f.execute_atomic(ctx,add,args)),Ok((Word(0),true)));
+    assert_eq!(f.pat_test_cell(counter).0,7);
+    let mut wrong=ctx;
+    wrong.context+=1;
+    assert_eq!(f.execute_atomic(wrong,add,args),Err(Error::Authority));
+    assert!(f.write_heap_bytes(owner,CPU,fixture::at(p,15),&[1,2]).is_err());
+    assert!(f.store_heap_pointer_cell(owner,CPU,at,None).is_err());
+    assert!(f.check_heap_file_buffer(owner,CPU,at,1,true).is_err());
+    let put=Instruction{op:Op::Store,bytes:16,result:None,..add};
+    let get=Instruction{op:Op::Load,bytes:16,input:None,..add};
+    let source=AtomicOperands{address:at,input:Pointer(Some(other)),extra:AtomicData::None};
+    let read=AtomicOperands{input:AtomicData::None,..source};
+    assert_eq!(f.execute_atomic(ctx,get,read),Err(Error::Uninitialized));
+    no_alloc(||f.execute_atomic(ctx,put,source)).unwrap();
+    assert_eq!(no_alloc(||f.execute_atomic(ctx,get,read)),Ok((Pointer(Some(other)),false)));
+    assert_eq!(f.scoped_pointers.total_reserved_bytes(),charged);
+    let prior=f.atomic_progress();
+    f.scoped_pointers.close_heap(account,other).unwrap();
+    assert!(f.execute_atomic(ctx,get,read).is_err());
+    assert_eq!(f.atomic_progress(),prior);
+    assert_eq!(f.pat_test_cell(cell).2,Some(other));
+    f.execute_atomic(ctx,put,AtomicOperands{input:Pointer(None),..source}).unwrap();
+    assert_eq!(f.pat_test_cell(cell),(0,0,None));
+    f.scoped_pointers.close_heap(account,p).unwrap();
+    assert!(f.execute_atomic(ctx,add,args).is_err());
+    assert!(f.domains[&owner.domain].capabilities.is_empty());
+}

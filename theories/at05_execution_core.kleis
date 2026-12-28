@@ -1,0 +1,76 @@
+// AT05 R2. Scalar small-step SC reference. X=1 Y=2. Rank zero
+// identifies initialization. One accepted step consumes exactly one rank.
+// Agent 1/2 CPU, 3 interrupt handler, 4 coherent device completion.
+import "at05_sc_core.kleis"
+import "at01_heap_core.kleis"
+
+data ASWord = ASWord(value : BitVec64,writer : BitVec64)
+data ASOrder = ASOrder(first : BitVec64,second : BitVec64,irq : BitVec64,dma : BitVec64)
+data ASMemory = ASMemory(rank : BitVec64,x : ASWord,y : ASWord,turn : ASOrder)
+data ASEvent = ASEvent(actor : BitVec64,serial : BitVec64,location : BitVec64,
+    code : BitVec8,ordering : BitVec8,failure : BitVec8,expected : BitVec64,value : BitVec64)
+// Store and fence produce no old value. A mismatch is an observation.
+// Notification of a write follows only ASStored, ASUpdated or ASMatched.
+data ASReply = ASFault | ASFenced | ASStored | ASRead(old : ASWord) |
+    ASUpdated(previous : ASWord) | ASMatched(seen : ASWord) | ASMiss(actual : ASWord)
+data ASResult = ASResult(memory : ASMemory,reply : ASReply)
+
+define ax_turn(t : ASOrder,a : BitVec64) = match t { ASOrder(i,j,k,l) =>
+ if a=at_u(1) then i else if a=at_u(2) then j else if a=at_u(3) then k else l }
+define ax_advance(t : ASOrder,a : BitVec64,n : BitVec64) = match t { ASOrder(i,j,k,l) =>
+ if a=at_u(1) then ASOrder(n,j,k,l) else if a=at_u(2) then ASOrder(i,n,k,l)
+ else if a=at_u(3) then ASOrder(i,j,n,l) else ASOrder(i,j,k,n) }
+
+// 1 load, 2 store, 3 CAS, 4 hardware fence, 5 add, 6 swap, 7 sub,
+// 8 and 9 ordinary coherent data read/write in a synchronized trace.
+// Only the CAS carries a failure order. Ordinary data carries no order.
+define ax_order(k : BitVec8,o : BitVec8,f : BitVec8) =
+ if k=sc_n(3) then sc_cas(o,f)
+ else f=sc_n(0) ∧
+   (if k=sc_n(8) ∨ k=sc_n(9) then o=sc_n(0)
+    else if bvuge(k,sc_n(5)) ∧ bvule(k,sc_n(7)) then sc_map(sc_n(3),o)=sc_n(5)
+    else sc_map(k,o)=sc_n(5))
+define ax_enabled(m : ASMemory,e : ASEvent,limit : BitVec64,permit : Bool) =
+ match m { ASMemory(r,x,y,t) => match e { ASEvent(a,n,l,k,o,f,c,v) =>
+   permit ∧ bvult(r,limit) ∧ bvuge(a,at_u(1)) ∧ bvule(a,at_u(4)) ∧
+   bvult(ax_turn(t,a),ptr107_max()) ∧ n=bvadd(ax_turn(t,a),at_u(1)) ∧
+   (a≠at_u(4) ∨ k=sc_n(8) ∨ k=sc_n(9)) ∧ ax_order(k,o,f) ∧
+   (if k=sc_n(4) then l=at_u(0) else l=at_u(1) ∨ l=at_u(2)) } }
+define ax_reply(k : BitVec8,w : ASWord,c : BitVec64) =
+ match w { ASWord(b,r) =>
+   if k=sc_n(4) then ASFenced else if k=sc_n(1) ∨ k=sc_n(8) then ASRead(w)
+   else if k=sc_n(2) ∨ k=sc_n(9) then ASStored
+   else if k=sc_n(3) then (if b=c then ASMatched(w) else ASMiss(w))
+   else ASUpdated(w) }
+define ax_word(k : BitVec8,w : ASWord,c : BitVec64,v : BitVec64,next : BitVec64) =
+ match w { ASWord(b,r) =>
+   if k=sc_n(1) ∨ k=sc_n(4) ∨ k=sc_n(8) ∨ (k=sc_n(3) ∧ b≠c) then w
+   else if k=sc_n(5) then ASWord(bvadd(b,v),next)
+   else if k=sc_n(7) then ASWord(bvsub(b,v),next)
+   else ASWord(v,next) }
+
+define ax_step(m : ASMemory,e : ASEvent,limit : BitVec64,permit : Bool) =
+ if ax_enabled(m,e,limit,permit) then
+ match m { ASMemory(r,x,y,t) => match e { ASEvent(a,n,l,k,o,f,c,v) =>
+   ASResult(ASMemory(bvadd(r,at_u(1)),
+     (if l=at_u(1) then ax_word(k,x,c,v,bvadd(r,at_u(1))) else x),
+     (if l=at_u(2) then ax_word(k,y,c,v,bvadd(r,at_u(1))) else y),
+     ax_advance(t,a,n)),ax_reply(k,(if l=at_u(1) then x else y),c)) } }
+ else ASResult(m,ASFault)
+define ax_mem(r : ASResult) = match r { ASResult(m,b) => m }
+define ax_observe(r : ASResult) = match r { ASResult(m,b) => b }
+
+// Exact trace fragment. X denotes the 8-byte heap scalar at object 7,
+// offset 8, CPU 1. Terminal receipt and event are evaluated in one step.
+// Only the fixed CAS below may consume this receipt. No generic heap route.
+data ASHeapResult = ASHeapResult(lease : AHLease,step : ASResult)
+define ax_heap_cas(m : ASMemory,lease : AHLease,b : AHBinding,g : AFGrant,
+    s : AHSnapshot,serial : BitVec64,seq : BitVec64,c : BitVec64,v : BitVec64,
+    limit : BitVec64) =
+ match ah_end(lease,serial,b,g,s,af_true(),af_false()) { AHResult(next,ok) =>
+ match b { AHBinding(q,view,row,layout,owner,agent,res) =>
+ match q { AFRequest(d,i,gen,o,w,k,e) =>
+ match view { AFView(slot,pg,lo,hi,pos,rights,kind) =>
+   ASHeapResult(next,ax_step(m,ASEvent(at_u(1),seq,at_u(1),sc_n(3),sc_n(5),sc_n(5),c,v),
+     limit,ok ∧ agent=at_u(1) ∧ i=at_u(7) ∧ o=at_u(8) ∧ w=at_u(8) ∧
+     k=at_u(3) ∧ kind=at_u(1))) } } } }

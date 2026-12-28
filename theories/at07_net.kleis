@@ -1,0 +1,63 @@
+import "at07_net_core.kleis"
+
+define pn_a() = pn_fire(pn_initial(),pn_a_issue())
+define pn_irq() = pn_fire(pn_a(),pn_i_issue())
+define pn_resume() = pn_fire(pn_irq(),pn_i_pin_commit())
+define pn_done() = pn_fire(pn_resume(),pn_a_pin_commit())
+define pn_dma() = pn_fire(pn_initial(),pn_d_issue())
+define pn_pending() = pn_fire(pn_dma(),pn_cancel())
+define pn_drain() = pn_fire(pn_pending(),pn_close())
+define pn_closed() = pn_fire(pn_drain(),pn_confirm())
+define pn_dead() = pn_fire(pn_closed(),pn_retire())
+define pn_clean() = pn_fire(pn_dead(),pn_scrub())
+define pn_wait() = pn_fire(pn_a(),pn_close())
+
+example "AT07 disabled firing preserves marking and has no effect" {
+ assert(∀(m : BitVec64). ∀(t : PNArc). ¬pn_enabled(m,t) →
+    (pn_fire(m,t)=m ∧ pn_effect(m,t)=at_u(0)))
+}
+example "AT07 initial issue and preemption reachable" {
+ assert(pn_enabled(pn_initial(),pn_a_issue()) ∧ pn_enabled(pn_a(),pn_i_issue()))
+}
+example "AT07 handler blocks interrupted core only" {
+ assert(¬pn_enabled(pn_irq(),pn_a_pin_commit()) ∧ pn_enabled(pn_irq(),pn_b_issue()) ∧ pn_enabled(pn_irq(),pn_i_pin_commit()))
+}
+example "AT07 handler returns then core commits once" {
+ assert(pn_effect(pn_resume(),pn_a_pin_commit())=at_u(1) ∧ ¬pn_enabled(pn_done(),pn_a_pin_commit()))
+}
+example "AT07 stale grant faults" {
+ assert(¬pn_enabled(pn_fire(pn_a(),pn_revoke()),pn_a_pin_commit()) ∧ pn_enabled(pn_fire(pn_a(),pn_revoke()),pn_a_pin_fault()))
+}
+example "AT07 pending cancel pins during close" {
+ assert(pn_enabled(pn_dma(),pn_cancel()) ∧ pn_enabled(pn_pending(),pn_close()) ∧ ¬pn_enabled(pn_drain(),pn_retire()))
+}
+example "AT07 completion can beat cancellation" {
+ assert(pn_effect(pn_drain(),pn_d_cancel_commit())=at_u(8) ∧ ¬pn_enabled(pn_fire(pn_drain(),pn_d_cancel_commit()),pn_confirm()))
+}
+example "AT07 confirmed cancel consumes exactly once" {
+ assert(pn_enabled(pn_drain(),pn_confirm()) ∧ ¬pn_enabled(pn_closed(),pn_confirm()) ∧ ¬pn_enabled(pn_closed(),pn_d_cancel_commit()))
+}
+example "AT07 close blocks fresh work" {
+ assert(¬pn_enabled(pn_drain(),pn_b_issue()) ∧ pn_enabled(pn_closed(),pn_retire()))
+}
+example "AT07 reuse requires scrub" {
+ assert(¬pn_enabled(pn_dead(),pn_reuse()) ∧ pn_effect(pn_dead(),pn_scrub())=at_u(16) ∧ pn_enabled(pn_clean(),pn_reuse()))
+}
+example "AT07 no old DMA completion after reuse" {
+ assert(¬pn_enabled(pn_fire(pn_clean(),pn_reuse()),pn_d_pin_commit()) ∧ ¬pn_enabled(pn_fire(pn_clean(),pn_reuse()),pn_d_cancel_commit()))
+}
+example "AT07 interference can postpone a pinned commit" {
+ assert(pn_enabled(pn_wait(),pn_steal()) ∧ pn_enabled(pn_wait(),pn_a_pin_commit()) ∧
+    ¬pn_enabled(pn_fire(pn_wait(),pn_steal()),pn_a_pin_commit()) ∧
+    pn_fire(pn_fire(pn_wait(),pn_steal()),pn_yield())=pn_wait())
+}
+example "AT07 two additions retain both contributions" {
+ assert(∀(x : BitVec64). pn_next(pn_next(ASWord(x,at_u(0)),at_u(1),at_u(1)),at_u(2),at_u(2))=
+    ASWord(bvadd(x,pn_delta(at_u(3))),at_u(2)))
+}
+example "AT07 DMA reads one complete AT05 word" {
+ assert(∀(w : ASWord). pn_read(w,at_u(8),ASFault)=ASRead(w) ∧ pn_next(w,at_u(8),at_u(2))=w)
+}
+example "AT07 scrub clears both word and writer" {
+ assert(∀(w : ASWord). pn_next(w,at_u(16),at_u(0))=ASWord(at_u(0),at_u(0)))
+}

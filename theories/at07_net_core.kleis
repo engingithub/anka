@@ -1,0 +1,99 @@
+// AT07. One-safe colored Petri net. Each set bit represents one token.
+// Read arcs occur on both sides. Effect 0 preserves the word, 1/2/4 add
+// replicated byte weights, 8 captures a coherent DMA read, 16 scrubs. One firing is
+// indivisible. The explorer reads these literal arc definitions directly.
+import "at05_execution_core.kleis"
+
+data PNArc = PNArc(take : BitVec64,give : BitVec64,effect : BitVec64)
+define pn_enabled(m : BitVec64,t : PNArc) = match t { PNArc(p,q,e) =>
+    bvand(m,p)=p ∧ bvand(bvand(m,bvnot(p)),q)=at_u(0) }
+define pn_fire(m : BitVec64,t : PNArc) = match t { PNArc(p,q,e) =>
+    if pn_enabled(m,t) then bvor(bvand(m,bvnot(p)),q) else m }
+define pn_effect(m : BitVec64,t : PNArc) = match t { PNArc(p,q,e) =>
+    if pn_enabled(m,t) then e else at_u(0) }
+define pn_delta(e : BitVec64) = bvmul(e,at_u(72340172838076673))
+define pn_next(w : ASWord,e : BitVec64,r : BitVec64) =
+    if e=at_u(16) then ASWord(at_u(0),at_u(0)) else if e=at_u(0) ∨ e=at_u(8) then w
+    else ax_word(sc_n(5),w,at_u(0),pn_delta(e),r)
+define pn_read(w : ASWord,e : BitVec64,prior : ASReply) =
+    if e=at_u(8) then ax_reply(sc_n(8),w,at_u(0)) else prior
+
+// place 0 live
+// place 1 closing
+// place 2 retired
+// place 3 clean
+// place 4 reused
+// place 5 valid
+// place 6 revoked
+// place 7 running
+// place 8 idle
+// place 9 busy
+// place 10 a_ready
+// place 11 a_pin
+// place 12 a_ok
+// place 13 a_stop
+// place 14 a_free
+// place 15 b_ready
+// place 16 b_pin
+// place 17 b_ok
+// place 18 b_stop
+// place 19 b_free
+// place 20 i_ready
+// place 21 i_pin
+// place 22 i_ok
+// place 23 i_stop
+// place 24 i_free
+// place 25 d_ready
+// place 26 d_pin
+// place 27 d_ok
+// place 28 d_stop
+// place 29 d_free
+// place 30 d_cancel
+
+define pn_initial() = at_u(588826017)
+// a_ready a_free live valid running -> a_pin live valid running
+define pn_a_issue() = PNArc(at_u(17569),at_u(2209),at_u(0))
+// a_pin valid idle running -> a_ok a_free valid idle running
+define pn_a_pin_commit() = PNArc(at_u(2464),at_u(20896),at_u(1))
+// a_pin revoked running -> a_stop a_free revoked running
+define pn_a_pin_fault() = PNArc(at_u(2240),at_u(24768),at_u(0))
+// b_ready b_free live valid -> b_pin live valid
+define pn_b_issue() = PNArc(at_u(557089),at_u(65569),at_u(0))
+// b_pin valid idle -> b_ok b_free valid idle
+define pn_b_pin_commit() = PNArc(at_u(65824),at_u(655648),at_u(2))
+// b_pin revoked -> b_stop b_free revoked
+define pn_b_pin_fault() = PNArc(at_u(65600),at_u(786496),at_u(0))
+// i_ready i_free live valid running -> i_pin live valid
+define pn_i_issue() = PNArc(at_u(17825953),at_u(2097185),at_u(0))
+// i_pin valid idle -> i_ok i_free valid idle running
+define pn_i_pin_commit() = PNArc(at_u(2097440),at_u(20971936),at_u(4))
+// i_pin revoked -> i_stop i_free revoked running
+define pn_i_pin_fault() = PNArc(at_u(2097216),at_u(25166016),at_u(0))
+// d_ready d_free live valid -> d_pin live valid
+define pn_d_issue() = PNArc(at_u(570425377),at_u(67108897),at_u(0))
+// d_pin valid idle -> d_ok d_free valid idle
+define pn_d_pin_commit() = PNArc(at_u(67109152),at_u(671088928),at_u(8))
+// d_pin revoked -> d_stop d_free revoked
+define pn_d_pin_fault() = PNArc(at_u(67108928),at_u(805306432),at_u(0))
+// d_cancel valid idle -> d_ok d_free valid idle
+define pn_d_cancel_commit() = PNArc(at_u(1073742112),at_u(671088928),at_u(8))
+// d_cancel revoked -> d_stop d_free revoked
+define pn_d_cancel_fault() = PNArc(at_u(1073741888),at_u(805306432),at_u(0))
+// d_pin -> d_cancel
+define pn_cancel() = PNArc(at_u(67108864),at_u(1073741824),at_u(0))
+// d_cancel -> d_stop d_free
+define pn_confirm() = PNArc(at_u(1073741824),at_u(805306368),at_u(0))
+// live -> closing
+define pn_close() = PNArc(at_u(1),at_u(2),at_u(0))
+// valid live -> revoked live
+define pn_revoke() = PNArc(at_u(33),at_u(65),at_u(0))
+// closing a_free b_free i_free d_free -> retired a_free b_free i_free d_free
+define pn_retire() = PNArc(at_u(554188802),at_u(554188804),at_u(0))
+// retired -> clean
+define pn_scrub() = PNArc(at_u(4),at_u(8),at_u(16))
+// clean -> reused
+define pn_reuse() = PNArc(at_u(8),at_u(16),at_u(0))
+// idle closing -> busy closing
+define pn_steal() = PNArc(at_u(258),at_u(514),at_u(0))
+// busy -> idle
+define pn_yield() = PNArc(at_u(512),at_u(256),at_u(0))

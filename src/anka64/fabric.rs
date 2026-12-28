@@ -10,6 +10,8 @@
 //!   - These are independent (Invariant I3).
 
 mod control_flow;
+mod atomics;
+pub(crate) use atomics::{AtomicContext, AtomicData, AtomicOperands};
 use std::collections::BTreeMap;
 
 use super::state::*;
@@ -92,6 +94,7 @@ impl FabricTimer {
 // ───────────────────────────────────────────────────────────────────
 
 pub struct Fabric {
+    atomics: Option<atomics::Directory>,
     pub(crate) scoped_pointers: super::scoped_pointers::ScopedPointers,
     pointer_stack_objects: BTreeMap<ObjectId,(u64,DomainId)>,
     aggregate_init: Vec<structures::AggregateInitialization>,
@@ -149,6 +152,7 @@ impl Fabric {
         compiler_source_policy.validate_preprocessing(super::source_bundle::PreprocessingPolicy::from_environment().expect("preprocessing policy").output_bytes).expect("incoherent source policies");
         Self {
             scoped_pointers,
+            atomics: None,
             pointer_stack_objects: Default::default(),
             aggregate_init: Vec::new(),
             union_states:Vec::new(),union_views:Vec::new(),next_union_identity:0,
@@ -250,6 +254,7 @@ impl Fabric {
     /// Rejects overlapping placements (I9: every physical memory
     /// effect has exactly one logical object provenance).
     pub fn place_object(&mut self, id: ObjectId, physical_base: u64) -> bool {
+        if self.atomic_object_busy(id) {return false;}
         if self.private_heap_object(id) { return false; }
         let obj = match self.objects.get(&id) {
             Some(o) => o,
@@ -307,6 +312,7 @@ impl Fabric {
     /// All capabilities minted at the old generation become stale.
     /// Generation is monotonic (I8).
     pub fn revoke(&mut self, id: ObjectId) {
+        if !self.private_heap_object(id) {self.retire_atomic_object(id);}
         if self.private_heap_object(id) { return; }
         self.pointer_cells.retain(|(object, _, _), _| *object != id);
         if let Some(obj) = self.objects.get_mut(&id) {
@@ -323,6 +329,7 @@ impl Fabric {
     ///
     /// Returns false if the object is not Active.
     pub fn seal_object(&mut self, id: ObjectId) -> bool {
+        if self.atomic_object_busy(id) {return false;}
         if self.private_heap_object(id) { return false; }
         if let Some(obj) = self.objects.get_mut(&id) {
             if obj.state != ObjectState::Active { return false; }
@@ -364,6 +371,7 @@ impl Fabric {
     /// Final destruction of a privately owned, synchronous isolated realm.
     /// The caller must stop scheduling it and retain no external DMA borrower.
     pub(crate) fn scrub_retired_private_memory(&mut self) {
+        self.atomics=None;
         for byte in &mut self.memory { unsafe { std::ptr::write_volatile(byte,0) }; }
     }
 
@@ -392,7 +400,7 @@ impl Fabric {
             Some(e) if e <= self.memory.len() => e,
             _ => return false,
         };
-        if self.heap_pool_overlaps(phys_base as u64, size as u64) { return false; }
+        if self.atomic_overlap(phys_base as u64,size as u64) || self.heap_pool_overlaps(phys_base as u64, size as u64) { return false; }
         self.clear_pointer_cells_physical(phys_base as u64, size as u64);
         for i in phys_base..end {
             self.memory[i] = 0;
@@ -431,6 +439,7 @@ impl Fabric {
     /// Destroy an object: remove from objects table and placement map.
     /// Does NOT zero physical memory — caller must scrub separately.
     pub fn destroy_object(&mut self, id: ObjectId) {
+        if !self.private_heap_object(id) {self.retire_atomic_object(id);}
         if self.private_heap_object(id) { return; }
         self.pointer_stack_objects.remove(&id);
         self.objects.remove(&id);
@@ -451,6 +460,7 @@ impl Fabric {
     /// release that now-unplaced reservation through the manager's checked
     /// teardown path.
     pub(crate) fn rollback_unpublished_object(&mut self, id: ObjectId) -> bool {
+        if self.atomic_object_busy(id) {return false;}
         if self.private_heap.as_ref().is_some_and(|h| id.0 < h.object_id_floor) {
             return false;
         }
@@ -490,7 +500,7 @@ impl Fabric {
     /// Zero physical memory in the range [base..base+size).
     /// Must be called before recycled extents are granted to new domains.
     pub fn zero_physical(&mut self, base: u64, size: u64) {
-        if self.heap_pool_overlaps(base, size) { return; }
+        if self.atomic_overlap(base,size) || self.heap_pool_overlaps(base, size) { return; }
         let Ok(start) = usize::try_from(base) else { return; };
         let Some(end) = base.checked_add(size).and_then(|end| usize::try_from(end).ok()) else { return; };
         if end <= self.memory.len() {
@@ -1016,7 +1026,7 @@ impl Fabric {
         };
         let Some(base) = phys_base.checked_add(offset).and_then(|p| usize::try_from(p).ok()) else { return false; };
         let Some(end) = base.checked_add(data.len()).filter(|e| *e <= self.memory.len()) else { return false; };
-        if self.heap_pool_overlaps(base as u64, len) { return false; }
+        if self.atomic_overlap(base as u64,len) || self.heap_pool_overlaps(base as u64, len) { return false; }
         self.clear_pointer_cells_physical(base as u64, len);
         self.memory[base..end].copy_from_slice(data);
         true
@@ -1252,7 +1262,7 @@ impl Fabric {
         };
         // Cover the complete prepared span, including DMA/atomic and a span
         // whose first byte lies outside the dedicated heap pool.
-        if self.heap_pool_overlaps(phys, request.length) {
+        if self.atomic_overlap(phys,request.length) || self.heap_pool_overlaps(phys, request.length) {
             self.fault_transaction(idx, FaultReason::TranslationFault);
             return Err(());
         }
@@ -1502,6 +1512,7 @@ impl Fabric {
         // Escaped register/cell tokens remain opaque but lifetime authentication
         // rejects them. Remove kind only in cells belonging to retiring storage.
         for pointer in locals {
+            self.retire_atomic_local(*pointer);
             let length=self.scoped_pointers.storage_span(*pointer).map(|(_,n)| n).unwrap_or(0);
             if let Some(super::scoped_pointers::PointerBacking { object, generation, offset }) = self.scoped_pointers.take_backing(*pointer) {
                 self.pointer_cells.retain(|(o,g,at),_| *o!=object||*g!=generation||
@@ -1576,6 +1587,7 @@ impl Fabric {
             return false;
         }
         if length != 0 {
+            if self.atomics.is_some() && self.translate(object,offset).is_some_and(|p|self.atomic_overlap(p,length)) {return false;}
             let req = MemoryRequest { context: AccessContext { agent, domain,
                 privilege: Privilege::Supervisor }, object, offset,
                 width: Width::Byte, length, kind };
@@ -1601,7 +1613,7 @@ impl Fabric {
         let Some(base) = self.translate(object, offset) else { return false; };
         let Some(end) = base.checked_add(length).filter(|&n| n <= self.memory.len() as u64)
             else { return false; };
-        self.pointer_cells.keys().all(|(object, _, offset)| {
+        !self.atomic_overlap(base,length) && self.pointer_cells.keys().all(|(object, _, offset)| {
             let Some(cell) = self.translate(*object, *offset) else { return false; };
             let Some(cell_end) = cell.checked_add(16) else { return false; };
             end <= cell || cell_end <= base
@@ -1807,7 +1819,7 @@ impl Fabric {
     }
 
     pub fn try_write_physical(&mut self, addr: u64, data: &[u8]) -> bool {
-        if self.heap_pool_overlaps(addr, data.len() as u64) { return false; }
+        if self.atomic_overlap(addr,data.len() as u64) || self.heap_pool_overlaps(addr, data.len() as u64) { return false; }
         let Ok(a) = usize::try_from(addr) else { return false; };
         let Some(end) = a.checked_add(data.len()).filter(|end| *end <= self.memory.len()) else { return false; };
         self.clear_pointer_cells_physical(addr, data.len() as u64);

@@ -1,0 +1,114 @@
+import "at06_vectors_core.kleis"
+
+example "AT06 values canonical null" {
+ assert(ap_valid(APValue(at_u(0),at_u(0),at_no()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_false()),at_u(1)))
+}
+example "AT06 values tagged zero" {
+ assert(¬ap_valid(APValue(at_u(0),at_u(0),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values null has offset" {
+ assert(¬ap_valid(APValue(at_u(0),at_u(12),at_no()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values integer payload without kind" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_no()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values noncanonical tag" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),sc_n(2)),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values untrusted table" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_false()),at_u(1)))
+}
+example "AT06 values wrong slot" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),APProof(APDescriptor(at_u(7),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values stale epoch" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),APProof(APDescriptor(at_u(8),at_u(3),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values foreign domain" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(2),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values retired referent" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_no()),af_true()),at_u(1)))
+}
+example "AT06 values allocation reused" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(6),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values wrong allocation" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(41),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values rights amplification" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(1),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values view underflow" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(13),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values view overflow" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(11),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values invented extent" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(33),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values one past transports" {
+ assert(ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(32),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values past one past" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(33),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values physical end wraps" {
+ assert(¬ap_valid(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),
+    APRecord(at_u(40),at_u(5),ptr107_max(),at_u(32),at_u(3),at_yes()),af_true()),at_u(1)))
+}
+example "AT06 values transport preserves both words and tag" {
+ assert(∀(x : APValue). ∀(y : APValue). ap_exact(x,y) → (x=y))
+}
+example "AT06 values null cannot acquire tag" {
+ assert(¬ap_exact(ap_null(),APValue(at_u(0),at_u(0),at_yes())))
+}
+example "AT06 values same handle conflicting rights" {
+ assert(¬ap_consistent(ap_bits(pv_a()),pv_auth(at_u(8)),ap_bits(pv_a()),APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(1)),pv_rec(at_u(8)),af_true())))
+}
+example "AT06 values fresh allocation at same address differs" {
+ assert(¬ap_equal(ap_bits(pv_a()),pv_auth(at_u(8)),ap_bits(pv_b()),APProof(APDescriptor(at_u(9),at_u(2),at_u(1),at_u(40),at_u(6),at_u(0),at_u(32),at_u(3)),APRecord(at_u(40),at_u(6),at_u(4096),at_u(32),at_u(3),at_yes()),af_true())))
+}
+example "AT06 values stride 16" {
+ assert(ap_layout(at_u(0),at_u(1),at_u(2),at_u(32),at_u(16)))
+}
+example "AT06 values adjacent scalar layout" {
+ assert(¬ap_layout(at_u(0),at_u(1),at_u(2),at_u(32),at_u(8)))
+}
+example "AT06 values last field" {
+ assert(ap_layout(at_u(16),at_u(1),at_u(2),at_u(48),at_u(32)))
+}
+example "AT06 values half cell left" {
+ assert(¬ap_layout(at_u(0),at_u(1),at_u(2),at_u(24),at_u(16)))
+}
+example "AT06 values unaligned array" {
+ assert(¬ap_layout(at_u(8),at_u(0),at_u(1),at_u(24),at_u(8)))
+}
+example "AT06 values index equals count" {
+ assert(¬ap_layout(at_u(0),at_u(2),at_u(2),at_u(48),at_u(32)))
+}
+example "AT06 values multiplication wrap" {
+ assert(¬ap_layout(at_u(0),at_u(1),at_u(1152921504606846976),ptr107_max(),at_u(16)))
+}
+example "AT06 values end overflow" {
+ assert(¬ap_layout(bvsub(ptr107_max(),at_u(15)),at_u(0),at_u(1),ptr107_max(),bvsub(ptr107_max(),at_u(15))))
+}

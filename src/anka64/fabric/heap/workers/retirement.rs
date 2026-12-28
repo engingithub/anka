@@ -14,6 +14,9 @@ impl Fabric {
             .scoped_pointers
             .prepare_heap_retirement(lease, identity, owner)?;
         self.check_heap_cleanup_drain(plan.closure(), object)?;
+        // Exclusive PAT requests cannot outlive this borrow. Release the
+        // protected tags only after the real CPU/DMA drain, before scrub.
+        self.retire_atomic_object(object);
         self.scoped_pointers.commit_heap_retirement(plan);
         Ok(())
     }

@@ -11,6 +11,7 @@
 //! each opcode.
 
 mod addressing;
+mod atomics;
 mod calls;
 mod stdio;
 mod control_flow;
@@ -482,6 +483,10 @@ impl Anka64Core {
         let fail=|| PointerMachineError::Frame(FrameError::Geometry);
         if self.pointer_frames.is_some()||!self.event_frames.is_empty()||!self.return_stack.is_empty()
             || self.privilege!=Privilege::User||stack_high<=stack_low||stack_low%16!=0||stack_high%16!=0 { return Err(fail()); }
+        if !fabric.protected_atomics_enabled() && program.code.chunks_exact(4).any(|w|
+            u32::from_le_bytes(w.try_into().unwrap()) >> 26 == u32::from(super::desc::PAT_OPCODE)) {
+            return Err(PointerMachineError::ContextMode);
+        }
         let call_policy=fabric.compiler_run_config;
         program.calls.validate(&program.code,&program.frames,call_policy,&std::collections::BTreeSet::new()).map_err(PointerMachineError::Frame)?;
         let (object,offset)=self.checked_pointer_mapping(code_base,program.code.len() as u64)?;
@@ -1300,6 +1305,12 @@ impl Anka64Core {
                 self.write_register(insn.rd as usize,
                     self.r[insn.rs1 as usize].wrapping_add(insn.imm as u64));
             }
+            Sem::ProtectedAtomic => {
+                let op=super::atomic::Instruction::decode(word).expect("validated PAT");
+                if let Err(error)=self.execute_pat(fabric,op) {
+                    return self.pat_fault(op,error);
+                }
+            }
             Sem::Xchg => {
                 let new_val = self.r[insn.rd as usize].to_le_bytes().to_vec();
                 match self.fabric_atomic_xchg(fabric, self.r[insn.rs1 as usize], insn.imm, Width::Double, new_val) {
@@ -1626,6 +1637,7 @@ mod tests {
     mod static_storage;
     mod structures;
     mod unions;
+    mod protected_atomics;
     use super::*;
     use super::super::fabric::Fabric;
 

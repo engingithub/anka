@@ -105,7 +105,7 @@ Use a canonical wait key derived from the underlying storage lifetime, absolute 
 
 The compare-and-park operation must serialize checking the expected value, registering the waiter and losing runnable status against wake, cancellation, timeout and object closure. A changed value returns without sleeping. A wake racing registration is either reflected in the condition check or finds the registered waiter under the documented protocol. Callers recheck their predicate after waking. Require exactly one disposition for each ticket, including when several events race.
 
-Specify visibility at spawn, successful join, lock release/acquire and atomic publication. Start with sequential consistency. Define supported widths, alignment, read-modify-write atomicity, pointer-tag effects and compiler ordering before exposing language atomics. Waking alone supplies no implicit data publication guarantee. Model interrupts, callbacks, I/O and DMA even with one CPU.
+[Protected atomics](ATOMICS.md) can proceed before thread creation. TH08 integrates that contract with the scheduler. Specify visibility at spawn, successful join, lock release/acquire and atomic publication. Start with sequential consistency. Define supported widths, alignment, read-modify-write atomicity, pointer-tag effects and compiler ordering before exposing language atomics. Waking alone supplies no implicit data publication guarantee. Model interrupts, callbacks, I/O and DMA even with one CPU.
 
 Use a common order or all-or-nothing reservation for internal resources. A blocked job must release its worker. Reserve independent stack and completion capacity for progress under saturation. Model priority inversion separately, including bounded donation through wait chains and withdrawal on cancellation. No scheduler can guarantee freedom from arbitrary application lock cycles.
 
@@ -174,6 +174,12 @@ An observation sink closes a recorded experiment. It has no power to revoke a gr
 
 An exhaustive result applies only to the recorded finite model and assumptions. Report cutoffs, truncated search and solver uncertainty. General claims need a parametric proof, justified cutoff or induction over composition. Do not infer freedom from deadlock in arbitrary user programs.
 
+### AT07 and shutdown progress
+
+The [AT07 Petri-net analysis](AT07.md) gives TH08 a concrete regression case. After CPU A pins an allocation and admission closes, repeated bus acquisition and release by another requester can indefinitely delay A. The combined search found no nonterminal deadlock, yet 75 cycles admit that behavior under weak transition fairness. Scheduling A regularly cannot force a Fabric grant.
+
+When composing TH06, TH08 and TH10, retain the outstanding ticket across suspension and migration. Record which core can complete it, which authority is current and when the request becomes eligible again. Show that handoff cannot discard its place in the arbitration policy or release its pin twice. The [AT08 replay plan](AT07.md#at08-acceptance-under-recurring-contention) separates admission, bypass, terminal completion and retirement. AT07 itself covers a single non-nested interrupt and no migration.
+
 ### Concrete obligations for the first checker
 
 Use these as mathematical review criteria. The Kleis definitions must derive the predicates from protected state. Here `AG` means every reachable state, `EF` means some continuation eventually reaches the condition, and `AF` means all admitted continuations eventually do so.
@@ -210,7 +216,7 @@ TH identifiers are local to this proposed thread track. Complete the model and i
 | TH05 | Borrow, share, move and revoke | Three-thread example, derived aliases and interrupted transfer preserve independent grants and exclusive ownership. |
 | TH06 | Shared lifetime and replacement | Compose TC162 with pins, waiters and teardown. Preserve the original on refusal and refund once after scrub. |
 | TH07 | Exit, join, detach and fault | Race collection, cancellation, orphaning and shutdown. No double collection or premature reuse. |
-| TH08 | Memory ordering and atomics | Check message passing, publication, failed read-modify-write and conflicting accesses against the reference order. |
+| TH08 | Memory ordering and atomics | Use [AT01–AT08](ATOMICS.md) for atomic access and order. Check spawn, join, locks and publication across context switches against that order. |
 | TH09 | Wait, wake and locks | Reproduce the lost-wake mutation. Cover aliases, owner death, timeout and cancellation races. |
 | TH10 | Multiple agents and migration | Fenced handoff with delayed CPU and DMA evidence, reset, quarantine and stale completion. |
 | TH11 | Scheduler and recovery service | Expose starvation and resource cycles. Demonstrate conditional progress with bounded recovery capacity and a declared fairness policy. |

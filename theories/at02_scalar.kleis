@@ -1,0 +1,204 @@
+import "at02_vectors_core.kleis"
+
+example "AT02 1 byte high lane load" {
+ assert(av_run(at_u(7),at_u(1),sc_n(1),at_u(1234605616436508552),at_u(0),at_u(0))=
+    av_ok(at_u(1234605616436508552),ASOld(at_u(17)),af_false()))
+}
+example "AT02 1 byte high lane store" {
+ assert(av_run(at_u(7),at_u(1),sc_n(2),at_u(1234605616436508552),at_u(0),at_u(8603657892121131946))=
+    av_ok(bvnot(at_u(6187326569470068855)),ASHidden,af_true()))
+}
+example "AT02 1 byte high lane exchange" {
+ assert(av_run(at_u(7),at_u(1),sc_n(6),at_u(1234605616436508552),at_u(0),at_u(8603657892121131946))=
+    av_ok(bvnot(at_u(6187326569470068855)),ASOld(at_u(17)),af_true()))
+}
+example "AT02 1 byte low lane little endian" {
+ assert(av_run(at_u(0),at_u(1),sc_n(1),at_u(1234605616436508552),at_u(0),at_u(0))=
+    av_ok(at_u(1234605616436508552),ASOld(at_u(136)),af_false()))
+}
+example "AT02 1 byte round trip at every aligned lane" {
+ assert(∀(x : BitVec64). ∀(y : BitVec64). ∀(l : BitVec64).
+   (bvule(l,at_u(7)) ∧ at_natural(l,at_u(1))) →
+    (as_extract(as_insert(x,l,at_u(1),y),l,at_u(1))=as_clip(y,at_u(1))))
+}
+example "AT02 1 byte neighbors preserved" {
+ assert(∀(x : BitVec64). ∀(y : BitVec64). ∀(l : BitVec64).
+   bvand(bvxor(x,as_insert(x,l,at_u(1),y)),bvnot(bvshl(at_u(255),as_shift(l))))=at_u(0))
+}
+example "AT02 2 byte high lane load" {
+ assert(av_run(at_u(6),at_u(2),sc_n(1),at_u(1234605616436508552),at_u(0),at_u(0))=
+    av_ok(at_u(1234605616436508552),ASOld(at_u(4386)),af_false()))
+}
+example "AT02 2 byte high lane store" {
+ assert(av_run(at_u(6),at_u(2),sc_n(2),at_u(1234605616436508552),at_u(0),at_u(8603657892121131946))=
+    av_ok(bvnot(at_u(4924066873992644727)),ASHidden,af_true()))
+}
+example "AT02 2 byte high lane exchange" {
+ assert(av_run(at_u(6),at_u(2),sc_n(6),at_u(1234605616436508552),at_u(0),at_u(8603657892121131946))=
+    av_ok(bvnot(at_u(4924066873992644727)),ASOld(at_u(4386)),af_true()))
+}
+example "AT02 2 byte low lane little endian" {
+ assert(av_run(at_u(0),at_u(2),sc_n(1),at_u(1234605616436508552),at_u(0),at_u(0))=
+    av_ok(at_u(1234605616436508552),ASOld(at_u(30600)),af_false()))
+}
+example "AT02 2 byte round trip at every aligned lane" {
+ assert(∀(x : BitVec64). ∀(y : BitVec64). ∀(l : BitVec64).
+   (bvule(l,at_u(6)) ∧ at_natural(l,at_u(2))) →
+    (as_extract(as_insert(x,l,at_u(2),y),l,at_u(2))=as_clip(y,at_u(2))))
+}
+example "AT02 2 byte neighbors preserved" {
+ assert(∀(x : BitVec64). ∀(y : BitVec64). ∀(l : BitVec64).
+   bvand(bvxor(x,as_insert(x,l,at_u(2),y)),bvnot(bvshl(at_u(65535),as_shift(l))))=at_u(0))
+}
+example "AT02 4 byte high lane load" {
+ assert(av_run(at_u(4),at_u(4),sc_n(1),at_u(1234605616436508552),at_u(0),at_u(0))=
+    av_ok(at_u(1234605616436508552),ASOld(at_u(287454020)),af_false()))
+}
+example "AT02 4 byte high lane store" {
+ assert(av_run(at_u(4),at_u(4),sc_n(2),at_u(1234605616436508552),at_u(0),at_u(8603657892121131946))=
+    av_ok(bvnot(at_u(3684582579867584631)),ASHidden,af_true()))
+}
+example "AT02 4 byte high lane exchange" {
+ assert(av_run(at_u(4),at_u(4),sc_n(6),at_u(1234605616436508552),at_u(0),at_u(8603657892121131946))=
+    av_ok(bvnot(at_u(3684582579867584631)),ASOld(at_u(287454020)),af_true()))
+}
+example "AT02 4 byte low lane little endian" {
+ assert(av_run(at_u(0),at_u(4),sc_n(1),at_u(1234605616436508552),at_u(0),at_u(0))=
+    av_ok(at_u(1234605616436508552),ASOld(at_u(1432778632)),af_false()))
+}
+example "AT02 4 byte round trip at every aligned lane" {
+ assert(∀(x : BitVec64). ∀(y : BitVec64). ∀(l : BitVec64).
+   (bvule(l,at_u(4)) ∧ at_natural(l,at_u(4))) →
+    (as_extract(as_insert(x,l,at_u(4),y),l,at_u(4))=as_clip(y,at_u(4))))
+}
+example "AT02 4 byte neighbors preserved" {
+ assert(∀(x : BitVec64). ∀(y : BitVec64). ∀(l : BitVec64).
+   bvand(bvxor(x,as_insert(x,l,at_u(4),y)),bvnot(bvshl(at_u(4294967295),as_shift(l))))=at_u(0))
+}
+example "AT02 8 byte high lane load" {
+ assert(av_run(at_u(0),at_u(8),sc_n(1),at_u(1234605616436508552),at_u(0),at_u(0))=
+    av_ok(at_u(1234605616436508552),ASOld(at_u(1234605616436508552)),af_false()))
+}
+example "AT02 8 byte high lane store" {
+ assert(av_run(at_u(0),at_u(8),sc_n(2),at_u(1234605616436508552),at_u(0),at_u(8603657892121131946))=
+    av_ok(at_u(8603657892121131946),ASHidden,af_true()))
+}
+example "AT02 8 byte high lane exchange" {
+ assert(av_run(at_u(0),at_u(8),sc_n(6),at_u(1234605616436508552),at_u(0),at_u(8603657892121131946))=
+    av_ok(at_u(8603657892121131946),ASOld(at_u(1234605616436508552)),af_true()))
+}
+example "AT02 8 byte low lane little endian" {
+ assert(av_run(at_u(0),at_u(8),sc_n(1),at_u(1234605616436508552),at_u(0),at_u(0))=
+    av_ok(at_u(1234605616436508552),ASOld(at_u(1234605616436508552)),af_false()))
+}
+example "AT02 8 byte round trip at every aligned lane" {
+ assert(∀(x : BitVec64). ∀(y : BitVec64). ∀(l : BitVec64).
+   (bvule(l,at_u(0)) ∧ at_natural(l,at_u(8))) →
+    (as_extract(as_insert(x,l,at_u(8),y),l,at_u(8))=as_clip(y,at_u(8))))
+}
+example "AT02 8 byte neighbors preserved" {
+ assert(∀(x : BitVec64). ∀(y : BitVec64). ∀(l : BitVec64).
+   bvand(bvxor(x,as_insert(x,l,at_u(8),y)),bvnot(bvshl(bvnot(at_u(0)),as_shift(l))))=at_u(0))
+}
+example "AT02 misaligned half" {
+ assert(as_step(av_site(at_u(1),at_u(2),at_u(1),at_u(9),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(1)),at_u(7),at_u(12))=
+    av_fault(av_mem(at_u(7))))
+}
+example "AT02 misaligned word" {
+ assert(as_step(av_site(at_u(2),at_u(4),at_u(2),at_u(10),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(2)),at_u(7),at_u(12))=
+    av_fault(av_mem(at_u(7))))
+}
+example "AT02 zero width" {
+ assert(as_step(av_site(at_u(0),at_u(0),at_u(1),at_u(9),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(1)),at_u(7),at_u(12))=
+    av_fault(av_mem(at_u(7))))
+}
+example "AT02 odd width" {
+ assert(as_step(av_site(at_u(0),at_u(3),at_u(3),at_u(11),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(6)),at_u(7),at_u(12))=
+    av_fault(av_mem(at_u(7))))
+}
+example "AT02 no scalar 128" {
+ assert(as_step(av_site(at_u(0),at_u(16),at_u(3),at_u(11),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(6)),at_u(7),at_u(12))=
+    av_fault(av_mem(at_u(7))))
+}
+example "AT02 null cell reserved" {
+ assert(as_step(av_site(at_u(0),at_u(16),at_u(3),at_u(11),at_u(2),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(6)),at_u(7),at_u(12))=
+    av_fault(av_mem(at_u(7))))
+}
+example "AT02 wrong block" {
+ assert(as_step(av_site(at_u(8),at_u(8),at_u(1),at_u(9),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(1)),at_u(7),at_u(12))=
+    av_fault(av_mem(at_u(7))))
+}
+example "AT02 exchange cannot borrow read class" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(1),at_u(9),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(6)),at_u(7),at_u(12))=
+    av_fault(av_mem(at_u(7))))
+}
+example "AT02 missing write grant" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(2),at_u(9),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(2)),at_u(7),at_u(12))=
+    av_fault(av_mem(at_u(7))))
+}
+example "AT02 revoked epoch" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(11),at_u(1),at_u(5)),av_mem(at_u(7)),av_spec(sc_n(6)),at_u(7),at_u(12))=
+    av_fault(av_mem(at_u(7))))
+}
+example "AT02 undefined code" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(11),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(19)),at_u(7),at_u(12))=
+    av_fault(av_mem(at_u(7))))
+}
+example "AT02 load cannot release" {
+ assert(av_attempt(sc_n(1),ACSpec(sc_n(1),sc_n(3),sc_n(0),av_regs(sc_n(1)),at_u(9),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT02 store cannot acquire" {
+ assert(av_attempt(sc_n(2),ACSpec(sc_n(2),sc_n(2),sc_n(0),av_regs(sc_n(2)),at_u(9),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT02 exchange unexpected failure order" {
+ assert(av_attempt(sc_n(6),ACSpec(sc_n(6),sc_n(5),sc_n(1),av_regs(sc_n(6)),at_u(9),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT02 no feature or failed precommit" {
+ assert(av_attempt(sc_n(6),ACSpec(sc_n(6),sc_n(5),sc_n(0),av_regs(sc_n(6)),at_u(9),af_false()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT02 rank exhausted" {
+ assert(av_attempt(sc_n(1),ACSpec(sc_n(1),sc_n(5),sc_n(0),av_regs(sc_n(1)),at_u(8),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT02 output overlaps address" {
+ assert(av_attempt(sc_n(1),ACSpec(sc_n(1),sc_n(5),sc_n(0),ACRegs(at_u(0),at_u(255),at_u(255),at_u(1),at_u(255)),at_u(9),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT02 bad address pair" {
+ assert(av_attempt(sc_n(2),ACSpec(sc_n(2),sc_n(5),sc_n(0),ACRegs(at_u(3),at_u(255),at_u(4),at_u(255),at_u(255)),at_u(9),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT02 store has result" {
+ assert(av_attempt(sc_n(2),ACSpec(sc_n(2),sc_n(5),sc_n(0),ACRegs(at_u(0),at_u(255),at_u(4),at_u(6),at_u(255)),at_u(9),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT02 load of partially initialized span" {
+ assert(as_step(av_site(at_u(0),at_u(2),at_u(1),at_u(11),at_u(1),at_u(4)),ASBlock(at_u(64),at_u(7),at_u(1),ACClock(at_u(8),at_u(3))),av_spec(sc_n(1)),at_u(7),at_u(12))=
+    av_fault(ASBlock(at_u(64),at_u(7),at_u(1),ACClock(at_u(8),at_u(3)))))
+}
+example "AT02 exchange of partially initialized span" {
+ assert(as_step(av_site(at_u(0),at_u(2),at_u(3),at_u(11),at_u(1),at_u(4)),ASBlock(at_u(64),at_u(7),at_u(1),ACClock(at_u(8),at_u(3))),av_spec(sc_n(6)),at_u(7),at_u(12))=
+    av_fault(ASBlock(at_u(64),at_u(7),at_u(1),ACClock(at_u(8),at_u(3)))))
+}
+example "AT02 store initializes exactly the second byte" {
+ assert(as_step(av_site(at_u(1),at_u(1),at_u(2),at_u(10),at_u(1),at_u(4)),ASBlock(at_u(64),at_u(7),at_u(1),ACClock(at_u(8),at_u(3))),av_spec(sc_n(2)),at_u(7),at_u(12))=
+    ASEffect(ASBlock(at_u(64),at_u(3079),at_u(3),ACClock(at_u(9),at_u(9))),ASHidden,af_true(),ACOrdinary))
+}
+example "AT02 same bits exchange publishes" {
+ assert(av_run(at_u(0),at_u(8),sc_n(6),at_u(7),at_u(0),at_u(7))=av_ok(at_u(7),ASOld(at_u(7)),af_true()))
+}
+example "AT02 exchange snapshots in place" {
+ assert(av_attempt(sc_n(6),ACSpec(sc_n(6),sc_n(5),sc_n(0),ACRegs(at_u(0),at_u(255),at_u(4),at_u(4),at_u(255)),at_u(9),af_true()),at_u(7),at_u(12))=av_ok(at_u(12),ASOld(at_u(7)),af_true()))
+}
+example "AT02 fault preserves maximum rank" {
+ assert(∀(x : BitVec64). ¬ac_room(ACClock(ptr107_max(),at_u(0)),x))
+}
+example "AT02 load delivers any current word once" {
+ assert(∀(v : BitVec64). av_run(at_u(0),at_u(8),sc_n(1),v,at_u(0),at_u(0))=
+   av_ok(v,ASOld(v),af_false()))
+}
+example "AT02 store hides every prior word" {
+ assert(∀(v : BitVec64). ∀(y : BitVec64).
+    av_run(at_u(0),at_u(8),sc_n(2),v,at_u(0),y)=av_ok(y,ASHidden,af_true()))
+}
+example "AT02 exchange refines AT05" {
+ assert(∀(v : BitVec64). ∀(y : BitVec64).
+    av_run(at_u(0),at_u(8),sc_n(6),v,at_u(0),y)=av_ok(y,ASOld(v),af_true()) ∧
+    ax_word(sc_n(6),ASWord(v,at_u(3)),at_u(0),y,at_u(9))=ASWord(y,at_u(9)))
+}

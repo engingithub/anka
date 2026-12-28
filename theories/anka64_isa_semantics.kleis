@@ -57,6 +57,7 @@ define op_pfunc = bvconst(47, 8)
 define op_pcall = bvconst(49, 8)
 define op_parg = bvconst(51, 8)
 define op_pva = bvconst(53, 8)
+define op_pat = bvconst(54, 8)
 define op_b = bvconst(48, 8)
 define op_call = bvconst(50, 8)
 define op_ret = bvconst(56, 8)
@@ -67,7 +68,7 @@ define op_halt = bvconst(62, 8)
 
 // ─── Format classification ──────────────────────────
 
-// Format R: add, sub, and, or, xor, shl, shr, asr, mul, div, rem, cmp, mov, udiv, urem, addv, subv, mulv, shlv, lslv, asrv, lsrv, pmov, padd, pread, pwrite, pva
+// Format R: add, sub, and, or, xor, shl, shr, asr, mul, div, rem, cmp, mov, udiv, urem, addv, subv, mulv, shlv, lslv, asrv, lsrv, pmov, padd, pread, pwrite, pva, pat
 // Format I: addi, subi, andi, ori, xori, cmpi, movi, ldh, sth, ld, st, lea, xchg, ldb, stb, pload, pstore, plocal, parg
 // Format B: pfunc, b, call
 // Format S: pframe, punframe, pcall, ret, trap, eret, nop, halt
@@ -90,6 +91,7 @@ define has_store_effect(op : BitVec8) =
 
 define has_atomic_effect(op : BitVec8) =
     op = op_xchg
+    ∨     op = op_pat
 
 define has_no_memory_effect(op : BitVec8) =
     op = op_add
@@ -243,4 +245,4 @@ example "ALU and self is identity" {
     )
 }
 
-// Total instructions in table: 57
+// Total instructions in table: 58

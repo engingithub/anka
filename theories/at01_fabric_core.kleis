@@ -1,0 +1,48 @@
+// AT01.2. Proposed protected operation only. One coherent snapshot.
+// One witness must contain all rights. No union across capabilities.
+import "at01_authority.kleis"
+
+define af_true() = at_u(1)=at_u(1)
+define af_false() = at_u(1)=at_u(0)
+define af_bit(b : Bool) = if b then at_yes() else at_no()
+// Permission encoding in state.rs. R=1 W=2 X=4 ATOMIC=8 SEAL=16.
+define af_rights(mask : BitVec64, op : BitVec64) =
+    bvule(mask,at_u(31)) ∧ bvand(mask,at_u(8))=at_u(8) ∧
+    at_rights(op,bvand(mask,at_u(3)),at_yes())
+
+data AFGrant = AFGrant(domain : BitVec64,object : BitVec64,generation : BitVec64,
+    start : BitVec64,length : BitVec64,mask : BitVec64,epoch : BitVec64)
+data AFMap = AFMap(object : BitVec64,generation : BitVec64,size : BitVec64,
+    physical : BitVec64,capacity : BitVec64,active : Bool,coherent : Bool,heap : Bool)
+data AFRequest = AFRequest(domain : BitVec64,object : BitVec64,generation : BitVec64,
+    offset : BitVec64,width : BitVec64,op : BitVec64,epoch : BitVec64)
+
+// Object generation may be zero. Epoch is a proposed revocation stamp
+// for the selected grant, separate from allocation and object generations.
+define af_cover(start : BitVec64,len : BitVec64,off : BitVec64,w : BitVec64) =
+    bvule(start,off) ∧ app107_range_valid(bvsub(off,start),len,w)
+define af_access(q : AFRequest,g : AFGrant,m : AFMap,private_route : Bool) =
+ match q { AFRequest(d,i,v,o,w,k,e) => match g { AFGrant(a,b,c,s,n,p,r) =>
+ match m { AFMap(j,h,z,f,t,l,y,u) =>
+    d=a ∧ i=b ∧ i=j ∧ v=c ∧ v=h ∧ e=r ∧ l ∧ y ∧ u=private_route ∧
+    af_rights(p,k) ∧ app107_range_valid(s,z,n) ∧ af_cover(s,n,o,w) ∧
+    app107_range_valid(o,z,w) ∧ app107_range_valid(f,t,z) ∧
+    (at_scalar_width(w) ∨ w=at_u(16)) ∧
+    at_natural(o,w) ∧ at_natural(bvadd(f,o),w) } } }
+
+// The actual request is built from the descriptor and current row. The
+// snapshot supplies the requested stamp and object identity from issue.
+// at_admit remains the R1 projection. Its Fabric inputs here are derived.
+data AFView = AFView(slot : BitVec64,generation : BitVec64,lo : BitVec64,
+    hi : BitVec64,pos : BitVec64,rights : BitVec64,requested : BitVec64)
+data AFRow = AFRow(slot : BitVec64,generation : BitVec64,base : BitVec64,
+    length : BitVec64,rights : BitVec64)
+define af_bound(q : AFRequest,g : AFGrant,m : AFMap,route : Bool,
+    view : AFView,row : AFRow,kind : BitVec64,auth : Bool) =
+ match q { AFRequest(d,i,v,o,w,k,e) => match g { AFGrant(a,b,c,s,n,p,r) =>
+ match m { AFMap(j,h,z,f,t,l,y,u) => match view { AFView(x,pg,lo,hi,pos,pr,rq) =>
+ match row { AFRow(slot,gen,base,extent,rr) =>
+    o=bvadd(base,pos) ∧ bvule(rr,at_u(3)) ∧ bvand(pr,rr)=pr ∧
+    at_admit(x,pg,slot,gen,at_yes(),af_bit(auth),base,extent,lo,hi,pos,w,
+      k,pr,af_bit(bvand(p,at_u(8))=at_u(8)),af_bit(af_access(q,g,m,route)),
+      kind,rq,z,bvadd(f,o)) } } } } }

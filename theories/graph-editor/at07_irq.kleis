@@ -1,0 +1,31 @@
+// AT07 control projection. Start after a_issue b_issue.
+// See docs/ATOMICS.md for omitted places and the independent replay.
+define graph_domain = "petri_net"
+
+define graph_components = [
+    ["i_ready", "pn_source_place", "SourcePlace", 90, 110, 0, [1]],
+    ["i_issue", "pn_transition", "Transition", 310, 110, 0, []],
+    ["i_pin", "pn_place", "Place", 530, 110, 0, [0, 0]],
+    ["i_pin_commit", "pn_transition", "Transition", 750, 110, 0, []],
+    ["running", "pn_place", "Place", 310, 310, 0, [1, 0]],
+    ["a_pin", "pn_source_place", "SourcePlace", 90, 510, 0, [1]],
+    ["a_pin_commit", "pn_transition", "Transition", 310, 510, 0, []],
+    ["a_ok", "pn_sink_place", "SinkPlace", 530, 510, 0, [0, 0]],
+    ["b_pin", "pn_source_place", "SourcePlace", 90, 710, 0, [1]],
+    ["b_pin_commit", "pn_transition", "Transition", 310, 710, 0, []],
+    ["b_ok", "pn_sink_place", "SinkPlace", 530, 710, 0, [0, 0]]
+]
+
+define graph_nets = [
+    ["n0", [["a_pin", "right"], ["a_pin_commit", "left"]], []],
+    ["n1", [["a_pin_commit", "left"], ["running", "left"]], []],
+    ["n2", [["a_pin_commit", "right"], ["a_ok", "left"]], []],
+    ["n3", [["b_pin", "right"], ["b_pin_commit", "left"]], []],
+    ["n4", [["b_pin_commit", "right"], ["b_ok", "left"]], []],
+    ["n5", [["i_issue", "right"], ["i_pin", "left"]], []],
+    ["n6", [["i_pin", "right"], ["i_pin_commit", "left"]], []],
+    ["n7", [["i_pin_commit", "bottom"], ["running", "right"]], []],
+    ["n8", [["i_ready", "right"], ["i_issue", "left"]], []],
+    ["n9", [["running", "bottom"], ["a_pin_commit", "top"]], []],
+    ["n10", [["running", "top"], ["i_issue", "bottom"]], []]
+]

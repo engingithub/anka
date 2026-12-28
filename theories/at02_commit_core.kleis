@@ -1,0 +1,67 @@
+// R4. One protected terminal operation at the SC arbitration point.
+// Semantic identifiers, not opcode encodings. Reuse the AT05 codes:
+// 1 load, 2 store, 3 strong CAS, 5 add, 6 exchange, 7 sub, 10 weak CAS.
+// 11 AND, 12 OR, 13 XOR, 14 NAND, 15/16 signed min/max, 17/18 unsigned.
+// 20/21 reserved for AT06 checked forward/back displacement.
+import "at05_execution_core.kleis"
+
+define ac_cas(k : BitVec8) = (k=sc_n(3)) ∨ (k=sc_n(10))
+define ac_basic(k : BitVec8) =
+ k=sc_n(1) ∨ k=sc_n(2) ∨ k=sc_n(6) ∨ ac_cas(k)
+define ac_scalar(k : BitVec8) =
+ ac_basic(k) ∨ k=sc_n(5) ∨ k=sc_n(7) ∨ (bvuge(k,sc_n(11)) ∧ bvule(k,sc_n(18)))
+define ac_need(k : BitVec8) =
+ if k=sc_n(1) then at_u(1) else if k=sc_n(2) then at_u(2) else at_u(3)
+define ac_order(k : BitVec8,o : BitVec8,f : BitVec8) =
+ if ac_cas(k) then sc_cas(o,f) else
+ f=sc_n(0) ∧ sc_order((if k=sc_n(1) ∨ k=sc_n(2) then k else sc_n(3)),o)
+define ac_write(k : BitVec8,equal : Bool) = k≠sc_n(1) ∧ (¬ac_cas(k) ∨ equal)
+
+// Registers are logical slots. 255 marks an absent operand. Scalar inputs
+// are decoded as untagged words. Pair results use TC107 even register starts.
+data ACRegs = ACRegs(address : BitVec64,expected : BitVec64,desired : BitVec64,
+    result : BitVec64,flag : BitVec64)
+define ac_none() = at_u(255)
+define ac_away(r : BitVec64,a : BitVec64) = r≠a ∧ r≠bvadd(a,at_u(1))
+define ac_lane(r : BitVec64,a : BitVec64,pair : Bool) =
+ ac_away(r,a) ∧ (if pair then kind107_pair(r) else bvule(r,at_u(12)))
+define ac_registers(regs : ACRegs,k : BitVec8,pair : Bool,same : Bool) =
+ match regs { ACRegs(a,x,y,r,b) =>
+ kind107_pair(a) ∧
+ (if ac_cas(k) then ac_lane(x,a,pair) ∧ (x≠y ∨ same) else x=ac_none()) ∧
+ (if k=sc_n(1) then y=ac_none() else ac_lane(y,a,pair ∧ ac_basic(k))) ∧
+ (if k=sc_n(2) then r=ac_none() else ac_lane(r,a,pair)) ∧
+ (if ac_cas(k) then ac_lane(b,a,af_false()) ∧
+    (if pair then ac_away(b,r) ∧ ac_away(b,x) ∧ ac_away(b,y) else b≠r)
+  else b=ac_none()) }
+
+// Shared route and private terminal receipt. Private charges are released
+// exactly as in AT01.1 even on a terminal operand fault.
+data ACSite = ACPublic(q : AFRequest,g : AFGrant,m : AFMap,v : AFView,row : AFRow,
+    actual : BitVec64,auth : Bool) |
+ ACPrivate(lease : AHLease,serial : BitVec64,binding : AHBinding,grant : AFGrant,
+    snapshot : AHSnapshot,cancelled : Bool)
+data ACDrain = ACOrdinary | ACReleased(after : AHLease)
+data ACGate = ACGate(request : AFRequest,physical : BitVec64,kind : BitVec64,
+    permit : Bool,receipt : ACDrain)
+define ac_base(m : AFMap) = match m { AFMap(i,h,z,p,c,l,y,u) => p }
+define ac_kind(s : AHSnapshot) = match s { AHSnapshot(u,d,j,c,h,l,n,y,z,k,f) => k }
+define ac_resolve(site : ACSite) = match site {
+ ACPublic(q,g,m,v,r,k,a) =>
+    ACGate(q,ac_base(m),k,af_bound(q,g,m,af_false(),v,r,k,a),ACOrdinary) |
+ ACPrivate(t,i,b,g,s,c) => match b { AHBinding(q,v,r,m,o,a,h) =>
+    match ah_end(t,i,b,g,s,af_true(),c) { AHResult(next,ok) =>
+      ACGate(q,ac_base(m),ac_kind(s),ok,ACReleased(next)) } } }
+
+// Ranks describe one stream of globally serialized effects. A read
+// consumes one rank without changing the prior writer stamp.
+data ACClock = ACClock(rank : BitVec64,writer : BitVec64)
+data ACSpec = ACSpec(code : BitVec8,success : BitVec8,failure : BitVec8,
+    registers : ACRegs,limit : BitVec64,precommit : Bool)
+define ac_room(t : ACClock,limit : BitVec64) = match t { ACClock(r,h) =>
+ bvule(h,r) ∧ bvult(r,limit) }
+define ac_tick(t : ACClock,write : Bool) = match t { ACClock(r,h) =>
+ ACClock(bvadd(r,at_u(1)),(if write then bvadd(r,at_u(1)) else h)) }
+define ac_allowed(s : ACSpec,t : ACClock,need : BitVec64,pair : Bool,same : Bool) =
+ match s { ACSpec(k,o,f,regs,n,pre) =>
+ pre ∧ need=ac_need(k) ∧ ac_order(k,o,f) ∧ ac_room(t,n) ∧ ac_registers(regs,k,pair,same) }

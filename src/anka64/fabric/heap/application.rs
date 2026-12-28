@@ -168,6 +168,8 @@ impl Fabric {
         if write && live.row.planned_rights != Permissions::RW {
             return Err(HeapError::Pointer(crate::anka64::scoped_pointers::PointerError::Rights));
         }
+        let base=live.row.extents.physical.base.checked_add(live.pointer.position()).ok_or(HeapError::Size)?;
+        if self.atomic_overlap(base,length) {return Err(HeapError::Busy);}
         if length > 4096 || length > live.pointer.available() {
             return Err(HeapError::Size);
         }

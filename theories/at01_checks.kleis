@@ -1,0 +1,184 @@
+import "at01_authority.kleis"
+
+example "AT01 every RMW needs both rights" {
+ assert(∀(r : BitVec64). at_rights(at_u(3),r,at_yes()) → (r=at_u(3)))
+}
+example "AT01 pointer admission implies full cell" {
+ assert(∀(w : BitVec64). ∀(o : BitVec64). ∀(n : BitVec64). ∀(p : BitVec64).
+    at_shape(at_u(2),at_u(2),w,o,n,p) → ((w=at_u(16)) ∧ kind107_cell(o,n)))
+}
+example "AT01 no scalar access to pointer storage" {
+ assert(∀(w : BitVec64). ∀(o : BitVec64). ∀(n : BitVec64). ∀(p : BitVec64).
+    ¬at_shape(at_u(2),at_u(1),w,o,n,p))
+}
+
+example "AT01 accept last word" {
+ assert(at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 accept load read only" {
+ assert(at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(1),at_u(1),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 accept store write only" {
+ assert(at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(2),at_u(2),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 accept byte" {
+ assert(at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(31),at_u(1),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(71)))
+}
+example "AT01 accept half" {
+ assert(at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(30),at_u(2),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(70)))
+}
+example "AT01 accept word" {
+ assert(at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(28),at_u(4),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(68)))
+}
+example "AT01 accept whole pointer" {
+ assert(at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(16),at_u(16),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(2),at_u(2),at_u(48),at_u(64)))
+}
+example "AT01 accept resolved alignment" {
+ assert(at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(12),at_u(32),at_u(8),at_u(32),at_u(20),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject stale generation" {
+ assert(¬at_admit(at_u(1),at_u(1),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject wrong allocation" {
+ assert(¬at_admit(at_u(2),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject dead" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_no(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject forged" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_no(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject allocation wraps" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    ptr107_max(),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject outside object" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(47),at_u(64)))
+}
+example "AT01 reject before view" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(0),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject past view" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(31),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject one past" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(32),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject object misalignment" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(23),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject physical misalignment" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(65)))
+}
+example "AT01 reject physical end wraps" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),bvsub(ptr107_max(),at_u(7))))
+}
+example "AT01 reject zero width" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(0),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject unsupported width" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(16),at_u(3),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject scalar 128" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(16),at_u(16),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject scalar aliases pointer" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(2),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject pointer aliases scalar" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(16),at_u(16),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(1),at_u(2),at_u(48),at_u(64)))
+}
+example "AT01 reject half pointer" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(2),at_u(2),at_u(48),at_u(64)))
+}
+example "AT01 reject unknown kind" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_yes(),at_u(3),at_u(3),at_u(48),at_u(64)))
+}
+example "AT01 reject load write only" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(1),at_u(2),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject store read only" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(2),at_u(1),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject CAS read only" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(1),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject CAS write only" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(2),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject no atomic grant" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_no(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject revoked at commit" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(3),at_u(3),at_yes(),at_no(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}
+example "AT01 reject unknown op" {
+ assert(¬at_admit(at_u(1),at_u(2),at_u(1),at_u(2),at_yes(),at_yes(),
+    at_u(16),at_u(32),at_u(8),at_u(32),at_u(24),at_u(8),
+    at_u(0),at_u(3),at_yes(),at_yes(),at_u(1),at_u(1),at_u(48),at_u(64)))
+}

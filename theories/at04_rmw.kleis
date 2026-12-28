@@ -1,0 +1,357 @@
+import "at02_vectors_core.kleis"
+
+example "AT04 1 byte add overflow" {
+ assert(av_run(at_u(0),at_u(1),sc_n(5),at_u(1311768467463790335),at_u(0),at_u(7296712110040770305))=
+    av_ok(at_u(1311768467463790080),ASOld(at_u(255)),af_true()))
+}
+example "AT04 1 byte subtract underflow" {
+ assert(av_run(at_u(0),at_u(1),sc_n(7),at_u(1311768467463790080),at_u(0),at_u(7296712110040770305))=
+    av_ok(at_u(1311768467463790335),ASOld(at_u(0)),af_true()))
+}
+example "AT04 1 byte AND" {
+ assert(av_run(at_u(0),at_u(1),sc_n(11),at_u(1311768467463790250),at_u(0),at_u(7296712110040770508))=
+    av_ok(at_u(1311768467463790216),ASOld(at_u(170)),af_true()))
+}
+example "AT04 1 byte OR" {
+ assert(av_run(at_u(0),at_u(1),sc_n(12),at_u(1311768467463790250),at_u(0),at_u(7296712110040770508))=
+    av_ok(at_u(1311768467463790318),ASOld(at_u(170)),af_true()))
+}
+example "AT04 1 byte XOR" {
+ assert(av_run(at_u(0),at_u(1),sc_n(13),at_u(1311768467463790250),at_u(0),at_u(7296712110040770508))=
+    av_ok(at_u(1311768467463790182),ASOld(at_u(170)),af_true()))
+}
+example "AT04 1 byte NAND" {
+ assert(av_run(at_u(0),at_u(1),sc_n(14),at_u(1311768467463790250),at_u(0),at_u(7296712110040770508))=
+    av_ok(at_u(1311768467463790199),ASOld(at_u(170)),af_true()))
+}
+example "AT04 1 byte signed min" {
+ assert(av_run(at_u(0),at_u(1),sc_n(15),at_u(1311768467463790208),at_u(0),at_u(7296712110040770431))=
+    av_ok(at_u(1311768467463790208),ASOld(at_u(128)),af_true()))
+}
+example "AT04 1 byte signed max" {
+ assert(av_run(at_u(0),at_u(1),sc_n(16),at_u(1311768467463790208),at_u(0),at_u(7296712110040770431))=
+    av_ok(at_u(1311768467463790207),ASOld(at_u(128)),af_true()))
+}
+example "AT04 1 byte unsigned min" {
+ assert(av_run(at_u(0),at_u(1),sc_n(17),at_u(1311768467463790208),at_u(0),at_u(7296712110040770431))=
+    av_ok(at_u(1311768467463790207),ASOld(at_u(128)),af_true()))
+}
+example "AT04 1 byte unsigned max" {
+ assert(av_run(at_u(0),at_u(1),sc_n(18),at_u(1311768467463790208),at_u(0),at_u(7296712110040770431))=
+    av_ok(at_u(1311768467463790208),ASOld(at_u(128)),af_true()))
+}
+example "AT04 1 byte negative min" {
+ assert(av_run(at_u(0),at_u(1),sc_n(15),at_u(1311768467463790335),at_u(0),at_u(7296712110040770432))=
+    av_ok(at_u(1311768467463790208),ASOld(at_u(255)),af_true()))
+}
+example "AT04 1 byte negative max" {
+ assert(av_run(at_u(0),at_u(1),sc_n(16),at_u(1311768467463790335),at_u(0),at_u(7296712110040770432))=
+    av_ok(at_u(1311768467463790335),ASOld(at_u(255)),af_true()))
+}
+example "AT04 1 byte unsigned min zero" {
+ assert(av_run(at_u(0),at_u(1),sc_n(17),at_u(1311768467463790335),at_u(0),at_u(7296712110040770304))=
+    av_ok(at_u(1311768467463790080),ASOld(at_u(255)),af_true()))
+}
+example "AT04 1 byte unsigned max reverse" {
+ assert(av_run(at_u(0),at_u(1),sc_n(18),at_u(1311768467463790080),at_u(0),at_u(7296712110040770559))=
+    av_ok(at_u(1311768467463790335),ASOld(at_u(0)),af_true()))
+}
+example "AT04 1 byte add signed boundary" {
+ assert(av_run(at_u(0),at_u(1),sc_n(5),at_u(1311768467463790207),at_u(0),at_u(7296712110040770305))=
+    av_ok(at_u(1311768467463790208),ASOld(at_u(127)),af_true()))
+}
+example "AT04 1 byte sub signed boundary" {
+ assert(av_run(at_u(0),at_u(1),sc_n(7),at_u(1311768467463790208),at_u(0),at_u(7296712110040770305))=
+    av_ok(at_u(1311768467463790207),ASOld(at_u(128)),af_true()))
+}
+example "AT04 1 byte  modular inverse" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64).
+    as_calc(sc_n(7),as_calc(sc_n(5),a,b,at_u(1)),b,at_u(1))=as_clip(a,at_u(1)))
+}
+example "AT04 1 byte  signed order by sign extension" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64).
+    as_less(as_clip(a,at_u(1)),as_clip(b,at_u(1)),at_u(1))=
+    bvslt(bvshl(a,at_u(56)),bvshl(b,at_u(56))))
+}
+example "AT04 1 byte  NAND complement" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64).
+    as_calc(sc_n(14),a,b,at_u(1))=bvand(bvnot(bvand(a,b)),at_u(255)))
+}
+example "AT04 2 byte add overflow" {
+ assert(av_run(at_u(0),at_u(2),sc_n(5),at_u(1311768467463798783),at_u(0),at_u(7296712110040743937))=
+    av_ok(at_u(1311768467463733248),ASOld(at_u(65535)),af_true()))
+}
+example "AT04 2 byte subtract underflow" {
+ assert(av_run(at_u(0),at_u(2),sc_n(7),at_u(1311768467463733248),at_u(0),at_u(7296712110040743937))=
+    av_ok(at_u(1311768467463798783),ASOld(at_u(0)),af_true()))
+}
+example "AT04 2 byte AND" {
+ assert(av_run(at_u(0),at_u(2),sc_n(11),at_u(1311768467463733418),at_u(0),at_u(7296712110040744140))=
+    av_ok(at_u(1311768467463733384),ASOld(at_u(170)),af_true()))
+}
+example "AT04 2 byte OR" {
+ assert(av_run(at_u(0),at_u(2),sc_n(12),at_u(1311768467463733418),at_u(0),at_u(7296712110040744140))=
+    av_ok(at_u(1311768467463733486),ASOld(at_u(170)),af_true()))
+}
+example "AT04 2 byte XOR" {
+ assert(av_run(at_u(0),at_u(2),sc_n(13),at_u(1311768467463733418),at_u(0),at_u(7296712110040744140))=
+    av_ok(at_u(1311768467463733350),ASOld(at_u(170)),af_true()))
+}
+example "AT04 2 byte NAND" {
+ assert(av_run(at_u(0),at_u(2),sc_n(14),at_u(1311768467463733418),at_u(0),at_u(7296712110040744140))=
+    av_ok(at_u(1311768467463798647),ASOld(at_u(170)),af_true()))
+}
+example "AT04 2 byte signed min" {
+ assert(av_run(at_u(0),at_u(2),sc_n(15),at_u(1311768467463766016),at_u(0),at_u(7296712110040776703))=
+    av_ok(at_u(1311768467463766016),ASOld(at_u(32768)),af_true()))
+}
+example "AT04 2 byte signed max" {
+ assert(av_run(at_u(0),at_u(2),sc_n(16),at_u(1311768467463766016),at_u(0),at_u(7296712110040776703))=
+    av_ok(at_u(1311768467463766015),ASOld(at_u(32768)),af_true()))
+}
+example "AT04 2 byte unsigned min" {
+ assert(av_run(at_u(0),at_u(2),sc_n(17),at_u(1311768467463766016),at_u(0),at_u(7296712110040776703))=
+    av_ok(at_u(1311768467463766015),ASOld(at_u(32768)),af_true()))
+}
+example "AT04 2 byte unsigned max" {
+ assert(av_run(at_u(0),at_u(2),sc_n(18),at_u(1311768467463766016),at_u(0),at_u(7296712110040776703))=
+    av_ok(at_u(1311768467463766016),ASOld(at_u(32768)),af_true()))
+}
+example "AT04 2 byte negative min" {
+ assert(av_run(at_u(0),at_u(2),sc_n(15),at_u(1311768467463798783),at_u(0),at_u(7296712110040776704))=
+    av_ok(at_u(1311768467463766016),ASOld(at_u(65535)),af_true()))
+}
+example "AT04 2 byte negative max" {
+ assert(av_run(at_u(0),at_u(2),sc_n(16),at_u(1311768467463798783),at_u(0),at_u(7296712110040776704))=
+    av_ok(at_u(1311768467463798783),ASOld(at_u(65535)),af_true()))
+}
+example "AT04 2 byte unsigned min zero" {
+ assert(av_run(at_u(0),at_u(2),sc_n(17),at_u(1311768467463798783),at_u(0),at_u(7296712110040743936))=
+    av_ok(at_u(1311768467463733248),ASOld(at_u(65535)),af_true()))
+}
+example "AT04 2 byte unsigned max reverse" {
+ assert(av_run(at_u(0),at_u(2),sc_n(18),at_u(1311768467463733248),at_u(0),at_u(7296712110040809471))=
+    av_ok(at_u(1311768467463798783),ASOld(at_u(0)),af_true()))
+}
+example "AT04 2 byte add signed boundary" {
+ assert(av_run(at_u(0),at_u(2),sc_n(5),at_u(1311768467463766015),at_u(0),at_u(7296712110040743937))=
+    av_ok(at_u(1311768467463766016),ASOld(at_u(32767)),af_true()))
+}
+example "AT04 2 byte sub signed boundary" {
+ assert(av_run(at_u(0),at_u(2),sc_n(7),at_u(1311768467463766016),at_u(0),at_u(7296712110040743937))=
+    av_ok(at_u(1311768467463766015),ASOld(at_u(32768)),af_true()))
+}
+example "AT04 2 byte  modular inverse" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64).
+    as_calc(sc_n(7),as_calc(sc_n(5),a,b,at_u(2)),b,at_u(2))=as_clip(a,at_u(2)))
+}
+example "AT04 2 byte  signed order by sign extension" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64).
+    as_less(as_clip(a,at_u(2)),as_clip(b,at_u(2)),at_u(2))=
+    bvslt(bvshl(a,at_u(48)),bvshl(b,at_u(48))))
+}
+example "AT04 2 byte  NAND complement" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64).
+    as_calc(sc_n(14),a,b,at_u(2))=bvand(bvnot(bvand(a,b)),at_u(65535)))
+}
+example "AT04 4 byte add overflow" {
+ assert(av_run(at_u(0),at_u(4),sc_n(5),at_u(1311768469162688511),at_u(0),at_u(7296712109449019393))=
+    av_ok(at_u(1311768464867721216),ASOld(at_u(4294967295)),af_true()))
+}
+example "AT04 4 byte subtract underflow" {
+ assert(av_run(at_u(0),at_u(4),sc_n(7),at_u(1311768464867721216),at_u(0),at_u(7296712109449019393))=
+    av_ok(at_u(1311768469162688511),ASOld(at_u(0)),af_true()))
+}
+example "AT04 4 byte AND" {
+ assert(av_run(at_u(0),at_u(4),sc_n(11),at_u(1311768464867721386),at_u(0),at_u(7296712109449019596))=
+    av_ok(at_u(1311768464867721352),ASOld(at_u(170)),af_true()))
+}
+example "AT04 4 byte OR" {
+ assert(av_run(at_u(0),at_u(4),sc_n(12),at_u(1311768464867721386),at_u(0),at_u(7296712109449019596))=
+    av_ok(at_u(1311768464867721454),ASOld(at_u(170)),af_true()))
+}
+example "AT04 4 byte XOR" {
+ assert(av_run(at_u(0),at_u(4),sc_n(13),at_u(1311768464867721386),at_u(0),at_u(7296712109449019596))=
+    av_ok(at_u(1311768464867721318),ASOld(at_u(170)),af_true()))
+}
+example "AT04 4 byte NAND" {
+ assert(av_run(at_u(0),at_u(4),sc_n(14),at_u(1311768464867721386),at_u(0),at_u(7296712109449019596))=
+    av_ok(at_u(1311768469162688375),ASOld(at_u(170)),af_true()))
+}
+example "AT04 4 byte signed min" {
+ assert(av_run(at_u(0),at_u(4),sc_n(15),at_u(1311768467015204864),at_u(0),at_u(7296712111596503039))=
+    av_ok(at_u(1311768467015204864),ASOld(at_u(2147483648)),af_true()))
+}
+example "AT04 4 byte signed max" {
+ assert(av_run(at_u(0),at_u(4),sc_n(16),at_u(1311768467015204864),at_u(0),at_u(7296712111596503039))=
+    av_ok(at_u(1311768467015204863),ASOld(at_u(2147483648)),af_true()))
+}
+example "AT04 4 byte unsigned min" {
+ assert(av_run(at_u(0),at_u(4),sc_n(17),at_u(1311768467015204864),at_u(0),at_u(7296712111596503039))=
+    av_ok(at_u(1311768467015204863),ASOld(at_u(2147483648)),af_true()))
+}
+example "AT04 4 byte unsigned max" {
+ assert(av_run(at_u(0),at_u(4),sc_n(18),at_u(1311768467015204864),at_u(0),at_u(7296712111596503039))=
+    av_ok(at_u(1311768467015204864),ASOld(at_u(2147483648)),af_true()))
+}
+example "AT04 4 byte negative min" {
+ assert(av_run(at_u(0),at_u(4),sc_n(15),at_u(1311768469162688511),at_u(0),at_u(7296712111596503040))=
+    av_ok(at_u(1311768467015204864),ASOld(at_u(4294967295)),af_true()))
+}
+example "AT04 4 byte negative max" {
+ assert(av_run(at_u(0),at_u(4),sc_n(16),at_u(1311768469162688511),at_u(0),at_u(7296712111596503040))=
+    av_ok(at_u(1311768469162688511),ASOld(at_u(4294967295)),af_true()))
+}
+example "AT04 4 byte unsigned min zero" {
+ assert(av_run(at_u(0),at_u(4),sc_n(17),at_u(1311768469162688511),at_u(0),at_u(7296712109449019392))=
+    av_ok(at_u(1311768464867721216),ASOld(at_u(4294967295)),af_true()))
+}
+example "AT04 4 byte unsigned max reverse" {
+ assert(av_run(at_u(0),at_u(4),sc_n(18),at_u(1311768464867721216),at_u(0),at_u(7296712113743986687))=
+    av_ok(at_u(1311768469162688511),ASOld(at_u(0)),af_true()))
+}
+example "AT04 4 byte add signed boundary" {
+ assert(av_run(at_u(0),at_u(4),sc_n(5),at_u(1311768467015204863),at_u(0),at_u(7296712109449019393))=
+    av_ok(at_u(1311768467015204864),ASOld(at_u(2147483647)),af_true()))
+}
+example "AT04 4 byte sub signed boundary" {
+ assert(av_run(at_u(0),at_u(4),sc_n(7),at_u(1311768467015204864),at_u(0),at_u(7296712109449019393))=
+    av_ok(at_u(1311768467015204863),ASOld(at_u(2147483648)),af_true()))
+}
+example "AT04 4 byte  modular inverse" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64).
+    as_calc(sc_n(7),as_calc(sc_n(5),a,b,at_u(4)),b,at_u(4))=as_clip(a,at_u(4)))
+}
+example "AT04 4 byte  signed order by sign extension" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64).
+    as_less(as_clip(a,at_u(4)),as_clip(b,at_u(4)),at_u(4))=
+    bvslt(bvshl(a,at_u(32)),bvshl(b,at_u(32))))
+}
+example "AT04 4 byte  NAND complement" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64).
+    as_calc(sc_n(14),a,b,at_u(4))=bvand(bvnot(bvand(a,b)),at_u(4294967295)))
+}
+example "AT04 8 byte add overflow" {
+ assert(av_run(at_u(0),at_u(8),sc_n(5),bvnot(at_u(0)),at_u(0),at_u(1))=
+    av_ok(at_u(0),ASOld(bvnot(at_u(0))),af_true()))
+}
+example "AT04 8 byte subtract underflow" {
+ assert(av_run(at_u(0),at_u(8),sc_n(7),at_u(0),at_u(0),at_u(1))=
+    av_ok(bvnot(at_u(0)),ASOld(at_u(0)),af_true()))
+}
+example "AT04 8 byte AND" {
+ assert(av_run(at_u(0),at_u(8),sc_n(11),at_u(170),at_u(0),at_u(204))=
+    av_ok(at_u(136),ASOld(at_u(170)),af_true()))
+}
+example "AT04 8 byte OR" {
+ assert(av_run(at_u(0),at_u(8),sc_n(12),at_u(170),at_u(0),at_u(204))=
+    av_ok(at_u(238),ASOld(at_u(170)),af_true()))
+}
+example "AT04 8 byte XOR" {
+ assert(av_run(at_u(0),at_u(8),sc_n(13),at_u(170),at_u(0),at_u(204))=
+    av_ok(at_u(102),ASOld(at_u(170)),af_true()))
+}
+example "AT04 8 byte NAND" {
+ assert(av_run(at_u(0),at_u(8),sc_n(14),at_u(170),at_u(0),at_u(204))=
+    av_ok(bvnot(at_u(136)),ASOld(at_u(170)),af_true()))
+}
+example "AT04 8 byte signed min" {
+ assert(av_run(at_u(0),at_u(8),sc_n(15),bvnot(at_u(9223372036854775807)),at_u(0),at_u(9223372036854775807))=
+    av_ok(bvnot(at_u(9223372036854775807)),ASOld(bvnot(at_u(9223372036854775807))),af_true()))
+}
+example "AT04 8 byte signed max" {
+ assert(av_run(at_u(0),at_u(8),sc_n(16),bvnot(at_u(9223372036854775807)),at_u(0),at_u(9223372036854775807))=
+    av_ok(at_u(9223372036854775807),ASOld(bvnot(at_u(9223372036854775807))),af_true()))
+}
+example "AT04 8 byte unsigned min" {
+ assert(av_run(at_u(0),at_u(8),sc_n(17),bvnot(at_u(9223372036854775807)),at_u(0),at_u(9223372036854775807))=
+    av_ok(at_u(9223372036854775807),ASOld(bvnot(at_u(9223372036854775807))),af_true()))
+}
+example "AT04 8 byte unsigned max" {
+ assert(av_run(at_u(0),at_u(8),sc_n(18),bvnot(at_u(9223372036854775807)),at_u(0),at_u(9223372036854775807))=
+    av_ok(bvnot(at_u(9223372036854775807)),ASOld(bvnot(at_u(9223372036854775807))),af_true()))
+}
+example "AT04 8 byte negative min" {
+ assert(av_run(at_u(0),at_u(8),sc_n(15),bvnot(at_u(0)),at_u(0),bvnot(at_u(9223372036854775807)))=
+    av_ok(bvnot(at_u(9223372036854775807)),ASOld(bvnot(at_u(0))),af_true()))
+}
+example "AT04 8 byte negative max" {
+ assert(av_run(at_u(0),at_u(8),sc_n(16),bvnot(at_u(0)),at_u(0),bvnot(at_u(9223372036854775807)))=
+    av_ok(bvnot(at_u(0)),ASOld(bvnot(at_u(0))),af_true()))
+}
+example "AT04 8 byte unsigned min zero" {
+ assert(av_run(at_u(0),at_u(8),sc_n(17),bvnot(at_u(0)),at_u(0),at_u(0))=
+    av_ok(at_u(0),ASOld(bvnot(at_u(0))),af_true()))
+}
+example "AT04 8 byte unsigned max reverse" {
+ assert(av_run(at_u(0),at_u(8),sc_n(18),at_u(0),at_u(0),bvnot(at_u(0)))=
+    av_ok(bvnot(at_u(0)),ASOld(at_u(0)),af_true()))
+}
+example "AT04 8 byte add signed boundary" {
+ assert(av_run(at_u(0),at_u(8),sc_n(5),at_u(9223372036854775807),at_u(0),at_u(1))=
+    av_ok(bvnot(at_u(9223372036854775807)),ASOld(at_u(9223372036854775807)),af_true()))
+}
+example "AT04 8 byte sub signed boundary" {
+ assert(av_run(at_u(0),at_u(8),sc_n(7),bvnot(at_u(9223372036854775807)),at_u(0),at_u(1))=
+    av_ok(at_u(9223372036854775807),ASOld(bvnot(at_u(9223372036854775807))),af_true()))
+}
+example "AT04 8 byte  modular inverse" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64).
+    as_calc(sc_n(7),as_calc(sc_n(5),a,b,at_u(8)),b,at_u(8))=as_clip(a,at_u(8)))
+}
+example "AT04 8 byte  signed order by sign extension" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64).
+    as_less(as_clip(a,at_u(8)),as_clip(b,at_u(8)),at_u(8))=
+    bvslt(bvshl(a,at_u(0)),bvshl(b,at_u(0))))
+}
+example "AT04 8 byte  NAND complement" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64).
+    as_calc(sc_n(14),a,b,at_u(8))=bvand(bvnot(bvand(a,b)),bvnot(at_u(0))))
+}
+example "AT04 code 5 rejects write only" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(10),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(5)),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT04 code 7 rejects write only" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(10),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(7)),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT04 code 11 rejects write only" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(10),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(11)),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT04 code 12 rejects write only" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(10),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(12)),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT04 code 13 rejects write only" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(10),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(13)),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT04 code 14 rejects write only" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(10),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(14)),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT04 code 15 rejects write only" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(10),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(15)),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT04 code 16 rejects write only" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(10),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(16)),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT04 code 17 rejects write only" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(10),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(17)),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT04 code 18 rejects write only" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(10),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(18)),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT04 Boolean toggle canonical" {
+ assert(av_run(at_u(0),at_u(1),sc_n(13),at_u(1),at_u(0),at_u(1))=av_ok(at_u(0),ASOld(at_u(1)),af_true()))
+}
+example "AT04 two serialized updates" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64). ∀(c : BitVec64).
+    as_calc(sc_n(5),as_calc(sc_n(5),a,b,at_u(8)),c,at_u(8))=bvadd(a,bvadd(b,c)))
+}
+example "AT04 fetch add refines AT05" {
+ assert(∀(v : BitVec64). ∀(y : BitVec64).
+   av_run(at_u(0),at_u(8),sc_n(5),v,at_u(0),y)=av_ok(bvadd(v,y),ASOld(v),af_true()) ∧
+   ax_word(sc_n(5),ASWord(v,at_u(3)),at_u(0),y,at_u(9))=ASWord(bvadd(v,y),at_u(9)))
+}
+example "AT04 fetch sub refines AT05" {
+ assert(∀(v : BitVec64). ∀(y : BitVec64).
+   av_run(at_u(0),at_u(8),sc_n(7),v,at_u(0),y)=av_ok(bvsub(v,y),ASOld(v),af_true()) ∧
+   ax_word(sc_n(7),ASWord(v,at_u(3)),at_u(0),y,at_u(9))=ASWord(bvsub(v,y),at_u(9)))
+}

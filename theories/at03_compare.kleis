@@ -1,0 +1,169 @@
+import "at02_vectors_core.kleis"
+
+example "AT03 1 byte strong hit with truncation" {
+ assert(av_run(at_u(0),at_u(1),sc_n(3),at_u(1234605616436508552),at_u(5846291634863896456),at_u(33608038631023274))=
+    av_ok(at_u(1234605616436508586),ASCompared(at_u(136),af_true()),af_true()))
+}
+example "AT03 1 byte strong miss returns observed" {
+ assert(av_run(at_u(0),at_u(1),sc_n(3),at_u(1234605616436508552),at_u(0),at_u(33608038631023274))=
+    av_ok(at_u(1234605616436508552),ASCompared(at_u(136),af_false()),af_false()))
+}
+example "AT03 1 byte weak hit with truncation" {
+ assert(av_run(at_u(0),at_u(1),sc_n(10),at_u(1234605616436508552),at_u(5846291634863896456),at_u(33608038631023274))=
+    av_ok(at_u(1234605616436508586),ASCompared(at_u(136),af_true()),af_true()))
+}
+example "AT03 1 byte weak miss returns observed" {
+ assert(av_run(at_u(0),at_u(1),sc_n(10),at_u(1234605616436508552),at_u(0),at_u(33608038631023274))=
+    av_ok(at_u(1234605616436508552),ASCompared(at_u(136),af_false()),af_false()))
+}
+example "AT03 1 byte  identical replacement publishes" {
+ assert(av_run(at_u(0),at_u(1),sc_n(3),at_u(1234605616436508552),at_u(1234605616436508552),at_u(1234605616436508552))=
+    av_ok(at_u(1234605616436508552),ASCompared(at_u(136),af_true()),af_true()))
+}
+example "AT03 1 byte  high lane compare" {
+ assert(av_run(at_u(7),at_u(1),sc_n(3),at_u(1234605616436508552),at_u(17),at_u(255))=
+    av_ok(bvnot(at_u(62431076246194295)),ASCompared(at_u(17),af_true()),af_true()))
+}
+example "AT03 2 byte strong hit with truncation" {
+ assert(av_run(at_u(0),at_u(2),sc_n(3),at_u(1234605616436508552),at_u(5846291634863896456),at_u(33608038631023274))=
+    av_ok(at_u(1234605616436486826),ASCompared(at_u(30600),af_true()),af_true()))
+}
+example "AT03 2 byte strong miss returns observed" {
+ assert(av_run(at_u(0),at_u(2),sc_n(3),at_u(1234605616436508552),at_u(0),at_u(33608038631023274))=
+    av_ok(at_u(1234605616436508552),ASCompared(at_u(30600),af_false()),af_false()))
+}
+example "AT03 2 byte weak hit with truncation" {
+ assert(av_run(at_u(0),at_u(2),sc_n(10),at_u(1234605616436508552),at_u(5846291634863896456),at_u(33608038631023274))=
+    av_ok(at_u(1234605616436486826),ASCompared(at_u(30600),af_true()),af_true()))
+}
+example "AT03 2 byte weak miss returns observed" {
+ assert(av_run(at_u(0),at_u(2),sc_n(10),at_u(1234605616436508552),at_u(0),at_u(33608038631023274))=
+    av_ok(at_u(1234605616436508552),ASCompared(at_u(30600),af_false()),af_false()))
+}
+example "AT03 2 byte  identical replacement publishes" {
+ assert(av_run(at_u(0),at_u(2),sc_n(3),at_u(1234605616436508552),at_u(1234605616436508552),at_u(1234605616436508552))=
+    av_ok(at_u(1234605616436508552),ASCompared(at_u(30600),af_true()),af_true()))
+}
+example "AT03 2 byte  high lane compare" {
+ assert(av_run(at_u(6),at_u(2),sc_n(3),at_u(1234605616436508552),at_u(4386),at_u(65535))=
+    av_ok(bvnot(at_u(225106393139319)),ASCompared(at_u(4386),af_true()),af_true()))
+}
+example "AT03 4 byte strong hit with truncation" {
+ assert(av_run(at_u(0),at_u(4),sc_n(3),at_u(1234605616436508552),at_u(5846291634863896456),at_u(33608038631023274))=
+    av_ok(at_u(1234605616147931818),ASCompared(at_u(1432778632),af_true()),af_true()))
+}
+example "AT03 4 byte strong miss returns observed" {
+ assert(av_run(at_u(0),at_u(4),sc_n(3),at_u(1234605616436508552),at_u(0),at_u(33608038631023274))=
+    av_ok(at_u(1234605616436508552),ASCompared(at_u(1432778632),af_false()),af_false()))
+}
+example "AT03 4 byte weak hit with truncation" {
+ assert(av_run(at_u(0),at_u(4),sc_n(10),at_u(1234605616436508552),at_u(5846291634863896456),at_u(33608038631023274))=
+    av_ok(at_u(1234605616147931818),ASCompared(at_u(1432778632),af_true()),af_true()))
+}
+example "AT03 4 byte weak miss returns observed" {
+ assert(av_run(at_u(0),at_u(4),sc_n(10),at_u(1234605616436508552),at_u(0),at_u(33608038631023274))=
+    av_ok(at_u(1234605616436508552),ASCompared(at_u(1432778632),af_false()),af_false()))
+}
+example "AT03 4 byte  identical replacement publishes" {
+ assert(av_run(at_u(0),at_u(4),sc_n(3),at_u(1234605616436508552),at_u(1234605616436508552),at_u(1234605616436508552))=
+    av_ok(at_u(1234605616436508552),ASCompared(at_u(1432778632),af_true()),af_true()))
+}
+example "AT03 4 byte  high lane compare" {
+ assert(av_run(at_u(4),at_u(4),sc_n(3),at_u(1234605616436508552),at_u(287454020),at_u(4294967295))=
+    av_ok(bvnot(at_u(2862188663)),ASCompared(at_u(287454020),af_true()),af_true()))
+}
+example "AT03 8 byte strong hit with truncation" {
+ assert(av_run(at_u(0),at_u(8),sc_n(3),at_u(1234605616436508552),at_u(1234605616436508552),at_u(33608038631023274))=
+    av_ok(at_u(33608038631023274),ASCompared(at_u(1234605616436508552),af_true()),af_true()))
+}
+example "AT03 8 byte strong miss returns observed" {
+ assert(av_run(at_u(0),at_u(8),sc_n(3),at_u(1234605616436508552),at_u(0),at_u(33608038631023274))=
+    av_ok(at_u(1234605616436508552),ASCompared(at_u(1234605616436508552),af_false()),af_false()))
+}
+example "AT03 8 byte weak hit with truncation" {
+ assert(av_run(at_u(0),at_u(8),sc_n(10),at_u(1234605616436508552),at_u(1234605616436508552),at_u(33608038631023274))=
+    av_ok(at_u(33608038631023274),ASCompared(at_u(1234605616436508552),af_true()),af_true()))
+}
+example "AT03 8 byte weak miss returns observed" {
+ assert(av_run(at_u(0),at_u(8),sc_n(10),at_u(1234605616436508552),at_u(0),at_u(33608038631023274))=
+    av_ok(at_u(1234605616436508552),ASCompared(at_u(1234605616436508552),af_false()),af_false()))
+}
+example "AT03 8 byte  identical replacement publishes" {
+ assert(av_run(at_u(0),at_u(8),sc_n(3),at_u(1234605616436508552),at_u(1234605616436508552),at_u(1234605616436508552))=
+    av_ok(at_u(1234605616436508552),ASCompared(at_u(1234605616436508552),af_true()),af_true()))
+}
+example "AT03 8 byte  high lane compare" {
+ assert(av_run(at_u(0),at_u(8),sc_n(3),at_u(1234605616436508552),at_u(1234605616436508552),bvnot(at_u(0)))=
+    av_ok(bvnot(at_u(0)),ASCompared(at_u(1234605616436508552),af_true()),af_true()))
+}
+example "AT03 release failure" {
+ assert(av_attempt(sc_n(3),ACSpec(sc_n(3),sc_n(5),sc_n(3),av_regs(sc_n(3)),at_u(9),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT03 acqrel failure" {
+ assert(av_attempt(sc_n(3),ACSpec(sc_n(3),sc_n(5),sc_n(4),av_regs(sc_n(3)),at_u(9),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT03 missing failure" {
+ assert(av_attempt(sc_n(3),ACSpec(sc_n(3),sc_n(5),sc_n(0),av_regs(sc_n(3)),at_u(9),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT03 alias has inconsistent snapshots" {
+ assert(av_attempt(sc_n(3),ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(2),at_u(6),at_u(12)),at_u(9),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT03 two results overlap" {
+ assert(av_attempt(sc_n(3),ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(4),at_u(6),at_u(6)),at_u(9),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT03 address overwritten by flag" {
+ assert(av_attempt(sc_n(3),ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(4),at_u(6),at_u(1)),at_u(9),af_true()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT03 fault before match" {
+ assert(av_attempt(sc_n(3),ACSpec(sc_n(3),sc_n(5),sc_n(5),av_regs(sc_n(3)),at_u(9),af_false()),at_u(7),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT03 fault before mismatch" {
+ assert(av_attempt(sc_n(3),ACSpec(sc_n(3),sc_n(5),sc_n(5),av_regs(sc_n(3)),at_u(9),af_false()),at_u(8),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT03 same source snapshot" {
+ assert(av_attempt(sc_n(3),ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(2),at_u(6),at_u(12)),at_u(9),af_true()),at_u(7),at_u(7))=av_ok(at_u(7),ASCompared(at_u(7),af_true()),af_true()))
+}
+example "AT03 result aliases expected" {
+ assert(av_attempt(sc_n(3),ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(4),at_u(2),at_u(12)),at_u(9),af_true()),at_u(7),at_u(12))=av_ok(at_u(12),ASCompared(at_u(7),af_true()),af_true()))
+}
+example "AT03 result aliases desired on miss" {
+ assert(av_attempt(sc_n(3),ACSpec(sc_n(3),sc_n(1),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(4),at_u(4),at_u(12)),at_u(9),af_true()),at_u(8),at_u(12))=av_ok(at_u(7),ASCompared(at_u(7),af_false()),af_false()))
+}
+example "AT03 mismatch requires write" {
+ assert(as_step(av_site(at_u(0),at_u(8),at_u(3),at_u(9),at_u(1),at_u(4)),av_mem(at_u(7)),av_spec(sc_n(3)),at_u(8),at_u(12))=av_fault(av_mem(at_u(7))))
+}
+example "AT03 comparison never writes on miss" {
+ assert(∀(a : BitVec64). ∀(c : BitVec64). (a≠c) → (¬ac_write(sc_n(3),(a=c)) ∧ ¬ac_write(sc_n(10),(a=c))))
+}
+example "AT03 AT05 success update" {
+ assert(∀(a : BitVec64). ∀(v : BitVec64).
+    ax_word(sc_n(3),ASWord(a,at_u(3)),a,v,at_u(9))=ASWord(as_insert(a,at_u(0),at_u(8),v),at_u(9)))
+}
+example "AT03 heap terminal success" {
+ assert(as_step(av_private(at_u(8),at_u(1),at_u(4),af_false()),av_mem(at_u(7)),av_spec(sc_n(3)),at_u(7),at_u(12))=
+    ASEffect(ASBlock(at_u(64),at_u(12),at_u(255),ACClock(at_u(9),at_u(9))),ASCompared(at_u(7),af_true()),af_true(),av_drain()))
+}
+example "AT03 heap terminal miss" {
+ assert(as_step(av_private(at_u(8),at_u(1),at_u(4),af_false()),av_mem(at_u(7)),av_spec(sc_n(3)),at_u(9),at_u(12))=
+    ASEffect(ASBlock(at_u(64),at_u(7),at_u(255),ACClock(at_u(9),at_u(3))),ASCompared(at_u(7),af_false()),af_false(),av_drain()))
+}
+example "AT03 heap terminal revocation" {
+ assert(as_step(av_private(at_u(8),at_u(1),at_u(5),af_false()),av_mem(at_u(7)),av_spec(sc_n(3)),at_u(7),at_u(12))=
+    ASEffect(av_mem(at_u(7)),ASDenied,af_false(),av_drain()))
+}
+example "AT03 heap terminal confirmed cancel" {
+ assert(as_step(av_private(at_u(8),at_u(1),at_u(4),af_true()),av_mem(at_u(7)),av_spec(sc_n(3)),at_u(7),at_u(12))=
+    ASEffect(av_mem(at_u(7)),ASDenied,af_false(),av_drain()))
+}
+example "AT03 all equal pairs publish exactly the desired word" {
+ assert(∀(v : BitVec64). ∀(y : BitVec64).
+   av_run(at_u(0),at_u(8),sc_n(3),v,v,y)=av_ok(y,ASCompared(v,af_true()),af_true()))
+}
+example "AT03 all unequal pairs complete read only" {
+ assert(∀(v : BitVec64). ∀(c : BitVec64). ∀(y : BitVec64).
+   (v≠c) → (av_run(at_u(0),at_u(8),sc_n(3),v,c,y)=av_ok(v,ASCompared(v,af_false()),af_false())))
+}
+example "AT03 weak implementation refines strong" {
+ assert(∀(v : BitVec64). ∀(c : BitVec64). ∀(y : BitVec64).
+   av_run(at_u(0),at_u(8),sc_n(10),v,c,y)=av_run(at_u(0),at_u(8),sc_n(3),v,c,y))
+}

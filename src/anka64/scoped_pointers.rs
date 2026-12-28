@@ -45,6 +45,11 @@ impl ScopedPointer {
             && length <= self.view_end - position
     }
 
+    pub(crate) fn atomic_room(self,allocation:u64,forward:bool) -> Option<u64> {
+        if forward {self.view_end.min(allocation).checked_sub(self.position)}
+        else {self.position.checked_sub(self.view_start)}
+    }
+
     pub(crate) fn is_root_view(self) -> bool {
         self.view_start == 0 && self.view_end == u64::MAX
     }

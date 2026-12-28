@@ -1,0 +1,23 @@
+// AT05 initial Rust order mapping. 0 invalid, 1 Relaxed, 2 Acquire,
+// 3 Release, 4 AcqRel, 5 SeqCst. Internal numbers only.
+// 1 load, 2 store, 3 RMW, 4 fence. CAS checks success and failure separately.
+define sc_n(n : ℕ) = bvconst(n,8)
+define sc_order(op : BitVec8, ord : BitVec8) =
+    bvuge(ord,sc_n(1)) ∧ bvule(ord,sc_n(5)) ∧
+    (((op=sc_n(1)) ∧ (ord≠sc_n(3)) ∧ (ord≠sc_n(4))) ∨
+     ((op=sc_n(2)) ∧ (ord≠sc_n(2)) ∧ (ord≠sc_n(4))) ∨
+     (op=sc_n(3)) ∨ ((op=sc_n(4)) ∧ (ord≠sc_n(1))))
+define sc_map(op : BitVec8, ord : BitVec8) =
+    if sc_order(op,ord) then sc_n(5) else sc_n(0)
+define sc_cas(success : BitVec8, failure : BitVec8) =
+    sc_order(sc_n(3),success) ∧ sc_order(sc_n(1),failure)
+
+
+// Read-from projections over a total order. All stores of interest
+// write nonzero values. A store at the read rank is never a predecessor.
+define at_rank_zero() = bvconst(0,64)
+define ax_latest(a : BitVec64,b : BitVec64,r : BitVec64) =
+ if bvult(a,r) ∧ (bvuge(b,r) ∨ bvugt(a,b)) then a
+ else if bvult(b,r) then b else at_rank_zero()
+define ax_seen(w : BitVec64,r : BitVec64) =
+ ax_latest(w,at_rank_zero(),r)≠at_rank_zero()

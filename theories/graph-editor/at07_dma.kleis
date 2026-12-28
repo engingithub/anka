@@ -1,0 +1,39 @@
+// AT07 control projection. Start after d_issue close.
+// See docs/ATOMICS.md for omitted places and the independent replay.
+define graph_domain = "petri_net"
+
+define graph_components = [
+    ["closing", "pn_place", "Place", 1100, 85, 0, [1, 0]],
+    ["d_pin", "pn_source_place", "SourcePlace", 100, 260, 0, [1]],
+    ["cancel", "pn_transition", "Transition", 300, 260, 0, []],
+    ["d_cancel", "pn_place", "Place", 500, 260, 0, [0, 0]],
+    ["confirm", "pn_transition", "Transition", 710, 260, 0, []],
+    ["d_pin_commit", "pn_transition", "Transition", 300, 85, 0, []],
+    ["d_cancel_commit", "pn_transition", "Transition", 710, 430, 0, []],
+    ["d_free", "pn_place", "Place", 910, 260, 0, [0, 0]],
+    ["retire", "pn_transition", "Transition", 1100, 260, 0, []],
+    ["retired", "pn_place", "Place", 1100, 440, 0, [0, 0]],
+    ["scrub", "pn_transition", "Transition", 910, 440, 0, []],
+    ["clean", "pn_place", "Place", 910, 610, 0, [0, 0]],
+    ["reuse", "pn_transition", "Transition", 710, 610, 0, []],
+    ["reused", "pn_sink_place", "SinkPlace", 500, 610, 0, [0, 0]]
+]
+
+define graph_nets = [
+    ["n0", [["cancel", "right"], ["d_cancel", "left"]], []],
+    ["n1", [["clean", "left"], ["reuse", "right"]], []],
+    ["n2", [["closing", "bottom"], ["retire", "top"]], []],
+    ["n3", [["confirm", "right"], ["d_free", "left"]], []],
+    ["n4", [["d_cancel", "bottom"], ["d_cancel_commit", "left"]], []],
+    ["n5", [["d_cancel", "right"], ["confirm", "left"]], []],
+    ["n6", [["d_cancel_commit", "right"], ["d_free", "bottom"]], []],
+    ["n7", [["d_free", "right"], ["retire", "left"]], []],
+    ["n8", [["d_pin", "right"], ["cancel", "left"]], []],
+    ["n9", [["d_pin", "top"], ["d_pin_commit", "left"]], []],
+    ["n10", [["d_pin_commit", "right"], ["d_free", "top"]], []],
+    ["n11", [["retire", "bottom"], ["retired", "top"]], []],
+    ["n12", [["retire", "left"], ["d_free", "right"]], []],
+    ["n13", [["retired", "left"], ["scrub", "right"]], []],
+    ["n14", [["reuse", "left"], ["reused", "right"]], []],
+    ["n15", [["scrub", "bottom"], ["clean", "top"]], []]
+]

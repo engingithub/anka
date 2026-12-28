@@ -105,6 +105,7 @@ impl Drop for AggregateOperation<'_> {
 }
 impl Fabric {
     pub(crate) fn aggregate_bytes(&self,region:AggregateRegion)->Result<&[u8],()> {
+        if self.atomic_overlap(region.base as u64,region.length as u64) {return Err(());}
         self.memory.get(region.base..region.base.checked_add(region.length).ok_or(())?).ok_or(())
     }
     pub(super) fn aggregate_retained_bytes(&self)->Result<usize,()> {
@@ -162,7 +163,7 @@ impl Fabric {
         let generation=self.objects.get(&object).ok_or(())?.generation;
         let base=self.translate(object,offset).ok_or(())?;
         let end=base.checked_add(length).ok_or(())?;
-        if end>self.memory.len() as u64 || self.heap_pool_overlaps(base,length) {return Err(());}
+        if end>self.memory.len() as u64 || self.atomic_overlap(base,length) || self.heap_pool_overlaps(base,length) {return Err(());}
         Ok(AggregateRegion {base:base as usize,length:length as usize,storage:AggregateStorage::Local{object,generation,offset}})
     }
     pub(crate) fn register_aggregate(&mut self,pointer:ScopedPointer,domain:DomainId,context:u64,region:AggregateRegion)->Result<(),()> {
@@ -254,6 +255,7 @@ impl Fabric {
         let mask=bit_field_mask(7|(width<<8)|(shift<<15),size)?;
         if (operation==0 && flags!=0) || (operation!=0 && (value.is_none() || flags>3
             || !matches!(operation,11|12|21|22|31|32|33|51|52|75))){return Err(());}
+        if self.atomic_overlap(region.base as u64,region.length as u64) {return Err(());}
         if (value.is_none() || operation!=0) && !self.mask_initialized(region.base,size,mask){return Err(());}
         let mut bytes=[0u8;8];bytes[..size].copy_from_slice(self.aggregate_bytes(region)?);
         let old=u64::from_le_bytes(bytes);
@@ -316,6 +318,8 @@ impl Fabric {
         self.aggregate_copy_mode(dst,src,shape,true)
     }
     fn aggregate_copy_mode(&mut self,dst:AggregateRegion,src:Option<AggregateRegion>,shape:&AggregateShape,union_selection:bool)->Result<(),()> {
+        if self.atomic_overlap(dst.base as u64,dst.length as u64)
+            || src.is_some_and(|s|self.atomic_overlap(s.base as u64,s.length as u64)) {return Err(());}
         if dst.length!=shape.size || src.is_some_and(|r|r.length!=shape.size)
             || (!union_selection && !self.aggregate_tags_fit(dst,shape))
             || (union_selection && shape.leaves.iter().any(|l|l.2&255==7)

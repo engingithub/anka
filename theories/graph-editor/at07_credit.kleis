@@ -1,0 +1,35 @@
+// AT07 what-if. Give interference one credit for this drain. Start after a_issue close.
+// See docs/ATOMICS.md for omitted places and the independent replay.
+define graph_domain = "petri_net"
+
+define graph_components = [
+    ["a_pin", "pn_source_place", "SourcePlace", 100, 170, 0, [1]],
+    ["a_pin_commit", "pn_transition", "Transition", 330, 170, 0, []],
+    ["a_free", "pn_place", "Place", 560, 170, 0, [0, 0]],
+    ["retire", "pn_transition", "Transition", 790, 170, 0, []],
+    ["retired", "pn_sink_place", "SinkPlace", 1020, 170, 0, [0, 0]],
+    ["idle", "pn_place", "Place", 330, 380, 0, [1, 0]],
+    ["steal", "pn_transition", "Transition", 520, 380, 0, []],
+    ["busy", "pn_place", "Place", 520, 570, 0, [0, 0]],
+    ["yield", "pn_transition", "Transition", 330, 570, 0, []],
+    ["credit", "pn_source_place", "SourcePlace", 100, 760, 0, [1]],
+    ["closing", "pn_place", "Place", 790, 380, 0, [1, 0]]
+]
+
+define graph_nets = [
+    ["n14", [["credit", "right"], ["steal", "top"]], []],
+    ["n0", [["a_free", "right"], ["retire", "left"]], []],
+    ["n1", [["a_pin", "right"], ["a_pin_commit", "left"]], []],
+    ["n2", [["a_pin_commit", "right"], ["a_free", "left"]], []],
+    ["n3", [["a_pin_commit", "right"], ["idle", "right"]], []],
+    ["n4", [["busy", "left"], ["yield", "right"]], []],
+    ["n5", [["closing", "left"], ["steal", "right"]], []],
+    ["n6", [["closing", "top"], ["retire", "bottom"]], []],
+    ["n7", [["idle", "right"], ["steal", "left"]], []],
+    ["n8", [["idle", "top"], ["a_pin_commit", "bottom"]], []],
+    ["n9", [["retire", "left"], ["a_free", "right"]], []],
+    ["n10", [["retire", "right"], ["retired", "left"]], []],
+    ["n11", [["steal", "bottom"], ["busy", "top"]], []],
+    ["n12", [["steal", "bottom"], ["closing", "bottom"]], []],
+    ["n13", [["yield", "top"], ["idle", "bottom"]], []]
+]

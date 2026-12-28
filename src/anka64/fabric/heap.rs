@@ -15,6 +15,7 @@ mod application;
 mod realloc;
 mod initialization;
 mod cells;
+mod atomics;
 mod structures;
 mod closure;
 mod workers;

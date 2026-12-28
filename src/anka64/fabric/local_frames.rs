@@ -53,6 +53,7 @@ impl Fabric {
         let physical_end = physical.checked_add(frame.length).ok_or_else(invalid)?;
         if physical % 16 != 0
             || physical_end > self.memory.len() as u64
+            || self.atomic_overlap(physical,frame.length)
             || self.heap_pool_overlaps(physical, frame.length)
         {
             return Err(invalid());

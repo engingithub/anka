@@ -1,0 +1,192 @@
+import "at01_heap_core.kleis"
+
+define ah_req(k : BitVec64,r : AFRow) =
+ AHBinding(AFRequest(at_u(1),at_u(7),at_u(0),at_u(8),at_u(8),k,at_u(4)),
+    AFView(at_u(5),at_u(6),at_u(0),at_u(24),at_u(8),at_u(3),at_u(1)),r,
+    AFMap(at_u(7),at_u(0),at_u(32),at_u(64),at_u(96),af_true(),af_true(),af_true()),
+    at_u(23),at_u(2),at_u(6))
+define ah_original() = AFRow(at_u(5),at_u(6),at_u(0),at_u(24),at_u(3))
+define ah_next() = AFRow(at_u(8),at_u(2),at_u(0),at_u(24),at_u(3))
+define ah_rmw() = ah_req(at_u(3),ah_original())
+define ah_grant(e : BitVec64) =
+ AFGrant(at_u(1),at_u(7),at_u(0),at_u(0),at_u(24),at_u(11),e)
+define ah_g() = ah_grant(at_u(4))
+define ah_s() = AHSnapshot(at_u(23),at_u(1),at_u(2),af_true(),at_u(6),at_u(24),at_u(32),at_u(1),af_true(),at_u(1),af_true())
+define ah_l(x : BitVec64) = AHState(ah_live(),x,at_u(0))
+define ah_c(x : BitVec64,y : BitVec64) = AHState(ah_closing(),x,y)
+define ah_acquire(n : BitVec64,lim : BitVec64) =
+ ah_begin(ah_rmw(),ah_g(),ah_s(),ah_l(n),lim,at_u(9),af_true())
+define ah_t() = AHHeld(at_u(9),ah_rmw())
+define ah_held() = AHLease(ah_t(),ah_l(at_u(1)))
+define ah_done() = AHLease(AHDone,ah_l(at_u(0)))
+
+example "AT01.1 Arc counter" {
+ assert(ah_access(ah_req(at_u(3),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(1),at_u(2),af_true(),at_u(6),at_u(24),at_u(32),at_u(1),af_true(),at_u(1),af_true())))
+}
+example "AT01.1 owner" {
+ assert(¬ah_access(ah_req(at_u(3),ah_original()),ah_g(),
+    AHSnapshot(at_u(24),at_u(1),at_u(2),af_true(),at_u(6),at_u(24),at_u(32),at_u(1),af_true(),at_u(1),af_true())))
+}
+example "AT01.1 domain" {
+ assert(¬ah_access(ah_req(at_u(3),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(2),at_u(2),af_true(),at_u(6),at_u(24),at_u(32),at_u(1),af_true(),at_u(1),af_true())))
+}
+example "AT01.1 agent" {
+ assert(¬ah_access(ah_req(at_u(3),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(1),at_u(3),af_true(),at_u(6),at_u(24),at_u(32),at_u(1),af_true(),at_u(1),af_true())))
+}
+example "AT01.1 non CPU" {
+ assert(¬ah_access(ah_req(at_u(3),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(1),at_u(2),af_false(),at_u(6),at_u(24),at_u(32),at_u(1),af_true(),at_u(1),af_true())))
+}
+example "AT01.1 reservation" {
+ assert(¬ah_access(ah_req(at_u(3),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(1),at_u(2),af_true(),at_u(7),at_u(24),at_u(32),at_u(1),af_true(),at_u(1),af_true())))
+}
+example "AT01.1 logical extent" {
+ assert(¬ah_access(ah_req(at_u(3),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(1),at_u(2),af_true(),at_u(6),at_u(32),at_u(32),at_u(1),af_true(),at_u(1),af_true())))
+}
+example "AT01.1 uninitialized padding" {
+ assert(¬ah_access(ah_req(at_u(3),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(1),at_u(2),af_true(),at_u(6),at_u(24),at_u(24),at_u(1),af_true(),at_u(1),af_true())))
+}
+example "AT01.1 missing initialization version" {
+ assert(¬ah_access(ah_req(at_u(3),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(1),at_u(2),af_true(),at_u(6),at_u(24),at_u(32),at_u(0),af_true(),at_u(1),af_true())))
+}
+example "AT01.1 uninitialized RMW" {
+ assert(¬ah_access(ah_req(at_u(3),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(1),at_u(2),af_true(),at_u(6),at_u(24),at_u(32),at_u(1),af_false(),at_u(1),af_true())))
+}
+example "AT01.1 uninitialized load" {
+ assert(¬ah_access(ah_req(at_u(1),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(1),at_u(2),af_true(),at_u(6),at_u(24),at_u(32),at_u(1),af_false(),at_u(1),af_true())))
+}
+example "AT01.1 initializing store" {
+ assert(ah_access(ah_req(at_u(2),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(1),at_u(2),af_true(),at_u(6),at_u(24),at_u(32),at_u(1),af_false(),at_u(1),af_true())))
+}
+example "AT01.1 reserved null" {
+ assert(¬ah_access(ah_req(at_u(3),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(1),at_u(2),af_true(),at_u(6),at_u(24),at_u(32),at_u(1),af_true(),at_u(2),af_true())))
+}
+example "AT01.1 forged descriptor" {
+ assert(¬ah_access(ah_req(at_u(3),ah_original()),ah_g(),
+    AHSnapshot(at_u(23),at_u(1),at_u(2),af_true(),at_u(6),at_u(24),at_u(32),at_u(1),af_true(),at_u(1),af_false())))
+}
+example "AT01.1 admit last pin" {
+ assert(ah_acquire(at_u(0),at_u(1))=ah_held())
+}
+example "AT01.1 saturated budget" {
+ assert(ah_acquire(at_u(1),at_u(1))=AHLease(AHIdle,ah_l(at_u(1))))
+}
+example "AT01.1 zero budget" {
+ assert(ah_acquire(at_u(0),at_u(0))=AHLease(AHIdle,ah_l(at_u(0))))
+}
+example "AT01.1 closing bars new work" {
+ assert(ah_begin(ah_rmw(),ah_g(),ah_s(),ah_c(at_u(0),at_u(0)),at_u(1),at_u(9),af_true())=AHLease(AHIdle,ah_c(at_u(0),at_u(0))))
+}
+example "AT01.1 ticket must be fresh" {
+ assert(ah_begin(ah_rmw(),ah_g(),ah_s(),ah_l(at_u(0)),at_u(1),at_u(9),af_false())=AHLease(AHIdle,ah_l(at_u(0))))
+}
+example "AT01.1 terminal commit" {
+ assert(ah_end(ah_held(),at_u(9),ah_rmw(),ah_g(),ah_s(),af_true(),af_false())=
+    AHResult(ah_done(),af_true()))
+}
+example "AT01.1 duplicate completion" {
+ assert(ah_end(ah_done(),at_u(9),ah_rmw(),ah_g(),ah_s(),af_true(),af_false())=
+    AHResult(ah_done(),af_false()))
+}
+example "AT01.1 cancellation pending" {
+ assert(ah_end(ah_held(),at_u(9),ah_rmw(),ah_g(),ah_s(),af_false(),af_true())=
+    AHResult(ah_held(),af_false()))
+}
+example "AT01.1 cancel acknowledged" {
+ assert(ah_end(ah_held(),at_u(9),ah_rmw(),ah_g(),ah_s(),af_true(),af_true())=
+    AHResult(ah_done(),af_false()))
+}
+example "AT01.1 wrong ticket" {
+ assert(ah_end(ah_held(),at_u(8),ah_rmw(),ah_g(),ah_s(),af_true(),af_false())=
+    AHResult(ah_held(),af_false()))
+}
+example "AT01.1 revocation consumes pin" {
+ assert(ah_end(ah_held(),at_u(9),ah_rmw(),ah_grant(at_u(5)),ah_s(),af_true(),af_false())=
+    AHResult(ah_done(),af_false()))
+}
+example "AT01.1 changed reservation" {
+ assert(ah_end(ah_held(),at_u(9),ah_rmw(),ah_g(),AHSnapshot(at_u(23),at_u(1),at_u(2),af_true(),at_u(7),at_u(24),at_u(32),at_u(1),af_true(),at_u(1),af_true()),af_true(),af_false())=
+    AHResult(ah_done(),af_false()))
+}
+example "AT01.1 changed operation" {
+ assert(ah_end(ah_held(),at_u(9),ah_req(at_u(1),ah_original()),ah_g(),ah_s(),af_true(),af_false())=
+    AHResult(ah_done(),af_false()))
+}
+example "AT01.1 closing drains valid ticket" {
+ assert(ah_end(AHLease(ah_t(),ah_c(at_u(1),at_u(0))),at_u(9),ah_rmw(),ah_g(),ah_s(),af_true(),af_false())=
+    AHResult(AHLease(AHDone,ah_c(at_u(0),at_u(0))),af_true()))
+}
+example "AT01.1 closing honors revoke" {
+ assert(ah_end(AHLease(ah_t(),ah_c(at_u(1),at_u(0))),at_u(9),ah_rmw(),ah_grant(at_u(5)),ah_s(),af_true(),af_false())=
+    AHResult(AHLease(AHDone,ah_c(at_u(0),at_u(0))),af_false()))
+}
+example "AT01.1 retirement awaits CPU" {
+ assert(∀(x : BitVec64). bvugt(x,at_u(0)) → (ah_retire(ah_c(x,at_u(0)))=ah_c(x,at_u(0))))
+}
+example "AT01.1 retirement awaits DMA" {
+ assert(∀(x : BitVec64). bvugt(x,at_u(0)) → (ah_retire(ah_c(at_u(0),x))=ah_c(at_u(0),x)))
+}
+example "AT01.1 retire then reuse" {
+ assert(ah_reuse(ah_retire(ah_c(at_u(0),at_u(0))),at_u(6),at_u(7),af_true()))
+}
+example "AT01.1 scrub before reuse" {
+ assert(¬ah_reuse(ah_retire(ah_c(at_u(0),at_u(0))),at_u(6),at_u(7),af_false()))
+}
+example "AT01.1 slot generation exhausted" {
+ assert(¬ah_reuse(ah_retire(ah_c(at_u(0),at_u(0))),ah_limit(),at_u(4294967296),af_true()))
+}
+example "AT01.1 stale alias after replacement" {
+ assert(¬ah_access(ah_req(at_u(3),ah_next()),ah_g(),ah_s()))
+}
+example "AT01.1 publish fresh replacement" {
+ assert(ah_replace(ah_l(at_u(0)),ah_original(),ah_next(),af_true(),af_true(),af_true())=ah_next())
+}
+example "AT01.1 CPU pin blocks replacement" {
+ assert(ah_replace(ah_l(at_u(1)),ah_original(),ah_next(),af_true(),af_true(),af_true())=ah_original())
+}
+example "AT01.1 DMA pin blocks replacement" {
+ assert(ah_replace(AHState(ah_live(),at_u(0),at_u(1)),ah_original(),ah_next(),af_true(),af_true(),af_true())=ah_original())
+}
+example "AT01.1 copy failure preserves source" {
+ assert(ah_replace(ah_l(at_u(0)),ah_original(),ah_next(),af_true(),af_false(),af_true())=ah_original())
+}
+example "AT01.1 same slot refused" {
+ assert(ah_replace(ah_l(at_u(0)),ah_original(),ah_original(),af_true(),af_true(),af_true())=ah_original())
+}
+example "AT01.1 revoked replacement" {
+ assert(ah_replace(ah_l(at_u(0)),ah_original(),ah_next(),af_true(),af_true(),af_false())=ah_original())
+}
+example "AT01.1 close preserves both pin classes" {
+ assert(ah_close(AHLease(ah_t(),AHState(ah_live(),at_u(1),at_u(2))),at_u(6),af_true())=
+    AHLease(ah_t(),ah_c(at_u(1),at_u(2))))
+}
+example "AT01.1 foreign close refused" {
+ assert(ah_close(ah_held(),at_u(6),af_false())=ah_held())
+}
+example "AT01.1 acquire close drain" {
+ assert(ah_end(ah_close(ah_acquire(at_u(0),at_u(1)),at_u(6),af_true()),at_u(9),
+    ah_rmw(),ah_g(),ah_s(),af_true(),af_false())=
+    AHResult(AHLease(AHDone,ah_c(at_u(0),at_u(0))),af_true()))
+}
+example "AT01.1 release exactly one of two pins" {
+ assert(ah_end(AHLease(ah_t(),ah_l(at_u(2))),at_u(9),ah_rmw(),ah_g(),ah_s(),af_true(),af_false())=
+    AHResult(AHLease(AHDone,ah_l(at_u(1))),af_true()))
+}
+example "AT01.1 replay cannot consume peer pin" {
+ assert(ah_end(AHLease(AHDone,ah_l(at_u(1))),at_u(9),ah_rmw(),ah_g(),ah_s(),af_true(),af_false())=
+    AHResult(AHLease(AHDone,ah_l(at_u(1))),af_false()))
+}
+example "AT01.1 maximum counter cannot wrap" {
+ assert(ah_acquire(ptr107_max(),ptr107_max())=AHLease(AHIdle,ah_l(ptr107_max())))
+}

@@ -35,6 +35,7 @@ mod execution_debug;
 pub mod dev_monitor;
 pub mod desc;
 pub mod isa;
+pub mod atomic;
 pub mod core;
 pub mod cc;
 pub mod os;

@@ -79,7 +79,7 @@ impl Fabric {
             if words[5]==0 && words[4]!=0 || words[5]!=0 && words[4]!=logical {
                 return Err(HeapError::Size);
             }
-            if align!=original_align || self.heap_has_union_history(p) {return Err(HeapError::Busy);}
+            if self.atomic_object_busy(old_object) || align!=original_align || self.heap_has_union_history(p) {return Err(HeapError::Busy);}
             let token = self.scoped_pointers.heap_free_reservation(p,owner)?;
             let plan = self.scoped_pointers.prepare_attached_heap_closure(token,owner)?;
             self.check_heap_cleanup_drain(&plan,old_object)?;

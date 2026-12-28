@@ -1,0 +1,43 @@
+// AT01 proposal. Classes and widths are semantic values, not opcodes.
+// Reuse TC107 predicates without changing ptr107_access's restricted profile.
+import "anka107_pointer_kind_abi.kleis"
+
+define at_u(n : ℕ) = bvconst(n,64)
+define at_yes() = bvconst(1,8)
+define at_no() = bvconst(0,8)
+
+// Operation class doubles as required pointer rights (read, write, both).
+// Fabric atomic permission is independent of descriptor rights.
+define at_rights(op : BitVec64, rights : BitVec64, atomic : BitVec8) =
+    bvuge(op,at_u(1)) ∧ bvule(op,at_u(3)) ∧ bvule(rights,at_u(3)) ∧
+    (bvand(rights,op)=op) ∧ (atomic=at_yes())
+
+// pos is allocation-relative. base is the allocation offset in its object.
+// backing is the independently translated physical start of this access.
+define at_natural(addr : BitVec64, w : BitVec64) =
+    bvand(addr,bvsub(w,at_u(1)))=at_u(0)
+define at_scalar_width(w : BitVec64) =
+    (w=at_u(1)) ∨ (w=at_u(2)) ∨ (w=at_u(4)) ∨ (w=at_u(8))
+
+// kind 1 = ordinary scalar span, 2 = reserved pointer cell (including null).
+// The trusted classifier must reject partial overlaps and inconsistent tags.
+define at_shape(kind : BitVec64, requested : BitVec64, w : BitVec64,
+    offset : BitVec64, size : BitVec64, backing : BitVec64) =
+    (kind=requested) ∧ app107_range_valid(offset,size,w) ∧
+    bvule(w,bvsub(ptr107_max(),backing)) ∧
+    at_natural(offset,w) ∧ at_natural(backing,w) ∧
+    (((kind=at_u(1)) ∧ at_scalar_width(w)) ∨
+     ((kind=at_u(2)) ∧ (w=at_u(16)) ∧ kind107_cell(offset,size)))
+
+// fabric is the current exact-span mapping/grant and precommit decision.
+// authentic includes descriptor resolution, domain, epoch and tag checks.
+define at_admit(pid : BitVec64, pgen : BitVec64, id : BitVec64, gen : BitVec64,
+    live : BitVec8, authentic : BitVec8, base : BitVec64, extent : BitVec64,
+    lo : BitVec64, hi : BitVec64, pos : BitVec64, w : BitVec64,
+    op : BitVec64, rights : BitVec64, atomic : BitVec8, fabric : BitVec8,
+    kind : BitVec64, requested : BitVec64, size : BitVec64, backing : BitVec64) =
+    ptr107_current(pid,pgen,id,gen,live,authentic) ∧
+    ptr107_record_valid(id,gen,base,extent) ∧ app107_range_valid(base,size,extent) ∧
+    ptr107_view(lo,hi,pos,extent) ∧ app107_range_valid(pos,hi,w) ∧
+    at_rights(op,rights,atomic) ∧ (fabric=at_yes()) ∧
+    at_shape(kind,requested,w,bvadd(base,pos),size,backing)

@@ -1,0 +1,99 @@
+// AT01.1. Private heap authorization and the lifecycle of one CPU ticket.
+// The heap grant is a proposed private witness. It is never inserted into
+// the public capability table. A retained pin protects backing only.
+import "at01_fabric_core.kleis"
+
+data AHBinding = AHBinding(request : AFRequest,view : AFView,row : AFRow,
+    layout : AFMap,owner : BitVec64,agent : BitVec64,reservation : BitVec64)
+data AHSnapshot = AHSnapshot(owner : BitVec64,domain : BitVec64,
+    agent : BitVec64,cpu : Bool,reservation : BitVec64,logical : BitVec64,
+    initialized : BitVec64,version : BitVec64,readable : Bool,
+    kind : BitVec64,authentic : Bool)
+data AHState = AHState(phase : BitVec8,cpu : BitVec64,dma : BitVec64)
+data AHTicket = AHIdle | AHHeld(serial : BitVec64,binding : AHBinding) | AHDone
+define ah_limit() = at_u(4294967295)
+define ah_live() = bvconst(1,8)
+define ah_closing() = bvconst(2,8)
+define ah_retired() = bvconst(3,8)
+
+// Initialized physical extent includes allocator padding. Only logical bytes
+// can be addressed. A pure store may initialize a previously unreadable word.
+define ah_access(b : AHBinding,g : AFGrant,s : AHSnapshot) =
+ match b { AHBinding(q,v,r,m,o,a,t) => match s { AHSnapshot(u,d,j,c,h,l,n,y,z,k,f) =>
+ match q { AFRequest(dom,obj,og,off,w,op,e) => match r { AFRow(slot,gen,base,len,rr) =>
+ match m { AFMap(id,mgen,size,phys,cap,active,coherent,priv) =>
+   o=u ∧ dom=d ∧ a=j ∧ c ∧ t=h ∧ og=at_u(0) ∧ base=at_u(0) ∧
+   bvule(gen,ah_limit()) ∧ len=l ∧ bvule(l,size) ∧ n=size ∧ y≠at_u(0) ∧
+   (op=at_u(2) ∨ z) ∧ af_bound(q,g,m,af_true(),v,r,k,f) } } } } }
+
+// A slot is allocated once per request. The registry supplies a fresh serial.
+// The same transition reserves a CPU pin within the configured budget.
+define ah_issue(b : AHBinding,g : AFGrant,s : AHSnapshot,state : AHState,
+    budget : BitVec64,serial : BitVec64,fresh : Bool,prior : AHTicket) =
+ match state { AHState(p,x,y) =>
+   if prior=AHIdle ∧ serial≠at_u(0) ∧ bvult(x,budget) ∧
+      conc107_admit(p,x,bvadd(x,at_u(1)),af_bit(ah_access(b,g,s)),af_bit(fresh),at_yes())
+   then AHHeld(serial,b) else prior }
+define ah_pin(before : AHTicket,after : AHTicket,state : AHState) =
+ match after { AHIdle => state | AHDone => state | AHHeld(i,b) =>
+   match state { AHState(p,x,y) =>
+     if before=AHIdle then AHState(p,bvadd(x,at_u(1)),y) else state } }
+
+// Consume the terminal ticket and release its pin in the commit or abort
+// transition. A cancellation request without completion retains both.
+define ah_owns(t : AHTicket,i : BitVec64,state : AHState) =
+ match t { AHIdle => af_false() | AHDone => af_false() | AHHeld(j,b) =>
+ match state { AHState(p,x,y) =>
+   i=j ∧ i≠at_u(0) ∧ conc107_state(p,x,y) ∧ bvugt(x,at_u(0)) } }
+define ah_commit(t : AHTicket,i : BitVec64,state : AHState,
+    current : AHBinding,g : AFGrant,s : AHSnapshot) =
+ match state { AHState(p,x,y) =>
+    ah_owns(t,i,state) ∧ t=AHHeld(i,current) ∧
+    conc107_commit(p,at_yes(),at_yes(),af_bit(ah_access(current,g,s)),at_yes()) }
+define ah_finish(t : AHTicket,i : BitVec64,state : AHState,terminal : Bool) =
+ if terminal ∧ ah_owns(t,i,state) then AHDone else t
+define ah_unpin(t : AHTicket,i : BitVec64,state : AHState,terminal : Bool) =
+ match state { AHState(p,x,y) =>
+   if ah_owns(t,i,state) ∧ conc107_finish(x,bvsub(x,at_u(1)),at_yes(),at_no(),
+        at_yes(),af_bit(terminal),at_yes())
+   then AHState(p,bvsub(x,at_u(1)),y) else state }
+
+// Only a quiescent retired slot can be recycled. TC162 replacement
+// publishes a distinct prepared row and invalidates the old alias at once.
+define ah_retire(state : AHState) = match state { AHState(p,x,y) =>
+ if conc107_retire(p,ah_retired(),x,y,at_yes()) then AHState(ah_retired(),x,y) else state }
+define ah_reuse(state : AHState,old : BitVec64,newgen : BitVec64,clean : Bool) =
+ match state { AHState(p,x,y) =>
+   bvule(newgen,ah_limit()) ∧ conc107_reuse(p,ah_live(),x,y,old,newgen,af_bit(clean),at_yes()) }
+define ah_replace(state : AHState,old : AFRow,candidate : AFRow,
+    prepared : Bool,copied : Bool,authorized : Bool) =
+ match old { AFRow(i,g,b,n,r) => match candidate { AFRow(j,h,c,m,s) =>
+   if state=AHState(ah_live(),at_u(0),at_u(0)) ∧ prepared ∧ copied ∧ authorized ∧
+      i≠j ∧ ptr107_record_valid(j,h,c,m) ∧ bvule(h,ah_limit()) ∧ c=at_u(0) ∧
+      bvule(r,at_u(3)) ∧ bvand(s,r)=s
+   then candidate else old } }
+
+// Public product transitions. The component projections above are internal.
+// A successful terminal receipt authorizes exactly this step's operand effect.
+data AHLease = AHLease(ticket : AHTicket,state : AHState)
+data AHResult = AHResult(lease : AHLease,permit : Bool)
+define ah_begin(b : AHBinding,g : AFGrant,s : AHSnapshot,state : AHState,
+    budget : BitVec64,serial : BitVec64,fresh : Bool) =
+    AHLease(ah_issue(b,g,s,state,budget,serial,fresh,AHIdle),
+      ah_pin(AHIdle,ah_issue(b,g,s,state,budget,serial,fresh,AHIdle),state))
+define ah_end(lease : AHLease,i : BitVec64,b : AHBinding,g : AFGrant,s : AHSnapshot,
+    terminal : Bool,cancelled : Bool) =
+ match lease { AHLease(t,l) =>
+   AHResult(AHLease(ah_finish(t,i,l,terminal),ah_unpin(t,i,l,terminal)),
+      terminal ∧ ¬cancelled ∧ ah_commit(t,i,l,b,g,s)) }
+
+// Close admission under the same arbiter while retaining backing and pins.
+// The row generation stays fixed until separate retirement and reuse.
+define ah_same_generation(t : AHTicket,g : BitVec64) =
+ match t { AHIdle => af_true() | AHDone => af_true() | AHHeld(i,b) =>
+ match b { AHBinding(q,v,r,m,o,a,u) => match r { AFRow(j,h,c,n,s) => h=g } } }
+define ah_close(lease : AHLease,generation : BitVec64,owner : Bool) =
+ match lease { AHLease(ticket,state) => match state { AHState(p,x,y) =>
+ if generation≠at_u(0) ∧ bvule(generation,ah_limit()) ∧ ah_same_generation(ticket,generation) ∧
+    conc107_close(p,ah_closing(),x,x,y,y,generation,generation,af_bit(owner),at_yes())
+ then AHLease(ticket,AHState(ah_closing(),x,y)) else lease } }

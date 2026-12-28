@@ -1,0 +1,57 @@
+// AT02-04. Little-endian byte lanes within a naturally aligned 8-byte
+// backing block. The block is an observation window, never a wider grant.
+// Initialization has one low bit per byte. All operands are snapshots.
+import "at02_commit_core.kleis"
+
+define as_mask(w : BitVec64) =
+ if w=at_u(8) then ptr107_max() else bvsub(bvshl(at_u(1),bvmul(w,at_u(8))),at_u(1))
+define as_clip(x : BitVec64,w : BitVec64) = bvand(x,as_mask(w))
+define as_shift(l : BitVec64) = bvmul(l,at_u(8))
+define as_bytes(l : BitVec64,w : BitVec64) =
+ bvshl(bvsub(bvshl(at_u(1),w),at_u(1)),l)
+define as_extract(x : BitVec64,l : BitVec64,w : BitVec64) =
+ as_clip(bvlshr(x,as_shift(l)),w)
+define as_insert(x : BitVec64,l : BitVec64,w : BitVec64,y : BitVec64) =
+ bvor(bvand(x,bvnot(bvshl(as_mask(w),as_shift(l)))),bvshl(as_clip(y,w),as_shift(l)))
+define as_sign(w : BitVec64) = bvshl(at_u(1),bvsub(bvmul(w,at_u(8)),at_u(1)))
+// Bias the sign bit to obtain the width-specific signed order.
+define as_less(a : BitVec64,b : BitVec64,w : BitVec64) =
+ bvult(bvxor(a,as_sign(w)),bvxor(b,as_sign(w)))
+// a and b below are already clipped. Invalid codes never reach publication.
+define as_calc(k : BitVec8,a : BitVec64,b : BitVec64,w : BitVec64) =
+ if k=sc_n(5) then as_clip(bvadd(a,b),w)
+ else if k=sc_n(7) then as_clip(bvsub(a,b),w)
+ else if k=sc_n(11) then bvand(a,b)
+ else if k=sc_n(12) then bvor(a,b)
+ else if k=sc_n(13) then bvxor(a,b)
+ else if k=sc_n(14) then as_clip(bvnot(bvand(a,b)),w)
+ else if k=sc_n(15) then (if as_less(a,b,w) then a else b)
+ else if k=sc_n(16) then (if as_less(a,b,w) then b else a)
+ else if k=sc_n(17) then (if bvult(a,b) then a else b)
+ else if k=sc_n(18) then (if bvult(a,b) then b else a)
+ else b
+
+data ASBlock = ASBlock(base : BitVec64,bits : BitVec64,initialized : BitVec64,stamp : ACClock)
+data ASAnswer = ASDenied | ASHidden | ASOld(value : BitVec64) | ASCompared(observed : BitVec64,success : Bool)
+data ASEffect = ASEffect(block : ASBlock,answer : ASAnswer,notify : Bool,receipt : ACDrain)
+define as_answer(k : BitVec8,a : BitVec64,c : BitVec64) =
+ if k=sc_n(2) then ASHidden else if ac_cas(k) then ASCompared(a,(a=c)) else ASOld(a)
+define as_finish(mem : ASBlock,l : BitVec64,w : BitVec64,k : BitVec8,
+    a : BitVec64,c : BitVec64,b : BitVec64,d : ACDrain) =
+ match mem { ASBlock(p,x,i,t) =>
+ if ac_write(k,(a=c)) then
+   ASEffect(ASBlock(p,as_insert(x,l,w,as_calc(k,a,b,w)),bvor(i,as_bytes(l,w)),ac_tick(t,af_true())),
+     as_answer(k,a,c),af_true(),d)
+ else ASEffect(ASBlock(p,x,i,ac_tick(t,af_false())),as_answer(k,a,c),af_false(),d) }
+
+define as_apply(gate : ACGate,mem : ASBlock,s : ACSpec,c : BitVec64,b : BitVec64) =
+ match gate { ACGate(q,f,kind,ok,d) => match q { AFRequest(dom,obj,gen,o,w,need,e) =>
+ match mem { ASBlock(p,x,i,t) => match s { ACSpec(k,ord,fail,regs,n,pre) =>
+ if ok ∧ kind=at_u(1) ∧ ac_scalar(k) ∧ at_scalar_width(w) ∧
+    p=bvand(bvadd(f,o),bvnot(at_u(7))) ∧ bvule(i,at_u(255)) ∧
+    ac_allowed(s,t,need,af_false(),(c=b)) ∧
+    (k=sc_n(2) ∨ bvand(i,as_bytes(bvsub(bvadd(f,o),p),w))=as_bytes(bvsub(bvadd(f,o),p),w))
+ then as_finish(mem,bvsub(bvadd(f,o),p),w,k,as_extract(x,bvsub(bvadd(f,o),p),w),as_clip(c,w),as_clip(b,w),d)
+ else ASEffect(mem,ASDenied,af_false(),d) } } } }
+define as_step(site : ACSite,mem : ASBlock,s : ACSpec,c : BitVec64,b : BitVec64) =
+ as_apply(ac_resolve(site),mem,s,c,b)

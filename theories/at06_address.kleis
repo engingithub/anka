@@ -1,0 +1,70 @@
+import "at06_vectors_core.kleis"
+
+example "AT06 address element add" {
+ assert(pv_shift(sc_n(20),pv_a(),at_u(3),at_u(4))=pv_write(pv_a(),pv_src(at_u(8),at_u(24))))
+}
+example "AT06 address element sub" {
+ assert(pv_shift(sc_n(21),pv_a(),at_u(3),at_u(4))=pv_write(pv_a(),pv_src(at_u(8),at_u(0))))
+}
+example "AT06 address byte add" {
+ assert(pv_shift(sc_n(20),pv_b(),at_u(1),at_u(1))=pv_write(pv_b(),pv_src(at_u(9),at_u(13))))
+}
+example "AT06 address byte sub" {
+ assert(pv_shift(sc_n(21),pv_b(),at_u(1),at_u(1))=pv_write(pv_b(),pv_src(at_u(9),at_u(11))))
+}
+example "AT06 address zero delta publishes" {
+ assert(pv_shift(sc_n(20),pv_b(),at_u(0),at_u(16))=pv_write(pv_b(),pv_b()))
+}
+example "AT06 address one past" {
+ assert(pv_shift(sc_n(20),pv_b(),at_u(3),at_u(4))=pv_write(pv_b(),pv_src(at_u(9),at_u(24))))
+}
+example "AT06 address from one past" {
+ assert(pv_shift(sc_n(21),pv_src(at_u(9),at_u(24)),at_u(1),at_u(4))=pv_write(pv_src(at_u(9),at_u(24)),pv_src(at_u(9),at_u(20))))
+}
+example "AT06 address past narrowed end" {
+ assert(pv_shift(sc_n(20),pv_b(),at_u(4),at_u(4))=pv_fault(pv_cell(pv_b())))
+}
+example "AT06 address below narrowed view" {
+ assert(pv_shift(sc_n(21),pv_b(),at_u(2),at_u(4))=pv_fault(pv_cell(pv_b())))
+}
+example "AT06 address scaled wrap" {
+ assert(pv_shift(sc_n(20),pv_a(),at_u(1152921504606846976),at_u(16))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 address zero scale" {
+ assert(pv_shift(sc_n(20),pv_a(),at_u(2),at_u(0))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 address null offset" {
+ assert(pv_shift(sc_n(20),pv_zero(),at_u(0),at_u(1))=pv_fault(pv_cell(pv_zero())))
+}
+example "AT06 address clear low bits" {
+ assert(pv_shift(sc_n(22),pv_b(),bvnot(at_u(7)),at_u(1))=pv_write(pv_b(),pv_src(at_u(9),at_u(8))))
+}
+example "AT06 address set low bit" {
+ assert(pv_shift(sc_n(23),pv_b(),at_u(1),at_u(1))=pv_write(pv_b(),pv_src(at_u(9),at_u(13))))
+}
+example "AT06 address toggle bit" {
+ assert(pv_shift(sc_n(24),pv_b(),at_u(4),at_u(1))=pv_write(pv_b(),pv_src(at_u(9),at_u(8))))
+}
+example "AT06 address outside allocation OR" {
+ assert(pv_shift(sc_n(23),pv_a(),at_u(64),at_u(1))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 address clear base bit" {
+ assert(pv_shift(sc_n(22),pv_a(),at_u(255),at_u(1))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 address toggle below view" {
+ assert(pv_shift(sc_n(24),pv_b(),at_u(8),at_u(1))=pv_fault(pv_cell(pv_b())))
+}
+example "AT06 address null mask" {
+ assert(pv_shift(sc_n(22),pv_zero(),at_u(0),at_u(1))=pv_fault(pv_cell(pv_zero())))
+}
+example "AT06 address bitwise scale rejected" {
+ assert(pv_shift(sc_n(23),pv_a(),at_u(1),at_u(2))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 address every accepted forward movement respects upper bound" {
+ assert(∀(n : BitVec64). ap_move_ok(ap_bits(pv_b()),pv_auth(at_u(9)),sc_n(20),n,at_u(4)) →
+   bvule(n,at_u(3)))
+}
+example "AT06 address every accepted backward movement respects lower bound" {
+ assert(∀(n : BitVec64). ap_move_ok(ap_bits(pv_b()),pv_auth(at_u(9)),sc_n(21),n,at_u(4)) →
+   bvule(n,at_u(1)))
+}

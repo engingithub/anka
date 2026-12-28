@@ -1,0 +1,286 @@
+import "at05_execution_core.kleis"
+
+// Each schedule below checks both the complete post-state and response.
+// Consecutive steps share an explicit intermediate state.
+define ax_zero() = ASMemory(at_u(0),ASWord(at_u(0),at_u(0)),ASWord(at_u(0),at_u(0)),
+    ASOrder(at_u(0),at_u(0),at_u(0),at_u(0)))
+define ax_case(m : ASMemory,e : ASEvent,n : ASMemory,b : ASReply) =
+    ax_step(m,e,ptr107_max(),af_true())=ASResult(n,b)
+
+// The private counter is X. One CPU pin, no DMA pin.
+define ax_bind() =
+ AHBinding(AFRequest(at_u(1),at_u(7),at_u(0),at_u(8),at_u(8),at_u(3),at_u(4)),
+   AFView(at_u(5),at_u(6),at_u(0),at_u(24),at_u(8),at_u(3),at_u(1)),
+   AFRow(at_u(5),at_u(6),at_u(0),at_u(24),at_u(3)),
+   AFMap(at_u(7),at_u(0),at_u(32),at_u(64),at_u(96),af_true(),af_true(),af_true()),
+   at_u(23),at_u(1),at_u(6))
+define ax_lease() = AHLease(AHHeld(at_u(9),ax_bind()),AHState(ah_live(),at_u(1),at_u(0)))
+define ax_done() = AHLease(AHDone,AHState(ah_live(),at_u(0),at_u(0)))
+define ax_bridge(t : AHLease,r : BitVec64,c : BitVec64) =
+ ax_heap_cas(ax_zero(),t,ax_bind(),AFGrant(at_u(1),at_u(7),at_u(0),at_u(0),at_u(24),at_u(11),r),
+   AHSnapshot(at_u(23),at_u(1),at_u(1),af_true(),at_u(6),at_u(24),at_u(32),at_u(1),af_true(),at_u(1),af_true()),
+   at_u(9),at_u(1),c,at_u(1),at_u(8))
+
+example "AT05 trace publish ordinary data" {
+ assert(ax_case(ax_zero(),
+    ASEvent(at_u(1),at_u(1),at_u(1),sc_n(9),sc_n(0),sc_n(0),at_u(0),at_u(42)),
+    ASMemory(at_u(1),ASWord(at_u(42),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASStored))
+}
+example "AT05 trace release fence" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(42),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(1),at_u(2),at_u(0),sc_n(4),sc_n(3),sc_n(0),at_u(0),at_u(0)),
+    ASMemory(at_u(2),ASWord(at_u(42),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(2),at_u(0),at_u(0),at_u(0))),ASFenced))
+}
+example "AT05 trace publish flag" {
+ assert(ax_case(ASMemory(at_u(2),ASWord(at_u(42),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(2),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(1),at_u(3),at_u(2),sc_n(2),sc_n(1),sc_n(0),at_u(0),at_u(1)),
+    ASMemory(at_u(3),ASWord(at_u(42),at_u(1)),ASWord(at_u(1),at_u(3)),
+      ASOrder(at_u(3),at_u(0),at_u(0),at_u(0))),ASStored))
+}
+example "AT05 trace second CPU reads flag" {
+ assert(ax_case(ASMemory(at_u(3),ASWord(at_u(42),at_u(1)),ASWord(at_u(1),at_u(3)),
+      ASOrder(at_u(3),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(1),at_u(2),sc_n(1),sc_n(1),sc_n(0),at_u(0),at_u(0)),
+    ASMemory(at_u(4),ASWord(at_u(42),at_u(1)),ASWord(at_u(1),at_u(3)),
+      ASOrder(at_u(3),at_u(1),at_u(0),at_u(0))),ASRead(ASWord(at_u(1),at_u(3)))))
+}
+example "AT05 trace acquire fence" {
+ assert(ax_case(ASMemory(at_u(4),ASWord(at_u(42),at_u(1)),ASWord(at_u(1),at_u(3)),
+      ASOrder(at_u(3),at_u(1),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(2),at_u(0),sc_n(4),sc_n(2),sc_n(0),at_u(0),at_u(0)),
+    ASMemory(at_u(5),ASWord(at_u(42),at_u(1)),ASWord(at_u(1),at_u(3)),
+      ASOrder(at_u(3),at_u(2),at_u(0),at_u(0))),ASFenced))
+}
+example "AT05 trace payload reads from rank one" {
+ assert(ax_case(ASMemory(at_u(5),ASWord(at_u(42),at_u(1)),ASWord(at_u(1),at_u(3)),
+      ASOrder(at_u(3),at_u(2),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(3),at_u(1),sc_n(8),sc_n(0),sc_n(0),at_u(0),at_u(0)),
+    ASMemory(at_u(6),ASWord(at_u(42),at_u(1)),ASWord(at_u(1),at_u(3)),
+      ASOrder(at_u(3),at_u(3),at_u(0),at_u(0))),ASRead(ASWord(at_u(42),at_u(1)))))
+}
+example "AT05 trace CPU one increment" {
+ assert(ax_case(ax_zero(),
+    ASEvent(at_u(1),at_u(1),at_u(1),sc_n(5),sc_n(5),sc_n(0),at_u(0),at_u(1)),
+    ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASUpdated(ASWord(at_u(0),at_u(0)))))
+}
+example "AT05 trace CPU two increment" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(1),at_u(1),sc_n(5),sc_n(5),sc_n(0),at_u(0),at_u(1)),
+    ASMemory(at_u(2),ASWord(at_u(2),at_u(2)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(1),at_u(0),at_u(0))),ASUpdated(ASWord(at_u(1),at_u(1)))))
+}
+example "AT05 trace second increment visible" {
+ assert(ax_case(ASMemory(at_u(2),ASWord(at_u(2),at_u(2)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(1),at_u(0),at_u(0))),
+    ASEvent(at_u(1),at_u(2),at_u(1),sc_n(1),sc_n(5),sc_n(0),at_u(0),at_u(0)),
+    ASMemory(at_u(3),ASWord(at_u(2),at_u(2)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(2),at_u(1),at_u(0),at_u(0))),ASRead(ASWord(at_u(2),at_u(2)))))
+}
+example "AT05 trace strong CAS success" {
+ assert(ax_case(ax_zero(),
+    ASEvent(at_u(1),at_u(1),at_u(1),sc_n(3),sc_n(5),sc_n(5),at_u(0),at_u(1)),
+    ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASMatched(ASWord(at_u(0),at_u(0)))))
+}
+example "AT05 trace competing CAS misses" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(1),at_u(1),sc_n(3),sc_n(5),sc_n(5),at_u(0),at_u(2)),
+    ASMemory(at_u(2),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(1),at_u(0),at_u(0))),ASMiss(ASWord(at_u(1),at_u(1)))))
+}
+example "AT05 trace retry uses observed value" {
+ assert(ax_case(ASMemory(at_u(2),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(1),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(2),at_u(1),sc_n(3),sc_n(5),sc_n(5),at_u(1),at_u(2)),
+    ASMemory(at_u(3),ASWord(at_u(2),at_u(3)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(2),at_u(0),at_u(0))),ASMatched(ASWord(at_u(1),at_u(1)))))
+}
+example "AT05 trace CAS same value still writes" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(1),at_u(1),sc_n(3),sc_n(5),sc_n(5),at_u(1),at_u(1)),
+    ASMemory(at_u(2),ASWord(at_u(1),at_u(2)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(1),at_u(0),at_u(0))),ASMatched(ASWord(at_u(1),at_u(1)))))
+}
+example "AT05 trace exchange returns old" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(1),at_u(1),sc_n(6),sc_n(5),sc_n(0),at_u(0),at_u(2)),
+    ASMemory(at_u(2),ASWord(at_u(2),at_u(2)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(1),at_u(0),at_u(0))),ASUpdated(ASWord(at_u(1),at_u(1)))))
+}
+example "AT05 trace modular decrement" {
+ assert(ax_case(ax_zero(),
+    ASEvent(at_u(1),at_u(1),at_u(1),sc_n(7),sc_n(5),sc_n(0),at_u(0),at_u(1)),
+    ASMemory(at_u(1),ASWord(ptr107_max(),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASUpdated(ASWord(at_u(0),at_u(0)))))
+}
+example "AT05 trace modular increment" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(ptr107_max(),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(1),at_u(1),sc_n(5),sc_n(5),sc_n(0),at_u(0),at_u(1)),
+    ASMemory(at_u(2),ASWord(at_u(0),at_u(2)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(1),at_u(0),at_u(0))),ASUpdated(ASWord(ptr107_max(),at_u(1)))))
+}
+example "AT05 trace interrupt before CPU retry" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(3),at_u(1),at_u(1),sc_n(6),sc_n(5),sc_n(0),at_u(0),at_u(9)),
+    ASMemory(at_u(2),ASWord(at_u(9),at_u(2)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(1),at_u(0))),ASUpdated(ASWord(at_u(1),at_u(1)))))
+}
+example "AT05 trace coherent DMA completion" {
+ assert(ax_case(ASMemory(at_u(2),ASWord(at_u(9),at_u(2)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(1),at_u(0))),
+    ASEvent(at_u(4),at_u(1),at_u(1),sc_n(9),sc_n(0),sc_n(0),at_u(0),at_u(17)),
+    ASMemory(at_u(3),ASWord(at_u(17),at_u(3)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(1),at_u(1))),ASStored))
+}
+example "AT05 trace intervening DMA defeats CAS" {
+ assert(ax_case(ASMemory(at_u(3),ASWord(at_u(17),at_u(3)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(1),at_u(1))),
+    ASEvent(at_u(1),at_u(2),at_u(1),sc_n(3),sc_n(5),sc_n(5),at_u(1),at_u(2)),
+    ASMemory(at_u(4),ASWord(at_u(17),at_u(3)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(2),at_u(0),at_u(1),at_u(1))),ASMiss(ASWord(at_u(17),at_u(3)))))
+}
+example "AT05 trace device observes interrupt" {
+ assert(ax_case(ASMemory(at_u(2),ASWord(at_u(9),at_u(2)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(1),at_u(0))),
+    ASEvent(at_u(4),at_u(1),at_u(1),sc_n(8),sc_n(0),sc_n(0),at_u(0),at_u(0)),
+    ASMemory(at_u(3),ASWord(at_u(9),at_u(2)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(1),at_u(1))),ASRead(ASWord(at_u(9),at_u(2)))))
+}
+example "AT05 trace store buffering first store" {
+ assert(ax_case(ax_zero(),
+    ASEvent(at_u(1),at_u(1),at_u(1),sc_n(2),sc_n(5),sc_n(0),at_u(0),at_u(1)),
+    ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASStored))
+}
+example "AT05 trace store buffering first old read" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(1),at_u(2),at_u(2),sc_n(1),sc_n(5),sc_n(0),at_u(0),at_u(0)),
+    ASMemory(at_u(2),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(2),at_u(0),at_u(0),at_u(0))),ASRead(ASWord(at_u(0),at_u(0)))))
+}
+example "AT05 trace store buffering second store" {
+ assert(ax_case(ASMemory(at_u(2),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(2),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(1),at_u(2),sc_n(2),sc_n(5),sc_n(0),at_u(0),at_u(1)),
+    ASMemory(at_u(3),ASWord(at_u(1),at_u(1)),ASWord(at_u(1),at_u(3)),
+      ASOrder(at_u(2),at_u(1),at_u(0),at_u(0))),ASStored))
+}
+example "AT05 trace store buffering second sees one" {
+ assert(ax_case(ASMemory(at_u(3),ASWord(at_u(1),at_u(1)),ASWord(at_u(1),at_u(3)),
+      ASOrder(at_u(2),at_u(1),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(2),at_u(1),sc_n(1),sc_n(5),sc_n(0),at_u(0),at_u(0)),
+    ASMemory(at_u(4),ASWord(at_u(1),at_u(1)),ASWord(at_u(1),at_u(3)),
+      ASOrder(at_u(2),at_u(2),at_u(0),at_u(0))),ASRead(ASWord(at_u(1),at_u(1)))))
+}
+example "AT05 trace replay" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(1),at_u(1),at_u(1),sc_n(2),sc_n(5),sc_n(0),at_u(0),at_u(4)),
+    ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASFault))
+}
+example "AT05 trace sequence skipped" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(2),at_u(1),sc_n(1),sc_n(5),sc_n(0),at_u(0),at_u(0)),
+    ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASFault))
+}
+example "AT05 trace unknown actor" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(5),at_u(1),at_u(1),sc_n(1),sc_n(5),sc_n(0),at_u(0),at_u(0)),
+    ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASFault))
+}
+example "AT05 trace DMA cannot CAS" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(4),at_u(1),at_u(1),sc_n(3),sc_n(5),sc_n(5),at_u(1),at_u(2)),
+    ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASFault))
+}
+example "AT05 trace bad failure order" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(1),at_u(1),sc_n(3),sc_n(5),sc_n(3),at_u(1),at_u(2)),
+    ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASFault))
+}
+example "AT05 trace unknown location" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(1),at_u(3),sc_n(1),sc_n(5),sc_n(0),at_u(0),at_u(0)),
+    ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASFault))
+}
+example "AT05 trace relaxed fence" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(1),at_u(0),sc_n(4),sc_n(1),sc_n(0),at_u(0),at_u(0)),
+    ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASFault))
+}
+example "AT05 trace malformed store" {
+ assert(ax_case(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(2),at_u(1),at_u(1),sc_n(2),sc_n(2),sc_n(0),at_u(0),at_u(4)),
+    ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASFault))
+}
+example "AT05 trace denied before observation" {
+ assert(ax_step(ax_zero(),ASEvent(at_u(1),at_u(1),at_u(1),sc_n(3),sc_n(5),sc_n(5),at_u(0),at_u(1)),at_u(8),af_false())=ASResult(ax_zero(),ASFault))
+}
+example "AT05 trace configurable zero budget" {
+ assert(ax_step(ax_zero(),ASEvent(at_u(1),at_u(1),at_u(1),sc_n(3),sc_n(5),sc_n(5),at_u(0),at_u(1)),at_u(0),af_true())=ASResult(ax_zero(),ASFault))
+}
+example "AT05 trace last admitted rank" {
+ assert(ax_step(ax_zero(),ASEvent(at_u(1),at_u(1),at_u(1),sc_n(3),sc_n(5),sc_n(5),at_u(0),at_u(1)),at_u(1),af_true())=ASResult(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASMatched(ASWord(at_u(0),at_u(0)))))
+}
+example "AT05 trace no counter wrap" {
+ assert(ax_case(ASMemory(ptr107_max(),ASWord(at_u(0),at_u(0)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(0),at_u(0),at_u(0),at_u(0))),
+    ASEvent(at_u(1),at_u(1),at_u(1),sc_n(2),sc_n(5),sc_n(0),at_u(0),at_u(4)),
+    ASMemory(ptr107_max(),ASWord(at_u(0),at_u(0)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(0),at_u(0),at_u(0),at_u(0))),ASFault))
+}
+example "AT05 trace any failed CAS retains writer and value" {
+ assert(∀(x : BitVec64). ∀(v : BitVec64). ∀(c : BitVec64). ∀(r : BitVec64).
+    (x≠c) → (ax_word(sc_n(3),ASWord(x,r),c,v,at_u(8))=ASWord(x,r)))
+}
+example "AT05 trace any successful CAS publishes desired" {
+ assert(∀(x : BitVec64). ∀(v : BitVec64). ∀(r : BitVec64).
+    ax_word(sc_n(3),ASWord(x,r),x,v,at_u(8))=ASWord(v,at_u(8)))
+}
+example "AT05 trace two adds preserve both contributions" {
+ assert(∀(x : BitVec64). ∀(a : BitVec64). ∀(b : BitVec64).
+    ax_word(sc_n(5),ax_word(sc_n(5),ASWord(x,at_u(0)),at_u(0),a,at_u(1)),at_u(0),b,at_u(2))=
+    ASWord(bvadd(x,bvadd(a,b)),at_u(2)))
+}
+example "AT05 trace heap CAS commits and releases" {
+ assert(ax_bridge(ax_lease(),at_u(4),at_u(0))=ASHeapResult(ax_done(),ASResult(ASMemory(at_u(1),ASWord(at_u(1),at_u(1)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASMatched(ASWord(at_u(0),at_u(0))))))
+}
+example "AT05 trace heap CAS mismatch releases" {
+ assert(ax_bridge(ax_lease(),at_u(4),at_u(7))=ASHeapResult(ax_done(),ASResult(ASMemory(at_u(1),ASWord(at_u(0),at_u(0)),ASWord(at_u(0),at_u(0)),
+      ASOrder(at_u(1),at_u(0),at_u(0),at_u(0))),ASMiss(ASWord(at_u(0),at_u(0))))))
+}
+example "AT05 trace revoked grant aborts heap CAS" {
+ assert(ax_bridge(ax_lease(),at_u(5),at_u(0))=ASHeapResult(ax_done(),ASResult(ax_zero(),ASFault)))
+}
+example "AT05 trace spent ticket cannot repeat" {
+ assert(ax_bridge(ax_done(),at_u(4),at_u(0))=ASHeapResult(ax_done(),ASResult(ax_zero(),ASFault)))
+}

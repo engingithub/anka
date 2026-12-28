@@ -1,0 +1,72 @@
+// AT06. Protected payload is two 64-bit words plus protected kind.
+// Descriptor and allocation records are trusted lookup results. A caller
+// cannot supply its own witnesses. Logical addresses are comparison and
+// address-operation inputs only. No address creates a handle or tag.
+import "at02_commit_core.kleis"
+
+data APValue = APValue(handle : BitVec64,position : BitVec64,tag : BitVec8)
+data APDescriptor = APDescriptor(slot : BitVec64,epoch : BitVec64,domain : BitVec64,
+    identity : BitVec64,generation : BitVec64,lo : BitVec64,hi : BitVec64,rights : BitVec64)
+data APRecord = APRecord(identity : BitVec64,generation : BitVec64,base : BitVec64,
+    extent : BitVec64,rights : BitVec64,live : BitVec8)
+data APProof = APProof(descriptor : APDescriptor,allocation : APRecord,authentic : Bool)
+data APSource = APSource(bits : APValue,proof : APProof)
+define ap_null() = APValue(at_u(0),at_u(0),at_no())
+define ap_zero(v : APValue) = match v { APValue(h,p,t) => repr107_null(h,p,t) }
+define ap_raw(v : APValue) = match v { APValue(h,p,t) =>
+    repr107_null(h,p,t) ∨ (t=at_yes() ∧ repr107_components(repr107_slot(h),repr107_epoch(h))) }
+define ap_bits(s : APSource) = match s { APSource(v,r) => v }
+define ap_proof(s : APSource) = match s { APSource(v,r) => r }
+define ap_valid(v : APValue,z : APProof,domain : BitVec64) =
+ match v { APValue(h,p,t) => match z { APProof(d,r,a) =>
+ match d { APDescriptor(s,e,u,i,g,l,b,m) => match r { APRecord(j,k,f,n,q,live) =>
+    repr107_null(h,p,t) ∨
+    (repr107_lookup(h,t,s,e,af_bit(a),domain,u) ∧
+     ptr107_current(i,g,j,k,live,af_bit(a)) ∧ ptr107_record_valid(j,k,f,n) ∧
+     ptr107_view(l,b,p,n) ∧ bvule(q,at_u(3)) ∧ bvand(m,q)=m) } } } }
+
+// Immutable lookup is functional within the snapshot. Different slots can
+// denote attenuated aliases. Two live epochs of the same slot are illegal.
+define ap_consistent(x : APValue,a : APProof,y : APValue,b : APProof) =
+ match a { APProof(d,r,c) => match b { APProof(e,s,h) =>
+ match d { APDescriptor(i,j,k,l,m,n,o,p) => match e { APDescriptor(u,v,w,t,g,f,z,q) =>
+ ap_zero(x) ∨ ap_zero(y) ∨ ((i≠u ∨ d=e) ∧ (l≠t ∨ r=s)) } } } }
+define ap_equal(x : APValue,a : APProof,y : APValue,b : APProof) =
+ match x { APValue(h,p,t) => match y { APValue(k,q,v) =>
+ match a { APProof(d,r,c) => match b { APProof(e,s,l) =>
+ match r { APRecord(i,g,f,n,m,u) => match s { APRecord(j,w,o,z,hq,lv) =>
+   (ap_zero(x) ∧ ap_zero(y)) ∨
+   (¬ap_zero(x) ∧ ¬ap_zero(y) ∧ i=j ∧ g=w ∧ p=q) } } } } } }
+define ap_exact(v : APValue,out : APValue) =
+ match v { APValue(h,p,t) => match out { APValue(j,q,u) =>
+ kind107_transport(h,p,t,j,q,u,at_yes()) } }
+
+// The following are checked Anka operations. For a byte displacement use
+// scale 1. Bitwise operations modify the logical address, never the handle.
+define ap_move(k : BitVec8) = bvuge(k,sc_n(20)) ∧ bvule(k,sc_n(24))
+define ap_address(k : BitVec8,x : BitVec64,y : BitVec64) =
+ if k=sc_n(22) then bvand(x,y) else if k=sc_n(23) then bvor(x,y) else bvxor(x,y)
+define ap_position(v : APValue,z : APProof,k : BitVec8,arg : BitVec64,scale : BitVec64) =
+ match v { APValue(h,p,t) => match z { APProof(d,r,a) =>
+ match r { APRecord(i,g,f,n,m,u) =>
+   if k=sc_n(20) then bvadd(p,bvmul(arg,scale))
+   else if k=sc_n(21) then bvsub(p,bvmul(arg,scale))
+   else bvsub(ap_address(k,bvadd(f,p),arg),f) } } }
+define ap_move_ok(v : APValue,z : APProof,k : BitVec8,arg : BitVec64,scale : BitVec64) =
+ match v { APValue(h,p,t) => match z { APProof(d,r,a) =>
+ match d { APDescriptor(s,e,u,i,g,l,b,m) => match r { APRecord(j,w,f,n,q,hv) =>
+   ap_move(k) ∧ ¬ap_zero(v) ∧
+   (if k=sc_n(20) then scale≠at_u(0) ∧ bvule(arg,bvudiv(bvsub(b,p),scale))
+    else if k=sc_n(21) then scale≠at_u(0) ∧ bvule(arg,bvudiv(bvsub(p,l),scale))
+    else scale=at_u(1) ∧ bvule(f,ap_address(k,bvadd(f,p),arg))) ∧
+   ptr107_view(l,b,ap_position(v,z,k,arg,scale),n) } } } }
+define ap_moved(v : APValue,z : APProof,k : BitVec8,arg : BitVec64,scale : BitVec64) =
+ match v { APValue(h,p,t) => APValue(h,ap_position(v,z,k,arg,scale),t) }
+
+// Array offset and total storage use physical stride 16. A protected pair
+// cannot be represented by an adjacent pair of scalar stores.
+define ap_layout(base : BitVec64,index : BitVec64,count : BitVec64,
+    extent : BitVec64,offset : BitVec64) =
+ at_natural(base,at_u(16)) ∧ bvult(index,count) ∧ bvule(base,extent) ∧
+ bvule(count,bvudiv(bvsub(extent,base),at_u(16))) ∧
+ offset=bvadd(base,bvmul(index,at_u(16))) ∧ kind107_cell(offset,extent)

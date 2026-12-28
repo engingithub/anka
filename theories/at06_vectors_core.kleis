@@ -1,0 +1,33 @@
+import "at06_pointer_core.kleis"
+import "at02_vectors_core.kleis"
+
+// Allocation 40 at 4096. Slot 9 is a narrower read-only alias of 8.
+// Slot 10 denotes another allocation. Domain 1 may use all three.
+define pv_key() = APKey(at_u(7),at_u(0),at_u(0),at_u(64))
+define pv_bits(s : BitVec64,p : BitVec64) = APValue(repr107_handle(s,at_u(2)),p,at_yes())
+define pv_desc(s : BitVec64) =
+ if s=at_u(9) then APDescriptor(s,at_u(2),at_u(1),at_u(40),at_u(5),at_u(8),at_u(24),at_u(1))
+ else APDescriptor(s,at_u(2),at_u(1),(if s=at_u(10) then at_u(41) else at_u(40)),
+   at_u(5),at_u(0),at_u(32),at_u(3))
+define pv_rec(s : BitVec64) =
+ if s=at_u(10) then APRecord(at_u(41),at_u(5),at_u(8192),at_u(32),at_u(3),at_yes())
+ else APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes())
+define pv_auth(s : BitVec64) = APProof(pv_desc(s),pv_rec(s),af_true())
+define pv_src(s : BitVec64,p : BitVec64) = APSource(pv_bits(s,p),pv_auth(s))
+define pv_a() = pv_src(at_u(8),at_u(12))
+define pv_b() = pv_src(at_u(9),at_u(12))
+define pv_c() = pv_src(at_u(10),at_u(12))
+define pv_zero() = APSource(ap_null(),pv_auth(at_u(8)))
+define pv_cell(x : APSource) = APCell(pv_key(),ap_bits(x),af_true(),af_true(),ACClock(at_u(8),at_u(3)))
+define pv_args(x : APSource,y : APSource) = APArgs(x,y,at_u(0),at_u(1))
+define pv_default(k : BitVec8) = av_public(at_u(0),at_u(16),k,at_u(2))
+define pv_step(k : BitVec8,x : APSource,c : APSource,y : APSource) =
+ ap_step(pv_default(k),pv_cell(x),ap_proof(x),av_spec(k),pv_args(c,y))
+define pv_shift(k : BitVec8,x : APSource,arg : BitVec64,scale : BitVec64) =
+ ap_step(pv_default(k),pv_cell(x),ap_proof(x),av_spec(k),APArgs(pv_zero(),pv_zero(),arg,scale))
+define pv_expected(y : APSource,b : APAnswer,write : Bool,d : ACDrain) =
+ APEffect(APCell(pv_key(),ap_bits(y),af_true(),af_true(),
+   ACClock(at_u(9),(if write then at_u(9) else at_u(3)))),b,write,d)
+define pv_read(x : APSource) = pv_expected(x,APOld(ap_bits(x)),af_false(),ACOrdinary)
+define pv_write(x : APSource,y : APSource) = pv_expected(y,APOld(ap_bits(x)),af_true(),ACOrdinary)
+define pv_fault(m : APCell) = APEffect(m,APDenied,af_false(),ACOrdinary)

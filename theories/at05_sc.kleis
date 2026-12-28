@@ -1,0 +1,62 @@
+import "at05_sc_core.kleis"
+
+example "AT05 only SC or rejection" {
+ assert(∀(op : BitVec8). ∀(ord : BitVec8).
+    (sc_map(op,ord)=sc_n(5)) ∨ (sc_map(op,ord)=sc_n(0)))
+}
+example "AT05 accepted CAS outcomes both SC" {
+ assert(∀(s : BitVec8). ∀(f : BitVec8). sc_cas(s,f) →
+    ((sc_map(sc_n(3),s)=sc_n(5)) ∧ (sc_map(sc_n(1),f)=sc_n(5))))
+}
+example "AT05 Rust permits relaxed success and SC failure" {
+ assert(sc_cas(sc_n(1),sc_n(5)))
+}
+example "AT05 CAS failure has no release" {
+ assert(∀(s : BitVec8). ¬sc_cas(s,sc_n(3)) ∧ ¬sc_cas(s,sc_n(4)))
+}
+example "AT05 reject invalid load store and fence" {
+ assert(¬sc_order(sc_n(1),sc_n(3)) ∧ ¬sc_order(sc_n(2),sc_n(2)) ∧
+        ¬sc_order(sc_n(1),sc_n(4)) ∧ ¬sc_order(sc_n(2),sc_n(4)) ∧
+        ¬sc_order(sc_n(4),sc_n(1)))
+}
+example "AT05 valid mappings" {
+ assert(sc_order(sc_n(1),sc_n(2)) ∧ sc_order(sc_n(2),sc_n(3)) ∧
+        sc_order(sc_n(4),sc_n(4)) ∧ sc_order(sc_n(3),sc_n(1)))
+}
+
+// Event ranks in a single strict order. Each location initially zero,
+// with one store of 1. A read returns 1 iff the store precedes it.
+// R1 projections. See at05_execution_core for the value and actor transitions.
+define sc_before(a : BitVec64,b : BitVec64) = bvult(a,b)
+example "AT05 publication forbids stale payload after reading published flag" {
+ assert(∀(payload : BitVec64). ∀(flag : BitVec64). ∀(seen : BitVec64). ∀(read : BitVec64).
+    (sc_before(payload,flag) ∧ sc_before(flag,seen) ∧ sc_before(seen,read)) →
+    sc_before(payload,read))
+}
+example "AT05 store buffering forbids two old reads" {
+ assert(∀(x : BitVec64). ∀(y : BitVec64). ∀(rx : BitVec64). ∀(ry : BitVec64).
+    ¬(sc_before(x,ry) ∧ sc_before(y,rx) ∧ sc_before(rx,x) ∧ sc_before(ry,y)))
+}
+example "AT05 latest preceding write wins" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64). ∀(r : BitVec64).
+   (bvult(a,b) ∧ bvult(b,r)) → (ax_latest(a,b,r)=b))
+}
+example "AT05 later write cannot satisfy earlier load" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64). ∀(r : BitVec64).
+   (bvult(a,r) ∧ bvule(r,b)) → (ax_latest(a,b,r)=a))
+}
+example "AT05 no prior writer means initialization" {
+ assert(∀(a : BitVec64). ∀(b : BitVec64). ∀(r : BitVec64).
+   (bvule(r,a) ∧ bvule(r,b)) → (ax_latest(a,b,r)=at_rank_zero()))
+}
+example "AT05 IRIW forbids opposite observations" {
+ assert(∀(x : BitVec64). ∀(y : BitVec64). ∀(p : BitVec64). ∀(q : BitVec64).
+   ∀(u : BitVec64). ∀(v : BitVec64).
+   ¬(bvult(p,q) ∧ bvult(u,v) ∧ ax_seen(x,p) ∧ ¬ax_seen(y,q) ∧ ax_seen(y,u) ∧ ¬ax_seen(x,v)))
+}
+example "AT05 release and acquire fence visibility" {
+ assert(∀(d : BitVec64). ∀(f : BitVec64). ∀(w : BitVec64). ∀(r : BitVec64).
+   ∀(g : BitVec64). ∀(p : BitVec64).
+   (d≠at_rank_zero() ∧ bvult(d,f) ∧ bvult(f,w) ∧ ax_seen(w,r) ∧ bvult(r,g) ∧ bvult(g,p)) →
+   ax_seen(d,p))
+}

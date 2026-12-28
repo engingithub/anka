@@ -1,0 +1,177 @@
+import "at01_fabric_core.kleis"
+
+example "AT01.2 all RMW permissions" {
+ assert(∀(p : BitVec64). af_rights(p,at_u(3)) → (bvand(p,at_u(11))=at_u(11)))
+}
+example "AT01.2 last byte of grant" {
+ assert(af_cover(at_u(16),at_u(16),at_u(31),at_u(1)))
+}
+example "AT01.2 wrap cannot borrow low address" {
+ assert(¬af_cover(ptr107_max(),at_u(8),at_u(0),at_u(1)))
+}
+example "AT01.2 exact end" {
+ assert(af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 load readable" {
+ assert(af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(1),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(9),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 store writable" {
+ assert(af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(2),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(10),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 atomic alone" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(8),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 load without read" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(1),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(10),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 store without write" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(2),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(9),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 plain RW" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(3),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 split grants read half" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(9),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 split grants write half" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(10),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 unknown permission" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(43),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 wrong domain" {
+ assert(¬af_access(AFRequest(at_u(2),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 stale grant generation" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(1),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 object reused" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(1),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 foreign grant" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(8),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 foreign mapping" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(9),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 revoked before commit" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(5)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 sealed" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_false(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 device mapping" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_false(),af_false()),af_false()))
+}
+example "AT01.2 private via generic path" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_true()),af_false()))
+}
+example "AT01.2 short grant" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(15),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 oversize grant" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(33),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 offset below grant" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(8),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 backing one short" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(111),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 physical wrap" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),bvsub(ptr107_max(),at_u(31)),ptr107_max(),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 misaligned translation" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(63),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 zero width" {
+ assert(¬af_access(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(0),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false()))
+}
+example "AT01.2 composed admission" {
+ assert(af_bound(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false(),
+    AFView(at_u(5),at_u(6),at_u(0),at_u(32),at_u(8),at_u(3),at_u(1)),AFRow(at_u(5),at_u(6),at_u(16),at_u(32),at_u(3)),at_u(1),af_true()))
+}
+example "AT01.2 address substitution" {
+ assert(¬af_bound(AFRequest(at_u(1),at_u(7),at_u(0),at_u(16),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false(),
+    AFView(at_u(5),at_u(6),at_u(0),at_u(32),at_u(8),at_u(3),at_u(1)),AFRow(at_u(5),at_u(6),at_u(16),at_u(32),at_u(3)),at_u(1),af_true()))
+}
+example "AT01.2 amplified view" {
+ assert(¬af_bound(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false(),
+    AFView(at_u(5),at_u(6),at_u(0),at_u(32),at_u(8),at_u(3),at_u(1)),AFRow(at_u(5),at_u(6),at_u(16),at_u(32),at_u(1)),at_u(1),af_true()))
+}
+example "AT01.2 reserved null scalar alias" {
+ assert(¬af_bound(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false(),
+    AFView(at_u(5),at_u(6),at_u(0),at_u(32),at_u(8),at_u(3),at_u(1)),AFRow(at_u(5),at_u(6),at_u(16),at_u(32),at_u(3)),at_u(2),af_true()))
+}
+example "AT01.2 stale allocation" {
+ assert(¬af_bound(AFRequest(at_u(1),at_u(7),at_u(0),at_u(24),at_u(8),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false(),
+    AFView(at_u(5),at_u(5),at_u(0),at_u(32),at_u(8),at_u(3),at_u(1)),AFRow(at_u(5),at_u(6),at_u(16),at_u(32),at_u(3)),at_u(1),af_true()))
+}
+example "AT01.2 whole reserved pointer" {
+ assert(af_bound(AFRequest(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(3),at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),at_u(16),at_u(16),at_u(11),at_u(4)),
+    AFMap(at_u(7),at_u(0),at_u(48),at_u(64),at_u(112),af_true(),af_true(),af_false()),af_false(),
+    AFView(at_u(5),at_u(6),at_u(0),at_u(32),at_u(0),at_u(3),at_u(2)),AFRow(at_u(5),at_u(6),at_u(16),at_u(32),at_u(3)),at_u(2),af_true()))
+}

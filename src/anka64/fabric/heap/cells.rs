@@ -129,6 +129,7 @@ impl Fabric {
         let end = start.checked_add(length).ok_or(HeapError::Size)?;
         let first_byte = usize::try_from(start).map_err(|_| HeapError::Size)?;
         let last_byte = usize::try_from(end).map_err(|_| HeapError::Size)?;
+        if self.atomic_overlap(start,length) {return Err(HeapError::Busy);}
         if self.memory.get(first_byte..last_byte).is_none() {
             return Err(HeapError::Configuration);
         }

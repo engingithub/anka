@@ -1,0 +1,290 @@
+import "at06_vectors_core.kleis"
+
+example "AT06 pointer canonical null load" {
+ assert(pv_step(sc_n(1),pv_zero(),pv_b(),pv_c())=pv_read(pv_zero()))
+}
+example "AT06 pointer canonical null store" {
+ assert(pv_step(sc_n(2),pv_c(),pv_zero(),pv_zero())=pv_expected(pv_zero(),APHidden,af_true(),ACOrdinary))
+}
+example "AT06 pointer canonical null exchange" {
+ assert(pv_step(sc_n(6),pv_zero(),pv_zero(),pv_c())=pv_write(pv_zero(),pv_c()))
+}
+example "AT06 pointer tagged load" {
+ assert(pv_step(sc_n(1),pv_a(),pv_b(),pv_c())=pv_read(pv_a()))
+}
+example "AT06 pointer tagged store" {
+ assert(pv_step(sc_n(2),pv_c(),pv_zero(),pv_a())=pv_expected(pv_a(),APHidden,af_true(),ACOrdinary))
+}
+example "AT06 pointer tagged exchange" {
+ assert(pv_step(sc_n(6),pv_a(),pv_zero(),pv_c())=pv_write(pv_a(),pv_c()))
+}
+example "AT06 pointer read only alias load" {
+ assert(pv_step(sc_n(1),pv_b(),pv_b(),pv_c())=pv_read(pv_b()))
+}
+example "AT06 pointer read only alias store" {
+ assert(pv_step(sc_n(2),pv_c(),pv_zero(),pv_b())=pv_expected(pv_b(),APHidden,af_true(),ACOrdinary))
+}
+example "AT06 pointer read only alias exchange" {
+ assert(pv_step(sc_n(6),pv_b(),pv_zero(),pv_c())=pv_write(pv_b(),pv_c()))
+}
+example "AT06 pointer one past load" {
+ assert(pv_step(sc_n(1),pv_src(at_u(8),at_u(32)),pv_b(),pv_c())=pv_read(pv_src(at_u(8),at_u(32))))
+}
+example "AT06 pointer one past store" {
+ assert(pv_step(sc_n(2),pv_c(),pv_zero(),pv_src(at_u(8),at_u(32)))=pv_expected(pv_src(at_u(8),at_u(32)),APHidden,af_true(),ACOrdinary))
+}
+example "AT06 pointer one past exchange" {
+ assert(pv_step(sc_n(6),pv_src(at_u(8),at_u(32)),pv_zero(),pv_c())=pv_write(pv_src(at_u(8),at_u(32)),pv_c()))
+}
+example "AT06 pointer strong null hit" {
+ assert(pv_step(sc_n(3),pv_zero(),pv_zero(),pv_a())=
+    pv_expected(pv_a(),APCompared(ap_bits(pv_zero()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer strong null miss" {
+ assert(pv_step(sc_n(3),pv_a(),pv_zero(),pv_b())=
+    pv_expected(pv_a(),APCompared(ap_bits(pv_a()),af_false()),af_false(),ACOrdinary))
+}
+example "AT06 pointer strong publish null" {
+ assert(pv_step(sc_n(3),pv_a(),pv_a(),pv_zero())=
+    pv_expected(pv_zero(),APCompared(ap_bits(pv_a()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer strong attenuated expected" {
+ assert(pv_step(sc_n(3),pv_a(),pv_b(),pv_c())=
+    pv_expected(pv_c(),APCompared(ap_bits(pv_a()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer strong observed rights retained" {
+ assert(pv_step(sc_n(3),pv_b(),pv_a(),pv_c())=
+    pv_expected(pv_c(),APCompared(ap_bits(pv_b()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer strong publish narrower view" {
+ assert(pv_step(sc_n(3),pv_a(),pv_a(),pv_b())=
+    pv_expected(pv_b(),APCompared(ap_bits(pv_a()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer strong same value" {
+ assert(pv_step(sc_n(3),pv_a(),pv_a(),pv_a())=
+    pv_expected(pv_a(),APCompared(ap_bits(pv_a()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer strong different allocation" {
+ assert(pv_step(sc_n(3),pv_a(),pv_c(),pv_zero())=
+    pv_expected(pv_a(),APCompared(ap_bits(pv_a()),af_false()),af_false(),ACOrdinary))
+}
+example "AT06 pointer strong different position" {
+ assert(pv_step(sc_n(3),pv_b(),pv_src(at_u(9),at_u(16)),pv_a())=
+    pv_expected(pv_b(),APCompared(ap_bits(pv_b()),af_false()),af_false(),ACOrdinary))
+}
+example "AT06 pointer weak null hit" {
+ assert(pv_step(sc_n(10),pv_zero(),pv_zero(),pv_a())=
+    pv_expected(pv_a(),APCompared(ap_bits(pv_zero()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer weak null miss" {
+ assert(pv_step(sc_n(10),pv_a(),pv_zero(),pv_b())=
+    pv_expected(pv_a(),APCompared(ap_bits(pv_a()),af_false()),af_false(),ACOrdinary))
+}
+example "AT06 pointer weak publish null" {
+ assert(pv_step(sc_n(10),pv_a(),pv_a(),pv_zero())=
+    pv_expected(pv_zero(),APCompared(ap_bits(pv_a()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer weak attenuated expected" {
+ assert(pv_step(sc_n(10),pv_a(),pv_b(),pv_c())=
+    pv_expected(pv_c(),APCompared(ap_bits(pv_a()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer weak observed rights retained" {
+ assert(pv_step(sc_n(10),pv_b(),pv_a(),pv_c())=
+    pv_expected(pv_c(),APCompared(ap_bits(pv_b()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer weak publish narrower view" {
+ assert(pv_step(sc_n(10),pv_a(),pv_a(),pv_b())=
+    pv_expected(pv_b(),APCompared(ap_bits(pv_a()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer weak same value" {
+ assert(pv_step(sc_n(10),pv_a(),pv_a(),pv_a())=
+    pv_expected(pv_a(),APCompared(ap_bits(pv_a()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer weak different allocation" {
+ assert(pv_step(sc_n(10),pv_a(),pv_c(),pv_zero())=
+    pv_expected(pv_a(),APCompared(ap_bits(pv_a()),af_false()),af_false(),ACOrdinary))
+}
+example "AT06 pointer weak different position" {
+ assert(pv_step(sc_n(10),pv_b(),pv_src(at_u(9),at_u(16)),pv_a())=
+    pv_expected(pv_b(),APCompared(ap_bits(pv_b()),af_false()),af_false(),ACOrdinary))
+}
+example "AT06 pointer retired observed" {
+ assert(pv_step(sc_n(1),APSource(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),
+    APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),APRecord(at_u(40),at_u(6),at_u(4096),at_u(32),at_u(3),at_yes()),af_true())),pv_zero(),pv_zero())=
+    pv_fault(pv_cell(APSource(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),
+    APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),APRecord(at_u(40),at_u(6),at_u(4096),at_u(32),at_u(3),at_yes()),af_true())))))
+}
+example "AT06 pointer forged desired" {
+ assert(pv_step(sc_n(2),pv_a(),pv_zero(),APSource(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_no()),
+    APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true())))=
+    pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer stale exchange source" {
+ assert(pv_step(sc_n(6),pv_a(),pv_zero(),APSource(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),
+    APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),APRecord(at_u(40),at_u(6),at_u(4096),at_u(32),at_u(3),at_yes()),af_true())))=
+    pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer forged expected" {
+ assert(pv_step(sc_n(3),pv_a(),APSource(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_no()),
+    APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),APRecord(at_u(40),at_u(5),at_u(4096),at_u(32),at_u(3),at_yes()),af_true())),pv_c())=
+    pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer expired desired on miss" {
+ assert(pv_step(sc_n(3),pv_a(),pv_c(),APSource(APValue(repr107_handle(at_u(8),at_u(2)),at_u(12),at_yes()),
+    APProof(APDescriptor(at_u(8),at_u(2),at_u(1),at_u(40),at_u(5),at_u(0),at_u(32),at_u(3)),APRecord(at_u(40),at_u(6),at_u(4096),at_u(32),at_u(3),at_yes()),af_true())))=
+    pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer invalid scalar arithmetic" {
+ assert(pv_step(sc_n(5),pv_a(),pv_zero(),pv_b())=
+    pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer raw XOR code" {
+ assert(pv_step(sc_n(13),pv_a(),pv_zero(),pv_b())=
+    pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer half cell" {
+ assert(ap_step(av_site(at_u(0),at_u(8),at_u(3),at_u(11),at_u(2),at_u(4)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    av_spec(sc_n(3)),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer bad alignment" {
+ assert(ap_step(av_site(at_u(8),at_u(16),at_u(3),at_u(11),at_u(2),at_u(4)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    av_spec(sc_n(3)),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer scalar alias" {
+ assert(ap_step(av_site(at_u(0),at_u(8),at_u(3),at_u(11),at_u(1),at_u(4)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    av_spec(sc_n(3)),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer read only grant" {
+ assert(ap_step(av_site(at_u(0),at_u(16),at_u(3),at_u(9),at_u(2),at_u(4)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    av_spec(sc_n(3)),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer write only grant" {
+ assert(ap_step(av_site(at_u(0),at_u(16),at_u(3),at_u(10),at_u(2),at_u(4)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    av_spec(sc_n(3)),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer wrong site class" {
+ assert(ap_step(av_site(at_u(0),at_u(16),at_u(1),at_u(9),at_u(2),at_u(4)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    av_spec(sc_n(3)),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer revocation at commit" {
+ assert(ap_step(av_site(at_u(0),at_u(16),at_u(3),at_u(11),at_u(2),at_u(5)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    av_spec(sc_n(3)),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer key wrong object" {
+ assert(ap_step(pv_default(sc_n(1)),APCell(APKey(at_u(8),at_u(0),at_u(0),at_u(64)),ap_bits(pv_a()),af_true(),af_true(),ACClock(at_u(8),at_u(3))),pv_auth(at_u(8)),
+    av_spec(sc_n(1)),pv_args(pv_b(),pv_c()))=
+    pv_fault(APCell(APKey(at_u(8),at_u(0),at_u(0),at_u(64)),ap_bits(pv_a()),af_true(),af_true(),ACClock(at_u(8),at_u(3)))))
+}
+example "AT06 pointer key stale generation" {
+ assert(ap_step(pv_default(sc_n(1)),APCell(APKey(at_u(7),at_u(1),at_u(0),at_u(64)),ap_bits(pv_a()),af_true(),af_true(),ACClock(at_u(8),at_u(3))),pv_auth(at_u(8)),
+    av_spec(sc_n(1)),pv_args(pv_b(),pv_c()))=
+    pv_fault(APCell(APKey(at_u(7),at_u(1),at_u(0),at_u(64)),ap_bits(pv_a()),af_true(),af_true(),ACClock(at_u(8),at_u(3)))))
+}
+example "AT06 pointer key wrong offset" {
+ assert(ap_step(pv_default(sc_n(1)),APCell(APKey(at_u(7),at_u(0),at_u(16),at_u(64)),ap_bits(pv_a()),af_true(),af_true(),ACClock(at_u(8),at_u(3))),pv_auth(at_u(8)),
+    av_spec(sc_n(1)),pv_args(pv_b(),pv_c()))=
+    pv_fault(APCell(APKey(at_u(7),at_u(0),at_u(16),at_u(64)),ap_bits(pv_a()),af_true(),af_true(),ACClock(at_u(8),at_u(3)))))
+}
+example "AT06 pointer key remapped" {
+ assert(ap_step(pv_default(sc_n(1)),APCell(APKey(at_u(7),at_u(0),at_u(0),at_u(80)),ap_bits(pv_a()),af_true(),af_true(),ACClock(at_u(8),at_u(3))),pv_auth(at_u(8)),
+    av_spec(sc_n(1)),pv_args(pv_b(),pv_c()))=
+    pv_fault(APCell(APKey(at_u(7),at_u(0),at_u(0),at_u(80)),ap_bits(pv_a()),af_true(),af_true(),ACClock(at_u(8),at_u(3)))))
+}
+example "AT06 pointer torn snapshot" {
+ assert(ap_step(pv_default(sc_n(1)),APCell(APKey(at_u(7),at_u(0),at_u(0),at_u(64)),ap_bits(pv_a()),af_true(),af_false(),ACClock(at_u(8),at_u(3))),pv_auth(at_u(8)),
+    av_spec(sc_n(1)),pv_args(pv_b(),pv_c()))=
+    pv_fault(APCell(APKey(at_u(7),at_u(0),at_u(0),at_u(64)),ap_bits(pv_a()),af_true(),af_false(),ACClock(at_u(8),at_u(3)))))
+}
+example "AT06 pointer uninitialized null" {
+ assert(ap_step(pv_default(sc_n(1)),APCell(APKey(at_u(7),at_u(0),at_u(0),at_u(64)),ap_null(),af_false(),af_true(),ACClock(at_u(8),at_u(3))),pv_auth(at_u(8)),
+    av_spec(sc_n(1)),pv_args(pv_b(),pv_c()))=
+    pv_fault(APCell(APKey(at_u(7),at_u(0),at_u(0),at_u(64)),ap_null(),af_false(),af_true(),ACClock(at_u(8),at_u(3)))))
+}
+example "AT06 pointer nonzero uninitialized" {
+ assert(ap_step(pv_default(sc_n(1)),APCell(APKey(at_u(7),at_u(0),at_u(0),at_u(64)),ap_bits(pv_a()),af_false(),af_true(),ACClock(at_u(8),at_u(3))),pv_auth(at_u(8)),
+    av_spec(sc_n(1)),pv_args(pv_b(),pv_c()))=
+    pv_fault(APCell(APKey(at_u(7),at_u(0),at_u(0),at_u(64)),ap_bits(pv_a()),af_false(),af_true(),ACClock(at_u(8),at_u(3)))))
+}
+example "AT06 pointer initialize reserved cell" {
+ assert(ap_step(pv_default(sc_n(2)),APCell(APKey(at_u(7),at_u(0),at_u(0),at_u(64)),ap_null(),af_false(),af_true(),ACClock(at_u(8),at_u(3))),pv_auth(at_u(8)),
+    av_spec(sc_n(2)),pv_args(pv_b(),pv_c()))=pv_expected(pv_c(),APHidden,af_true(),ACOrdinary))
+}
+example "AT06 pointer odd output" {
+ assert(ap_step(pv_default(sc_n(3)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(4),at_u(7),at_u(12)),at_u(9),af_true()),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer reserved output" {
+ assert(ap_step(pv_default(sc_n(3)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(4),at_u(12),at_u(12)),at_u(9),af_true()),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer flag hits high word" {
+ assert(ap_step(pv_default(sc_n(3)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(4),at_u(6),at_u(7)),at_u(9),af_true()),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer odd source" {
+ assert(ap_step(pv_default(sc_n(3)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(5),at_u(6),at_u(12)),at_u(9),af_true()),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer aliased inputs disagree" {
+ assert(ap_step(pv_default(sc_n(3)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(2),at_u(6),at_u(12)),at_u(9),af_true()),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer address aliases result" {
+ assert(ap_step(pv_default(sc_n(3)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(4),at_u(0),at_u(12)),at_u(9),af_true()),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer output aliases desired pair" {
+ assert(ap_step(pv_default(sc_n(3)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(4),at_u(4),at_u(12)),at_u(9),af_true()),pv_args(pv_b(),pv_c()))=pv_expected(pv_c(),APCompared(ap_bits(pv_a()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer consistent aliased input pairs" {
+ assert(ap_step(pv_default(sc_n(3)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    ACSpec(sc_n(3),sc_n(5),sc_n(5),ACRegs(at_u(0),at_u(2),at_u(2),at_u(6),at_u(12)),at_u(9),af_true()),pv_args(pv_b(),pv_b()))=pv_expected(pv_b(),APCompared(ap_bits(pv_a()),af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer order invalid" {
+ assert(ap_step(pv_default(sc_n(3)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    ACSpec(sc_n(3),sc_n(5),sc_n(4),av_regs(sc_n(3)),at_u(9),af_true()),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer precommit failed" {
+ assert(ap_step(pv_default(sc_n(3)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    ACSpec(sc_n(3),sc_n(5),sc_n(5),av_regs(sc_n(3)),at_u(9),af_false()),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer rank full" {
+ assert(ap_step(pv_default(sc_n(3)),pv_cell(pv_a()),pv_auth(at_u(8)),
+    ACSpec(sc_n(3),sc_n(5),sc_n(5),av_regs(sc_n(3)),at_u(8),af_true()),pv_args(pv_b(),pv_c()))=pv_fault(pv_cell(pv_a())))
+}
+example "AT06 pointer private terminal success" {
+ assert(ap_step(av_private(at_u(16),at_u(2),at_u(4),af_false()),pv_cell(pv_a()),pv_auth(at_u(8)),
+    av_spec(sc_n(3)),pv_args(pv_b(),pv_c()))=
+    pv_expected(pv_c(),APCompared(ap_bits(pv_a()),af_true()),af_true(),av_drain()))
+}
+example "AT06 pointer private terminal miss" {
+ assert(ap_step(av_private(at_u(16),at_u(2),at_u(4),af_false()),pv_cell(pv_a()),pv_auth(at_u(8)),
+    av_spec(sc_n(3)),pv_args(pv_c(),pv_c()))=
+    pv_expected(pv_a(),APCompared(ap_bits(pv_a()),af_false()),af_false(),av_drain()))
+}
+example "AT06 pointer private terminal cancel" {
+ assert(ap_step(av_private(at_u(16),at_u(2),at_u(4),af_true()),pv_cell(pv_a()),pv_auth(at_u(8)),
+    av_spec(sc_n(3)),pv_args(pv_b(),pv_c()))=
+    APEffect(pv_cell(pv_a()),APDenied,af_false(),av_drain()))
+}
+example "AT06 pointer private terminal revocation" {
+ assert(ap_step(av_private(at_u(16),at_u(2),at_u(5),af_false()),pv_cell(pv_a()),pv_auth(at_u(8)),
+    av_spec(sc_n(3)),pv_args(pv_b(),pv_c()))=
+    APEffect(pv_cell(pv_a()),APDenied,af_false(),av_drain()))
+}
+example "AT06 pointer CAS miss retains both words kind and writer" {
+ assert(∀(v : APValue). ∀(y : APValue).
+   ap_finish(APCell(pv_key(),v,af_true(),af_true(),ACClock(at_u(8),at_u(3))),sc_n(3),af_false(),y,ACOrdinary)=
+   APEffect(APCell(pv_key(),v,af_true(),af_true(),ACClock(at_u(9),at_u(3))),APCompared(v,af_false()),af_false(),ACOrdinary))
+}
+example "AT06 pointer CAS hit transports the entire desired cell" {
+ assert(∀(v : APValue). ∀(y : APValue).
+   ap_finish(APCell(pv_key(),v,af_true(),af_true(),ACClock(at_u(8),at_u(3))),sc_n(3),af_true(),y,ACOrdinary)=
+   APEffect(APCell(pv_key(),y,af_true(),af_true(),ACClock(at_u(9),at_u(9))),APCompared(v,af_true()),af_true(),ACOrdinary))
+}
+example "AT06 pointer store cannot expose previous payload" {
+ assert(∀(v : APValue). ∀(y : APValue).
+   ap_finish(APCell(pv_key(),v,af_true(),af_true(),ACClock(at_u(8),at_u(3))),sc_n(2),af_false(),y,ACOrdinary)=
+   APEffect(APCell(pv_key(),y,af_true(),af_true(),ACClock(at_u(9),at_u(9))),APHidden,af_true(),ACOrdinary))
+}

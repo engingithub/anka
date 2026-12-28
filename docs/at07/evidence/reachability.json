@@ -1,0 +1,75 @@
+{
+  "states": 2562,
+  "edges": 5314,
+  "firings": {
+    "a_issue": 36,
+    "b_issue": 52,
+    "i_issue": 52,
+    "d_issue": 27,
+    "close": 532,
+    "revoke": 172,
+    "a_pin_commit": 72,
+    "b_pin_commit": 104,
+    "i_pin_commit": 104,
+    "d_pin_commit": 54,
+    "cancel": 261,
+    "retire": 322,
+    "steal": 532,
+    "a_pin_fault": 204,
+    "b_pin_fault": 252,
+    "i_pin_fault": 204,
+    "d_cancel_commit": 54,
+    "confirm": 261,
+    "d_pin_fault": 180,
+    "scrub": 322,
+    "yield": 1015,
+    "d_cancel_fault": 180,
+    "reuse": 322
+  },
+  "terminal": 161,
+  "deadlocks": 0,
+  "dma_values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "arbitration_cycles": 532,
+  "weakly_fair_cycles": 75,
+  "strongly_fair_cycles": 0,
+  "starvation": {
+    "prefix": [
+      "a_issue",
+      "close"
+    ],
+    "repeat": [
+      "steal",
+      "yield"
+    ],
+    "intermittent": [
+      "a_pin_commit"
+    ]
+  },
+  "views": {
+    "arbitration": {
+      "states": 6,
+      "edges": 8
+    },
+    "credit": {
+      "states": 9,
+      "edges": 10
+    },
+    "dma": {
+      "states": 6,
+      "edges": 7
+    },
+    "irq": {
+      "states": 12,
+      "edges": 18
+    }
+  }
+}

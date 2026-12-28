@@ -1,0 +1,43 @@
+// AT06. One coherent reserved cell, including when the payload is null.
+// The exact storage key and the referent lifetime are distinct obligations.
+import "at06_value_core.kleis"
+
+data APKey = APKey(object : BitVec64,generation : BitVec64,offset : BitVec64,physical : BitVec64)
+data APCell = APCell(key : APKey,payload : APValue,initialized : Bool,coherent : Bool,stamp : ACClock)
+data APArgs = APArgs(expected : APSource,desired : APSource,arg : BitVec64,scale : BitVec64)
+data APAnswer = APDenied | APHidden | APOld(value : APValue) | APCompared(observed : APValue,success : Bool)
+data APEffect = APEffect(cell : APCell,answer : APAnswer,notify : Bool,receipt : ACDrain)
+define ap_key(key : APKey,i : BitVec64,g : BitVec64,o : BitVec64,f : BitVec64) =
+ match key { APKey(j,h,p,b) => kind107_storage_key(i,g,o,j,h,p) ∧ b=bvadd(f,o) }
+define ap_accept(v : APValue,z : APProof,init : Bool,k : BitVec8,
+    dom : BitVec64,args : APArgs) =
+ match args { APArgs(x,y,arg,scale) =>
+   (ac_basic(k) ∨ ap_move(k)) ∧ ap_raw(v) ∧ (init ∨ ap_zero(v)) ∧
+   (k=sc_n(2) ∨ (init ∧ ap_valid(v,z,dom))) ∧
+   (if ap_move(k) then ap_move_ok(v,z,k,arg,scale)
+    else k=sc_n(1) ∨
+      (ap_valid(ap_bits(y),ap_proof(y),dom) ∧
+       (k=sc_n(2) ∨ ap_consistent(v,z,ap_bits(y),ap_proof(y))))) ∧
+   (¬ac_cas(k) ∨
+      (ap_valid(ap_bits(x),ap_proof(x),dom) ∧
+       ap_consistent(v,z,ap_bits(x),ap_proof(x)) ∧
+       ap_consistent(ap_bits(x),ap_proof(x),ap_bits(y),ap_proof(y)))) }
+
+define ap_reply(k : BitVec8,old : APValue,equal : Bool) =
+ if k=sc_n(2) then APHidden else if ac_cas(k) then APCompared(old,equal) else APOld(old)
+define ap_finish(mem : APCell,k : BitVec8,equal : Bool,newval : APValue,d : ACDrain) =
+ match mem { APCell(key,v,i,c,t) =>
+ if ac_write(k,equal) then
+   APEffect(APCell(key,newval,af_true(),c,ac_tick(t,af_true())),ap_reply(k,v,equal),af_true(),d)
+ else APEffect(APCell(key,v,i,c,ac_tick(t,af_false())),ap_reply(k,v,equal),af_false(),d) }
+define ap_apply(gate : ACGate,mem : APCell,z : APProof,s : ACSpec,args : APArgs) =
+ match gate { ACGate(q,f,kind,ok,d) => match q { AFRequest(dom,obj,gen,o,w,need,e) =>
+ match mem { APCell(key,v,init,coherent,t) => match s { ACSpec(k,ord,fail,regs,n,pre) =>
+ match args { APArgs(x,y,arg,scale) =>
+   if ok ∧ kind=at_u(2) ∧ w=at_u(16) ∧ coherent ∧ ap_key(key,obj,gen,o,f) ∧
+      ac_allowed(s,t,need,af_true(),ap_bits(x)=ap_bits(y)) ∧ ap_accept(v,z,init,k,dom,args)
+   then ap_finish(mem,k,ap_equal(v,z,ap_bits(x),ap_proof(x)),
+       (if ap_move(k) then ap_moved(v,z,k,arg,scale) else ap_bits(y)),d)
+   else APEffect(mem,APDenied,af_false(),d) } } } } }
+define ap_step(site : ACSite,mem : APCell,z : APProof,s : ACSpec,args : APArgs) =
+ ap_apply(ac_resolve(site),mem,z,s,args)

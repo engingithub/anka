@@ -1,0 +1,41 @@
+// Shared concrete projections. Origin 64 in backing memory, object 7.
+// Class and requested kind must agree at this call boundary.
+import "at02_scalar_core.kleis"
+
+define av_site(o : BitVec64,w : BitVec64,need : BitVec64,mask : BitVec64,kind : BitVec64,epoch : BitVec64) =
+ ACPublic(AFRequest(at_u(1),at_u(7),at_u(0),o,w,need,at_u(4)),
+    AFGrant(at_u(1),at_u(7),at_u(0),o,w,mask,epoch),
+    AFMap(at_u(7),at_u(0),at_u(32),at_u(64),at_u(96),af_true(),af_true(),af_false()),
+    AFView(at_u(5),at_u(6),at_u(0),at_u(32),o,at_u(3),kind),
+    AFRow(at_u(5),at_u(6),at_u(0),at_u(32),at_u(3)),kind,af_true())
+define av_public(o : BitVec64,w : BitVec64,k : BitVec8,kind : BitVec64) =
+ av_site(o,w,ac_need(k),bvadd(at_u(8),ac_need(k)),kind,at_u(4))
+define av_regs(k : BitVec8) =
+ ACRegs(at_u(0),(if ac_cas(k) then at_u(2) else ac_none()),
+    (if k=sc_n(1) then ac_none() else at_u(4)),
+    (if k=sc_n(2) then ac_none() else at_u(6)),
+    (if ac_cas(k) then at_u(12) else ac_none()))
+define av_spec(k : BitVec8) =
+ ACSpec(k,sc_n(5),(if ac_cas(k) then sc_n(5) else sc_n(0)),av_regs(k),at_u(9),af_true())
+define av_mem(x : BitVec64) = ASBlock(at_u(64),x,at_u(255),ACClock(at_u(8),at_u(3)))
+define av_fault(m : ASBlock) = ASEffect(m,ASDenied,af_false(),ACOrdinary)
+define av_ok(x : BitVec64,b : ASAnswer,pub : Bool) =
+ ASEffect(ASBlock(at_u(64),x,at_u(255),ACClock(at_u(9),(if pub then at_u(9) else at_u(3)))),
+    b,pub,ACOrdinary)
+define av_run(o : BitVec64,w : BitVec64,k : BitVec8,x : BitVec64,c : BitVec64,b : BitVec64) =
+ as_step(av_public(o,w,k,at_u(1)),av_mem(x),av_spec(k),c,b)
+define av_attempt(k : BitVec8,s : ACSpec,c : BitVec64,b : BitVec64) =
+ as_step(av_public(at_u(0),at_u(8),k,at_u(1)),av_mem(at_u(7)),s,c,b)
+define av_binding(w : BitVec64,kind : BitVec64) =
+ AHBinding(AFRequest(at_u(1),at_u(7),at_u(0),at_u(0),w,at_u(3),at_u(4)),
+   AFView(at_u(5),at_u(6),at_u(0),at_u(32),at_u(0),at_u(3),kind),
+   AFRow(at_u(5),at_u(6),at_u(0),at_u(32),at_u(3)),
+   AFMap(at_u(7),at_u(0),at_u(32),at_u(64),at_u(96),af_true(),af_true(),af_true()),
+   at_u(23),at_u(1),at_u(6))
+define av_private(w : BitVec64,kind : BitVec64,stamp : BitVec64,cancelled : Bool) =
+ ACPrivate(AHLease(AHHeld(at_u(9),av_binding(w,kind)),AHState(ah_closing(),at_u(1),at_u(0))),
+   at_u(9),av_binding(w,kind),
+   AFGrant(at_u(1),at_u(7),at_u(0),at_u(0),at_u(32),at_u(11),stamp),
+   AHSnapshot(at_u(23),at_u(1),at_u(1),af_true(),at_u(6),at_u(32),at_u(32),at_u(1),af_true(),kind,af_true()),
+   cancelled)
+define av_drain() = ACReleased(AHLease(AHDone,AHState(ah_closing(),at_u(0),at_u(0))))

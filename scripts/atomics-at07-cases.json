@@ -1,0 +1,17 @@
+[
+  "AT07 disabled firing preserves marking and has no effect",
+  "AT07 initial issue and preemption reachable",
+  "AT07 handler blocks interrupted core only",
+  "AT07 handler returns then core commits once",
+  "AT07 stale grant faults",
+  "AT07 pending cancel pins during close",
+  "AT07 completion can beat cancellation",
+  "AT07 confirmed cancel consumes exactly once",
+  "AT07 close blocks fresh work",
+  "AT07 reuse requires scrub",
+  "AT07 no old DMA completion after reuse",
+  "AT07 interference can postpone a pinned commit",
+  "AT07 two additions retain both contributions",
+  "AT07 DMA reads one complete AT05 word",
+  "AT07 scrub clears both word and writer"
+]

@@ -56,6 +56,7 @@ pub enum Sem {
     StoreHalf,
     /// Atomic exchange (one read-modify-write transaction).
     Xchg,
+    ProtectedAtomic,
     /// Compute effective address (no memory transaction).
     Lea,
     /// Conditional branch.
@@ -147,6 +148,7 @@ pub enum Operands {
     Off,
     PointerWidth,
     PointerVa,
+    ProtectedAtomic,
     ManifestIndex,
     /// #imm8  (trap vector)
     Imm8,
@@ -173,6 +175,7 @@ pub struct InsnDesc {
 // THE TABLE — nothing exists unless it appears here
 // ═══════════════════════════════════════════════════════════════════
 
+pub const PAT_OPCODE:u8 = 0x36;
 pub const INSNS: &[InsnDesc] = &[
     // ─── R-format ALU ───────────────────────────────────────────
     InsnDesc { name: "add",  opcode: 0x01, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::Alu(AluOp::Add), mem: MemEffect::None, flags: FlagEffect::Arith },
@@ -235,6 +238,7 @@ pub const INSNS: &[InsnDesc] = &[
     InsnDesc { name: "pcall", opcode: 0x31, format: Format::S, operands: Operands::NoOps, semantics: Sem::PointerCall, mem: MemEffect::None, flags: FlagEffect::None },
     InsnDesc { name: "parg", opcode: 0x33, format: Format::I, operands: Operands::RdImm, semantics: Sem::PointerArgument, mem: MemEffect::None, flags: FlagEffect::None },
     InsnDesc { name: "pva", opcode: 0x35, format: Format::R, operands: Operands::PointerVa, semantics: Sem::PointerVa, mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "pat", opcode: PAT_OPCODE, format: Format::R, operands: Operands::ProtectedAtomic, semantics: Sem::ProtectedAtomic, mem: MemEffect::Atomic, flags: FlagEffect::None },
     InsnDesc { name: "b",    opcode: 0x30, format: Format::B, operands: Operands::CondOff,  semantics: Sem::Branch, mem: MemEffect::None, flags: FlagEffect::None },
     InsnDesc { name: "call", opcode: 0x32, format: Format::B, operands: Operands::Off,      semantics: Sem::Call,   mem: MemEffect::None, flags: FlagEffect::None },
 
@@ -475,7 +479,7 @@ mod tests {
         for d in INSNS {
             match d.format {
                 Format::R => assert!(
-                    matches!(d.operands, Operands::RdRs1Rs2 | Operands::RdRs1 | Operands::Rs1Rs2 | Operands::PointerWidth | Operands::PointerVa),
+                    matches!(d.operands, Operands::RdRs1Rs2 | Operands::RdRs1 | Operands::Rs1Rs2 | Operands::PointerWidth | Operands::PointerVa | Operands::ProtectedAtomic),
                     "{}: R-format with {:?} operands", d.name, d.operands
                 ),
                 Format::I => assert!(
@@ -503,9 +507,9 @@ mod tests {
             match d.mem {
                 MemEffect::Load => assert!(matches!(d.semantics, Sem::Load | Sem::LoadByte | Sem::LoadHalf | Sem::PointerLoad | Sem::PointerRead), "{} has Load effect but wrong semantics", d.name),
                 MemEffect::Store => assert!(matches!(d.semantics, Sem::Store | Sem::StoreByte | Sem::StoreHalf | Sem::PointerStore | Sem::PointerWrite), "{} has Store effect but wrong semantics", d.name),
-                MemEffect::Atomic => assert_eq!(d.semantics, Sem::Xchg, "{} has Atomic effect but wrong semantics", d.name),
+                MemEffect::Atomic => assert!(matches!(d.semantics, Sem::Xchg | Sem::ProtectedAtomic), "{} has Atomic effect but wrong semantics", d.name),
                 MemEffect::None => assert!(
-                    !matches!(d.semantics, Sem::Load | Sem::LoadByte | Sem::LoadHalf | Sem::PointerLoad | Sem::PointerRead | Sem::Store | Sem::StoreByte | Sem::StoreHalf | Sem::PointerStore | Sem::PointerWrite | Sem::Xchg),
+                    !matches!(d.semantics, Sem::Load | Sem::LoadByte | Sem::LoadHalf | Sem::PointerLoad | Sem::PointerRead | Sem::Store | Sem::StoreByte | Sem::StoreHalf | Sem::PointerStore | Sem::PointerWrite | Sem::Xchg | Sem::ProtectedAtomic),
                     "{} has no memory effect but Load/Store/Xchg semantics", d.name
                 ),
             }
