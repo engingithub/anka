@@ -1,5 +1,10 @@
 # AnkaCC C23 convergence and protected-library roadmap
 
+**Next independent measurement — [C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
+Run this work alongside nano. Start with pinned GCC language cases and
+the winspool/stdtests header inventory. Record prerequisites and expected
+diagnostics before drawing conclusions about coverage.
+
 **TC152 accepted (2026-12-23):** [developer laptop acceptance](INTEGER_HEADER_ACCEPTANCE.md) confirms 652 positive / 652 explicitly disproved hostile Kleis witnesses, ten Python checks, 127 native tests plus preflight, the exact complete-byte compiler fixed point (777,896-byte AOM / 506,448-byte linked image), both protected compiler paths and eight fresh launches returning 42 with zero ABI-2 transient retention. Full ordinary Rust regression: **2,591 passed, zero failed, 53 ignored; 3,160.26s**. [Runtime implementation](INTEGER_HEADER_RUNTIME.md) supplies truthful target `stdint.h`, shared `inttypes.h` aliases, checked PP136 constant tokens and generated target facts. The [pinned dependency audit](INTEGER_HEADER_DEPENDENCY_AUDIT.md) advances regex to `libintl.h` and three gettext printf-support units to the unsupported exact `int32_t`. No invented integer ranks, pointer round trips, budget increases or remote Rust build/test.
 
 [TC151](ARRAY_COUNT_RUNTIME.md) adds GNU checked fixed-array counting through
@@ -378,6 +383,13 @@ existing Anka library and ABI and specify its enforcement. Retain a separate
 compatibility layer only where it can truthfully implement the promised C behavior.
 
 ## Staged enhancement plan
+
+**Stage 1 action — establish the [external baseline](C23_CONFORMANCE_AUDIT.md#first-baseline).**
+Map each case to CCG-01 through CCG-15 as applicable. Begin with preprocessing,
+paired native compilation and selected links on the developer laptop.
+Publish a case ledger, skipped cases, first blockers and replay instructions.
+Review false acceptance, wrong behavior and compiler divergence first.
+Promote reduced examples to protected guest regressions as appropriate.
 
 These milestones extend the existing roadmap; they are not an instruction to
 implement all features immediately. TC125 / TC-5 is accepted and merged. TC126

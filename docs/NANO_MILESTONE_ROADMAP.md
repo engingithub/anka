@@ -6,6 +6,11 @@ Keep the pinned GNU builds moving while bringing up the guest kernel,
 terminal and storage on both machines. The dated records below describe
 earlier checkpoints. They do not establish delivery on either target.
 
+**Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
+Use independent C tests to identify gaps and compare both compiler paths.
+Keep the external baseline outside the nano acceptance criteria. Prioritize
+a language gap for nano when the pinned GNU workload demonstrates it.
+
 **TC157 inline functions (2026-12-24)**
 
 The [formal gate](INLINE_FUNCTIONS.md) and [full laptop regression](INLINE_FUNCTIONS_RUNTIME.md)
@@ -308,6 +313,13 @@ and linkage; callbacks and variadic transport remain open. [Exact structures sco
 remain authoritative over older gap lists.
 
 ## Ordered work and exit evidence
+
+Track external compiler findings in the
+[compiler gap inventory](C_COMPILER_CONVERGENCE.md#gap-inventory).
+When the pinned build reproduces one, cross-reference the case in the
+blocker ledger with the failing translation unit, stage and replay evidence.
+Investigate incorrect acceptance and compiler disagreements independently.
+Keep the interactive acceptance scenario on both delivery machines unchanged.
 
 These are planning stages, not new TC identifiers or a requirement for a PR per
 operator. Group related contracts, compiler paths, runtime changes and acceptance
