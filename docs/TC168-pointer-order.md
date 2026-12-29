@@ -73,9 +73,27 @@ the current guard judgment as inputs. It does not verify Rust or machine code.
 Native checks compared entire AOMs across both paths for 20 accepted inputs
 and confirmed seven matching compile rejections. They also checked each
 selector's instruction sequence, equality controls, work limits, construction
-capacity and earlier cast and discard behavior. The 27 shared cases include
-12 expected exits at 42, eight expected protection faults and seven expected
-compile failures. Rust and guest results require laptop execution.
+capacity and earlier cast and discard behavior. The [shared case inventory](../src/anka64/userspace_rebuild/pointer_order_tests.rs)
+defines the expected outcomes for both compiler paths.
+
+### Laptop acceptance
+
+The developer reported that `TC168 --all` passed. The runner confirmed the
+exact CC2 fixed point, three focused Rust tests and the storage preflight.
+Stage3 and ABI2 each matched the expected outcome for all 27 cases.
+
+| Outcome per compiler path | Cases |
+| --- | ---: |
+| Exited with status 42 | 12 |
+| Raised the expected protection fault | 8 |
+| Rejected during compilation | 7 |
+
+The final Rust test combined the fixed-point check and both guest paths.
+It finished in **657.69 seconds** with 1 passed, 0 failed, 0 ignored and
+2,712 filtered out. This timing covers that test alone. The targeted run
+excluded the full library regression.
+
+### Separate GNU replay
 
 The pinned nano 9.3 native replay advanced from lib/regex_internal.c:701 to
 line 720, cursor 362068, status 9 in both compilers. The next expression
