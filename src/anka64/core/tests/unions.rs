@@ -55,3 +55,17 @@ fn tc142_union_resource_refusal_never_changes_bytes(){
     assert!(f.register_aggregate(next,c.domain,c.context_id,area).is_err());
     c.retire_all_pointer_frames(&mut f);
 }
+
+#[test]
+fn tc168_order_checks_active_ancestry_without_reading_a_value() {
+    let (mut f, mut c, _, scalar, ptr) = setup_union();
+    c.install_pointer(R4, Some(scalar)).unwrap();
+    c.pointer_write(&mut f, R4, Width::Double, vec![0;8]).unwrap();
+    assert_eq!(c.protected_pointer_order(&f, 11, scalar, scalar), Ok(1));
+    assert!(c.protected_pointer_order(&f, 11, ptr, ptr).is_err());
+    c.install_pointer(R6, Some(ptr)).unwrap();
+    c.install_pointer(R8, None).unwrap();
+    c.pointer_store_indirect(&mut f, R8, R6, 0).unwrap();
+    assert!(c.protected_pointer_order(&f, 11, scalar, scalar).is_err());
+    assert_eq!(c.protected_pointer_order(&f, 10, ptr, ptr), Ok(0));
+}

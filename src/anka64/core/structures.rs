@@ -52,3 +52,38 @@ impl Anka64Core {
         image.words[0]=words[0];image.words[1]=words[1];image.kinds[0]=p;saved.result_consumed=true;Ok(())
     }
 }
+
+// TC168. The syscall handler authenticates the saved pairs before entry.
+// One immutable Fabric snapshot, no payload reads and no guest-visible address.
+impl Anka64Core {
+    pub(crate) fn protected_pointer_order(
+        &self, fabric: &Fabric, op: u64, left: ScopedPointer, right: ScopedPointer,
+    ) -> Result<u64, ()> {
+        let view = |p: ScopedPointer| -> Result<_, ()> {
+            let table = &fabric.scoped_pointers;
+            if table.is_opaque(p) { return Err(()); }
+            self.check_application_pointer(fabric, p).map_err(|_| ())?;
+            if !table.is_heap_pointer(p) {
+                // Check local scope ownership even at the one-past position.
+                table.read_span(p, self.domain.0, self.context_id, 0).map_err(|_| ())?;
+            }
+            fabric.check_union_active(p)?;
+            let [identity, pos] = p.words();
+            // Recover the stored endpoints, not bounds clipped to the allocation.
+            // A root sentinel must remain distinct from a full-length child view.
+            let lo = pos.checked_sub(p.atomic_room(u64::MAX, false).ok_or(())?).ok_or(())?;
+            let hi = pos.checked_add(p.atomic_room(u64::MAX, true).ok_or(())?).ok_or(())?;
+            Ok((identity, lo, hi, p.union_guard()))
+        };
+        if view(left)? != view(right)? { return Err(()); }
+        let a = left.words()[1];
+        let b = right.words()[1];
+        Ok(match op {
+            10 => a < b,
+            11 => a <= b,
+            12 => a > b,
+            13 => a >= b,
+            _ => return Err(()),
+        } as u64)
+    }
+}

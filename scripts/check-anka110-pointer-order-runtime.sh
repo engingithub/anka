@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# TC168 R2. Rust stages run on the developer laptop.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mode=${1:---quick}
+case "$mode" in
+    --formal|--native|--gnu|--focused-only|--guest-only|--quick|--all) ;;
+    *) echo "Unknown TC168 mode $mode" >&2; exit 2 ;;
+esac
+unset PYTHONOPTIMIZE
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+export ANKA_COMPILER_STORAGE_CONFIG="${ANKA_COMPILER_STORAGE_CONFIG-$PWD/config/compiler-storage-tc163.conf}"
+export ANKA_COMPILER_SERVICE_MEMORY_CONFIG="${ANKA_COMPILER_SERVICE_MEMORY_CONFIG-$PWD/config/compiler-service-memory-tc163.conf}"
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target/integer-header-build}"
+root=${TC168_RESULTS_ROOT:-"$PWD/target/pointer-order-acceptance"}
+mkdir -p "$root"
+out=$(mktemp -d "$root/run-XXXXXX")
+echo "TC168 logs in $out"
+exec > >(tee "$out/run.log") 2>&1
+git rev-parse HEAD
+shasum -a 256 userspace/system/compiler/ankacc2_{stage3,abi2}.c \
+    src/anka64/{core/structures,os/structures,scoped_pointers,userspace_rebuild/pointer_order_tests}.rs \
+    "$ANKA_COMPILER_STORAGE_CONFIG" "$ANKA_COMPILER_SERVICE_MEMORY_CONFIG" > "$out/inputs.sha256"
+case "$mode" in
+    --formal|--quick|--all)
+        TC168_LOG_DIR="$out/formal" bash scripts/check-anka110-pointer-order.sh ;;
+esac
+case "$mode" in
+    --native|--quick|--all|--guest-only)
+        python3 scripts/preflight-anka110-static-storage.py --output "$out/storage.json" ;;
+esac
+case "$mode" in
+    --native|--quick|--all)
+        python3 scripts/test_anka110_pointer_order.py
+        python3 scripts/probe-anka110-pointer-order.py
+        python3 scripts/test_anka110_void_discard.py
+        python3 scripts/test_anka110_object_casts_runtime.py ;;
+esac
+if [[ $mode == --gnu ]]; then
+    TC166_RESULTS_ROOT="$out/gnu" bash scripts/check-anka110-wide-constants-runtime.sh --gnu
+    python3 - "$out/gnu" <<'PY'
+import json, sys
+from pathlib import Path
+path, = Path(sys.argv[1]).glob('*/stock-regex.json')
+record = json.loads(path.read_text())
+for name in ('stage3', 'abi2'):
+    row = record['paths'][name]
+    origin = row['origin'] or {}
+    if row['status'] and not (origin.get('member') == 'lib/regex_internal.c'
+                              and origin.get('physical_line', 0) > 701):
+        raise SystemExit(f'{name} progress beyond line 701 needs review: {origin}')
+    print(name, 'GNU regex cursor', row['cursor'], 'status', row['status'], origin)
+PY
+fi
+rust_case() {
+    local name=$1
+    shift
+    cargo test --release --locked --lib "anka64::$name" -- --exact --nocapture --test-threads=1 "$@" \
+        2>&1 | tee "$out/${name##*::}.log"
+    grep -Fq 'test result: ok. 1 passed; 0 failed' "$out/${name##*::}.log"
+}
+case "$mode" in
+    --quick|--focused-only|--guest-only|--all)
+        rust_case os::structures::tc168_saved_order_operands_require_both_tags_and_exact_words
+        rust_case core::tests::structures::tc168_order_exact_views_and_current_context
+        rust_case core::tests::unions::tc168_order_checks_active_ancestry_without_reading_a_value
+        rust_case userspace_rebuild::pointer_order_tests::tc168_storage_preflight ;;
+esac
+if [[ $mode == --guest-only || $mode == --all ]]; then
+    name=tc168_guest_fixed_point_and_both_compilers
+    rust_case "userspace_rebuild::pointer_order_tests::$name" --ignored
+    grep -Fq 'TC168 exact fixed point AOM=' "$out/$name.log"
+    grep -Fq 'TC168 both paths complete cases=27 ' "$out/$name.log"
+fi
+echo "TC168 $mode passed"

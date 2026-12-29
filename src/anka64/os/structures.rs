@@ -19,6 +19,12 @@ impl Kernel {
             if matches!(w[1],4|5) {return core.change_local_lifetime(&mut self.fabric,w,k);}
             let dst=pointer(&w,&k,2)?;
             match w[1] {
+                10..=13 => {
+                    let right = pointer(&w, &k, 4)?;
+                    let result = core.protected_pointer_order(&self.fabric, w[1], dst, right)?;
+                    core.write_syscall_result(0, result);
+                    return Ok(());
+                }
                 0=>{
                     if k[2].is_some() || k[3].is_some(){return Err(());}
                     let region=core.aggregate_region(&self.fabric,dst,w[4],true)?;
@@ -95,5 +101,26 @@ impl Kernel {
         }
         if result.is_err(){self.finish_process(idx,ProcessResult::ProtectionFault);}
         else {self.resume_from_trap(idx);}
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn tc168_saved_order_operands_require_both_tags_and_exact_words() {
+    let mut registry = crate::anka64::scoped_pointers::ScopedPointers::new(1);
+    let scope = registry.enter_scope().unwrap();
+    let p = registry.register(scope, 1, 0, 8, true).unwrap();
+    for reg in [2, 4] {
+        let mut words = [0; 16];
+        let mut kinds = [None; 6];
+        words[reg..reg+2].copy_from_slice(&p.words());
+        assert!(pointer(&words, &kinds, reg).is_err());
+        kinds[reg/2] = Some(p);
+        assert_eq!(pointer(&words, &kinds, reg), Ok(p));
+        for lane in [reg, reg+1] {
+            words[lane] ^= 1;
+            assert!(pointer(&words, &kinds, reg).is_err());
+            words[lane] ^= 1;
+        }
     }
 }

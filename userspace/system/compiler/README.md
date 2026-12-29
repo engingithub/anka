@@ -60,8 +60,12 @@ Individual scopes and evidence are documented in the
 [TC146 checked integer acceptance](../../../docs/CHECKED_INTEGER_ACCEPTANCE.md)
 and [SA148 signal adapter acceptance](../../../docs/SIGNAL_ADAPTER_ACCEPTANCE.md).
 
+[TC168](../../../docs/TC168-pointer-order.md) adds relational comparison for
+compatible data pointers in the same authenticated allocation and exact view.
+Protected guest acceptance is pending.
+
 Remaining ordinary gaps include by-value aggregate call forms, protected
-same-object pointer difference and ordering, floating point, additional
+same-object pointer difference, floating point, additional
 declaration and initializer forms, `realloc`, broader standard headers,
 language/library environment obligations and truthful dependency configuration.
 Some C behavior may conflict with protection, but each such restriction must
