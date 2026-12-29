@@ -1,0 +1,162 @@
+import "anka110_wide_constants_values_core.kleis"
+
+define wl_saved() = WLSaved(cf_u(100),cf_u(3),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_id(8))
+define wl_changed() = WLSaved(cf_u(104),cf_u(3),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_id(8))
+define wl_signed() = WLInt(TDInt,cf_u(0),cf_yes())
+define wl_unsigned() = CASignature(CAInteger(TDInt),cf_u(1),cf_no(),CAFill(CAInteger(TDUInt),cf_u(1),CAVoid))
+
+example "TC166 values signed target" {
+ assert(wx_wchar()=TDInt ∧ ¬td_unsigned(wx_wchar()) ∧ td_width(wx_wchar())=cf_u(64) ∧ td_bytes(wx_wchar())=cf_u(8))
+}
+
+example "TC166 values different char32" {
+ assert(wx_wchar()≠wx_char32())
+}
+
+example "TC166 values same signed wint" {
+ assert(wx_wchar()=wx_wint())
+}
+
+example "TC166 values integer promotions" {
+ assert(td_promote(wx_wchar())=TDInt ∧ td_common(wx_wchar(),TDUInt)=TDUInt)
+}
+
+example "TC166 values invalid input carries no integer" {
+ assert(wl_lower(WLReject)=WLNoResult)
+}
+
+example "TC166 values invalid scalar carries no integer" {
+ assert(wl_lower(WLScalar(cf_u(55296)))=WLNoResult)
+}
+
+example "TC166 values signed ICE for every scalar" {
+ assert(∀ c : BitVec64 . wx_scalar(c) → wl_lower(WLScalar(c))=WLInt(TDInt,c,cf_yes()))
+}
+
+example "TC166 values preserve supplementary plane" {
+ assert(td_convert(wx_wchar(),TDLong,cf_u(129408))=cf_u(129408))
+}
+
+example "TC166 values explicit unsigned byte conversion" {
+ assert(td_convert(wx_wchar(),TDUChar,cf_u(256))=cf_u(0))
+}
+
+example "TC166 values accept agree" {
+ assert(wl_agree(WLScalar(cf_u(0)),wl_signed(),wl_signed(),wl_signed()))
+}
+
+example "TC166 values no PP truncation" {
+ assert(¬(wl_agree(WLScalar(cf_u(0)),WLInt(TDInt,cf_u(1),cf_yes()),wl_signed(),wl_signed())))
+}
+
+example "TC166 values stage loses ICE" {
+ assert(¬(wl_agree(WLScalar(cf_u(0)),wl_signed(),WLInt(TDInt,cf_u(0),cf_no()),wl_signed())))
+}
+
+example "TC166 values ABI unsigned" {
+ assert(¬(wl_agree(WLScalar(cf_u(0)),wl_signed(),wl_signed(),WLInt(TDUInt,cf_u(0),cf_yes()))))
+}
+
+example "TC166 values denied not zero" {
+ assert(¬(wl_agree(WLReject,wl_signed(),wl_signed(),wl_signed())))
+}
+
+example "TC166 values three failures cannot pass" {
+ assert(¬(wl_agree(WLReject,WLNoResult,WLNoResult,WLNoResult)))
+}
+
+example "TC166 values duplicate zero" {
+ assert(¬(wl_case(WLScalar(cf_u(0)),TDInt,TDInt,cf_u(0))))
+}
+
+example "TC166 values same ordinary letter" {
+ assert(¬(wl_case(WLScalar(cf_u(65)),TDInt,TDInt,cf_u(65))))
+}
+
+example "TC166 values unsigned duplicate" {
+ assert(¬(wl_case(WLScalar(cf_u(256)),TDInt,TDUInt,cf_u(256))))
+}
+
+example "TC166 values distinct no byte mask" {
+ assert(wl_case(WLScalar(cf_u(256)),TDInt,TDInt,cf_u(0)))
+}
+
+example "TC166 values distinct maximum" {
+ assert(wl_case(WLScalar(cf_u(1114111)),TDInt,TDInt,cf_u(65535)))
+}
+
+example "TC166 values invalid code" {
+ assert(¬(wl_case(WLScalar(cf_u(57343)),TDInt,TDInt,cf_u(1))))
+}
+
+example "TC166 values accept argument" {
+ assert(wl_argument(WLScalar(cf_u(0)),CAPlain(cf_u(0)),cct_predicate(),cct_predicate(),cf_u(1),wl_saved(),wl_saved()))
+}
+
+example "TC166 values incorrect scalar" {
+ assert(¬(wl_argument(WLScalar(cf_u(0)),CAPlain(cf_u(1)),cct_predicate(),cct_predicate(),cf_u(1),wl_saved(),wl_saved())))
+}
+
+example "TC166 values zero is not tagged null" {
+ assert(¬(wl_argument(WLScalar(cf_u(0)),CANull(cf_u(2)),cct_predicate(),cct_predicate(),cf_u(1),wl_saved(),wl_saved())))
+}
+
+example "TC166 values code token rejected" {
+ assert(¬(wl_argument(WLScalar(cf_u(0)),CACodeValue(cf_u(7),cf_u(2),cf_u(4),cf_u(9),cf_u(11),cf_u(12)),cct_predicate(),cct_predicate(),cf_u(1),wl_saved(),wl_saved())))
+}
+
+example "TC166 values wrong caller" {
+ assert(¬(wl_argument(WLScalar(cf_u(0)),CAPlain(cf_u(0)),wl_unsigned(),cct_predicate(),cf_u(1),wl_saved(),wl_saved())))
+}
+
+example "TC166 values wrong provider" {
+ assert(¬(wl_argument(WLScalar(cf_u(0)),CAPlain(cf_u(0)),cct_predicate(),wl_unsigned(),cf_u(1),wl_saved(),wl_saved())))
+}
+
+example "TC166 values argument limit zero" {
+ assert(¬(wl_argument(WLScalar(cf_u(0)),CAPlain(cf_u(0)),cct_predicate(),cct_predicate(),cf_u(0),wl_saved(),wl_saved())))
+}
+
+example "TC166 values protected link changed" {
+ assert(¬(wl_argument(WLScalar(cf_u(0)),CAPlain(cf_u(0)),cct_predicate(),cct_predicate(),cf_u(1),wl_saved(),wl_changed())))
+}
+
+example "TC166 values stack depth changed" {
+ assert(¬(wl_argument(WLScalar(cf_u(0)),CAPlain(cf_u(0)),cct_predicate(),cct_predicate(),cf_u(1),wl_saved(),WLSaved(cf_u(100),cf_u(4),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_id(8)))))
+}
+
+example "TC166 values packet epoch changed" {
+ assert(¬(wl_argument(WLScalar(cf_u(0)),CAPlain(cf_u(0)),cct_predicate(),cct_predicate(),cf_u(1),wl_saved(),WLSaved(cf_u(100),cf_u(3),CAPacket(cf_u(1),cf_u(2),cf_u(9),cf_u(32),cf_yes()),cf_id(8)))))
+}
+
+example "TC166 values signature changed" {
+ assert(¬(wl_argument(WLScalar(cf_u(0)),CAPlain(cf_u(0)),cct_predicate(),cct_predicate(),cf_u(1),wl_saved(),WLSaved(cf_u(100),cf_u(3),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_id(9)))))
+}
+
+example "TC166 values accept emit" {
+ assert(wl_emit(WLScalar(cf_u(256)),cf_u(4),cf_u(1),cf_u(256),cf_u(0),cf_u(0),cf_u(0)))
+}
+
+example "TC166 values not a string" {
+ assert(¬(wl_emit(WLScalar(cf_u(256)),cf_u(56),cf_u(1),cf_u(256),cf_u(0),cf_u(0),cf_u(0))))
+}
+
+example "TC166 values signed type code" {
+ assert(¬(wl_emit(WLScalar(cf_u(256)),cf_u(4),cf_u(2),cf_u(256),cf_u(0),cf_u(0),cf_u(0))))
+}
+
+example "TC166 values no byte truncation" {
+ assert(¬(wl_emit(WLScalar(cf_u(256)),cf_u(4),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0))))
+}
+
+example "TC166 values no pool entry" {
+ assert(¬(wl_emit(WLScalar(cf_u(256)),cf_u(4),cf_u(1),cf_u(256),cf_u(8),cf_u(0),cf_u(0))))
+}
+
+example "TC166 values no relocation" {
+ assert(¬(wl_emit(WLScalar(cf_u(256)),cf_u(4),cf_u(1),cf_u(256),cf_u(0),cf_u(1),cf_u(0))))
+}
+
+example "TC166 values no extra calls" {
+ assert(¬(wl_emit(WLScalar(cf_u(256)),cf_u(4),cf_u(1),cf_u(256),cf_u(0),cf_u(0),cf_u(1))))
+}

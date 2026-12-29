@@ -1,0 +1,35 @@
+// TC166 R1. Compose the five effective bytes of the GNU wide null literal.
+import "anka110_wide_constants_escapes_core.kleis"
+import "anka110_wide_constants_values_core.kleis"
+import "anka110_wide_constants_limits_core.kleis"
+import "anka110_wide_constants_utf8_core.kleis"
+// The scanner delivers the complete body. Digit states must come from the
+// validated fold over the original bytes, never from an untrusted object.
+data WLItem = WLText(packed : BitVec64) | WLSimple(slash : BitVec64, letter : BitVec64) |
+ WLNumeric(slash : BitVec64, run : WLDigits)
+define wl_read(h : WLHead,s : WLSpan,n : BitVec64,o : WLSource,rescan : Bool,mapped : Bool,item : WLItem) =
+ if wl_token(h,s,n,o,rescan,mapped) then match item {
+ WLText(w) => wl_raw(w,n) |
+ WLSimple(b,c) => if b=cf_u(92) then wl_simple(c,n) else WLReject |
+ WLNumeric(b,a) => if b=cf_u(92) then wl_finish(a,n) else WLReject }
+ else WLReject
+data WLSite = WLSite(head : WLHead, slash : BitVec64, digit : BitVec64, span : WLSpan, mapped : Bool)
+define wl_gnu_read(site : WLSite) = match site { WLSite(h,b,d,s,m) =>
+ if d=cf_u(48) then wl_read(h,s,cf_u(2),WLDirect,cf_yes(),m,WLNumeric(b,wl_start(d))) else WLReject }
+data WLViews = WLViews(pp : WLResult, stage : WLResult, service : WLResult)
+define wl_assignment(site : WLSite,views : WLViews,policy : WLPolicy,prior : WLMeter,after : WLMeter,
+ value : CAValue,before : WLSaved,saved : WLSaved) =
+ match site { WLSite(h,b,d,s,m) => match views { WLViews(p,a,z) =>
+ let r = wl_gnu_read(site) in
+ wl_complete(policy,s,prior,after) ∧ wl_agree(r,p,a,z) ∧
+ wl_emit(r,cf_u(4),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0)) ∧
+ value=CAPlain(cf_u(0)) ∧ before=saved } }
+// A later diagnostic only establishes progress when the exact input, site
+// mapping, provider selection and effective span have been checked externally.
+data WLStop = WLStop(cursor : BitVec64, status : BitVec64, resource : Bool, emitted : Bool)
+define wl_progress(s : WLSpan,a : WLStop,b : WLStop,stock : Bool,origin : Bool,providers : Bool) =
+ match s { WLSpan(i,n,z) => match a { WLStop(c,e,r,o) =>
+ stock ∧ origin ∧ providers ∧ a=b ∧ ¬r ∧ n=cf_u(5) ∧ cf_span(i,n,z) ∧
+ bvule(bvadd(i,n),c) ∧ bvule(c,z) ∧
+ ((e=cf_u(0) ∧ o ∧ c=z) ∨
+ ((e=cf_u(4) ∨ e=cf_u(7) ∨ e=cf_u(9) ∨ e=cf_u(10) ∨ e=cf_u(30) ∨ e=cf_u(33)) ∧ ¬o)) } }

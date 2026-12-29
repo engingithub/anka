@@ -1,0 +1,131 @@
+import "anka110_wide_constants_tokens_core.kleis"
+
+
+
+example "TC166 tokens accept token" {
+ assert(wl_token(wl_standard(),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(2),WLDirect,cf_yes(),cf_yes()))
+}
+
+example "TC166 tokens lowercase ell" {
+ assert(¬(wl_token(WLHead(cf_u(108),cf_u(39),cf_u(39),cf_u(259)),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(2),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens U prefix" {
+ assert(¬(wl_token(WLHead(cf_u(85),cf_u(39),cf_u(39),cf_u(259)),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(2),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens u prefix" {
+ assert(¬(wl_token(WLHead(cf_u(117),cf_u(39),cf_u(39),cf_u(259)),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(2),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens ordinary unprefixed" {
+ assert(¬(wl_token(WLHead(cf_u(39),cf_u(39),cf_u(39),cf_u(259)),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(2),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens wide string" {
+ assert(¬(wl_token(WLHead(cf_u(76),cf_u(34),cf_u(34),cf_u(258)),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(2),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens missing closing quote" {
+ assert(¬(wl_token(WLHead(cf_u(76),cf_u(39),cf_u(0),cf_u(259)),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(2),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens mixed quote pair" {
+ assert(¬(wl_token(WLHead(cf_u(76),cf_u(34),cf_u(39),cf_u(259)),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(2),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens identifier kind" {
+ assert(¬(wl_token(WLHead(cf_u(76),cf_u(39),cf_u(39),cf_u(256)),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(2),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens string token kind" {
+ assert(¬(wl_token(WLHead(cf_u(76),cf_u(39),cf_u(39),cf_u(258)),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(2),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens separate pp tokens" {
+ assert(¬(wl_token(wl_standard(),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(2),WLSplit,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens missing source origin" {
+ assert(¬(wl_token(wl_standard(),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(2),WLDirect,cf_yes(),cf_no())))
+}
+
+example "TC166 tokens source one short" {
+ assert(¬(wl_token(wl_standard(),WLSpan(cf_u(9),cf_u(5),cf_u(13)),cf_u(2),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens wrap end" {
+ assert(¬(wl_token(wl_standard(),WLSpan(cf_max(),cf_u(5),cf_max()),cf_u(2),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens body too short" {
+ assert(¬(wl_token(wl_standard(),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(1),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens extra character" {
+ assert(¬(wl_token(wl_standard(),WLSpan(cf_u(9),cf_u(5),cf_u(14)),cf_u(3),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens cursor past end" {
+ assert(¬(wl_token(wl_standard(),WLSpan(cf_u(15),cf_u(5),cf_u(14)),cf_u(2),WLDirect,cf_yes(),cf_yes())))
+}
+
+example "TC166 tokens no complete body 0" {
+ assert(¬(wl_span(WLSpan(cf_u(0),cf_u(0),cf_u(8)),cf_u(0))))
+}
+
+example "TC166 tokens no complete body 1" {
+ assert(¬(wl_span(WLSpan(cf_u(0),cf_u(1),cf_u(8)),cf_u(0))))
+}
+
+example "TC166 tokens no complete body 2" {
+ assert(¬(wl_span(WLSpan(cf_u(0),cf_u(2),cf_u(8)),cf_u(0))))
+}
+
+example "TC166 tokens no complete body 3" {
+ assert(¬(wl_span(WLSpan(cf_u(0),cf_u(3),cf_u(8)),cf_u(0))))
+}
+
+example "TC166 tokens macro rescan" {
+ assert(wl_single(WLReplacement,cf_yes()))
+}
+
+example "TC166 tokens macro missing rescan" {
+ assert(¬(wl_single(WLReplacement,cf_no())))
+}
+
+example "TC166 tokens paste rescan" {
+ assert(wl_single(WLPaste,cf_yes()))
+}
+
+example "TC166 tokens paste missing rescan" {
+ assert(¬(wl_single(WLPaste,cf_no())))
+}
+
+example "TC166 tokens identifier quote seam" {
+ assert(wl_separate(cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 tokens preserve intended prefix" {
+ assert(¬(wl_separate(cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "TC166 tokens raw shortest" {
+ assert(wl_span(WLSpan(cf_u(0),cf_u(4),cf_u(4)),cf_u(1)))
+}
+
+example "TC166 tokens all valid body sizes positive" {
+ assert(∀ b : BitVec64 . wl_span(WLSpan(cf_u(0),cf_u(5),cf_u(5)),b) → b=cf_u(2))
+}
+
+example "TC166 tokens long run allowed by extent" {
+ assert(wl_span(WLSpan(cf_u(0),cf_u(70000),cf_u(70000)),cf_u(69997)))
+}
+
+example "TC166 tokens wide null succeeds" {
+ assert(wl_ok(WLScalar(cf_u(0))))
+}
+
+example "TC166 tokens failure is not wide null" {
+ assert(WLReject≠WLScalar(cf_u(0)))
+}

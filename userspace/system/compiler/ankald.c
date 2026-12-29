@@ -585,13 +585,25 @@ if(ankaload32(b+112+off)!=((53-3*(*(rel+24)))<<26)){return 0;}
 r=r+1;
 }
 int pc=0;
+int owner=0;
+int ceiling=0;
 while(pc<cs){
 int word=ankaload32(b+112+pc);
 int op=word>>26;
 if(op==44){
 int index=word&((1<<26)-1);
 if(count<=index){return 0;}
-if(*pframe(m,index)!=pc){return 0;}
+int frame=pframe(m,index);
+if(*frame!=pc){return 0;}
+owner=pc;ceiling=*(frame+8);
+}
+if(op==48){
+if(tgwork()==0){return 0;}
+int delta=word&((1<<22)-1);
+if((1<<21)<=delta){delta=delta-(1<<22);}
+int landing=pc+4*delta;
+if((landing<=owner)|(ceiling<=landing)){return 0;}
+if((ankaload32(b+112+landing)>>26)==56){return 0;}
 }
 if((op==50)|(op==47)){
 if((word>>22)!=(op<<4)){return 0;}
@@ -1103,6 +1115,7 @@ int tmpromoted(int r){
 if(*(r+8)!=0){return 1;}
 return (*r==1)|((10<=*r)&(*r<=14));}
 int cmvalid(int m,int q){
+int lanes=0;int spill=0;
 int sig=0;int fixed=0;int arg=0;int param=0;
 int b=modbase(m);int end=pmeta(m)+*(b+64);int total=0;int entries=0;int sites=0;int types=0;int i=0;int j=0;int pc=0;int symbol=0;int prior=0;int count=0;int op=0;int typed=0;
 if(q==end){return 1;}
@@ -1131,6 +1144,7 @@ j=1;while(j<12){if(*(q+16+j*8)!=0){return 0;}j=j+1;}
 if(op==2){if(ankaload32(b+112+pc)!=((42<<26)|(4<<22)|(2<<18))){return 0;}}
 else{if(ankaload32(b+112+pc)!=((43<<26)|(1<<22)|(2<<18))){return 0;}}
 }}
+lanes=0;spill=0;
 j=0;while(j<count){
 arg=q+128+j*96;
 if((tgwork()==0)|(trefresolve(b,arg)==0)){return 0;}
@@ -1138,7 +1152,16 @@ if(j<fixed){
 param=sig+112+(j+1)*176+64;
 if((*arg!=*param)|(*(arg+8)!=*(param+8))|(*(arg+80)!=*(param+80))|(*(arg+88)!=*(param+88))){return 0;}
 }else{if(tmpromoted(arg)==0){return 0;}}
+if(spill==0){
+    if(*(arg+8)!=0){lanes=lanes+(lanes&1)+2;}
+    else{lanes=lanes+1+(*arg==19);}
+    if((j>=fixed)|(8<lanes)){spill=1;}
+}
 j=j+1;}
+if(op==0){
+    if(spill==0){if(*(q+120)!=0-1){return 0;}}
+    else{if(*(q+120)<0){return 0;}}
+}
 q=q+128+count*96;i=i+1;}
 if((end-q!=types)|(types!=*(tbase(b)+16))){return 0;}
 i=0;while(i<types){if((tgwork()==0)|(*(q+i)!=*(tbase(b)+i))){return 0;}i=i+8;}return 1;}

@@ -328,7 +328,11 @@ int output(int t){
         int n=*(t+40);
         int i=0;
         if((n==0)&(tk(t)!=10)&(st(120)!=0)){
-            if((*(t+80)!=0)|(st(152)!=0)){
+            int separate=(2<=st(120))&(tk(t)==256);
+            if((st(120)==3)&(tk(t)==259)){
+                if(ch(t,0)==39){separate=1;}
+            }
+            if((*(t+80)!=0)|(st(152)!=0)|separate){
                 emit(32);
             }
         }
@@ -342,7 +346,10 @@ int output(int t){
             i=i+1;
         }
         mapend(mr);
-        set(120,tk(t)!=10);
+        set(120,(tk(t)!=10)+(tk(t)==256));
+        if((tk(t)==256)&(0<*(t+16))){
+            if(ch(t,*(t+16)-1)==76){set(120,3);}
+        }
         set(152,*(t+80));
         t=nx(t);
     }
@@ -478,7 +485,13 @@ if((c==76)|(c==85)|(c==117)){
 if(n>1){int q=rb(s+1);if((q==34)|(q==39)){quote=q;prefix=1;}}
 if((c==117)&(n>2)){if((rb(s+1)==56)&(rb(s+2)==34)){quote=34;prefix=2;}}
 }
-if(prefix!=0){int length=tokenlen(s+prefix,n-prefix,0);return prefix+length;}
+if(prefix!=0){
+    if((c==76)&(quote==39)){
+        if(tick(2)==0){return 0;}
+        c=39;i=2;
+    }
+    else{int length=tokenlen(s+prefix,n-prefix,0);return prefix+length;}
+}
 if(alpha(c)!=0){
         while((i<n)&(err()==0)){
             if(ident(rb(s+i))==0){
@@ -518,7 +531,7 @@ if(alpha(c)!=0){
     }
     if((c==34)|(c==39)){
         while((i<n)&(err()==0)){
-            tick(1);
+            if(tick(1)==0){return 0;}
             int b3=rb(s+i);
             if((b3==0)|(b3==10)){
                 return bad(9);
@@ -532,6 +545,7 @@ if(alpha(c)!=0){
                 if(i>=n){
                     return bad(9);
                 }
+                if(prefix!=0){if(tick(1)==0){return 0;}}
                 if(rb(s+i)==10){
                     return bad(9);
                 }
@@ -1317,7 +1331,88 @@ value=value*base+d;
     return value;
 }
 int number(int t){return numbermode(t,0);}
+int widevalue(int t){
+int wi=0;
+if(tk(t)!=259){return bad(11);}
+int wm=0;int ws=0;int wc=0;int wd=0;int wv=0;int wn=0;
+int wlow=128;int whigh=191;
+while(wm!=9){
+if(wi>=*(t+16)){return bad(11);}
+if(tick(1)==0){return 0;}
+wc=ch(t,wi);wi=wi+1;
+ws=wm;
+if(ws==0){if(wc!=76){return bad(11);}wm=1;}
+if(ws==1){if(wc!=39){return bad(11);}wm=2;}
+if(ws==2){
+    if((wc==0)|(wc==10)|(wc==13)|(wc==39)){return bad(11);}
+    if(wc==92){wm=3;}
+    else{
+        if(wc<128){wv=wc;wm=8;}
+        else{
+            if((wc<194)|(244<wc)){return bad(11);}
+            wm=7;wn=1;wv=wc&31;
+            if(224<=wc){wn=2;wv=wc&15;}
+            if(240<=wc){wn=3;wv=wc&7;}
+            if(wc==224){wlow=160;}
+            if(wc==237){whigh=159;}
+            if(wc==240){wlow=144;}
+            if(wc==244){whigh=143;}
+        }
+    }
+}
+if(ws==3){
+    if((wc==39)|(wc==34)|(wc==63)|(wc==92)){wv=wc;wm=8;}
+    if(wc==97){wv=7;wm=8;}
+    if(wc==98){wv=8;wm=8;}
+    if(wc==102){wv=12;wm=8;}
+    if(wc==110){wv=10;wm=8;}
+    if(wc==114){wv=13;wm=8;}
+    if(wc==116){wv=9;wm=8;}
+    if(wc==118){wv=11;wm=8;}
+    if((48<=wc)&(wc<=55)){wv=wc-48;wn=1;wm=4;}
+    if(wc==120){wm=5;}
+    if(wc==117){wn=4;wm=6;}
+    if(wc==85){wn=8;wm=6;}
+    if(wm==3){return bad(11);}
+}
+if(ws==4){
+    if(wc==39){wm=9;}
+    else{
+        if((wc<48)|(55<wc)|(wn>=3)){return bad(11);}
+        wv=wv*8+wc-48;wn=wn+1;
+    }
+}
+if((ws==5)|(ws==6)){
+    if((ws==5)&(wc==39)&(wn!=0)){wm=9;}
+    else{
+        wd=digit(wc);
+        if((wd<0)|(wv>=(17<<12))){return bad(11);}
+        wv=wv*16+wd;
+        if(ws==5){wn=1;}
+        else{
+            wn=wn-1;
+            if(wn==0){
+                if((wv<160)&(wv!=36)&(wv!=64)&(wv!=96)){return bad(11);}
+                wm=8;
+            }
+        }
+    }
+}
+if(ws==7){
+    if((wc<wlow)|(whigh<wc)){return bad(11);}
+    wv=wv*64+(wc&63);wn=wn-1;
+    wlow=128;whigh=191;
+    if(wn==0){wm=8;}
+}
+if(ws==8){if(wc!=39){return bad(11);}wm=9;}
+}
+if((wv>=(17<<16))|((55296<=wv)&(wv<=57343))){return bad(11);}
+if(wi!=*(t+16)){return bad(11);}
+set(88,0);
+return wv;
+}
 int charvalue(int t){
+    if(ch(t,0)==76){return widevalue(t);}
     int i=1;
 if(ch(t,0)!=39){i=2;}
     int n=*(t+16)-1;

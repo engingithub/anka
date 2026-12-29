@@ -1,0 +1,36 @@
+// TC166 R1. Fold one source digit at a time after recognizing the escape.
+// Never apply the ordinary byte truncation or emit UTF-8 for a numeric escape.
+import "anka110_wide_constants_tokens_core.kleis"
+import "anka110_strings_literals_core.kleis"
+data WLRadix = WLOct | WLHex | WLShort | WLLong
+data WLDigits = WLFailed | WLRun(form : WLRadix, value : BitVec64, count : BitVec64)
+define wl_base(k : WLRadix) = if k=WLOct then cf_u(8) else cf_u(16)
+define wl_space(k : WLRadix,n : BitVec64) =
+ if k=WLOct then bvult(n,cf_u(3)) else if k=WLShort then bvult(n,cf_u(4))
+ else if k=WLLong then bvult(n,cf_u(8)) else bvult(n,cf_max())
+define wl_push(s : WLDigits,c : BitVec64) = match s {
+ WLFailed => WLFailed | WLRun(k,a,n) =>
+ if wl_space(k,n) ∧ (if k=WLOct then sl_oct(c) else sl_hex(c)) ∧
+ sl_accumulate_ok(a,wl_base(k),sl_digit(c),cf_u(1114111))
+ then WLRun(k,sl_accumulate(a,wl_base(k),sl_digit(c)),bvadd(n,cf_u(1))) else WLFailed }
+// First byte following the backslash. Octal consumes its first digit here.
+define wl_start(c : BitVec64) =
+ if c=cf_u(120) then WLRun(WLHex,cf_u(0),cf_u(0)) else
+ if c=cf_u(117) then WLRun(WLShort,cf_u(0),cf_u(0)) else
+ if c=cf_u(85) then WLRun(WLLong,cf_u(0),cf_u(0)) else
+ if sl_oct(c) then WLRun(WLOct,sl_digit(c),cf_u(1)) else WLFailed
+define wl_simple(c : BitVec64,n : BitVec64) =
+ if n=cf_u(2) ∧ sl_simple(c) then WLScalar(sl_simple_byte(c)) else WLReject
+// body includes the slash and any marker. Subtraction avoids wrapping a count.
+// The caller folds the ENTIRE digit run from wl_start. States are internal.
+define wl_finish(s : WLDigits,body : BitVec64) = match s {
+ WLFailed => WLReject | WLRun(k,a,n) =>
+ if n=cf_u(0) ∨ bvult(body,cf_u(2)) then WLReject
+ else if k=WLOct then
+   (if bvule(n,cf_u(3)) ∧ n=bvsub(body,cf_u(1)) ∧ bvult(a,bvshl(cf_u(1),bvmul(n,cf_u(3))))
+    then wl_scalar(a) else WLReject)
+ else if bvult(body,cf_u(3)) ∨ n≠bvsub(body,cf_u(2)) then WLReject
+ else if k=WLHex then wl_scalar(a)
+ else if sl_ucn(a) ∧ ((k=WLShort ∧ n=cf_u(4) ∧ bvule(a,cf_u(65535))) ∨
+                      (k=WLLong ∧ n=cf_u(8))) then wl_scalar(a) else WLReject }
+define wl_zero() = wl_finish(wl_start(cf_u(48)),cf_u(2))

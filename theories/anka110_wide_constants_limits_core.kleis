@@ -1,0 +1,29 @@
+// TC166 R1. Source, token and cumulative work are independently selected.
+// Each scanner pass pays per byte, including leading zeroes and rejected input.
+import "anka110_wide_constants_tokens_core.kleis"
+import "anka110_c32_limits_core.kleis"
+data WLPolicy = WLPolicy(source : BitVec64, token : BitVec64, work : BitVec64)
+data WLMeter = WLMeter(used : BitVec64, live : Bool)
+define wl_policy(p : WLPolicy) = match p { WLPolicy(s,t,w) =>
+ ca_host(s) ∧ ca_host(t) ∧ ca_host(w) ∧ s≠cf_u(0) ∧ t≠cf_u(0) ∧ w≠cf_u(0) }
+define wl_room(p : WLPolicy,s : WLSpan) = match p { WLPolicy(src,t,w) =>
+ match s { WLSpan(i,n,z) => wl_policy(p) ∧ bvule(z,src) ∧ bvule(n,t) ∧ cf_span(i,n,z) } }
+// A batch represents the actual consumed prefix. No refund for later failure.
+// A refused extra step performs no read. A dead meter cannot be restarted.
+define wl_pay(p : WLPolicy,m : WLMeter,n : BitVec64) =
+ match m { WLMeter(u,v) => match p { WLPolicy(a,b,w) =>
+ if v ∧ wl_policy(p) ∧ n≠cf_u(0) ∧ ca_add(u,n,w)
+ then WLMeter(bvadd(u,n),cf_yes()) else WLMeter(u,cf_no()) } }
+define wl_end(m : WLMeter,valid : Bool) = match m { WLMeter(u,v) => WLMeter(u,v ∧ valid) }
+define wl_complete(p : WLPolicy,s : WLSpan,prior : WLMeter,after : WLMeter) =
+ match s { WLSpan(i,n,z) => match after { WLMeter(u,v) =>
+ wl_room(p,s) ∧ v ∧ after=wl_pay(p,prior,n) } }
+// Exactly one frontier gap. Encoded code cost is supplied by lowering.
+define wl_output(b : CBuffer,code : BitVec64,temp : BitVec64,cap : BitVec64) =
+ ca_aligned(code,cf_u(4)) ∧ ca_aligned(temp,cf_u(8)) ∧ ca_add(temp,cf_u(8),cap) ∧
+ cct_buffer_fit(b,code,bvadd(temp,cf_u(8)),cap)
+define wl_publish(old : BitVec(256),candidate : BitVec(256),r : WLReply,fit : Bool,admitted : Bool) =
+ if wl_ok(r) ∧ fit ∧ admitted ∧ candidate≠cf_id(0) then candidate else old
+define wl_exact(a : CEBytes,b : CEBytes,n : BitVec64,m : BitVec64,x : CEArtifact,y : CEArtifact,
+ i : CEInputs,j : CEInputs,g : CGates,stage : Bool,service : Bool,pp : Bool) =
+ stage ∧ service ∧ pp ∧ cct_exact(a,b,n,m,x,y,i,j,g)

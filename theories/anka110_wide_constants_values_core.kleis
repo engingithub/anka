@@ -1,0 +1,26 @@
+// TC166 R1. One scalar ICE with the target wchar_t type. No literal object.
+import "anka110_wide_constants_tokens_core.kleis"
+import "anka110_control_switch_core.kleis"
+import "anka110_c32_calls_core.kleis"
+data WLResult = WLNoResult | WLInt(kind : TDIntKind, value : BitVec64, ice : Bool)
+define wl_lower(r : WLReply) = match r {
+ WLReject => WLNoResult | WLScalar(c) =>
+ if wx_scalar(c) then WLInt(wx_wchar(),c,cf_yes()) else WLNoResult }
+define wl_agree(r : WLReply,p : WLResult,a : WLResult,b : WLResult) =
+ wl_ok(r) ∧ p=wl_lower(r) ∧ a=p ∧ b=p
+define wl_case(r : WLReply,k : TDIntKind,other : TDIntKind,x : BitVec64) =
+ match wl_lower(r) { WLNoResult => cf_no() | WLInt(t,c,i) =>
+ cf_case_admit(k,t,c,i) ∧ cf_case_admit(k,other,x,cf_yes()) ∧ cf_case_distinct(k,t,c,other,x) }
+// A one-argument signed predicate fixture. The value cannot authorize a call.
+// Compare the actual packet, protected return address and depth around evaluation.
+data WLSaved = WLSaved(lr : BitVec64, depth : BitVec64, packet : CAPacket, signature : BitVec(256))
+define wl_argument(r : WLReply,v : CAValue,caller : CASignature,provider : CASignature,
+ maxargs : BitVec64,prior : WLSaved,after : WLSaved) =
+ match wl_lower(r) { WLNoResult => cf_no() | WLInt(t,c,i) =>
+ prior=after ∧ v=CAPlain(c) ∧ ca_value_kind(v)=cf_u(0) ∧
+ cct_link(cct_predicate(),caller,provider,CAFill(CAInteger(t),cf_u(1),CAVoid),cf_u(1),maxargs) }
+// Literal evaluation itself performs no call, relocation or allocation.
+define wl_emit(r : WLReply,token : BitVec64,kind : BitVec64,value : BitVec64,
+ pool : BitVec64,relocs : BitVec64,calls : BitVec64) =
+ wl_ok(r) ∧ token=cf_u(4) ∧ kind=cf_u(1) ∧ r=WLScalar(value) ∧
+ pool=cf_u(0) ∧ relocs=cf_u(0) ∧ calls=cf_u(0)

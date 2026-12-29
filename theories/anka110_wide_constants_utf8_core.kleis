@@ -1,0 +1,22 @@
+// TC166 R1. Pack the whole unescaped body, first byte in bits 0..7.
+// Require exact re-encoding, including length and all unused high bytes.
+import "anka110_wide_constants_tokens_core.kleis"
+import "anka110_strings_literals_core.kleis"
+define wl_tail(w : BitVec64,i : BitVec64) = bvand(bvlshr(w,i),cf_u(63))
+define wl_append(a : BitVec64,d : BitVec64) = bvor(bvshl(a,cf_u(6)),d)
+define wl_unpack(w : BitVec64,n : BitVec64) =
+ if n=cf_u(1) then bvand(w,cf_u(127)) else
+ if n=cf_u(2) then wl_append(bvand(w,cf_u(31)),wl_tail(w,cf_u(8))) else
+ if n=cf_u(3) then wl_append(wl_append(bvand(w,cf_u(15)),wl_tail(w,cf_u(8))),wl_tail(w,cf_u(16)))
+ else wl_append(wl_append(wl_append(bvand(w,cf_u(7)),wl_tail(w,cf_u(8))),wl_tail(w,cf_u(16))),wl_tail(w,cf_u(24)))
+define wl_raw_allowed(c : BitVec64) = wx_scalar(c) ∧ c≠cf_u(0) ∧ c≠cf_u(10) ∧
+ c≠cf_u(13) ∧ c≠cf_u(39) ∧ c≠cf_u(92)
+define wl_raw(w : BitVec64,n : BitVec64) =
+ let c = wl_unpack(w,n) in
+ if wl_raw_allowed(c) ∧ n=sl_utf_count(c) ∧ w=sl_utf_word(c)
+ then WLScalar(c) else WLReject
+// Anka-cranelift RS03.1 strict char boundary. Compare before any u32 cast.
+// Refusal in the Rust fixture is a different event from a C diagnostic.
+define wl_rust(c : BitVec64,accepted : Bool,bytes : BitVec64,n : BitVec64) =
+ if wx_scalar(c) then accepted ∧ n=sl_utf_count(c) ∧ bytes=sl_utf_word(c)
+ else ¬accepted ∧ n=cf_u(0) ∧ bytes=cf_u(0)

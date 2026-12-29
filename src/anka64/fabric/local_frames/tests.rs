@@ -351,3 +351,36 @@ fn tc138_lifetime_denial_preserves_payload_tags_and_generation() {
     assert!(f.change_local_lifetime(scope,p,7,CPU,r.context.domain,true).is_err());
     assert_eq!(snapshot(&f),before);
 }
+
+#[test]
+fn tc165_failed_second_entry_closes_actual_frame() {
+    let (mut f, r) = fixture();
+    let domain = r.context.domain;
+    let (scope, mut slots) = f.issue_pointer_frame(7, r, VA, vec![
+        local(r, 0, 16), local(r, 16, 16), local(r, 32, 16), local(r, 48, 16),
+    ]).unwrap();
+    // Retained, departing, first arrival, second arrival. Model dormant
+    // destinations with slots already retired in a previous iteration.
+    for i in [2usize, 3, 1] {
+        slots[i] = f.change_local_lifetime(scope, slots[i], 7, CPU, domain, false).unwrap();
+    }
+    let old = slots[2];
+    slots[2] = f.change_local_lifetime(scope, old, 7, CPU, domain, true).unwrap();
+    assert_ne!(old, slots[2]);
+    let saved_limit = f.structure_limits.tracked_objects;
+    f.structure_limits.tracked_objects = 0;
+    let before = snapshot(&f);
+    assert!(f.change_local_lifetime(scope, slots[3], 7, CPU, domain, true).is_err());
+    assert_eq!(snapshot(&f), before);
+    f.structure_limits.tracked_objects = saved_limit;
+    for (i, slot) in slots.iter().enumerate() {
+        assert_eq!(f.scoped_pointer_backing(*slot, domain).is_ok(), i == 0 || i == 2);
+    }
+    assert!(f.scoped_pointer_backing(old, domain).is_err());
+    // No retry or destination access after denial. The ordinary unwind owns
+    // both generations, including the one committed before the failure.
+    f.retire_pointer_frame(scope, &slots).unwrap();
+    for slot in slots {
+        assert!(f.scoped_pointer_backing(slot, domain).is_err());
+    }
+}

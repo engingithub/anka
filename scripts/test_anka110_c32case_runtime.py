@@ -151,7 +151,45 @@ def pinned(selected):
     return recipe, files
 
 
-def gnu(pp, cc, ld, live):
+def check_wide_progress(rows, result, members, defs, sites, call, jump, label):
+    # The old cursor was a diagnostic cursor, not a trusted token boundary.
+    token = bytes((76, 39, 92, 48, 39))
+    forms = re.compile(rb"\bwc\s*=\s*(" + re.escape(token) + rb")\s*;")
+    candidates = []
+    inputs = {**members, '@predefines': defs}
+    for match in forms.finditer(result.output, label.end()):
+        start, end = match.span(1)
+        probe = {i: {'cursor': i} for i in range(start, end)}
+        sites(probe, result, inputs)
+        origin = probe[start]['origin']
+        if not origin or (origin['member'], origin['physical_line']) != ('lib/regex_internal.c', 510):
+            continue
+        off = origin['physical_offset']
+        require(inputs[origin['member']][off:off+len(token)] == token and
+                all(p['origin'] == origin for p in probe.values()), 'unmapped or split wide token')
+        candidates.append(dict(span=[start,end], origin=origin))
+    require(len(candidates) == 1, ('TC166 stock assignment', candidates))
+    end = candidates[0]['span'][1]
+    record('stock-regex.json', dict(effective=sha(result.output), length=len(result.output),
+           call=call.span(), jump=jump.span(), label=label.span(), wide=candidates[0],
+           paths=rows, selected=WRAPPER, excluded=GNU_CASE,
+           work=result.work, previous_cursor=356392))
+    for name, row in rows.items():
+        print(name, row.get('status'), row.get('cursor'), row.get('origin'), row.get('resources'))
+    a, b = rows['stage3'], rows['abi2']
+    require(all(row['category'] != 'resource' for row in rows.values()), rows)
+    require(all(a[k] == b[k] for k in ('status','cursor','emitted','artifact_bytes',
+                                      'artifact_sha256','origin')), rows)
+    require(end <= a['cursor'] <= len(result.output) and a['cursor'] > 356392, rows)
+    if a['status']:
+        require(a['status'] in (4,7,9,10,30,33) and not a['emitted'] and
+                not a['artifact_bytes'], rows)
+    else:
+        require(a['emitted'] and a['artifact_bytes'] and a['cursor'] == len(result.output), rows)
+    print('TC166 both compilers consumed the pinned GNU wide null assignment', candidates[0])
+
+
+def gnu(pp, cc, ld, live, *, tc165=False, tc166=False):
     recipe, files = pinned(cc.selected)
     units = [u['file'] for u in recipe['translation_units']]
     require(all(units.count(k) == 1 for k in GNU_CASE), 'GNU conversion inputs')
@@ -171,7 +209,12 @@ def gnu(pp, cc, ld, live):
         if unit != 'lib/regex.c':
             helpers.append(compile_pair(cc, r.output, unit)[0])
             continue
-        _, rows = compile_pair(cc, r.output, unit, regex=True)
+        if tc166:
+            rows = cc.compile(r.output)
+            if all(row['status'] == 0 for row in rows.values()):
+                _, rows = compile_pair(cc, r.output, unit)
+        else:
+            _, rows = compile_pair(cc, r.output, unit, regex=True)
         sites = runpy.run_path(str(ROOT/'scripts/audit-anka110-regex.py'))['compiler_sites']
         sites(rows, r, {**members, '@predefines': defs})
         call = re.search(rb'\bc32toupper\s*\(\s*ch\s*\)', r.output)
@@ -181,15 +224,37 @@ def gnu(pp, cc, ld, live):
                     (name, 'missing before first call'))
         record('stock-regex.json', dict(effective=sha(r.output), call=call.span(), paths=rows,
                                       selected=WRAPPER, excluded=GNU_CASE))
-        for path, row in rows.items():
-            print(path, row['status'], row['cursor'], row['origin'])
-            if row['status']:
-                origin = row['origin'] or {}
-                require(row['status'] == 9 and row['cursor'] > call.end()
-                        and origin.get('member') == 'lib/regex_internal.c'
-                        and origin.get('physical_line') == 328
-                        and re.search(rb'\bgoto\s+offsets_needed\s*;', r.output[
-                            max(0,row['cursor']-48):row['cursor']+48]), (path, 'unexpected stop', row))
+        if tc165 or tc166:
+            # Same pinned translation unit. No edits to skip the GNU jump.
+            require(sha(r.output) == '52396358322971102a34699ceb0c7e4cf6f01943dc790fca8c497c93379ef707',
+                    'TC165 input drift, review stock-regex.json')
+            jump = re.search(rb'\bgoto\s+offsets_needed\s*;', r.output)
+            label = re.search(rb'\boffsets_needed\s*:', r.output)
+            require(jump and label and call.end() < jump.start() < jump.end() <= label.start(),
+                    'TC165 stock jump or destination missing')
+            if tc166:
+                check_wide_progress(rows, r, members, defs, sites, call, jump, label)
+                continue
+            for path, row in rows.items():
+                print(path, row['status'], row['cursor'], row['origin'])
+                if row['status']:
+                    origin = row['origin'] or {}
+                    require(row['cursor'] > label.end() and row['status'] == 9
+                            and origin.get('member') == 'lib/regex_internal.c'
+                            and origin.get('physical_line') == 510
+                            and "L'\\0'" in (origin.get('physical_site') or {}).get('text',''),
+                            (path, 'review new stock diagnostic', row))
+            print('TC165 passed the stock jump and destination on both paths')
+        else:
+            for path, row in rows.items():
+                print(path, row['status'], row['cursor'], row['origin'])
+                if row['status']:
+                    origin = row['origin'] or {}
+                    require(row['status'] == 9 and row['cursor'] > call.end()
+                            and origin.get('member') == 'lib/regex_internal.c'
+                            and origin.get('physical_line') == 328
+                            and re.search(rb'\bgoto\s+offsets_needed\s*;', r.output[
+                                max(0,row['cursor']-48):row['cursor']+48]), (path, 'unexpected stop', row))
     # The real GNU get/apply helpers and Anka conversions coexist. This
     # consumer has no dependency on the standalone TC163 dispatch helpers.
     consumer = (b'#include <uchar.h>\nint main(void){c32_type_test_t f=c32_get_type_test("alpha");'
@@ -205,7 +270,7 @@ def gnu(pp, cc, ld, live):
 
 
 if __name__ == '__main__':
-    require(sys.argv[1:] in ([], ['--gnu'], ['--providers']), 'expected --gnu or --providers')
+    require(sys.argv[1:] in ([], ['--gnu'], ['--tc165-gnu'], ['--tc166-gnu'], ['--providers']), 'expected --gnu, --tc165-gnu, --tc166-gnu or --providers')
     live = providers()
     if sys.argv[1:] != ['--providers']:
         budget = limits()
@@ -216,7 +281,11 @@ if __name__ == '__main__':
             try:
                 entry.EntryChecks.setUpClass()
                 ld = entry.EntryChecks('test_output_capacity_and_unresolved_import_fail_before_output')
-                (gnu if sys.argv[1:] else native)(pp, cc, ld, live)
+                if sys.argv[1:]:
+                    gnu(pp, cc, ld, live, tc165=sys.argv[1:] == ['--tc165-gnu'],
+                        tc166=sys.argv[1:] == ['--tc166-gnu'])
+                else:
+                    native(pp, cc, ld, live)
             finally:
                 entry.EntryChecks.doClassCleanups()
                 cc.close()

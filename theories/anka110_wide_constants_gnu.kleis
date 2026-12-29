@@ -1,0 +1,178 @@
+import "anka110_wide_constants_gnu_core.kleis"
+
+define wl_saved() = WLSaved(cf_u(100),cf_u(3),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_id(8))
+define wl_changed() = WLSaved(cf_u(104),cf_u(3),CAPacket(cf_u(1),cf_u(2),cf_u(3),cf_u(32),cf_yes()),cf_id(8))
+// Small effective interval, independent of the pinned diagnostic cursor.
+define wl_span5() = WLSpan(cf_u(10),cf_u(5),cf_u(20))
+define wl_site() = WLSite(wl_standard(),cf_u(92),cf_u(48),wl_span5(),cf_yes())
+define wl_int0() = WLInt(TDInt,cf_u(0),cf_yes())
+define wl_views() = WLViews(wl_int0(),wl_int0(),wl_int0())
+define wl_after() = WLStop(cf_u(16),cf_u(9),cf_no(),cf_no())
+
+example "TC166 gnu direct raw" {
+ assert(wl_read(wl_standard(),WLSpan(cf_u(0),cf_u(4),cf_u(4)),cf_u(1),WLDirect,cf_yes(),cf_yes(),WLText(cf_u(65)))=WLScalar(cf_u(65)))
+}
+
+example "TC166 gnu macro raw UTF8" {
+ assert(wl_read(wl_standard(),WLSpan(cf_u(0),cf_u(5),cf_u(5)),cf_u(2),WLReplacement,cf_yes(),cf_yes(),WLText(cf_u(43459)))=WLScalar(cf_u(233)))
+}
+
+example "TC166 gnu paste simple" {
+ assert(wl_read(wl_standard(),WLSpan(cf_u(0),cf_u(5),cf_u(5)),cf_u(2),WLPaste,cf_yes(),cf_yes(),WLSimple(cf_u(92),cf_u(110)))=WLScalar(cf_u(10)))
+}
+
+example "TC166 gnu split refused" {
+ assert(wl_read(wl_standard(),WLSpan(cf_u(0),cf_u(5),cf_u(5)),cf_u(2),WLSplit,cf_yes(),cf_yes(),WLSimple(cf_u(92),cf_u(110)))=WLReject)
+}
+
+example "TC166 gnu escaped quote" {
+ assert(wl_read(wl_standard(),WLSpan(cf_u(0),cf_u(5),cf_u(5)),cf_u(2),WLDirect,cf_yes(),cf_yes(),WLSimple(cf_u(92),cf_u(39)))=WLScalar(cf_u(39)))
+}
+
+example "TC166 gnu extra body item" {
+ assert(wl_read(wl_standard(),WLSpan(cf_u(0),cf_u(6),cf_u(6)),cf_u(3),WLDirect,cf_yes(),cf_yes(),WLSimple(cf_u(92),cf_u(39)))=WLReject)
+}
+
+example "TC166 gnu wrong escape introducer" {
+ assert(wl_read(wl_standard(),WLSpan(cf_u(0),cf_u(5),cf_u(5)),cf_u(2),WLDirect,cf_yes(),cf_yes(),WLSimple(cf_u(47),cf_u(110)))=WLReject)
+}
+
+example "TC166 gnu paste wide octal" {
+ assert(wl_read(wl_standard(),WLSpan(cf_u(0),cf_u(7),cf_u(7)),cf_u(4),WLPaste,cf_yes(),cf_yes(),WLNumeric(cf_u(92),wl_push(wl_push(wl_start(cf_u(52)),cf_u(48)),cf_u(48))))=WLScalar(cf_u(256)))
+}
+
+example "TC166 gnu no digit" {
+ assert(wl_read(wl_standard(),WLSpan(cf_u(0),cf_u(5),cf_u(5)),cf_u(2),WLDirect,cf_yes(),cf_yes(),WLNumeric(cf_u(92),wl_start(cf_u(120))))=WLReject)
+}
+
+example "TC166 gnu five bytes yield zero" {
+ assert(wl_gnu_read(wl_site())=WLScalar(cf_u(0)) ∧ wl_zero()=WLScalar(cf_u(0)))
+}
+
+example "TC166 gnu accept assignment" {
+ assert(wl_assignment(wl_site(),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved()))
+}
+
+example "TC166 gnu missing prefix" {
+ assert(¬(wl_assignment(WLSite(WLHead(cf_u(0),cf_u(39),cf_u(39),cf_u(259)),cf_u(92),cf_u(48),wl_span5(),cf_yes()),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu opening double quote" {
+ assert(¬(wl_assignment(WLSite(WLHead(cf_u(76),cf_u(34),cf_u(39),cf_u(259)),cf_u(92),cf_u(48),wl_span5(),cf_yes()),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu truncated quote" {
+ assert(¬(wl_assignment(WLSite(WLHead(cf_u(76),cf_u(39),cf_u(0),cf_u(259)),cf_u(92),cf_u(48),wl_span5(),cf_yes()),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu missing slash" {
+ assert(¬(wl_assignment(WLSite(wl_standard(),cf_u(47),cf_u(48),wl_span5(),cf_yes()),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu letter zero confusion" {
+ assert(¬(wl_assignment(WLSite(wl_standard(),cf_u(92),cf_u(79),wl_span5(),cf_yes()),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu other octal" {
+ assert(¬(wl_assignment(WLSite(wl_standard(),cf_u(92),cf_u(49),wl_span5(),cf_yes()),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu changed extent" {
+ assert(¬(wl_assignment(WLSite(wl_standard(),cf_u(92),cf_u(48),WLSpan(cf_u(10),cf_u(6),cf_u(20)),cf_yes()),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu unmapped" {
+ assert(¬(wl_assignment(WLSite(wl_standard(),cf_u(92),cf_u(48),wl_span5(),cf_no()),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu PP failure" {
+ assert(¬(wl_assignment(wl_site(),WLViews(WLNoResult,wl_int0(),wl_int0()),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu stage failure" {
+ assert(¬(wl_assignment(wl_site(),WLViews(wl_int0(),WLNoResult,wl_int0()),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu service failure" {
+ assert(¬(wl_assignment(wl_site(),WLViews(wl_int0(),wl_int0(),WLNoResult),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu quota denial" {
+ assert(¬(wl_assignment(wl_site(),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(9)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu refund" {
+ assert(¬(wl_assignment(wl_site(),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(5),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu WEOF substituted" {
+ assert(¬(wl_assignment(wl_site(),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_max()),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu typed null substituted" {
+ assert(¬(wl_assignment(wl_site(),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CANull(cf_u(1)),wl_saved(),wl_saved())))
+}
+
+example "TC166 gnu return state changed" {
+ assert(¬(wl_assignment(wl_site(),wl_views(),WLPolicy(cf_u(20),cf_u(5),cf_u(10)),WLMeter(cf_u(5),cf_yes()),WLMeter(cf_u(10),cf_yes()),CAPlain(cf_u(0)),wl_saved(),wl_changed())))
+}
+
+example "TC166 gnu accept progress" {
+ assert(wl_progress(wl_span5(),wl_after(),wl_after(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 gnu stage service mismatch" {
+ assert(¬(wl_progress(wl_span5(),wl_after(),WLStop(cf_u(17),cf_u(9),cf_no(),cf_no()),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC166 gnu edited source" {
+ assert(¬(wl_progress(wl_span5(),wl_after(),wl_after(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "TC166 gnu no origin" {
+ assert(¬(wl_progress(wl_span5(),wl_after(),wl_after(),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "TC166 gnu wrong providers" {
+ assert(¬(wl_progress(wl_span5(),wl_after(),wl_after(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "TC166 gnu at prefix" {
+ assert(¬(wl_progress(wl_span5(),WLStop(cf_u(10),cf_u(9),cf_no(),cf_no()),WLStop(cf_u(10),cf_u(9),cf_no(),cf_no()),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC166 gnu inside token" {
+ assert(¬(wl_progress(wl_span5(),WLStop(cf_u(14),cf_u(9),cf_no(),cf_no()),WLStop(cf_u(14),cf_u(9),cf_no(),cf_no()),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC166 gnu next token" {
+ assert(wl_progress(wl_span5(),WLStop(cf_u(15),cf_u(9),cf_no(),cf_no()),WLStop(cf_u(15),cf_u(9),cf_no(),cf_no()),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 gnu out of bounds" {
+ assert(¬(wl_progress(wl_span5(),WLStop(cf_u(21),cf_u(9),cf_no(),cf_no()),WLStop(cf_u(21),cf_u(9),cf_no(),cf_no()),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC166 gnu budget stop" {
+ assert(¬(wl_progress(wl_span5(),WLStop(cf_u(17),cf_u(34),cf_yes(),cf_no()),WLStop(cf_u(17),cf_u(34),cf_yes(),cf_no()),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC166 gnu misclassified work exhaustion" {
+ assert(¬(wl_progress(wl_span5(),WLStop(cf_u(17),cf_u(34),cf_no(),cf_no()),WLStop(cf_u(17),cf_u(34),cf_no(),cf_no()),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC166 gnu error emitted object" {
+ assert(¬(wl_progress(wl_span5(),WLStop(cf_u(17),cf_u(9),cf_no(),cf_yes()),WLStop(cf_u(17),cf_u(9),cf_no(),cf_yes()),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC166 gnu short success" {
+ assert(¬(wl_progress(wl_span5(),WLStop(cf_u(19),cf_u(0),cf_no(),cf_yes()),WLStop(cf_u(19),cf_u(0),cf_no(),cf_yes()),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC166 gnu success without object" {
+ assert(¬(wl_progress(wl_span5(),WLStop(cf_u(20),cf_u(0),cf_no(),cf_no()),WLStop(cf_u(20),cf_u(0),cf_no(),cf_no()),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "TC166 gnu end success" {
+ assert(wl_progress(wl_span5(),WLStop(cf_u(20),cf_u(0),cf_no(),cf_yes()),WLStop(cf_u(20),cf_u(0),cf_no(),cf_yes()),cf_yes(),cf_yes(),cf_yes()))
+}

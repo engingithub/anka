@@ -1,0 +1,247 @@
+import "anka110_wide_constants_utf8_core.kleis"
+
+
+
+example "TC166 utf8 raw U+0001" {
+ assert(wl_raw(cf_u(1),cf_u(1))=WLScalar(cf_u(1)))
+}
+
+example "TC166 utf8 raw U+0020" {
+ assert(wl_raw(cf_u(32),cf_u(1))=WLScalar(cf_u(32)))
+}
+
+example "TC166 utf8 raw U+0022" {
+ assert(wl_raw(cf_u(34),cf_u(1))=WLScalar(cf_u(34)))
+}
+
+example "TC166 utf8 raw U+0041" {
+ assert(wl_raw(cf_u(65),cf_u(1))=WLScalar(cf_u(65)))
+}
+
+example "TC166 utf8 raw U+007F" {
+ assert(wl_raw(cf_u(127),cf_u(1))=WLScalar(cf_u(127)))
+}
+
+example "TC166 utf8 raw U+0080" {
+ assert(wl_raw(cf_u(32962),cf_u(2))=WLScalar(cf_u(128)))
+}
+
+example "TC166 utf8 raw U+00E9" {
+ assert(wl_raw(cf_u(43459),cf_u(2))=WLScalar(cf_u(233)))
+}
+
+example "TC166 utf8 raw U+07FF" {
+ assert(wl_raw(cf_u(49119),cf_u(2))=WLScalar(cf_u(2047)))
+}
+
+example "TC166 utf8 raw U+0800" {
+ assert(wl_raw(cf_u(8429792),cf_u(3))=WLScalar(cf_u(2048)))
+}
+
+example "TC166 utf8 raw U+20AC" {
+ assert(wl_raw(cf_u(11305698),cf_u(3))=WLScalar(cf_u(8364)))
+}
+
+example "TC166 utf8 raw U+D7FF" {
+ assert(wl_raw(cf_u(12558317),cf_u(3))=WLScalar(cf_u(55295)))
+}
+
+example "TC166 utf8 raw U+E000" {
+ assert(wl_raw(cf_u(8421614),cf_u(3))=WLScalar(cf_u(57344)))
+}
+
+example "TC166 utf8 raw U+FFFF" {
+ assert(wl_raw(cf_u(12566511),cf_u(3))=WLScalar(cf_u(65535)))
+}
+
+example "TC166 utf8 raw U+10000" {
+ assert(wl_raw(cf_u(2155909360),cf_u(4))=WLScalar(cf_u(65536)))
+}
+
+example "TC166 utf8 raw U+1F600" {
+ assert(wl_raw(cf_u(2157486064),cf_u(4))=WLScalar(cf_u(128512)))
+}
+
+example "TC166 utf8 raw U+1F980" {
+ assert(wl_raw(cf_u(2158403568),cf_u(4))=WLScalar(cf_u(129408)))
+}
+
+example "TC166 utf8 raw U+10FFFF" {
+ assert(wl_raw(cf_u(3217002484),cf_u(4))=WLScalar(cf_u(1114111)))
+}
+
+example "TC166 utf8 reject 00" {
+ assert(wl_raw(cf_u(0),cf_u(1))=WLReject)
+}
+
+example "TC166 utf8 reject 0a" {
+ assert(wl_raw(cf_u(10),cf_u(1))=WLReject)
+}
+
+example "TC166 utf8 reject 0d" {
+ assert(wl_raw(cf_u(13),cf_u(1))=WLReject)
+}
+
+example "TC166 utf8 reject 27" {
+ assert(wl_raw(cf_u(39),cf_u(1))=WLReject)
+}
+
+example "TC166 utf8 reject 5c" {
+ assert(wl_raw(cf_u(92),cf_u(1))=WLReject)
+}
+
+example "TC166 utf8 reject 80" {
+ assert(wl_raw(cf_u(128),cf_u(1))=WLReject)
+}
+
+example "TC166 utf8 reject bf" {
+ assert(wl_raw(cf_u(191),cf_u(1))=WLReject)
+}
+
+example "TC166 utf8 reject c0 80" {
+ assert(wl_raw(cf_u(32960),cf_u(2))=WLReject)
+}
+
+example "TC166 utf8 reject c1 bf" {
+ assert(wl_raw(cf_u(49089),cf_u(2))=WLReject)
+}
+
+example "TC166 utf8 reject c2" {
+ assert(wl_raw(cf_u(194),cf_u(1))=WLReject)
+}
+
+example "TC166 utf8 reject c2 41" {
+ assert(wl_raw(cf_u(16834),cf_u(2))=WLReject)
+}
+
+example "TC166 utf8 reject e0 80 80" {
+ assert(wl_raw(cf_u(8421600),cf_u(3))=WLReject)
+}
+
+example "TC166 utf8 reject e0 9f bf" {
+ assert(wl_raw(cf_u(12558304),cf_u(3))=WLReject)
+}
+
+example "TC166 utf8 reject ed a0 80" {
+ assert(wl_raw(cf_u(8429805),cf_u(3))=WLReject)
+}
+
+example "TC166 utf8 reject ed bf bf" {
+ assert(wl_raw(cf_u(12566509),cf_u(3))=WLReject)
+}
+
+example "TC166 utf8 reject e2 82" {
+ assert(wl_raw(cf_u(33506),cf_u(2))=WLReject)
+}
+
+example "TC166 utf8 reject f0 8f bf bf" {
+ assert(wl_raw(cf_u(3217002480),cf_u(4))=WLReject)
+}
+
+example "TC166 utf8 reject f4 90 80 80" {
+ assert(wl_raw(cf_u(2155909364),cf_u(4))=WLReject)
+}
+
+example "TC166 utf8 reject f5 80 80 80" {
+ assert(wl_raw(cf_u(2155905269),cf_u(4))=WLReject)
+}
+
+example "TC166 utf8 reject f0 9f a6" {
+ assert(wl_raw(cf_u(10919920),cf_u(3))=WLReject)
+}
+
+example "TC166 utf8 reject ff" {
+ assert(wl_raw(cf_u(255),cf_u(1))=WLReject)
+}
+
+example "TC166 utf8 reject 41 42" {
+ assert(wl_raw(cf_u(16961),cf_u(2))=WLReject)
+}
+
+example "TC166 utf8 reject 65 cc 81" {
+ assert(wl_raw(cf_u(8506469),cf_u(3))=WLReject)
+}
+
+example "TC166 utf8 reject c3 a9 61" {
+ assert(wl_raw(cf_u(6400451),cf_u(3))=WLReject)
+}
+
+example "TC166 utf8 bad span 65 0" {
+ assert(wl_raw(cf_u(65),cf_u(0))=WLReject)
+}
+
+example "TC166 utf8 bad span 65 5" {
+ assert(wl_raw(cf_u(65),cf_u(5))=WLReject)
+}
+
+example "TC166 utf8 bad span 321 1" {
+ assert(wl_raw(cf_u(321),cf_u(1))=WLReject)
+}
+
+example "TC166 utf8 bad span 65 cf_max()" {
+ assert(wl_raw(cf_u(65),cf_max())=WLReject)
+}
+
+example "TC166 utf8 Rust scalar 0" {
+ assert(wl_rust(cf_u(0),cf_yes(),cf_u(0),cf_u(1)))
+}
+
+example "TC166 utf8 Rust scalar 128" {
+ assert(wl_rust(cf_u(128),cf_yes(),cf_u(32962),cf_u(2)))
+}
+
+example "TC166 utf8 Rust scalar 2048" {
+ assert(wl_rust(cf_u(2048),cf_yes(),cf_u(8429792),cf_u(3)))
+}
+
+example "TC166 utf8 Rust scalar 129408" {
+ assert(wl_rust(cf_u(129408),cf_yes(),cf_u(2158403568),cf_u(4)))
+}
+
+example "TC166 utf8 Rust scalar 1114111" {
+ assert(wl_rust(cf_u(1114111),cf_yes(),cf_u(3217002484),cf_u(4)))
+}
+
+example "TC166 utf8 Rust reject 55296" {
+ assert(wl_rust(cf_u(55296),cf_no(),cf_u(0),cf_u(0)))
+}
+
+example "TC166 utf8 no replacement or truncation 55296" {
+ assert(¬(wl_rust(cf_u(55296),cf_yes(),cf_u(65),cf_u(1))))
+}
+
+example "TC166 utf8 Rust reject 57343" {
+ assert(wl_rust(cf_u(57343),cf_no(),cf_u(0),cf_u(0)))
+}
+
+example "TC166 utf8 no replacement or truncation 57343" {
+ assert(¬(wl_rust(cf_u(57343),cf_yes(),cf_u(65),cf_u(1))))
+}
+
+example "TC166 utf8 Rust reject 1114112" {
+ assert(wl_rust(cf_u(1114112),cf_no(),cf_u(0),cf_u(0)))
+}
+
+example "TC166 utf8 no replacement or truncation 1114112" {
+ assert(¬(wl_rust(cf_u(1114112),cf_yes(),cf_u(65),cf_u(1))))
+}
+
+example "TC166 utf8 Rust reject 4294967361" {
+ assert(wl_rust(cf_u(4294967361),cf_no(),cf_u(0),cf_u(0)))
+}
+
+example "TC166 utf8 no replacement or truncation 4294967361" {
+ assert(¬(wl_rust(cf_u(4294967361),cf_yes(),cf_u(65),cf_u(1))))
+}
+
+example "TC166 utf8 no accidental WEOF" {
+ assert(wl_scalar(wx_weof())=WLReject)
+}
+
+example "TC166 utf8 all surrogate code points excluded" {
+ assert(∀ c : BitVec64 . (bvuge(c,cf_u(55296)) ∧ bvule(c,cf_u(57343))) → wl_scalar(c)=WLReject)
+}
+
+example "TC166 utf8 ASCII raw identity" {
+ assert(∀ c : BitVec64 . (bvule(c,cf_u(127)) ∧ wl_raw_allowed(c)) → wl_raw(c,cf_u(1))=WLScalar(c))
+}

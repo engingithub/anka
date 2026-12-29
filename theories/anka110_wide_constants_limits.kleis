@@ -1,0 +1,223 @@
+import "anka110_wide_constants_limits_core.kleis"
+
+define wl_bytes() = CEFixture(cf_u(7),cf_u(23),cf_u(9))
+define wl_image() = CEArtifact(wl_bytes(),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143))
+define wl_input() = CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(2),cf_u(143))
+define wl_gates() = CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())
+
+define wl_policy_ok() = WLPolicy(cf_u(16),cf_u(5),cf_u(12))
+define wl_window() = WLSpan(cf_u(11),cf_u(5),cf_u(16))
+define wl_prior() = WLMeter(cf_u(7),cf_yes())
+define wl_paid() = WLMeter(cf_u(12),cf_yes())
+
+example "TC166 limits accept room" {
+ assert(wl_room(wl_policy_ok(),wl_window()))
+}
+
+example "TC166 limits input one short" {
+ assert(¬(wl_room(WLPolicy(cf_u(15),cf_u(5),cf_u(12)),wl_window())))
+}
+
+example "TC166 limits token one short" {
+ assert(¬(wl_room(WLPolicy(cf_u(16),cf_u(4),cf_u(12)),wl_window())))
+}
+
+example "TC166 limits zero work policy" {
+ assert(¬(wl_room(WLPolicy(cf_u(16),cf_u(5),cf_u(0)),wl_window())))
+}
+
+example "TC166 limits host limit" {
+ assert(¬(wl_room(WLPolicy(cf_max(),cf_u(5),cf_u(12)),wl_window())))
+}
+
+example "TC166 limits wrapped source" {
+ assert(¬(wl_room(wl_policy_ok(),WLSpan(cf_max(),cf_u(5),cf_u(16)))))
+}
+
+example "TC166 limits selected long input" {
+ assert(wl_room(WLPolicy(cf_u(90000),cf_u(80000),cf_u(200000)),WLSpan(cf_u(10),cf_u(70001),cf_u(90000))))
+}
+
+example "TC166 limits accept complete" {
+ assert(wl_complete(wl_policy_ok(),wl_window(),wl_prior(),wl_paid()))
+}
+
+example "TC166 limits work one short" {
+ assert(¬(wl_complete(WLPolicy(cf_u(16),cf_u(5),cf_u(11)),wl_window(),wl_prior(),wl_paid())))
+}
+
+example "TC166 limits missing final byte" {
+ assert(¬(wl_complete(wl_policy_ok(),wl_window(),wl_prior(),WLMeter(cf_u(11),cf_yes()))))
+}
+
+example "TC166 limits failed scanner" {
+ assert(¬(wl_complete(wl_policy_ok(),wl_window(),WLMeter(cf_u(7),cf_no()),wl_paid())))
+}
+
+example "TC166 limits failed finish" {
+ assert(¬(wl_complete(wl_policy_ok(),wl_window(),wl_prior(),WLMeter(cf_u(12),cf_no()))))
+}
+
+example "TC166 limits extra read refused" {
+ assert(wl_pay(wl_policy_ok(),wl_paid(),cf_u(1))=WLMeter(cf_u(12),cf_no()))
+}
+
+example "TC166 limits no work wrap" {
+ assert(wl_pay(wl_policy_ok(),wl_prior(),cf_max())=WLMeter(cf_u(7),cf_no()))
+}
+
+example "TC166 limits later failure retains work" {
+ assert(wl_end(wl_pay(wl_policy_ok(),wl_prior(),cf_u(4)),cf_no())=WLMeter(cf_u(11),cf_no()))
+}
+
+example "TC166 limits poison persists" {
+ assert(∀ n : BitVec64 . wl_pay(wl_policy_ok(),WLMeter(cf_u(7),cf_no()),n)=WLMeter(cf_u(7),cf_no()))
+}
+
+example "TC166 limits accept output" {
+ assert(wl_output(CBuffer(cf_u(1000),cf_u(3072)),cf_u(16),cf_u(0),cf_u(4096)))
+}
+
+example "TC166 limits one word too many" {
+ assert(¬(wl_output(CBuffer(cf_u(1000),cf_u(3072)),cf_u(20),cf_u(0),cf_u(4096))))
+}
+
+example "TC166 limits extra scratch cell" {
+ assert(¬(wl_output(CBuffer(cf_u(1000),cf_u(3072)),cf_u(16),cf_u(8),cf_u(4096))))
+}
+
+example "TC166 limits unaligned code" {
+ assert(¬(wl_output(CBuffer(cf_u(1000),cf_u(3072)),cf_u(15),cf_u(0),cf_u(4096))))
+}
+
+example "TC166 limits unaligned scratch" {
+ assert(¬(wl_output(CBuffer(cf_u(1000),cf_u(3072)),cf_u(16),cf_u(1),cf_u(4096))))
+}
+
+example "TC166 limits gap overflow" {
+ assert(¬(wl_output(CBuffer(cf_u(1000),cf_u(3072)),cf_u(16),bvsub(cf_max(),cf_u(7)),cf_u(4096))))
+}
+
+example "TC166 limits unaligned output" {
+ assert(¬(wl_output(CBuffer(cf_u(1000),cf_u(3072)),cf_u(16),cf_u(0),cf_u(4095))))
+}
+
+example "TC166 limits stage3 stock final occupancy 8388608" {
+ assert(wl_output(CBuffer(cf_u(617272),cf_u(945648)),cf_u(0),cf_u(0),cf_u(8388608)))
+}
+
+example "TC166 limits stage3 stock final occupancy 1048576" {
+ assert(¬(wl_output(CBuffer(cf_u(617272),cf_u(945648)),cf_u(0),cf_u(0),cf_u(1048576))))
+}
+
+example "TC166 limits abi2 stock final occupancy 8388608" {
+ assert(wl_output(CBuffer(cf_u(617272),cf_u(953712)),cf_u(0),cf_u(0),cf_u(8388608)))
+}
+
+example "TC166 limits abi2 stock final occupancy 1048576" {
+ assert(¬(wl_output(CBuffer(cf_u(617272),cf_u(953712)),cf_u(0),cf_u(0),cf_u(1048576))))
+}
+
+example "TC166 limits publish accepted" {
+ assert(wl_publish(cf_id(1),cf_id(2),WLScalar(cf_u(0)),cf_yes(),cf_yes())=cf_id(2))
+}
+
+example "TC166 limits publish invalid" {
+ assert(wl_publish(cf_id(1),cf_id(2),WLReject,cf_yes(),cf_yes())=cf_id(1))
+}
+
+example "TC166 limits publish no capacity" {
+ assert(wl_publish(cf_id(1),cf_id(2),WLScalar(cf_u(0)),cf_no(),cf_yes())=cf_id(1))
+}
+
+example "TC166 limits publish admission denied" {
+ assert(wl_publish(cf_id(1),cf_id(2),WLScalar(cf_u(0)),cf_yes(),cf_no())=cf_id(1))
+}
+
+example "TC166 limits publish no identity" {
+ assert(wl_publish(cf_id(1),cf_id(0),WLScalar(cf_u(0)),cf_yes(),cf_yes())=cf_id(1))
+}
+
+example "TC166 limits exact compiler replay" {
+ assert(wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),wl_input(),wl_gates(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits object byte changed" {
+ assert(¬wl_exact(wl_bytes(),CEFixture(cf_u(7),cf_u(23),cf_u(8)),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),wl_input(),wl_gates(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits object length differs" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(23),wl_image(),wl_image(),wl_input(),wl_input(),wl_gates(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits reject changed image" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),CEArtifact(CEFixture(cf_u(7),cf_u(23),cf_u(8)),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),wl_input(),wl_input(),wl_gates(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits reject changed backing" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),CEArtifact(wl_bytes(),cf_u(32),cf_u(12),cf_u(16),cf_u(4),cf_u(143)),wl_input(),wl_input(),wl_gates(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits reject changed code" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),CEArtifact(wl_bytes(),cf_u(24),cf_u(8),cf_u(16),cf_u(4),cf_u(143)),wl_input(),wl_input(),wl_gates(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits reject changed literal boundary" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),CEArtifact(wl_bytes(),cf_u(24),cf_u(12),cf_u(20),cf_u(4),cf_u(143)),wl_input(),wl_input(),wl_gates(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits reject changed entry" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),CEArtifact(wl_bytes(),cf_u(24),cf_u(12),cf_u(16),cf_u(8),cf_u(143)),wl_input(),wl_input(),wl_gates(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits reject changed format" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),CEArtifact(wl_bytes(),cf_u(24),cf_u(12),cf_u(16),cf_u(4),cf_u(144)),wl_input(),wl_input(),wl_gates(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits input source differs" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(7)),cf_u(16),cf_id(1),cf_id(2),cf_u(143)),wl_gates(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits input policy differs" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),CEInputs(CEFixture(cf_u(3),cf_u(15),cf_u(6)),cf_u(16),cf_id(1),cf_id(3),cf_u(143)),wl_gates(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits missing first build" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),wl_input(),CGates(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits missing second build" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),wl_input(),CGates(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits missing lineage" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),wl_input(),CGates(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits missing ABI" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),wl_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits missing metadata" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),wl_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits missing publication" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),wl_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits missing freshness" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),wl_input(),CGates(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits missing Stage-3 evidence" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),wl_input(),wl_gates(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC166 limits missing ABI-2 evidence" {
+ assert(¬wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),wl_input(),wl_gates(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC166 limits missing preprocessing" {
+ assert(¬(wl_exact(wl_bytes(),wl_bytes(),cf_u(24),cf_u(24),wl_image(),wl_image(),wl_input(),wl_input(),wl_gates(),cf_yes(),cf_yes(),cf_no())))
+}

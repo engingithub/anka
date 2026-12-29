@@ -1,0 +1,24 @@
+// TC166 R1. Effective tokens after splicing, expansion, paste and rescan.
+import "anka110_wide_character_core.kleis"
+data WLReply = WLReject | WLScalar(code : BitVec64)
+define wl_scalar(c : BitVec64) = if wx_scalar(c) then WLScalar(c) else WLReject
+// Token start, total bytes including L and both quotes, effective source extent.
+// The reported body length is the count actually consumed by the decoder.
+data WLSpan = WLSpan(start : BitVec64, length : BitVec64, extent : BitVec64)
+data WLHead = WLHead(prefix : BitVec64, quote : BitVec64, closing : BitVec64, kind : BitVec64)
+define wl_head(h : WLHead) = match h { WLHead(p,q,e,k) =>
+ p=cf_u(76) ∧ q=cf_u(39) ∧ e=cf_u(39) ∧ k=cf_u(259) }
+define wl_span(s : WLSpan,body : BitVec64) = match s { WLSpan(i,n,z) =>
+ cf_span(i,n,z) ∧ bvult(cf_u(3),n) ∧ body=bvsub(n,cf_u(3)) }
+// A paste must have been relexed as exactly one token. Serialization may
+// never silently turn the two tokens L and 'c' into a single wide constant.
+data WLSource = WLDirect | WLReplacement | WLPaste | WLSplit
+define wl_single(origin : WLSource,rescanned : Bool) =
+ origin=WLDirect ∨ ((origin=WLReplacement ∨ origin=WLPaste) ∧ rescanned)
+define wl_separate(identifier : Bool,endsL : Bool,character : Bool,distinct : Bool) =
+ identifier ∧ endsL ∧ character ∧ distinct
+define wl_token(h : WLHead,s : WLSpan,body : BitVec64,o : WLSource,checked : Bool,mapped : Bool) =
+ wl_head(h) ∧ wl_span(s,body) ∧ wl_single(o,checked) ∧ mapped
+define wl_standard() = WLHead(cf_u(76),cf_u(39),cf_u(39),cf_u(259))
+// Absence of a value and the successful scalar zero are distinct.
+define wl_ok(r : WLReply) = match r { WLReject => cf_no() | WLScalar(c) => wx_scalar(c) }

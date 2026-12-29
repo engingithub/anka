@@ -1,0 +1,259 @@
+import "anka110_wide_constants_escapes_core.kleis"
+
+
+
+example "TC166 escapes simple byte 39" {
+ assert(wl_simple(cf_u(39),cf_u(2))=WLScalar(cf_u(39)))
+}
+
+example "TC166 escapes simple byte 34" {
+ assert(wl_simple(cf_u(34),cf_u(2))=WLScalar(cf_u(34)))
+}
+
+example "TC166 escapes simple byte 63" {
+ assert(wl_simple(cf_u(63),cf_u(2))=WLScalar(cf_u(63)))
+}
+
+example "TC166 escapes simple byte 92" {
+ assert(wl_simple(cf_u(92),cf_u(2))=WLScalar(cf_u(92)))
+}
+
+example "TC166 escapes simple byte 97" {
+ assert(wl_simple(cf_u(97),cf_u(2))=WLScalar(cf_u(7)))
+}
+
+example "TC166 escapes simple byte 98" {
+ assert(wl_simple(cf_u(98),cf_u(2))=WLScalar(cf_u(8)))
+}
+
+example "TC166 escapes simple byte 102" {
+ assert(wl_simple(cf_u(102),cf_u(2))=WLScalar(cf_u(12)))
+}
+
+example "TC166 escapes simple byte 110" {
+ assert(wl_simple(cf_u(110),cf_u(2))=WLScalar(cf_u(10)))
+}
+
+example "TC166 escapes simple byte 114" {
+ assert(wl_simple(cf_u(114),cf_u(2))=WLScalar(cf_u(13)))
+}
+
+example "TC166 escapes simple byte 116" {
+ assert(wl_simple(cf_u(116),cf_u(2))=WLScalar(cf_u(9)))
+}
+
+example "TC166 escapes simple byte 118" {
+ assert(wl_simple(cf_u(118),cf_u(2))=WLScalar(cf_u(11)))
+}
+
+example "TC166 escapes invalid simple 122 length 2" {
+ assert(wl_simple(cf_u(122),cf_u(2))=WLReject)
+}
+
+example "TC166 escapes invalid simple 110 length 3" {
+ assert(wl_simple(cf_u(110),cf_u(3))=WLReject)
+}
+
+example "TC166 escapes invalid simple 110 length 1" {
+ assert(wl_simple(cf_u(110),cf_u(1))=WLReject)
+}
+
+example "TC166 escapes invalid simple 120 length 2" {
+ assert(wl_simple(cf_u(120),cf_u(2))=WLReject)
+}
+
+example "TC166 escapes invalid simple 48 length 2" {
+ assert(wl_simple(cf_u(48),cf_u(2))=WLReject)
+}
+
+example "TC166 escapes invalid simple 256 length 2" {
+ assert(wl_simple(cf_u(256),cf_u(2))=WLReject)
+}
+
+example "TC166 escapes digits 0" {
+ assert(wl_finish(wl_start(cf_u(48)),cf_u(2))=WLScalar(cf_u(0)))
+}
+
+example "TC166 escapes digits 00" {
+ assert(wl_finish(wl_push(wl_start(cf_u(48)),cf_u(48)),cf_u(3))=WLScalar(cf_u(0)))
+}
+
+example "TC166 escapes digits 000" {
+ assert(wl_finish(wl_push(wl_push(wl_start(cf_u(48)),cf_u(48)),cf_u(48)),cf_u(4))=WLScalar(cf_u(0)))
+}
+
+example "TC166 escapes digits 7" {
+ assert(wl_finish(wl_start(cf_u(55)),cf_u(2))=WLScalar(cf_u(7)))
+}
+
+example "TC166 escapes digits 10" {
+ assert(wl_finish(wl_push(wl_start(cf_u(49)),cf_u(48)),cf_u(3))=WLScalar(cf_u(8)))
+}
+
+example "TC166 escapes digits 377" {
+ assert(wl_finish(wl_push(wl_push(wl_start(cf_u(51)),cf_u(55)),cf_u(55)),cf_u(4))=WLScalar(cf_u(255)))
+}
+
+example "TC166 escapes digits 400" {
+ assert(wl_finish(wl_push(wl_push(wl_start(cf_u(52)),cf_u(48)),cf_u(48)),cf_u(4))=WLScalar(cf_u(256)))
+}
+
+example "TC166 escapes digits 777" {
+ assert(wl_finish(wl_push(wl_push(wl_start(cf_u(55)),cf_u(55)),cf_u(55)),cf_u(4))=WLScalar(cf_u(511)))
+}
+
+example "TC166 escapes digits 0000" {
+ assert(wl_finish(wl_push(wl_push(wl_push(wl_start(cf_u(48)),cf_u(48)),cf_u(48)),cf_u(48)),cf_u(5))=WLReject)
+}
+
+example "TC166 escapes digits 8" {
+ assert(wl_finish(wl_start(cf_u(56)),cf_u(2))=WLReject)
+}
+
+example "TC166 escapes digits 09" {
+ assert(wl_finish(wl_push(wl_start(cf_u(48)),cf_u(57)),cf_u(3))=WLReject)
+}
+
+example "TC166 escapes digits x" {
+ assert(wl_finish(wl_start(cf_u(120)),cf_u(2))=WLReject)
+}
+
+example "TC166 escapes digits x0" {
+ assert(wl_finish(wl_push(wl_start(cf_u(120)),cf_u(48)),cf_u(3))=WLScalar(cf_u(0)))
+}
+
+example "TC166 escapes digits x100" {
+ assert(wl_finish(wl_push(wl_push(wl_push(wl_start(cf_u(120)),cf_u(49)),cf_u(48)),cf_u(48)),cf_u(5))=WLScalar(cf_u(256)))
+}
+
+example "TC166 escapes digits xAf" {
+ assert(wl_finish(wl_push(wl_push(wl_start(cf_u(120)),cf_u(65)),cf_u(102)),cf_u(4))=WLScalar(cf_u(175)))
+}
+
+example "TC166 escapes digits xg" {
+ assert(wl_finish(wl_push(wl_start(cf_u(120)),cf_u(103)),cf_u(3))=WLReject)
+}
+
+example "TC166 escapes digits x0z" {
+ assert(wl_finish(wl_push(wl_push(wl_start(cf_u(120)),cf_u(48)),cf_u(122)),cf_u(4))=WLReject)
+}
+
+example "TC166 escapes digits u0" {
+ assert(wl_finish(wl_push(wl_start(cf_u(117)),cf_u(48)),cf_u(3))=WLReject)
+}
+
+example "TC166 escapes digits u099" {
+ assert(wl_finish(wl_push(wl_push(wl_push(wl_start(cf_u(117)),cf_u(48)),cf_u(57)),cf_u(57)),cf_u(5))=WLReject)
+}
+
+example "TC166 escapes digits X1" {
+ assert(wl_finish(wl_push(wl_start(cf_u(88)),cf_u(49)),cf_u(3))=WLReject)
+}
+
+example "TC166 escapes last digit u00E9" {
+ assert(wl_finish(wl_push(WLRun(WLShort,cf_u(14),cf_u(3)),cf_u(57)),cf_u(6))=WLScalar(cf_u(233)))
+}
+
+example "TC166 escapes last digit u0041" {
+ assert(wl_finish(wl_push(WLRun(WLShort,cf_u(4),cf_u(3)),cf_u(49)),cf_u(6))=WLReject)
+}
+
+example "TC166 escapes last digit u0000" {
+ assert(wl_finish(wl_push(WLRun(WLShort,cf_u(0),cf_u(3)),cf_u(48)),cf_u(6))=WLReject)
+}
+
+example "TC166 escapes last digit u0024" {
+ assert(wl_finish(wl_push(WLRun(WLShort,cf_u(2),cf_u(3)),cf_u(52)),cf_u(6))=WLScalar(cf_u(36)))
+}
+
+example "TC166 escapes last digit u0040" {
+ assert(wl_finish(wl_push(WLRun(WLShort,cf_u(4),cf_u(3)),cf_u(48)),cf_u(6))=WLScalar(cf_u(64)))
+}
+
+example "TC166 escapes last digit u0060" {
+ assert(wl_finish(wl_push(WLRun(WLShort,cf_u(6),cf_u(3)),cf_u(48)),cf_u(6))=WLScalar(cf_u(96)))
+}
+
+example "TC166 escapes last digit u009f" {
+ assert(wl_finish(wl_push(WLRun(WLShort,cf_u(9),cf_u(3)),cf_u(102)),cf_u(6))=WLReject)
+}
+
+example "TC166 escapes last digit u00A0" {
+ assert(wl_finish(wl_push(WLRun(WLShort,cf_u(10),cf_u(3)),cf_u(48)),cf_u(6))=WLScalar(cf_u(160)))
+}
+
+example "TC166 escapes last digit uD800" {
+ assert(wl_finish(wl_push(WLRun(WLShort,cf_u(3456),cf_u(3)),cf_u(48)),cf_u(6))=WLReject)
+}
+
+example "TC166 escapes last digit U0001F980" {
+ assert(wl_finish(wl_push(WLRun(WLLong,cf_u(8088),cf_u(7)),cf_u(48)),cf_u(10))=WLScalar(cf_u(129408)))
+}
+
+example "TC166 escapes last digit U0010FFFf" {
+ assert(wl_finish(wl_push(WLRun(WLLong,cf_u(69631),cf_u(7)),cf_u(102)),cf_u(10))=WLScalar(cf_u(1114111)))
+}
+
+example "TC166 escapes last digit U00110000" {
+ assert(wl_finish(wl_push(WLRun(WLLong,cf_u(69632),cf_u(7)),cf_u(48)),cf_u(10))=WLReject)
+}
+
+example "TC166 escapes last digit x110000" {
+ assert(wl_finish(wl_push(WLRun(WLHex,cf_u(69632),cf_u(5)),cf_u(48)),cf_u(8))=WLReject)
+}
+
+example "TC166 escapes last digit x10FFFF" {
+ assert(wl_finish(wl_push(WLRun(WLHex,cf_u(69631),cf_u(5)),cf_u(70)),cf_u(8))=WLScalar(cf_u(1114111)))
+}
+
+example "TC166 escapes last digit xDFFF" {
+ assert(wl_finish(wl_push(WLRun(WLHex,cf_u(3583),cf_u(3)),cf_u(70)),cf_u(6))=WLReject)
+}
+
+example "TC166 escapes octal fourth" {
+ assert(wl_push(WLRun(WLOct,cf_u(15),cf_u(3)),cf_u(48))=WLFailed)
+}
+
+example "TC166 escapes overlong short" {
+ assert(wl_push(WLRun(WLShort,cf_u(200),cf_u(4)),cf_u(48))=WLFailed)
+}
+
+example "TC166 escapes overlong long" {
+ assert(wl_push(WLRun(WLLong,cf_u(200),cf_u(8)),cf_u(48))=WLFailed)
+}
+
+example "TC166 escapes counter wrap" {
+ assert(wl_push(WLRun(WLHex,cf_u(0),cf_max()),cf_u(48))=WLFailed)
+}
+
+example "TC166 escapes shift wrap" {
+ assert(wl_push(WLRun(WLHex,bvshl(cf_u(1),cf_u(60)),cf_u(20)),cf_u(49))=WLFailed)
+}
+
+example "TC166 escapes first error sticky" {
+ assert(∀ c : BitVec64 . wl_push(WLFailed,c)=WLFailed)
+}
+
+example "TC166 escapes no digit wrap" {
+ assert(∀ a : BitVec64 . bvugt(a,cf_u(69631)) → wl_push(WLRun(WLHex,a,cf_u(6)),cf_u(48))=WLFailed)
+}
+
+example "TC166 escapes leading zeros retain length" {
+ assert(wl_finish(wl_push(WLRun(WLHex,cf_u(0),cf_u(70000)),cf_u(49)),cf_u(70003))=WLScalar(cf_u(1)))
+}
+
+example "TC166 escapes exact marker U" {
+ assert(wl_start(cf_u(85))=WLRun(WLLong,cf_u(0),cf_u(0)))
+}
+
+example "TC166 escapes no short long UCN" {
+ assert(wl_finish(WLRun(WLLong,cf_u(233),cf_u(7)),cf_u(9))=WLReject)
+}
+
+example "TC166 escapes surrogate prefix can extend" {
+ assert(wl_push(WLRun(WLHex,cf_u(55296),cf_u(4)),cf_u(48))=WLRun(WLHex,cf_u(884736),cf_u(5)))
+}
+
+example "TC166 escapes no orphan tail" {
+ assert(wl_finish(WLRun(WLHex,cf_u(42),cf_u(2)),cf_u(5))=WLReject)
+}
