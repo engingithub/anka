@@ -1837,6 +1837,7 @@ q14();
 if(qtstart()==1){dt=q26();if(*49184!=6){q3(9);return 0;}q14();
 if(qctype(dt)!=0){if((*49184!=4)|(*49192!=0)|(*49456==5)|(q0(*49152-1)==39)){q3(9);return 0;}}
 o=q47(11);
+if(qtbare(dt)==3){known=0;nz=0;value=0;}else{
 if(q18(dt)==1){
 if(q18(o)==1){
 if((qctype(dt)!=0)|(qctype(o)!=0)){q3(9);return 0;}
@@ -1849,6 +1850,7 @@ known=0;nz=0;
 if(qtint(dt)==0){q3(9);return 0;}
 if(qtint(o)==0){if((qtbare(dt)!=5)|(q18(o)==0)){q3(9);return 0;}qbooltruth(o);known=0;}
 else{qtconvert(dt);known=*49552;value=qtconstconvert(*49560,dt);}}
+}
 o=qtbare(dt);}
 else{at=q47(256);known=*49552;value=*49560;o=at&((1<<32)-1);nz=(at>>32)&1;identity=((at>>48)&65535);ref=(((at>>33)&1))&1;arraycount=(at>>34)&16383;
 if(*49184!=6){q3(4);return 0;}

@@ -1,0 +1,47 @@
+import "anka110_void_discard_core.kleis"
+
+define vd_state(n : ℕ) = VDState(cf_u(n),cf_u(8),CAPacket(cf_u(2),cf_u(3),cf_u(4),cf_u(32),cf_yes()))
+define vd_input(t : CAType) = VDDone(t,cf_yes(),cf_yes(),vd_state(1))
+define vd_out(n : ℕ) = VDDone(CAVoid,cf_no(),cf_no(),vd_state(n))
+example "TC167 discard every operand preserves its complete post-state" {
+ assert(∀ t : CAType . ∀ s : VDState . ∀ l : Bool . ∀ i : Bool . vd_drop(VDDone(t,l,i,s))=VDDone(CAVoid,cf_no(),cf_no(),s))
+}
+example "TC167 discard nested discard" {
+ assert(∀ x : VDOutcome . vd_drop(vd_drop(x))=vd_drop(x))
+}
+example "TC167 discard integer statement" {
+ assert(vd_use(vd_input(CAInteger(TDInt)),VDStatement)=vd_out(1))
+}
+example "TC167 discard protected pointer left of comma" {
+ assert(vd_use(vd_input(CAData(cf_u(3))),VDCommaLeft)=vd_out(1))
+}
+example "TC167 discard function pointer" {
+ assert(vd_drop(vd_input(CACode(cf_u(7))))=vd_out(1))
+}
+example "TC167 discard void call" {
+ assert(vd_use(vd_out(1),VDCast)=vd_out(1))
+}
+example "TC167 discard no value or condition" {
+ assert(vd_use(vd_out(1),VDValue)=VDInvalid ∧ vd_use(vd_out(1),VDCondition)=VDInvalid)
+}
+example "TC167 discard no address or size" {
+ assert(vd_use(vd_out(1),VDAddress)=VDInvalid ∧ vd_use(vd_out(1),VDSize)=VDInvalid)
+}
+example "TC167 discard invalid operand and exhausted budget" {
+ assert(vd_drop(VDInvalid)=VDInvalid ∧ vd_drop(VDLimit)=VDLimit)
+}
+example "TC167 discard fault survives" {
+ assert(∀ s : VDState . vd_drop(VDFault(s))=VDFault(s))
+}
+example "TC167 discard both paths preserve trace" {
+ assert(vd_pair(vd_input(CAInteger(TDInt)),vd_out(1),vd_out(1)))
+}
+example "TC167 discard skipped and repeated effects fail" {
+ assert(¬vd_pair(vd_out(1),vd_out(0),vd_out(0)) ∧ ¬vd_pair(vd_out(1),vd_out(1),vd_out(2)))
+}
+example "TC167 discard both conditional arms void" {
+ assert(∀ x : VDOutcome . vd_use(x,VDBothVoidArms)=vd_drop(x))
+}
+example "TC167 discard invalid consumer before execution" {
+ assert(∀ x : VDOutcome . vd_use(x,VDValue)=VDInvalid)
+}

@@ -533,3 +533,6 @@ mod goto_tests;
 
 #[cfg(test)]
 mod wide_constants_tests;
+
+#[cfg(test)]
+mod void_discard_tests;

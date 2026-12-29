@@ -1,0 +1,21 @@
+// TC167. Input is one ordinary cast-operand evaluation after value conversion.
+// The trace key identifies the complete ordered effect sequence, including
+// protected loads, updates and calls. Packet and store are post-operand state.
+import "anka110_calls_storage_core.kleis"
+
+data VDState = VDState(trace : BitVec64, store : BitVec64, packet : CAPacket)
+data VDOutcome = VDInvalid | VDLimit | VDFault(state : VDState) |
+ VDDone(kind : CAType, lvalue : Bool, ice : Bool, state : VDState)
+data VDUse = VDStatement | VDCommaLeft | VDBothVoidArms | VDCast | VDValue | VDCondition | VDAddress | VDSize
+
+define vd_drop(x : VDOutcome) = match x {
+ VDInvalid => VDInvalid
+ VDLimit => VDLimit
+ VDFault(s) => VDFault(s)
+ VDDone(t,l,i,s) => VDDone(CAVoid,cf_no(),cf_no(),s)
+}
+// Type-check the consumer before any run-time effect.
+define vd_use(x : VDOutcome,context : VDUse) =
+ if context=VDStatement ∨ context=VDCommaLeft ∨ context=VDBothVoidArms ∨ context=VDCast then vd_drop(x) else VDInvalid
+// A pair of equal but incorrect backend results is insufficient.
+define vd_pair(x : VDOutcome,a : VDOutcome,b : VDOutcome) = a=vd_drop(x) ∧ b=vd_drop(x)
