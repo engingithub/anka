@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from anka_compiler_policy import bootstrap_capacity
 import test_anka110_strings_compiler as support
 from test_anka110_bootstrap_source import BootstrapSource, OUT, constant
 from test_anka110_main_entry import word
@@ -86,6 +87,7 @@ def instruction_metrics(code):
 
 def measure():
     run=policy('compiler-run.conf');shapes=policy('structures.conf');memory=selected_linker_memory();service=policy('compiler-service-memory.conf')
+    bootstrap_capacity(run)
     compiler_memory=selected_compiler_memory()
     bootstrap_memory=compiler_geometry(compiler_memory['application'],run['bootstrap_output_bytes'],
         run['bootstrap_source_bytes']-8,run['bootstrap_output_bytes'],run['bootstrap_table_bytes'],

@@ -79,6 +79,20 @@ class NativeTables(unittest.TestCase):
         for at,v in [(69800,1024),(69808,65536),(69816,1048576),(69824,1000000)]:self.lib.put(at,v)
         for i,v in enumerate(words or header()):self.lib.put(BASE+8*i,v)
 
+    def test_tc171_configurable_table_budget(self):
+        from anka_compiler_policy import bootstrap_capacity
+        policy = dict(bootstrap_functions=512, bootstrap_fixups=4096,
+                      bootstrap_aliases=256, bootstrap_locals=2048, bootstrap_enums=1024,
+                      bootstrap_table_bytes=344064)
+        self.assertEqual(bootstrap_capacity(policy), 344064)
+        self.assertEqual(bootstrap_capacity(dict(policy, bootstrap_functions=384,
+                                                bootstrap_table_bytes=339968)), 323584)
+        for key in policy:
+            invalid = (339968, 344065, 16781312) if key == 'bootstrap_table_bytes' else (0, 4097)
+            for value in invalid:
+                with self.assertRaises(ValueError):
+                    bootstrap_capacity(dict(policy, **{key: value}))
+
     def test_selected_boundaries_and_frame_geometry(self):
         for count in (1,63,64,65,127,128,129,4096):
             w=header(count);self.load(w)
@@ -104,7 +118,7 @@ class NativeTables(unittest.TestCase):
             self.assertEqual([self.lib.get(a) for a in (73224,73232,73240,73248,73256,73264,73272)],[777]*7)
 
     def test_65_functions_fit_and_configured_exhaustion_is_atomic(self):
-        for count in (63,64,65,128,129):
+        for count in (63,64,65,128,129,256,384,512):
             w=header(count,2);self.load(w);self.assertEqual(self.lib.btinit(),1)
             self.lib.put(w[6],777)
             self.lib.put(49168,0x40008)

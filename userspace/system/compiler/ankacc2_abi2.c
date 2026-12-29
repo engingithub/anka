@@ -529,6 +529,7 @@ if((m==7)&(h==(1420|(26211<<15)|(19<<30)))){j=34;}
 if(m==11){if((q0(cx,g+0)==119)&(q0(cx,g+1)==114)&(q0(cx,g+2)==105)&(q0(cx,g+3)==116)&(q0(cx,g+4)==101)&(q0(cx,g+5)==95)&(q0(cx,g+6)==98)&(q0(cx,g+7)==121)&(q0(cx,g+8)==116)&(q0(cx,g+9)==101)&(q0(cx,g+10)==115)){j=35;}}
 if(m==10){if((q0(cx,g+0)==114)&(q0(cx,g+1)==101)&(q0(cx,g+2)==97)&(q0(cx,g+3)==100)&(q0(cx,g+4)==95)&(q0(cx,g+5)==98)&(q0(cx,g+6)==121)&(q0(cx,g+7)==116)&(q0(cx,g+8)==101)&(q0(cx,g+9)==115)){j=36;}}
 if(m==6){if((q0(cx,g)==109)&(q0(cx,g+1)==97)&(q0(cx,g+2)==108)&(q0(cx,g+3)==108)&(q0(cx,g+4)==111)&(q0(cx,g+5)==99)){j=37;}}
+if(m==6){if((q0(cx,g+0)==99)&(q0(cx,g+1)==97)&(q0(cx,g+2)==108)&(q0(cx,g+3)==108)&(q0(cx,g+4)==111)&(q0(cx,g+5)==99)){j=110;}}
 if(m==7){if((q0(cx,g+0)==114)&(q0(cx,g+1)==101)&(q0(cx,g+2)==97)&(q0(cx,g+3)==108)&(q0(cx,g+4)==108)&(q0(cx,g+5)==111)&(q0(cx,g+6)==99)){j=108;}}
 if(m==4){if((q0(cx,g)==102)&(q0(cx,g+1)==114)&(q0(cx,g+2)==101)&(q0(cx,g+3)==101)){j=38;}}
 if(m==5){if(q0(cx,g)==115){
@@ -2133,11 +2134,12 @@ int q54(int **cx ) { int d = 0 ;
  if(out == 0 ) { return 0 ;
  }
  w = qadecl(cx , base , 1 , out ) ;
- if(*qptr(cx,49184)==108){
+ if((*qptr(cx,49184)==108)|(*qptr(cx,49184)==110)){
+builtin=*qptr(cx,49184);
  if(((storage!=0)&(storage!=65))|(w!=65539)){q3(cx,9);return 0;}
  q14(cx);if(*qptr(cx,49184)!=5){q3(cx,10);return 0;}q14(cx);d=q48(cx);
  if((d!=2)|(*qptr(cx,69840)!=0)|(*qptr(cx,49176)!=0)){q3(cx,12);return 0;}
- if((*qptr(cx,*qptr(cx,69832))!=65539)|(*qptr(cx,*qptr(cx,69832)+32)!=12)|(*qptr(cx,49184)!=6)){q3(cx,12);return 0;}
+ if(((builtin==108)&(*qptr(cx,*qptr(cx,69832))!=65539))|((builtin==110)&(*qptr(cx,*qptr(cx,69832))!=12))|(*qptr(cx,*qptr(cx,69832)+32)!=12)|(*qptr(cx,49184)!=6)){q3(cx,12);return 0;}
  q14(cx);if(*qptr(cx,49184)!=9){q3(cx,10);return 0;}q14(cx);return 0;}
  if(( *qptr(cx, 49184 ) == 37 ) | ( *qptr(cx, 49184 ) == 38 ) ) { builtin = *qptr(cx, 49184 ) ;
  if((storage&256)!=0){q3(cx,10);return 0;}
@@ -2609,7 +2611,7 @@ j=*qptr(cx,49184);
 if(j==105){return qneparse(cx);}if((102<=j)&(j<=104)){return qckparse(cx,j-102);}
 if(((53<=j)&(j<=55))|(j==98)|(j==99)|(j==100)|(j==101)){return qstring(cx,j);}
 if((j==48)|(j==49)){o=qfile(cx,j);}else{
-if(((j==37)|(j==38)|(j==108))){
+if(((j==37)|(j==38)|(j==108)|(j==110))){
 q14(cx);
 if((*qptr(cx,49184)!=5)){
 q3(cx,4);
@@ -2617,6 +2619,20 @@ return 0;
 }
 q14(cx);
 at=q47(cx,1);
+if(j==110){
+if(qtint(cx,at)==0){q3(cx,9);return 0;}
+t0=q60(cx,12,1);if(*qptr(cx,49176)!=0){return 0;}q61(cx,4|(t0<<8),12);
+if(*qptr(cx,49184)!=10){q3(cx,12);return 0;}q14(cx);
+effects=*qptr(cx,69752);*qptr(cx,69752)=0;at=q47(cx,1);qcfmerge(cx,effects,1);
+if(qtint(cx,at)==0){q3(cx,9);return 0;}
+q62(cx,6|(t0<<8),12);q35(cx,q32(22,1,0,0));
+q35(cx,q32(21,0,4,0));t1=qcfbranch(cx,0);
+q35(cx,q32(22,10,0,0));q35(cx,q32(17,10,10,1));
+q35(cx,q32(22,11,0,1));q35(cx,q33(7,10,10,11));
+q35(cx,q33(14,10,10,4));q35(cx,q33(9,0,6,10));t2=qcfbranch(cx,9);
+q35(cx,q33(11,1,6,4));qcfpatch(cx,t1,*qptr(cx,49224));qcfpatch(cx,t2,*qptr(cx,49224));
+q35(cx,q32(22,2,0,0));q35(cx,q32(22,3,0,0));
+}else{
 if(j==108){
 if(q42(cx,65539,at)==0){q3(cx,9);return 0;}
 t0=q60(cx,65539,1);if(*qptr(cx,49176)!=0){return 0;}
@@ -2642,7 +2658,7 @@ return 0;
 if(qtint(cx,at)==1){q35(cx,q32(22,5,0,0));}
 q35(cx,q33(38,2,4,0));
 q35(cx,q32(22,1,0,0));
-}}
+}}}
 if((*qptr(cx,49184)!=6)){
 q3(cx,12);
 return 0;
@@ -2652,7 +2668,7 @@ if(j==108){q35(cx,q32(22,0,0,39));}else{q35(cx,q32(22,0,0,21+(j==38)));}
 q35(cx,q32(22,4,0,0));
 q35(cx,q32(22,5,0,0));
 q35(cx,(57<<26));
-if((j==37)|(j==108)){
+if((j==37)|(j==108)|(j==110)){
 q35(cx,q33(38,4,0,0));
 o=(65536+3);
 }

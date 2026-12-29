@@ -33,7 +33,8 @@ not a separate C library routine.
 Allocation uses protected heap services. The target `stdlib.h` declares
 `malloc(int bytes)`, `free(void *)` and the [TC162 replacement
 intrinsic](../../docs/TC162-runtime.md) with an unsigned long byte count.
-The Anka profile defines its own zero-size behavior. Full ISO C library
+[TC171 calloc](../../docs/TC171-calloc.md) checks both unsigned factors
+before requesting zeroed storage. The Anka profile returns null for a zero product. Full ISO C library
 conformance remains open.
 
 The [SA148 local adapter](../../docs/SIGNAL_ADAPTER_ACCEPTANCE.md) has

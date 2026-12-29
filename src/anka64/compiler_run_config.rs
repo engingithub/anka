@@ -82,13 +82,14 @@ impl CompilerRunConfig {
                 return Err("compiler output capacity must be positive page-aligned representable bytes".into());
             }
         }
-        if bootstrap_functions==0 || bootstrap_functions>4096 || bootstrap_fixups==0 || bootstrap_fixups>4096 {
-            return Err("bootstrap function/fixup counts must fit the 1..=4096 table encoding".into());
+        if bootstrap_table_bytes < 4096 || bootstrap_table_bytes % 4096 != 0 || bootstrap_table_bytes > 0x1000000 {
+            return Err("bootstrap_table_bytes must be page aligned and fit the mapped geometry".into());
         }
-        if bootstrap_table_bytes<4096 || bootstrap_table_bytes%4096!=0 || bootstrap_table_bytes>0x1000000
-            || [bootstrap_aliases,bootstrap_locals,bootstrap_enums].iter().any(|&n|n==0 || n>4096) {
-            return Err("bootstrap table selection exceeds its mapped geometry or count encoding".into());
-        }
+        super::dev_compiler::bootstrap_tables::BootstrapTables::new(
+            bootstrap_functions as u64, bootstrap_fixups as u64, bootstrap_table_bytes as u64,
+        ).and_then(|t| t.structured_capacity([
+            bootstrap_aliases as u64, bootstrap_locals as u64, bootstrap_enums as u64,
+        ])).map_err(|_| format!("bootstrap counts must fit 1..=4096 and bootstrap_table_bytes={bootstrap_table_bytes}"))?;
         if workspace_bytes<24576 || workspace_bytes%4096!=0 || workspace_bytes>i64::MAX as usize-4095 {
             return Err("workspace_bytes must be page-aligned representable storage above the fixed prefix".into());
         }
@@ -225,6 +226,25 @@ impl DispatchBudget {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tc171_bootstrap_counts_and_byte_reservation_are_independent() {
+        let profile = |functions: usize, bytes: usize| DEFAULT_POLICY.lines().map(|line| {
+            if line.starts_with("bootstrap_functions=") { format!("bootstrap_functions={functions}") }
+            else if line.starts_with("bootstrap_table_bytes=") { format!("bootstrap_table_bytes={bytes}") }
+            else if line.starts_with("bootstrap_fixups=") { "bootstrap_fixups=4096".into() }
+            else if line.starts_with("bootstrap_aliases=") { "bootstrap_aliases=256".into() }
+            else if line.starts_with("bootstrap_locals=") { "bootstrap_locals=2048".into() }
+            else if line.starts_with("bootstrap_enums=") { "bootstrap_enums=1024".into() }
+            else { line.to_owned() }
+        }).collect::<Vec<_>>().join("\n");
+        let selected = CompilerRunConfig::parse(&profile(512, 344064)).unwrap();
+        assert_eq!(selected.bootstrap_functions, 512);
+        assert!(CompilerRunConfig::parse(&profile(512, 339968)).is_err());
+        assert!(CompilerRunConfig::parse(&profile(384, 339968)).is_ok());
+        assert!(CompilerRunConfig::parse(&profile(4097, 1048576)).is_err());
+        assert!(CompilerRunConfig::parse(&profile(0, 1048576)).is_err());
+    }
 
     #[test]
     fn tc144_call_policy_is_independent_exact_and_never_clamped(){

@@ -1,0 +1,208 @@
+import "anka110_calloc_core.kleis"
+define cz_ok() = CZProof(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())
+define cz_obj() = cz_publish(cz_request(cf_u(3),cf_u(7)),cf_id(17),cz_ok())
+define cz_default(f : BitVec64,cap : BitVec64) = cz_fit(f,cf_u(4096),cf_u(256),cf_u(2048),cf_u(1024),cap)
+
+example "TC171 calloc source" {
+ assert(cz_source(cf_yes(),cf_u(2),cf_yes(),cf_yes()))
+}
+
+example "TC171 calloc bootstrap" {
+ assert(¬cz_source(cf_no(),cf_u(2),cf_yes(),cf_yes()))
+}
+
+example "TC171 calloc arity" {
+ assert(¬cz_source(cf_yes(),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC171 calloc count pointer" {
+ assert(¬cz_source(cf_yes(),cf_u(2),cf_no(),cf_yes()))
+}
+
+example "TC171 calloc size pointer" {
+ assert(¬cz_source(cf_yes(),cf_u(2),cf_yes(),cf_no()))
+}
+
+example "TC171 calloc zero count" {
+ assert(∀ x : BitVec64 . cz_request(cf_u(0),x)=cf_u(0))
+}
+
+example "TC171 calloc zero size" {
+ assert(∀ x : BitVec64 . cz_request(x,cf_u(0))=cf_u(0))
+}
+
+example "TC171 calloc single byte" {
+ assert(∀ x : BitVec64 . bvule(x,cz_max()) → cz_request(x,cf_u(1))=x)
+}
+
+example "TC171 calloc high count" {
+ assert(∀ x : BitVec64 . bvugt(x,cz_max()) → cz_request(x,cf_u(1))=cf_u(0))
+}
+
+example "TC171 calloc array contract" {
+ assert(∀ n : BitVec64 . ∀ s : BitVec64 . cz_request(n,s)=(if cf_array(n,s,cz_max()) then bvmul(n,s) else cf_u(0)))
+}
+
+example "TC171 calloc small" {
+ assert(cz_request(cf_u(3),cf_u(7))=cf_u(21))
+}
+
+example "TC171 calloc page crossing" {
+ assert(cz_request(cf_u(4097),cf_u(1))=cf_u(4097))
+}
+
+example "TC171 calloc max" {
+ assert(cz_request(cf_u(9223372036854775807),cf_u(1))=cf_u(9223372036854775807))
+}
+
+example "TC171 calloc last pair" {
+ assert(cz_request(cf_u(4611686018427387903),cf_u(2))=cf_u(9223372036854775806))
+}
+
+example "TC171 calloc past pair" {
+ assert(cz_request(cf_u(4611686018427387904),cf_u(2))=cf_u(0))
+}
+
+example "TC171 calloc wrap to zero" {
+ assert(cz_request(cf_u(4294967296),cf_u(4294967296))=cf_u(0))
+}
+
+example "TC171 calloc wrap small" {
+ assert(cz_request(cf_u(9223372036854775809),cf_u(2))=cf_u(0))
+}
+
+example "TC171 calloc negative conversion" {
+ assert(cz_request(cf_u(18446744073709551615),cf_u(1))=cf_u(0))
+}
+
+example "TC171 calloc both negative" {
+ assert(cz_request(cf_u(18446744073709551615),cf_u(18446744073709551615))=cf_u(0))
+}
+
+example "TC171 calloc unsigned divisor" {
+ assert(cz_request(cf_u(1),cf_u(9223372036854775808))=cf_u(0))
+}
+
+example "TC171 calloc odd size" {
+ assert(cz_request(cf_u(7),cf_u(19))=cf_u(133))
+}
+
+example "TC171 calloc saved image" {
+ assert(cz_publish(cf_u(21),cf_id(17),CZProof(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=CZFault)
+}
+
+example "TC171 calloc owner" {
+ assert(cz_publish(cf_u(21),cf_id(17),CZProof(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=CZFault)
+}
+
+example "TC171 calloc fresh identity" {
+ assert(cz_publish(cf_u(21),cf_id(17),CZProof(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=CZNull)
+}
+
+example "TC171 calloc reservation" {
+ assert(cz_publish(cf_u(21),cf_id(17),CZProof(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))=CZNull)
+}
+
+example "TC171 calloc zero prefix" {
+ assert(cz_publish(cf_u(21),cf_id(17),CZProof(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))=CZNull)
+}
+
+example "TC171 calloc cleared tags" {
+ assert(cz_publish(cf_u(21),cf_id(17),CZProof(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))=CZNull)
+}
+
+example "TC171 calloc publication" {
+ assert(cz_publish(cf_u(21),cf_id(17),CZProof(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))=CZNull)
+}
+
+example "TC171 calloc no allocation" {
+ assert(cz_publish(cf_u(0),cf_id(17),cz_ok())=CZNull)
+}
+
+example "TC171 calloc no identity" {
+ assert(cz_publish(cf_u(21),cf_id(0),cz_ok())=CZNull)
+}
+
+example "TC171 calloc invalid size" {
+ assert(cz_publish(cf_max(),cf_id(17),cz_ok())=CZNull)
+}
+
+example "TC171 calloc exact extent" {
+ assert(cz_obj()=CZLive(cf_id(17),cf_u(21)))
+}
+
+example "TC171 calloc all logical bytes" {
+ assert(∀ x : BitVec64 . bvult(x,cf_u(21)) → cz_initial(cz_obj(),cf_id(17),x,cf_yes())=CZZeroUntagged)
+}
+
+example "TC171 calloc one past" {
+ assert(cz_initial(cz_obj(),cf_id(17),cf_u(21),cf_yes())=CZDenied)
+}
+
+example "TC171 calloc stale" {
+ assert(cz_initial(cz_obj(),cf_id(17),cf_u(0),cf_no())=CZDenied)
+}
+
+example "TC171 calloc other generation" {
+ assert(cz_initial(cz_obj(),cf_id(18),cf_u(0),cf_yes())=CZDenied)
+}
+
+example "TC171 calloc padding hidden" {
+ assert(¬cz_access(cz_obj(),cf_id(17),cf_u(16),cf_u(8),cf_yes()))
+}
+
+example "TC171 calloc null denial" {
+ assert(∀ x : BitVec64 . cz_initial(CZNull,cf_id(17),x,cf_yes())=CZDenied)
+}
+
+example "TC171 calloc selected" {
+ assert(cz_default(cf_u(512),cf_u(1048576)))
+}
+
+example "TC171 calloc custom" {
+ assert(cz_default(cf_u(384),cf_u(1048576)))
+}
+
+example "TC171 calloc legacy" {
+ assert(cz_default(cf_u(256),cf_u(1048576)))
+}
+
+example "TC171 calloc exact bytes" {
+ assert(cz_default(cf_u(512),cf_u(344064)))
+}
+
+example "TC171 calloc one short" {
+ assert(¬cz_default(cf_u(512),cf_u(344063)))
+}
+
+example "TC171 calloc zero entries" {
+ assert(¬cz_default(cf_u(0),cf_u(1048576)))
+}
+
+example "TC171 calloc encoding" {
+ assert(¬cz_default(cf_u(4097),cf_u(1048576)))
+}
+
+example "TC171 calloc max entries" {
+ assert(cz_default(cf_u(4096),cf_u(1048576)))
+}
+
+example "TC171 calloc table geometry" {
+ assert(cz_bytes(cf_u(512),cf_u(4096),cf_u(256),cf_u(2048),cf_u(1024))=cf_u(344064))
+}
+
+example "TC171 calloc unaligned reservation" {
+ assert(¬cz_default(cf_u(512),cf_u(344065)))
+}
+
+example "TC171 calloc mapped ceiling" {
+ assert(¬cz_default(cf_u(512),cf_u(16781312)))
+}
+
+example "TC171 calloc short page" {
+ assert(¬cz_default(cf_u(512),cf_u(339968)))
+}
+
+example "TC171 calloc smaller directory fits" {
+ assert(cz_default(cf_u(384),cf_u(339968)))
+}

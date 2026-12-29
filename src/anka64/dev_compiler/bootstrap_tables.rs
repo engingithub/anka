@@ -7,7 +7,6 @@ pub const TABLE_VERSION: u64 = 1;
 pub const TABLE_HEADER: u64 = 128;
 pub const TABLE_LIMIT: u64 = 1024 * 1024;
 pub const COUNT_LIMIT: u64 = 4096;
-pub const DEFAULT_FUNCTIONS: u64 = 256;
 pub const DEFAULT_FIXUPS: u64 = 4096;
 pub const TABLE_CONTROL: u64 = 73216;
 
@@ -40,12 +39,21 @@ impl BootstrapTables {
                 .map_err(|_|DevelopmentCompileError::InvalidBootstrapTables)?, [run.bootstrap_aliases as u64,run.bootstrap_locals as u64,run.bootstrap_enums as u64]))
             .expect("invalid compiler structures/table policy")
     }
+    /// Exact v2 reservation including aliases, locals and enum entries.
+    /// Every count is bounded by COUNT_LIMIT before arithmetic.
+    pub(crate) fn structured_capacity(self, counts: [u64; 3]) -> Result<u64, DevelopmentCompileError> {
+        if counts.iter().any(|&n| n == 0 || n > COUNT_LIMIT) {
+            return Err(DevelopmentCompileError::InvalidBootstrapTables);
+        }
+        let used = TABLE_HEADER + self.functions * 144 + self.fixups * 32
+            + counts[0] * 48 + counts[1] * 40 + counts[2] * 40;
+        let capacity = (used + 4095) & !4095;
+        if capacity > self.byte_limit { return Err(DevelopmentCompileError::InvalidBootstrapTables); }
+        Ok(capacity)
+    }
     pub fn with_structures(mut self, policy:crate::anka64::structures::StructureLimits, counts:[u64;3])
         ->Result<Self,DevelopmentCompileError> {
-        if counts.iter().any(|&n|n==0 || n>COUNT_LIMIT) {return Err(DevelopmentCompileError::InvalidBootstrapTables);}
-        let used=TABLE_HEADER+self.functions*144+self.fixups*32+counts[0]*48+counts[1]*40+counts[2]*40;
-        let capacity=(used+4095)&!4095;
-        if capacity>self.byte_limit {return Err(DevelopmentCompileError::InvalidBootstrapTables);}
+        let capacity = self.structured_capacity(counts)?;
         self.capacity=capacity;self.structures=Some((policy,counts));Ok(self)
     }
     pub fn stack_bytes(self)->u64 { self.structures.map_or(0x4000,|s|s.0.compiler_stack_bytes as u64) }

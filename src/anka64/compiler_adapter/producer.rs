@@ -87,8 +87,11 @@ mod bootstrap_limits {
         // or a substitute for guest compilation/accepted lineage.
         let source=std::str::from_utf8(super::SOURCE).unwrap();
         let definitions=source.lines().filter(|line|
-            line.starts_with("int ") && line.contains('(') && line.ends_with('{')).count();
-        let limit=crate::anka64::dev_compiler::bootstrap_tables::DEFAULT_FUNCTIONS as usize;
+            line.starts_with("int ") && line.split_once('(').is_some_and(|(name, rest)| {
+                !name.contains('=') && rest.split_once(')').is_some_and(|(_, tail)| tail.trim_start().starts_with('{'))
+            })).count();
+        let limit=crate::anka64::compiler_run_config::CompilerRunConfig::from_environment()
+            .expect("compiler policy").bootstrap_functions;
         assert!(definitions>64 && definitions<=limit,
             "BT121 producer must exercise >64 functions and fit the selected {limit}-function reservation; got {definitions}");
     }

@@ -545,3 +545,6 @@ mod pointer_difference_tests;
 
 #[cfg(test)]
 mod aggregate_parameter_tests;
+
+#[cfg(test)]
+mod calloc_tests;

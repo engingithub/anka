@@ -1,0 +1,34 @@
+// TC171. Inputs are the converted unsigned 64-bit size_t values.
+import "anka110_compiler_foundations_core.kleis"
+import "anka110_bootstrap_tables_core.kleis"
+
+define cz_source(application : Bool,arity : BitVec64,x : Bool,y : Bool) =
+ application ∧ arity=cf_u(2) ∧ x ∧ y
+define cz_max() = bvlshr(cf_max(),cf_u(1))
+// R1 is initialized to zero. Zero and unrepresentable requests take the
+// same no-reservation path through SYS_MALLOC. No signed product is used.
+define cz_request(n : BitVec64,s : BitVec64) =
+ if s=cf_u(0) then cf_u(0)
+ else if bvugt(n,bvudiv(cz_max(),s)) then cf_u(0) else bvmul(n,s)
+data CZResult = CZNull | CZFault | CZLive(id : BitVec(256),length : BitVec64)
+data CZProof = CZProof(saved : Bool,owner : Bool,fresh : Bool,quota : Bool,zero : Bool,clear : Bool,ready : Bool)
+// Evidence belongs to the existing heap service. Null on staging failure
+// does not imply that asynchronous cleanup has already returned its charge.
+define cz_publish(r : BitVec64,i : BitVec(256),p : CZProof) =
+ match p { CZProof(saved,owner,fresh,quota,zero,clear,ready) =>
+ if ¬saved ∨ ¬owner then CZFault
+ else if r=cf_u(0) ∨ bvugt(r,cz_max()) ∨ i=cf_id(0) ∨ ¬fresh ∨ ¬quota ∨ ¬zero ∨ ¬clear ∨ ¬ready then CZNull
+ else CZLive(i,r) }
+define cz_access(v : CZResult,who : BitVec(256),pos : BitVec64,width : BitVec64,current : Bool) =
+ match v { CZLive(i,r) => i=who ∧ current ∧ cf_span(pos,width,r) | CZNull => cf_no() | CZFault => cf_no() }
+data CZCell = CZDenied | CZZeroUntagged
+define cz_initial(v : CZResult,who : BitVec(256),pos : BitVec64,current : Bool) =
+ if cz_access(v,who,pos,cf_u(1),current) then CZZeroUntagged else CZDenied
+
+// BT121 v2. Selected counts, including aliases, locals and enum slots,
+// are validated before any layout is committed. The encoding bounds each.
+define cz_bytes(f : BitVec64,r : BitVec64,a : BitVec64,l : BitVec64,e : BitVec64) =
+ cf_start(bvadd(bt_used(f,r),bvadd(bvmul(a,cf_u(48)),bvadd(bvmul(l,cf_u(40)),bvmul(e,cf_u(40))))),cf_u(4096))
+define cz_fit(f : BitVec64,r : BitVec64,a : BitVec64,l : BitVec64,e : BitVec64,limit : BitVec64) =
+ bt_plan(f,r,limit) ∧ bvule(limit,cf_u(16777216)) ∧ bvand(limit,cf_u(4095))=cf_u(0) ∧
+ bt_count(a) ∧ bt_count(l) ∧ bt_count(e) ∧ bvule(cz_bytes(f,r,a,l,e),limit)

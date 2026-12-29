@@ -74,9 +74,15 @@ evaluation and copy it into an independent callee local. Formal and native
 checks passed. The laptop verified the exact CC2 fixed point and all 34
 cases on both Stage3 and ABI2.
 
+[TC171](../../../docs/TC171-calloc.md) adds checked `calloc` using the
+existing protected zeroing heap service. Select bootstrap counts and the
+byte reservation with `ANKA_COMPILER_RUN_CONFIG`. The default function
+capacity is 512. Native and formal checks passed. The laptop verified
+the exact CC2 fixed point and all 34 cases on both Stage3 and ABI2.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
-declaration and initializer forms, `realloc`, broader standard headers,
+declaration and initializer forms, broader standard headers,
 language/library environment obligations and truthful dependency configuration.
 Some C behavior may conflict with protection, but each such restriction must
 be demonstrated rather than inferred merely from lack of implementation.
