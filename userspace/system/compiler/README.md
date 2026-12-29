@@ -62,10 +62,14 @@ and [SA148 signal adapter acceptance](../../../docs/SIGNAL_ADAPTER_ACCEPTANCE.md
 
 [TC168](../../../docs/TC168-pointer-order.md) adds relational comparison for
 compatible data pointers in the same authenticated allocation and exact view.
-Protected guest acceptance is pending.
+Both guest paths passed the TC168 laptop suite.
+[TC169](../../../docs/TC169-pointer-difference.md) adds signed pointer
+difference in elements within that view. Formal and native checks passed.
+The laptop verified the exact CC2 fixed point and all 29 TC169 cases on
+both protected guest paths.
 
-Remaining ordinary gaps include by-value aggregate call forms, protected
-same-object pointer difference, floating point, additional
+Remaining ordinary gaps include by-value aggregate call forms,
+floating point, additional
 declaration and initializer forms, `realloc`, broader standard headers,
 language/library environment obligations and truthful dependency configuration.
 Some C behavior may conflict with protection, but each such restriction must

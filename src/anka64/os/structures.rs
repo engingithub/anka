@@ -7,6 +7,10 @@ fn pointer(w:&[u64;16],k:&[Option<ScopedPointer>;6],reg:usize)->Result<ScopedPoi
     if w[reg..reg+2]!=p.words(){return Err(());}
     Ok(p)
 }
+fn difference_stride(w: &[u64;16], k: &[Option<ScopedPointer>;6]) -> Result<u64, ()> {
+    if k[2].is_some() || w[5] != 0 || w[4] == 0 { return Err(()); }
+    Ok(w[4])
+}
 impl Kernel {
     pub(super) fn handle_guest_aggregate(&mut self,idx:usize,w:[u64;16],k:[Option<ScopedPointer>;6]) {
         #[cfg(test)]
@@ -19,6 +23,14 @@ impl Kernel {
             if matches!(w[1],4|5) {return core.change_local_lifetime(&mut self.fabric,w,k);}
             let dst=pointer(&w,&k,2)?;
             match w[1] {
+                14 => {
+                    // TC169. Saved pairs R2 and R6, scalar stride R4, reserved R5.
+                    let stride = difference_stride(&w, &k)?;
+                    let right = pointer(&w, &k, 6)?;
+                    let result = core.protected_pointer_difference(&self.fabric, dst, right, stride)?;
+                    core.write_syscall_result(0, result);
+                    return Ok(());
+                },
                 10..=13 => {
                     let right = pointer(&w, &k, 4)?;
                     let result = core.protected_pointer_order(&self.fabric, w[1], dst, right)?;
@@ -110,7 +122,7 @@ fn tc168_saved_order_operands_require_both_tags_and_exact_words() {
     let mut registry = crate::anka64::scoped_pointers::ScopedPointers::new(1);
     let scope = registry.enter_scope().unwrap();
     let p = registry.register(scope, 1, 0, 8, true).unwrap();
-    for reg in [2, 4] {
+    for reg in [2, 4, 6] {
         let mut words = [0; 16];
         let mut kinds = [None; 6];
         words[reg..reg+2].copy_from_slice(&p.words());
@@ -123,4 +135,21 @@ fn tc168_saved_order_operands_require_both_tags_and_exact_words() {
             words[lane] ^= 1;
         }
     }
+}
+
+#[test]
+fn tc169_saved_stride_requires_plain_nonzero_scalar() {
+    let mut words = [0; 16];
+    let mut kinds = [None; 6];
+    assert_eq!(difference_stride(&words, &kinds), Err(()));
+    words[4] = 24;
+    assert_eq!(difference_stride(&words, &kinds), Ok(24));
+    words[5] = 1;
+    assert_eq!(difference_stride(&words, &kinds), Err(()));
+    let mut registry = crate::anka64::scoped_pointers::ScopedPointers::new(1);
+    let scope = registry.enter_scope().unwrap();
+    let p = registry.register(scope, 1, 0, 8, true).unwrap();
+    words[4..6].copy_from_slice(&p.words());
+    kinds[2] = Some(p);
+    assert_eq!(difference_stride(&words, &kinds), Err(()));
 }

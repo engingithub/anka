@@ -1,0 +1,26 @@
+// TC169. The two positions are unsigned byte offsets, even for a negative result.
+import "anka110_pointer_order_core.kleis"
+
+data PDResult = PDReject | PDFault | PDLong(bits : BitVec64)
+define pd_type() = TDLong
+define pd_sign() = bvadd(cf_u(9223372036854775807),cf_u(1))
+define pd_neg(x : BitVec64) = bvsub(cf_u(0),x)
+define pd_span(p : BitVec64,q : BitVec64) =
+ if bvult(p,q) then bvsub(q,p) else bvsub(p,q)
+define pd_fit(negative : Bool,n : BitVec64) =
+ if negative then bvule(n,pd_sign()) else bvult(n,pd_sign())
+define pd_scale(negative : Bool,n : BitVec64,s : BitVec64) =
+ if s=cf_u(0) ∨ bvurem(n,s)≠cf_u(0) then PDFault
+ else if ¬pd_fit(negative,bvudiv(n,s)) then PDFault
+ else if negative then PDLong(pd_neg(bvudiv(n,s))) else PDLong(bvudiv(n,s))
+define pd_delta(p : BitVec64,q : BitVec64,s : BitVec64) =
+ pd_scale(bvult(p,q),pd_span(p,q),s)
+// Authenticated syscall image. Tagged stride lanes and a nonzero reserved
+// word are invalid. The scalar stride is a scale, never an authority token.
+define pd_service(r : PORealm,x : CAValue,a : POProof,y : CAValue,b : POProof,s : BitVec64,plain : Bool,reserved : BitVec64) =
+ if plain ∧ reserved=cf_u(0) ∧ po_allowed(r,x,a,y,b)
+ then pd_delta(po_pos(x),po_pos(y),s) else PDFault
+// Source judgment requires compatible complete object types and equal sizes.
+define pd_source(compatible : Bool,left : BitVec64,right : BitVec64,r : PORealm,x : CAValue,a : POProof,y : CAValue,b : POProof) =
+ if ¬compatible ∨ left=cf_u(0) ∨ left≠right then PDReject
+ else pd_service(r,x,a,y,b,left,cf_yes(),cf_u(0))

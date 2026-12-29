@@ -30,7 +30,7 @@ const CASES: &[Case] = &[
     ("mixed void", CompileReject, &[b"int main(){int *p=0;void *q=0;return p<q;}\n"]),
     ("incompatible", CompileReject, &[b"int main(){int *p=0;char *q=0;return p<q;}\n"]),
     ("function", CompileReject, &[b"int main(){int (*p)(int)=0;return p<p;}\n"]),
-    ("subtraction deferred", CompileReject, &[b"int main(){int a[2];int *p=a;return (p+1)-p;}\n"]),
+    ("element difference", Exit, &[b"int main(){int a[2];int *p=a;return 41+((p+1)-p);}\n"]),
 ];
 
 #[test]

@@ -539,3 +539,6 @@ mod void_discard_tests;
 
 #[cfg(test)]
 mod pointer_order_tests;
+
+#[cfg(test)]
+mod pointer_difference_tests;

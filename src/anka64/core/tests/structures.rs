@@ -179,3 +179,27 @@ fn tc168_order_exact_views_and_current_context() {
     assert!(c.protected_pointer_order(&f, 10, a, end).is_err());
     assert_eq!(f.scoped_pointers.revision(), before);
 }
+
+#[test]
+fn tc169_difference_exact_views_and_current_context() {
+    let (f, mut c, a, b) = locals();
+    let end = f.scoped_pointers.add(a, c.domain.0, 32).unwrap();
+    let full = a.narrow(0, 32).unwrap();
+    let inner = a.narrow(8, 8).unwrap();
+    let inner_end = f.scoped_pointers.add(inner, c.domain.0, 8).unwrap();
+    let other = a.narrow(16, 8).unwrap();
+    let before = f.scoped_pointers.revision();
+    assert_eq!(c.protected_pointer_difference(&f, end, a, 8), Ok(4));
+    assert_eq!(c.protected_pointer_difference(&f, a, end, 8), Ok((-4i64) as u64));
+    assert_eq!(c.protected_pointer_difference(&f, end, end, 8), Ok(0));
+    assert_eq!(c.protected_pointer_difference(&f, inner_end, inner, 8), Ok(1));
+    for (x, y) in [(a, b), (a, full), (inner, full), (inner_end, other)] {
+        assert!(c.protected_pointer_difference(&f, x, y, 1).is_err());
+        assert!(c.protected_pointer_difference(&f, y, x, 1).is_err());
+    }
+    assert!(c.protected_pointer_difference(&f, end, a, 3).is_err());
+    assert!(c.protected_pointer_difference(&f, a, a, 0).is_err());
+    c.context_id ^= 1;
+    assert!(c.protected_pointer_difference(&f, a, end, 8).is_err());
+    assert_eq!(f.scoped_pointers.revision(), before);
+}

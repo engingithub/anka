@@ -1,0 +1,161 @@
+import "anka110_pointer_difference_core.kleis"
+
+define pd_r() = PORealm(cf_u(5),bvconst(7,32),cf_u(64),cf_u(2),cf_u(2),cf_yes(),cf_u(4096))
+define pd_a() = POProof(cf_yes(),cf_yes())
+define pd_x(p : ℕ) = CADataValue(cf_u(5),bvconst(7,32),cf_u(p),cf_u(0),cf_u(64),cf_u(0))
+define pd_test(x : CAValue,y : CAValue) = pd_source(cf_yes(),cf_u(8),cf_u(8),pd_r(),x,pd_a(),y,pd_a())
+define pd_bad(r : PORealm,x : CAValue,a : POProof) = pd_source(cf_yes(),cf_u(8),cf_u(8),r,x,a,pd_x(32),pd_a())=PDFault
+
+example "TC169 difference signed long" {
+ assert(pd_type()=TDLong ∧ td_width(pd_type())=cf_u(64) ∧ ¬td_unsigned(pd_type()))
+}
+example "TC169 difference relocation" {
+ assert(∀ r : PORealm . ∀ x : CAValue . ∀ a : POProof . ∀ y : CAValue . ∀ b : POProof . ∀ z : BitVec64 . ∀ s : BitVec64 . pd_service(po_move(r,z),x,a,y,b,s,cf_yes(),cf_u(0))=pd_service(r,x,a,y,b,s,cf_yes(),cf_u(0)))
+}
+example "TC169 difference ineligible never returns an integer" {
+ assert(∀ r : PORealm . ∀ x : CAValue . ∀ a : POProof . ∀ y : CAValue . ∀ b : POProof . ∀ s : BitVec64 . ¬po_allowed(r,x,a,y,b) → pd_service(r,x,a,y,b,s,cf_yes(),cf_u(0))=PDFault)
+}
+example "TC169 difference unsigned span symmetry" {
+ assert(∀ p : BitVec64 . ∀ q : BitVec64 . pd_span(p,q)=pd_span(q,p))
+}
+example "TC169 difference no premature signed narrowing" {
+ assert(pd_delta(bvnot(cf_u(0)),cf_u(1),cf_u(2))=PDLong(cf_u(9223372036854775807)))
+}
+example "TC169 difference negative limit" {
+ assert(pd_delta(cf_u(0),pd_sign(),cf_u(1))=PDLong(pd_sign()))
+}
+example "TC169 difference forward unit scale" {
+ assert(∀ n : BitVec64 . bvult(n,pd_sign()) → pd_scale(cf_no(),n,cf_u(1))=PDLong(n))
+}
+example "TC169 difference reverse unit scale" {
+ assert(∀ n : BitVec64 . bvule(n,pd_sign()) → pd_scale(cf_yes(),n,cf_u(1))=PDLong(pd_neg(n)))
+}
+example "TC169 difference strict reversal sign" {
+ assert(∀ p : BitVec64 . ∀ q : BitVec64 . p≠q → bvult(p,q)≠bvult(q,p))
+}
+example "TC169 difference equal" {
+ assert(pd_service(pd_r(),pd_x(16),pd_a(),pd_x(16),pd_a(),cf_u(8),cf_yes(),cf_u(0))=PDLong(cf_u(0)))
+}
+example "TC169 difference forward" {
+ assert(pd_service(pd_r(),pd_x(32),pd_a(),pd_x(8),pd_a(),cf_u(8),cf_yes(),cf_u(0))=PDLong(cf_u(3)))
+}
+example "TC169 difference backwards" {
+ assert(pd_service(pd_r(),pd_x(8),pd_a(),pd_x(32),pd_a(),cf_u(8),cf_yes(),cf_u(0))=PDLong(pd_neg(cf_u(3))))
+}
+example "TC169 difference one past" {
+ assert(pd_service(pd_r(),pd_x(64),pd_a(),pd_x(0),pd_a(),cf_u(8),cf_yes(),cf_u(0))=PDLong(cf_u(8)))
+}
+example "TC169 difference one past reverse" {
+ assert(pd_service(pd_r(),pd_x(0),pd_a(),pd_x(64),pd_a(),cf_u(8),cf_yes(),cf_u(0))=PDLong(pd_neg(cf_u(8))))
+}
+example "TC169 difference byte" {
+ assert(pd_service(pd_r(),pd_x(17),pd_a(),pd_x(3),pd_a(),cf_u(1),cf_yes(),cf_u(0))=PDLong(cf_u(14)))
+}
+example "TC169 difference short" {
+ assert(pd_service(pd_r(),pd_x(4),pd_a(),pd_x(12),pd_a(),cf_u(2),cf_yes(),cf_u(0))=PDLong(pd_neg(cf_u(4))))
+}
+example "TC169 difference pointer cell" {
+ assert(pd_service(pd_r(),pd_x(48),pd_a(),pd_x(16),pd_a(),cf_u(16),cf_yes(),cf_u(0))=PDLong(cf_u(2)))
+}
+example "TC169 difference structure" {
+ assert(pd_service(pd_r(),pd_x(48),pd_a(),pd_x(0),pd_a(),cf_u(24),cf_yes(),cf_u(0))=PDLong(cf_u(2)))
+}
+example "TC169 difference nonzero origin" {
+ assert(pd_service(pd_r(),pd_x(27),pd_a(),pd_x(3),pd_a(),cf_u(24),cf_yes(),cf_u(0))=PDLong(cf_u(1)))
+}
+example "TC169 difference remainder" {
+ assert(pd_service(pd_r(),pd_x(11),pd_a(),pd_x(2),pd_a(),cf_u(8),cf_yes(),cf_u(0))=PDFault)
+}
+example "TC169 difference reverse remainder" {
+ assert(pd_service(pd_r(),pd_x(2),pd_a(),pd_x(11),pd_a(),cf_u(8),cf_yes(),cf_u(0))=PDFault)
+}
+example "TC169 difference zero divisor" {
+ assert(pd_service(pd_r(),pd_x(8),pd_a(),pd_x(8),pd_a(),cf_u(0),cf_yes(),cf_u(0))=PDFault)
+}
+example "TC169 difference positive overflow" {
+ assert(pd_delta(pd_sign(),cf_u(0),cf_u(1))=PDFault)
+}
+example "TC169 difference negative overflow" {
+ assert(pd_delta(cf_u(0),bvadd(pd_sign(),cf_u(1)),cf_u(1))=PDFault)
+}
+example "TC169 difference largest negative gap" {
+ assert(pd_delta(cf_u(0),bvnot(cf_u(0)),cf_u(1))=PDFault)
+}
+example "TC169 difference largest positive gap" {
+ assert(pd_delta(bvnot(cf_u(0)),cf_u(0),cf_u(1))=PDFault)
+}
+example "TC169 difference cross sign bit" {
+ assert(pd_delta(pd_sign(),bvsub(pd_sign(),cf_u(1)),cf_u(1))=PDLong(cf_u(1)))
+}
+example "TC169 difference bad type" {
+ assert(pd_source(cf_no(),cf_u(8),cf_u(8),pd_r(),pd_x(8),pd_a(),pd_x(0),pd_a())=PDReject)
+}
+example "TC169 difference different strides" {
+ assert(pd_source(cf_yes(),cf_u(8),cf_u(4),pd_r(),pd_x(8),pd_a(),pd_x(0),pd_a())=PDReject)
+}
+example "TC169 difference incomplete" {
+ assert(pd_source(cf_yes(),cf_u(0),cf_u(0),pd_r(),pd_x(8),pd_a(),pd_x(0),pd_a())=PDReject)
+}
+example "TC169 difference tagged stride" {
+ assert(pd_service(pd_r(),pd_x(8),pd_a(),pd_x(0),pd_a(),cf_u(8),cf_no(),cf_u(0))=PDFault)
+}
+example "TC169 difference reserved lane" {
+ assert(pd_service(pd_r(),pd_x(8),pd_a(),pd_x(0),pd_a(),cf_u(8),cf_yes(),cf_u(1))=PDFault)
+}
+example "TC169 difference null right" {
+ assert(pd_test(pd_x(8),CANull(cf_u(1)))=PDFault)
+}
+example "TC169 difference identical words distinct bounds" {
+ assert(pd_test(pd_x(8),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),cf_u(32),cf_u(0)))=PDFault)
+}
+example "TC169 difference null" {
+ assert(pd_bad(pd_r(),CANull(cf_u(1)),pd_a()))
+}
+example "TC169 difference raw" {
+ assert(pd_bad(pd_r(),CAPlain(cf_u(8)),pd_a()))
+}
+example "TC169 difference code" {
+ assert(pd_bad(pd_r(),CACodeValue(cf_u(1),cf_u(1),cf_u(1),cf_u(1),cf_u(1),cf_u(1)),pd_a()))
+}
+example "TC169 difference past allocation" {
+ assert(pd_bad(pd_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(65),cf_u(0),bvnot(cf_u(0)),cf_u(0)),pd_a()))
+}
+example "TC169 difference foreign slot" {
+ assert(pd_bad(pd_r(),CADataValue(cf_u(6),bvconst(7,32),cf_u(8),cf_u(0),cf_u(64),cf_u(0)),pd_a()))
+}
+example "TC169 difference stale" {
+ assert(pd_bad(pd_r(),CADataValue(cf_u(5),bvconst(6,32),cf_u(8),cf_u(0),cf_u(64),cf_u(0)),pd_a()))
+}
+example "TC169 difference below view" {
+ assert(pd_bad(pd_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(9),cf_u(64),cf_u(0)),pd_a()))
+}
+example "TC169 difference above view" {
+ assert(pd_bad(pd_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),cf_u(7),cf_u(0)),pd_a()))
+}
+example "TC169 difference foreign domain" {
+ assert(pd_bad(PORealm(cf_u(5),bvconst(7,32),cf_u(64),cf_u(2),cf_u(3),cf_yes(),cf_u(4096)),pd_x(8),pd_a()))
+}
+example "TC169 difference retired" {
+ assert(pd_bad(PORealm(cf_u(5),bvconst(7,32),cf_u(64),cf_u(2),cf_u(2),cf_no(),cf_u(4096)),pd_x(8),pd_a()))
+}
+example "TC169 difference lost tag" {
+ assert(pd_bad(pd_r(),pd_x(8),POProof(cf_no(),cf_yes())))
+}
+example "TC169 difference inactive union" {
+ assert(pd_bad(pd_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),cf_u(64),cf_u(3)),POProof(cf_yes(),cf_no())))
+}
+example "TC169 difference different lower bound" {
+ assert(pd_bad(pd_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(1),cf_u(64),cf_u(0)),pd_a()))
+}
+example "TC169 difference different upper bound" {
+ assert(pd_bad(pd_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),cf_u(63),cf_u(0)),pd_a()))
+}
+example "TC169 difference overlapping views" {
+ assert(pd_bad(pd_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(4),cf_u(40),cf_u(0)),pd_a()))
+}
+example "TC169 difference different active guard" {
+ assert(pd_bad(pd_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),cf_u(64),cf_u(1)),pd_a()))
+}
+example "TC169 difference root versus full length view" {
+ assert(pd_bad(pd_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),bvnot(cf_u(0)),cf_u(0)),pd_a()))
+}

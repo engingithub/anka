@@ -56,9 +56,9 @@ impl Anka64Core {
 // TC168. The syscall handler authenticates the saved pairs before entry.
 // One immutable Fabric snapshot, no payload reads and no guest-visible address.
 impl Anka64Core {
-    pub(crate) fn protected_pointer_order(
-        &self, fabric: &Fabric, op: u64, left: ScopedPointer, right: ScopedPointer,
-    ) -> Result<u64, ()> {
+    fn comparable_positions(
+        &self, fabric: &Fabric, left: ScopedPointer, right: ScopedPointer,
+    ) -> Result<(u64, u64), ()> {
         let view = |p: ScopedPointer| -> Result<_, ()> {
             let table = &fabric.scoped_pointers;
             if table.is_opaque(p) { return Err(()); }
@@ -76,8 +76,20 @@ impl Anka64Core {
             Ok((identity, lo, hi, p.union_guard()))
         };
         if view(left)? != view(right)? { return Err(()); }
-        let a = left.words()[1];
-        let b = right.words()[1];
+        Ok((left.words()[1], right.words()[1]))
+    }
+
+    pub(crate) fn protected_pointer_difference(
+        &self, fabric: &Fabric, left: ScopedPointer, right: ScopedPointer, stride: u64,
+    ) -> Result<u64, ()> {
+        let (a, b) = self.comparable_positions(fabric, left, right)?;
+        pointer_element_delta(a, b, stride)
+    }
+
+    pub(crate) fn protected_pointer_order(
+        &self, fabric: &Fabric, op: u64, left: ScopedPointer, right: ScopedPointer,
+    ) -> Result<u64, ()> {
+        let (a, b) = self.comparable_positions(fabric, left, right)?;
         Ok(match op {
             10 => a < b,
             11 => a <= b,
@@ -86,4 +98,30 @@ impl Anka64Core {
             _ => return Err(()),
         } as u64)
     }
+}
+
+// TC169. The byte gap can exceed i64 even when the element count fits.
+// A signed 128-bit intermediate covers every difference of two u64 positions.
+fn pointer_element_delta(a: u64, b: u64, stride: u64) -> Result<u64, ()> {
+    let bytes = i128::from(a) - i128::from(b);
+    let size = i128::from(stride);
+    if size == 0 || bytes % size != 0 { return Err(()); }
+    let count = i64::try_from(bytes / size).map_err(|_| ())?;
+    Ok(count as u64)
+}
+
+#[test]
+fn tc169_signed_element_boundaries() {
+    let delta = pointer_element_delta;
+    let sign = 1u64 << 63;
+    assert_eq!(delta(0, sign, 1), Ok(sign));
+    assert_eq!(delta(sign, 0, 1), Err(()));
+    assert_eq!(delta(0, sign + 1, 1), Err(()));
+    assert_eq!(delta(u64::MAX, 1, 2), Ok(sign - 1));
+    assert_eq!(delta(1, u64::MAX, 2), Ok(sign + 1));
+    assert_eq!(delta(sign, sign - 1, 1), Ok(1));
+    assert_eq!(delta(0, u64::MAX, u64::MAX), Ok(u64::MAX));
+    assert_eq!(delta(0, 0, 0), Err(()));
+    assert_eq!(delta(8, 1, 2), Err(()));
+    assert_eq!(delta(1, 8, 2), Err(()));
 }

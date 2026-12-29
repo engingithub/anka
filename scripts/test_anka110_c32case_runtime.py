@@ -182,7 +182,13 @@ def check_wide_progress(rows, result, members, defs, sites, call, jump, label):
                                       'artifact_sha256','origin')), rows)
     require(end <= a['cursor'] <= len(result.output) and a['cursor'] > 356392, rows)
     if a['status']:
-        require(a['status'] in (4,7,9,10,30,33) and not a['emitted'] and
+        # TC169 reaches the by-value re_token_t parameter on this pinned input.
+        origin = a['origin'] or {}
+        token_parameter = (a['status'] == 12 and a['cursor'] == 380313
+                           and origin.get('member') == 'lib/regex_internal.c'
+                           and origin.get('physical_line') == 1385
+                           and 're_token_t token' in (origin.get('physical_site') or {}).get('text', ''))
+        require((a['status'] in (4,7,9,10,30,33) or token_parameter) and not a['emitted'] and
                 not a['artifact_bytes'], rows)
     else:
         require(a['emitted'] and a['artifact_bytes'] and a['cursor'] == len(result.output), rows)
