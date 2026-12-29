@@ -1,0 +1,143 @@
+import "anka110_pointer_order_core.kleis"
+
+define po_r() = PORealm(cf_u(5),bvconst(7,32),cf_u(64),cf_u(2),cf_u(2),cf_yes(),cf_u(4096))
+define po_a() = POProof(cf_yes(),cf_yes())
+define po_x(p : ℕ) = CADataValue(cf_u(5),bvconst(7,32),cf_u(p),cf_u(0),cf_u(64),cf_u(0))
+define po_test(op : PORel,x : CAValue,y : CAValue) = po_eval(cf_yes(),op,po_r(),x,po_a(),y,po_a())
+define po_bad(r : PORealm,x : CAValue,a : POProof) = po_eval(cf_yes(),POLt,r,x,a,po_x(32),po_a())=POFault
+
+example "TC168 order relocation preserves every result" {
+ assert(∀ r : PORealm . ∀ t : Bool . ∀ op : PORel . ∀ x : CAValue . ∀ a : POProof . ∀ y : CAValue . ∀ b : POProof . ∀ z : BitVec64 . po_eval(t,op,po_move(r,z),x,a,y,b)=po_eval(t,op,r,x,a,y,b))
+}
+example "TC168 order eligibility symmetric" {
+ assert(∀ r : PORealm . ∀ x : CAValue . ∀ a : POProof . ∀ y : CAValue . ∀ b : POProof . po_allowed(r,x,a,y,b)=po_allowed(r,y,b,x,a))
+}
+example "TC168 order strict reversal" {
+ assert(∀ p : BitVec64 . ∀ q : BitVec64 . po_order(POLt,p,q)=po_order(POGt,q,p))
+}
+example "TC168 order nonstrict reversal" {
+ assert(∀ p : BitVec64 . ∀ q : BitVec64 . po_order(POLe,p,q)=po_order(POGe,q,p))
+}
+example "TC168 order strict transitivity" {
+ assert(∀ p : BitVec64 . ∀ q : BitVec64 . ∀ z : BitVec64 . (po_order(POLt,p,q) ∧ po_order(POLt,q,z)) → po_order(POLt,p,z))
+}
+example "TC168 order complement" {
+ assert(∀ p : BitVec64 . ∀ q : BitVec64 . po_order(POLt,p,q)≠po_order(POGe,p,q))
+}
+example "TC168 order unsigned across sign bit" {
+ assert(po_order(POLt,cf_u(1),bvnot(cf_u(0))))
+}
+example "TC168 order Lt 8 and 64" {
+ assert(po_test(POLt,po_x(8),po_x(64))=POTruth(cf_yes()))
+}
+example "TC168 order Lt 16 and 16" {
+ assert(po_test(POLt,po_x(16),po_x(16))=POTruth(cf_no()))
+}
+example "TC168 order Lt 64 and 8" {
+ assert(po_test(POLt,po_x(64),po_x(8))=POTruth(cf_no()))
+}
+example "TC168 order Le 8 and 64" {
+ assert(po_test(POLe,po_x(8),po_x(64))=POTruth(cf_yes()))
+}
+example "TC168 order Le 16 and 16" {
+ assert(po_test(POLe,po_x(16),po_x(16))=POTruth(cf_yes()))
+}
+example "TC168 order Le 64 and 8" {
+ assert(po_test(POLe,po_x(64),po_x(8))=POTruth(cf_no()))
+}
+example "TC168 order Gt 8 and 64" {
+ assert(po_test(POGt,po_x(8),po_x(64))=POTruth(cf_no()))
+}
+example "TC168 order Gt 16 and 16" {
+ assert(po_test(POGt,po_x(16),po_x(16))=POTruth(cf_no()))
+}
+example "TC168 order Gt 64 and 8" {
+ assert(po_test(POGt,po_x(64),po_x(8))=POTruth(cf_yes()))
+}
+example "TC168 order Ge 8 and 64" {
+ assert(po_test(POGe,po_x(8),po_x(64))=POTruth(cf_no()))
+}
+example "TC168 order Ge 16 and 16" {
+ assert(po_test(POGe,po_x(16),po_x(16))=POTruth(cf_yes()))
+}
+example "TC168 order Ge 64 and 8" {
+ assert(po_test(POGe,po_x(64),po_x(8))=POTruth(cf_yes()))
+}
+example "TC168 order null" {
+ assert(po_bad(po_r(),CANull(cf_u(1)),po_a()))
+}
+example "TC168 order raw" {
+ assert(po_bad(po_r(),CAPlain(cf_u(8)),po_a()))
+}
+example "TC168 order code" {
+ assert(po_bad(po_r(),CACodeValue(cf_u(1),cf_u(1),cf_u(1),cf_u(1),cf_u(1),cf_u(1)),po_a()))
+}
+example "TC168 order past allocation" {
+ assert(po_bad(po_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(65),cf_u(0),bvnot(cf_u(0)),cf_u(0)),po_a()))
+}
+example "TC168 order foreign slot" {
+ assert(po_bad(po_r(),CADataValue(cf_u(6),bvconst(7,32),cf_u(8),cf_u(0),cf_u(64),cf_u(0)),po_a()))
+}
+example "TC168 order stale" {
+ assert(po_bad(po_r(),CADataValue(cf_u(5),bvconst(6,32),cf_u(8),cf_u(0),cf_u(64),cf_u(0)),po_a()))
+}
+example "TC168 order below view" {
+ assert(po_bad(po_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(9),cf_u(64),cf_u(0)),po_a()))
+}
+example "TC168 order above view" {
+ assert(po_bad(po_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),cf_u(7),cf_u(0)),po_a()))
+}
+example "TC168 order foreign domain" {
+ assert(po_bad(PORealm(cf_u(5),bvconst(7,32),cf_u(64),cf_u(2),cf_u(3),cf_yes(),cf_u(4096)),po_x(8),po_a()))
+}
+example "TC168 order retired" {
+ assert(po_bad(PORealm(cf_u(5),bvconst(7,32),cf_u(64),cf_u(2),cf_u(2),cf_no(),cf_u(4096)),po_x(8),po_a()))
+}
+example "TC168 order lost tag" {
+ assert(po_bad(po_r(),po_x(8),POProof(cf_no(),cf_yes())))
+}
+example "TC168 order inactive union" {
+ assert(po_bad(po_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),cf_u(64),cf_u(3)),POProof(cf_yes(),cf_no())))
+}
+example "TC168 order incompatible types" {
+ assert(po_eval(cf_no(),POLt,po_r(),po_x(8),po_a(),po_x(16),po_a())=POReject)
+}
+example "TC168 order right operand checked" {
+ assert(∀ op : PORel . po_test(op,po_x(8),CANull(cf_u(1)))=POFault)
+}
+example "TC168 order denial never becomes a boolean" {
+ assert(∀ r : PORealm . ∀ op : PORel . ∀ x : CAValue . ∀ a : POProof . ∀ y : CAValue . ∀ b : POProof . ¬po_allowed(r,x,a,y,b) → po_eval(cf_yes(),op,r,x,a,y,b)=POFault)
+}
+example "TC168 order same narrowed view one past" {
+ assert(po_test(POGt,CADataValue(cf_u(5),bvconst(7,32),cf_u(32),cf_u(8),cf_u(32),cf_u(0)),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(8),cf_u(32),cf_u(0)))=POTruth(cf_yes()))
+}
+example "TC168 order different lower bound" {
+ assert(po_bad(po_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(1),cf_u(64),cf_u(0)),po_a()))
+}
+example "TC168 order different upper bound" {
+ assert(po_bad(po_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),cf_u(63),cf_u(0)),po_a()))
+}
+example "TC168 order overlapping views" {
+ assert(po_bad(po_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(4),cf_u(40),cf_u(0)),po_a()))
+}
+example "TC168 order different active guard" {
+ assert(po_bad(po_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),cf_u(64),cf_u(1)),po_a()))
+}
+example "TC168 order root versus full length view" {
+ assert(po_bad(po_r(),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),bvnot(cf_u(0)),cf_u(0)),po_a()))
+}
+example "TC168 order room recovers exact endpoints" {
+ assert(∀ l : BitVec64 . ∀ h : BitVec64 . ∀ p : BitVec64 . ∀ u : BitVec64 . (bvule(l,p) ∧ bvule(p,h)) → po_room_view(p,l,h,u)=POView(l,h,u))
+}
+example "TC168 order same active guard" {
+ assert(po_test(POLt,CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),cf_u(64),cf_u(3)),CADataValue(cf_u(5),bvconst(7,32),cf_u(32),cf_u(0),cf_u(64),cf_u(3)))=POTruth(cf_yes()))
+}
+example "TC168 order same root sentinel one past" {
+ assert(po_test(POLe,CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),bvnot(cf_u(0)),cf_u(0)),CADataValue(cf_u(5),bvconst(7,32),cf_u(64),cf_u(0),bvnot(cf_u(0)),cf_u(0)))=POTruth(cf_yes()))
+}
+example "TC168 order same words different view" {
+ assert(po_test(POLe,po_x(8),CADataValue(cf_u(5),bvconst(7,32),cf_u(8),cf_u(0),cf_u(16),cf_u(0)))=POFault)
+}
+example "TC168 order all authenticated positions in a single view" {
+ assert(∀ op : PORel . ∀ p : BitVec64 . ∀ q : BitVec64 . (bvule(p,cf_u(64)) ∧ bvule(q,cf_u(64))) → po_test(op,CADataValue(cf_u(5),bvconst(7,32),p,cf_u(0),cf_u(64),cf_u(0)),CADataValue(cf_u(5),bvconst(7,32),q,cf_u(0),cf_u(64),cf_u(0)))=POTruth(po_order(op,p,q)))
+}

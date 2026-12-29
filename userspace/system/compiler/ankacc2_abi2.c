@@ -1570,6 +1570,15 @@ int ax=0;
 int handled=0;
 if(*qptr(cx,49176)!=0){return 0;}
 {
+if(((u==27)|(u==28)|(u==46)|(u==47))&((q18(cx,o)==1)|(q18(cx,am)==1))){
+if((q18(cx,o)==0)|(q18(cx,am)==0)|(qctype(cx,o)!=0)|(qctype(cx,am)!=0)){q3(cx,9);return 0;}
+at=qtbare(cx,q19(cx,o));ax=qtbare(cx,q19(cx,am));
+if((q24(cx,at)==0)|(q24(cx,ax)==0)|(qacompat(cx,at,ax)==0)){q3(cx,9);return 0;}
+q35(cx,q33(38,2,6,0));
+q35(cx,q32(22,1,0,10+(u==28)+(u==46)*2+(u==47)*3));
+q35(cx,q32(22,0,0,33));q35(cx,(57<<26));q35(cx,q33(10,4,0,0));
+o=1;handled=1;
+}else{
 if((((u==29)|(u==30))&(((q18(cx,o)==1)==1)|((q18(cx,am)==1)==1)))){
 if(((q18(cx,o)==1)==0)){
 if(((qtint(cx,o)==0)|(lz!=1))){
@@ -1639,6 +1648,7 @@ q3(cx,9);
 return 0;
 }
 q35(cx,q33(10,5,6,0));
+}
 }
 }
 }

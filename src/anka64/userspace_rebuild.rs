@@ -536,3 +536,6 @@ mod wide_constants_tests;
 
 #[cfg(test)]
 mod void_discard_tests;
+
+#[cfg(test)]
+mod pointer_order_tests;

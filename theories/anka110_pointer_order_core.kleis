@@ -1,0 +1,34 @@
+// TC168 R2. Same allocation and exact protected view. CAValue is the existing protected kind.
+// One atomic snapshot of a live allocation and its current domain.
+import "anka110_calls_storage_core.kleis"
+
+data PORel = POLt | POLe | POGt | POGe
+data POAnswer = POReject | POFault | POTruth(bit : Bool)
+data PORealm = PORealm(slot : BitVec64, generation : BitVec32, extent : BitVec64, owner : BitVec64, caller : BitVec64, live : Bool, base : BitVec64)
+// Trusted authentication includes data kind, owner and matching saved words.
+data POProof = POProof(authenticated : Bool, guard_current : Bool)
+data POView = PONone | POView(start : BitVec64,end : BitVec64,guard : BitVec64)
+define po_view(x : CAValue) = match x {
+ CADataValue(s,g,p,l,h,u) => POView(l,h,u) | _ => PONone }
+// Reconstruct the stored endpoints using the room on each side of p.
+// Use the full unsigned ceiling here, with actual extent checked separately.
+define po_room_view(p : BitVec64,l : BitVec64,h : BitVec64,u : BitVec64) =
+ POView(bvsub(p,bvsub(p,l)),bvadd(p,bvsub(h,p)),u)
+define po_pos(x : CAValue) = match x {
+ CADataValue(s,g,p,l,h,u) => p | _ => cf_u(0) }
+define po_valid(r : PORealm,x : CAValue,a : POProof) = match r {
+ PORealm(slot,gen,n,d,caller,live,base) => match a {
+ POProof(tag,current) => match x {
+ CADataValue(s,g,p,l,h,u) => tag ∧ live ∧ d=caller ∧ s=slot ∧ g=gen ∧ g≠bvconst(0,32) ∧
+  bvule(l,p) ∧ bvule(p,h) ∧ bvule(p,n) ∧ (u=cf_u(0) ∨ current)
+ | _ => cf_no() } } }
+define po_order(op : PORel,p : BitVec64,q : BitVec64) = match op {
+ POLt => bvult(p,q) | POLe => bvule(p,q) | POGt => bvult(q,p) | POGe => bvule(q,p) }
+define po_allowed(r : PORealm,x : CAValue,a : POProof,y : CAValue,b : POProof) =
+ po_valid(r,x,a) ∧ po_valid(r,y,b) ∧ po_view(x)=po_view(y)
+// types is the frontend judgment for compatible complete object pointees.
+// Faults produce no Boolean. No dereference, address calculation or write.
+define po_eval(types : Bool,op : PORel,r : PORealm,x : CAValue,a : POProof,y : CAValue,b : POProof) =
+ if ¬types then POReject else if po_allowed(r,x,a,y,b) then POTruth(po_order(op,po_pos(x),po_pos(y))) else POFault
+define po_move(r : PORealm,to : BitVec64) = match r {
+ PORealm(s,g,n,d,c,v,base) => PORealm(s,g,n,d,c,v,to) }

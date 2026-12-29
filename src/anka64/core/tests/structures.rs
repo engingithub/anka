@@ -153,3 +153,29 @@ fn tc156_denials_preserve_tags_payload_and_checked_arithmetic() {
     f.scoped_pointers.leave_scope(inner).unwrap();
     assert!(c.checked_bit_field(&mut f,stale,descriptor,Some(1),0,0).is_err());
 }
+
+#[test]
+fn tc168_order_exact_views_and_current_context() {
+    let (f, mut c, a, b) = locals();
+    let end = f.scoped_pointers.add(a, c.domain.0, 32).unwrap();
+    let full = a.narrow(0, 32).unwrap();
+    let inner = a.narrow(8, 8).unwrap();
+    let inner_end = f.scoped_pointers.add(inner, c.domain.0, 8).unwrap();
+    let other = a.narrow(16, 8).unwrap();
+    let before = f.scoped_pointers.revision();
+    for (op, forward, reverse, equal) in [(10,1,0,0), (11,1,0,1), (12,0,1,0), (13,0,1,1)] {
+        assert_eq!(c.protected_pointer_order(&f, op, a, end), Ok(forward));
+        assert_eq!(c.protected_pointer_order(&f, op, end, a), Ok(reverse));
+        assert_eq!(c.protected_pointer_order(&f, op, end, end), Ok(equal));
+        assert_eq!(c.protected_pointer_order(&f, op, inner, inner_end), Ok(forward));
+        for (x,y) in [(a,b), (a,full), (inner,full), (inner_end,other)] {
+            assert!(c.protected_pointer_order(&f, op, x, y).is_err());
+            assert!(c.protected_pointer_order(&f, op, y, x).is_err());
+        }
+    }
+    assert_eq!(inner_end.words(), other.words());
+    assert!(c.protected_pointer_order(&f, 14, a, a).is_err());
+    c.context_id ^= 1;
+    assert!(c.protected_pointer_order(&f, 10, a, end).is_err());
+    assert_eq!(f.scoped_pointers.revision(), before);
+}
