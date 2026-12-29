@@ -139,7 +139,7 @@ impl<'a> TypeEvidence<'a> {
         if used<128 && qualifiers>>used!=0 {return Err(TypeError::Type);}
         Ok(r)
     }
-    fn layout(&self, r: Ref<'a>, work: &mut TypeWork) -> Result<(u64,u64,u64), TypeError> {
+    fn layout(&self, r: Ref<'_>, work: &mut TypeWork) -> Result<(u64,u64,u64), TypeError> {
         if r.depth() > 0 { return Ok((16,16,0)); }
         match r.kind() {
             1 | 10..=14 => Ok((8,8,0)), 2 | 5..=7 => Ok((1,1,0)),
@@ -150,6 +150,20 @@ impl<'a> TypeEvidence<'a> {
                 Ok((d.size(),d.alignment(),d.rank()))
             }
             _ => Err(TypeError::Layout),
+        }
+    }
+
+    // TC170. The declaration graph distinguishes value parameters from
+    // pointers even though both are transported in protected pairs.
+    fn valid_call_ref(&self, r: Ref<'_>, index: u64, work: &mut TypeWork) -> Result<bool, TypeError> {
+        if r.depth() != 0 { return Ok(true); }
+        match r.kind() {
+            3 => Ok(index == 0),
+            4 => {
+                let d = self.find(r.tag(), work)?.ok_or(TypeError::Type)?;
+                Ok(index > 0 && d.complete() && matches!(d.kind(), 0 | 1 | 3 | 4) && d.size() > 0)
+            }
+            _ => Ok(true),
         }
     }
 
@@ -227,7 +241,7 @@ impl<'a> TypeEvidence<'a> {
                 for i in 0..d.count() {
                     let f=d.field(i);let r=this.reference(&f[64..160],work)?;
                     if !identifier(&f[..64]) || word(f,160)?!=i || word(f,168)?!=1
-                        || (r.depth()==0 && (r.kind()==4 || (i>0 && r.kind()==3))) {
+                        || !this.valid_call_ref(r, i, work)? {
                         return Err(TypeError::Signature);
                     }
                 }
@@ -317,11 +331,11 @@ impl<'a> TypeEvidence<'a> {
                     continue;
                 }
                 let r = this.reference(raw,work)?;
-                if r.depth() == 0 && (r.kind() == 4 || (p > 0 && r.kind() == 3)) {
-                    return Err(TypeError::Signature); // no by-value struct ABI
+                if !this.valid_call_ref(r, p as u64, work)? {
+                    return Err(TypeError::Signature);
                 }
                 if p > 0 {
-                    lane = if r.depth() > 0 { ((lane+1)&!1)+2 } else { lane+1+usize::from(r.kind()==19) };
+                    lane = if r.depth() > 0 || r.kind() == 4 { ((lane+1)&!1)+2 } else { lane+1+usize::from(r.kind()==19) };
                     // Overflow is transported by the checked argument packet.
                 }
             }
@@ -465,6 +479,14 @@ impl<'a> TypeEvidence<'a> {
                 &b[80+p*REF_BYTES..80+(p+1)*REF_BYTES],&mut queue,work)? {return Ok(false);}
         }
         self.compare_graph(other,queue,work)
+    }
+
+    pub(crate) fn record_parameter_size(&self, raw: &[u8], work: &mut TypeWork) -> Result<u64, TypeError> {
+        let r = self.reference(raw, work)?;
+        if r.kind() != 4 || r.depth() != 0 || !self.valid_call_ref(r, 1, work)? {
+            return Err(TypeError::Signature);
+        }
+        Ok(self.layout(r, work)?.0)
     }
 
     pub(crate) fn callable_reference(&self,raw:&[u8],work:&mut TypeWork)->Result<bool,TypeError> {

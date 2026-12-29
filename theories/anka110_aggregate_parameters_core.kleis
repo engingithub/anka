@@ -1,0 +1,43 @@
+import "anka110_union_copy_core.kleis"
+
+// Fixed parameters keep the complete canonical declaration in type evidence.
+// The numeric wire tag only classifies transport. It never proves compatibility.
+define ap_record(k : BitVec64) =
+ k=cf_u(0) ∨ k=cf_u(1) ∨ k=cf_u(3) ∨ k=cf_u(4)
+define ap_admit(k : BitVec64,n : BitVec64,formal : BitVec(256),actual : BitVec(256),fixed : Bool,depth : BitVec64) =
+ ap_record(k) ∧ n≠cf_u(0) ∧ fixed ∧ depth=cf_u(0) ∧ formal≠cf_id(0) ∧ formal=actual
+define ap_pair(kind : BitVec64,depth : BitVec64) =
+ kind=cf_u(4) ∨ depth≠cf_u(0)
+define ap_align(lane : BitVec64) = bvadd(lane,bvurem(lane,cf_u(2)))
+define ap_register(lane : BitVec64,spilled : Bool) =
+ ¬spilled ∧ bvule(lane,cf_u(6))
+define ap_packet(offset : BitVec64,limit : BitVec64) =
+ bvurem(offset,cf_u(16))=cf_u(0) ∧ cf_span(offset,cf_u(16),limit)
+
+// A source image is observed once. Each typed transfer has independent
+// checks. For a struct, active=0 and members=1. For nested unions the
+// same eligibility rule applies at every active node in the descriptor.
+// IDs denote distinct live object generations, never physical addresses.
+data APState = APDenied | APSnapshot(origin : BitVec64,slot : BitVec64,value : UXValue) | APBound(local : BitVec64,value : UXValue) | APRetired
+define ap_fresh(x : BitVec64,y : BitVec64) = x≠cf_u(0) ∧ y≠cf_u(0) ∧ x≠y
+define ap_capture(x : BitVec64,t : BitVec64,v : UXValue,k : SGKinds,n : BitVec64,m : BitVec64,readable : Bool,room : Bool) =
+ if ap_fresh(x,t) ∧ readable ∧ room ∧ bvult(ux_active(v),m) ∧ sg_typed(ux_image(v),k,n)
+ then APSnapshot(x,t,v) else APDenied
+define ap_bind(s : APState,p : BitVec64,tagged : Bool,live : Bool,compatible : Bool,room : Bool) =
+ match s {
+ APSnapshot(x,t,v) => if tagged ∧ live ∧ compatible ∧ room ∧ ap_fresh(x,p) ∧ ap_fresh(t,p) then APBound(p,v) else APDenied |
+ APDenied => APDenied | APBound(a,b) => APDenied | APRetired => APDenied
+ }
+define ap_store(s : APState,id : BitVec64,v : UXValue) =
+ match s {
+ APBound(p,old) => if p=id then APBound(p,v) else s |
+ APDenied => s | APSnapshot(x,t,b) => s | APRetired => s
+ }
+define ap_live(s : APState,id : BitVec64) =
+ match s {
+ APBound(p,v) => p=id | APDenied => cf_no() | APSnapshot(x,t,b) => cf_no() | APRetired => cf_no()
+ }
+define ap_return(s : APState) =
+ match s {
+ APBound(p,v) => APRetired | APDenied => APDenied | APSnapshot(x,t,b) => APDenied | APRetired => APRetired
+ }

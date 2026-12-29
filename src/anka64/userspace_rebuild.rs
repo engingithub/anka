@@ -542,3 +542,6 @@ mod pointer_order_tests;
 
 #[cfg(test)]
 mod pointer_difference_tests;
+
+#[cfg(test)]
+mod aggregate_parameter_tests;

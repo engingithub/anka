@@ -1,8 +1,38 @@
 //! TC144 call transport. Immutable snapshots never turn payload words into authority.
 use super::*;
-use crate::anka64::calls::{Value,Invocation,Contract,Callable,Cursor,ArgumentLayout,Location,TypeRef,pointer_type};
+use crate::anka64::calls::{Value,Invocation,Contract,Callable,Cursor,ArgumentLayout,Location,TypeRef,pointer_type,aggregate_argument};
 use crate::anka64::compiler_adapter::interfaces::TypeWork;
 use crate::anka64::pointer_frames::FrameError;
+use crate::anka64::scoped_pointers::ScopedPointer;
+
+// Compare allocation generations as well as exact roots. An alias in
+// another lane could be narrowed or positioned inside the scratch object.
+fn isolated_carrier(p: ScopedPointer, locals: &[ScopedPointer], packet: Option<ScopedPointer>,
+                    args: &[Value], index: usize) -> bool {
+    let same = |q: ScopedPointer| p.words()[0] == q.words()[0];
+    p.is_root_view() && p.words()[1] == 0 && locals.contains(&p)
+        && !packet.is_some_and(same)
+        && !args.iter().enumerate().any(|(i, v)| {
+            i != index && matches!(v, Value::Pointer(Some(other)) if same(*other))
+        })
+}
+
+#[test]
+fn tc170_carrier_must_be_an_isolated_whole_local() {
+    let mut table = crate::anka64::scoped_pointers::ScopedPointers::new(2);
+    let scope = table.enter_scope().unwrap();
+    let p = table.register(scope, 1, 0, 16, true).unwrap();
+    let q = table.register(scope, 1, 32, 16, true).unwrap();
+    let member = p.narrow(0, 8).unwrap();
+    let arg = Value::Pointer(Some(p));
+    assert!(isolated_carrier(p, &[p], Some(q), &[arg], 0));
+    assert!(!isolated_carrier(p, &[q], None, &[arg], 0));
+    assert!(!isolated_carrier(p, &[p], Some(p), &[arg], 0));
+    assert!(!isolated_carrier(member, &[p], None, &[Value::Pointer(Some(member))], 0));
+    assert!(!isolated_carrier(p, &[p], None, &[arg, Value::Pointer(Some(member))], 0));
+    assert!(!isolated_carrier(p, &[p], None, &[arg, arg], 1));
+}
+
 fn control()->PointerMachineError{PointerMachineError::Frame(FrameError::Control)}
 fn capacity()->PointerMachineError{PointerMachineError::Frame(FrameError::Capacity)}
 // TC158. Both spellings use the TC137 scalar kind. Validate the whole
@@ -127,7 +157,8 @@ impl Anka64Core {
     fn call_values(&self,fabric:&mut Fabric,types:&[TypeRef],layout:&ArgumentLayout,packet:Option<crate::anka64::scoped_pointers::ScopedPointer>)->Result<Vec<Value>,PointerMachineError>{
         let mut values=Vec::new();values.try_reserve_exact(types.len()).map_err(|_|capacity())?;
         for (r,location) in types.iter().zip(&layout.locations){
-            let pointer=pointer_type(r);
+            let aggregate=aggregate_argument(r);
+            let pointer=pointer_type(r) || aggregate;
             let value=match *location {
                 Location::Register(lane)=>if pointer{Value::Pointer(self.authenticated_pointer(fabric,lane)?)}else{
                     let i=lane as usize;
@@ -164,13 +195,18 @@ impl Anka64Core {
             values.push(value);
         }Ok(values)
     }
-    fn validate_callable_values(&self,fabric:&Fabric,module:usize,types:&[TypeRef],values:&[Value])->Result<(),PointerMachineError>{
+    fn validate_callable_values(&self,fabric:&Fabric,module:usize,types:&[TypeRef],values:&[Value],packet:Option<ScopedPointer>)->Result<(),PointerMachineError>{
         let state=self.frame_current(fabric)?;
         // Ordinary scalar/data-pointer calls (including the producer's int **cx)
         // do not need a fresh parse of every function/type in the module. Still
         // reject a callable token in an ordinary data-pointer position.
         let mut needs_types=false;
         for (ty,value) in types.iter().zip(values){
+            if aggregate_argument(ty) {
+                if !matches!(value, Value::Pointer(Some(_))) { return Err(control()); }
+                needs_types = true;
+                continue;
+            }
             let Value::Pointer(Some(token))=value else{continue;};
             let descriptor_pointer=u64::from_le_bytes(ty[..8].try_into().unwrap())==4
                 &&u64::from_le_bytes(ty[8..16].try_into().unwrap())==1;
@@ -180,8 +216,25 @@ impl Anka64Core {
         if !needs_types{return Ok(());}
         let mut work=TypeWork::new(state.calls.policy.call_validation_steps as u64);
         let source=state.program.calls.modules[module].evidence(&mut work).map_err(PointerMachineError::Frame)?;
-        for (ty,value) in types.iter().zip(values){
+        for (i, (ty, value)) in types.iter().zip(values).enumerate() {
             let Value::Pointer(Some(token))=value else{continue;};
+            if aggregate_argument(ty) {
+                // TC170. Require a whole local of the calling frame. A heap
+                // pointer, subview, packet fragment or borrowed ancestor fails.
+                let frame = state.active.last()
+                    .filter(|f| f.call_depth == self.return_stack.len()).ok_or_else(control)?;
+                let size = source.record_parameter_size(ty, &mut work).map_err(|_| control())?;
+                work.take(frame.locals.len() as u64).map_err(|_| capacity())?;
+                work.take(values.len() as u64).map_err(|_| capacity())?;
+                if !isolated_carrier(*token, &frame.locals, packet, values, i)
+                    || fabric.scoped_pointers.storage_span(*token).map(|(_, n)| n) != Some(size)
+                {
+                    return Err(control());
+                }
+                fabric.scoped_pointers.read_span(*token, self.domain.0, self.context_id, size)
+                    .map_err(|_| control())?;
+                continue;
+            }
             let expected_callable=source.callable_reference(ty,&mut work).map_err(|_|control())?;
             let target=state.calls.functions.iter().find(|f|f.token==*token);
             if expected_callable!=target.is_some(){return Err(control());}
@@ -212,7 +265,7 @@ impl Anka64Core {
             || !state.calls.can_retain(1,charge,fabric.structure_limits.tracked_objects,fabric.structure_limits.tracked_bytes)
             || state.calls.next_lease==u64::MAX {return Err(capacity());}
         let values=self.call_values(fabric,&site.arguments,&c.layout,packet)?;
-        self.validate_callable_values(fabric,c.module,&site.arguments,&values)?;
+        self.validate_callable_values(fabric,c.module,&site.arguments,&values,packet)?;
         let call=Invocation{depth:self.return_stack.len()+1,lease:state.calls.next_lease,module:c.module,site:Some(c.pc),fixed:c.fixed,variadic:c.variadic,values,charge};
         self.pointer_frames.as_mut().unwrap().calls.invocations.try_reserve(1).map_err(|_|capacity())?;Ok(Some(call))
     }
@@ -240,7 +293,7 @@ impl Anka64Core {
         let charge=signature.len().checked_mul(std::mem::size_of::<Value>()).and_then(|n|n.checked_add(std::mem::size_of::<Invocation>())).ok_or_else(capacity)?;
         if !state.calls.can_retain(1,charge,fabric.structure_limits.tracked_objects,fabric.structure_limits.tracked_bytes)||state.calls.next_lease==u64::MAX{return Err(capacity());}
         let values=self.call_values(fabric,&signature[1..],&layout,None)?;
-        self.validate_callable_values(fabric,m,&signature[1..],&values)?;
+        self.validate_callable_values(fabric,m,&signature[1..],&values,None)?;
         let call=Invocation{depth:0,lease:state.calls.next_lease,module:m,site:None,fixed:signature.len()-1,variadic:false,values,charge};
         self.pointer_frames.as_mut().unwrap().calls.invocations.try_reserve(1).map_err(|_|capacity())?;Ok(Some(call))
     }

@@ -327,7 +327,7 @@ impl AomModule {
             let checked_params = argc as usize;
             for p in 0..checked_params {
                 let parameter_type = read_u64(bytes, base + 128 + p * 8)?;
-                if parameter_type == 3 || !public_type(parameter_type) {
+                if parameter_type == 3 || (parameter_type != 4 && !public_type(parameter_type)) {
                     return Err(AomError::BadSymbol);
                 }
                 parameter_types.push(parameter_type);

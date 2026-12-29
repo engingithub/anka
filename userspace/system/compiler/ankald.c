@@ -118,6 +118,13 @@ if((31<=depth)&(depth<63)){if((*(r+88)>>(2*(depth-31)))!=0){return 0;}}
 return resolved;}
 int tproduct(int a,int b,int limit){if((a<0)|(b<0)|(limit<0)){return 0-1;}int total=0;while(b!=0){if((b&1)!=0){if(limit-total<a){return 0-1;}total=total+a;}b=b>>1;if(b!=0){if(limit-a<a){return 0-1;}a=a+a;}}return total;}
 int tbfrank(int k){if(k==5){return 0;}if((k==2)|(k==6)|(k==7)){return 1;}if((k==8)|(k==9)){return 2;}if((k==1)|(k==10)){return 3;}if((k==11)|(k==12)){return 4;}if((k==13)|(k==14)){return 5;}return 0-1;}
+int tcallref(int b,int r,int index){
+if(*(r+8)!=0){return 1;}
+if(*r==3){return index==0;}
+if(*r!=4){return 1;}
+if(index==0){return 0;}
+int d=tfind(b,r+16);if(d==0){return 0;}
+return (*(d+64)==1)&(*(d+104)!=2)&(*(d+104)!=5)&(0<*(d+72));}
 int tvalid(int b,int n){
 int h=0;
 int end=0;
@@ -181,7 +188,7 @@ f=d+112+j*176;
 bitfield=(*(f+168)&(1<<31))!=0;named=tname(f);if(trefresolve(b,f+64)==0){return 0;}
 if(named==0){if(bitfield==0){return 0;}k=0;while(k<64){if(rb(f+k)!=0){return 0;}k=k+1;}}
 else{anyname=1;k=0;while(k<j){if(teq(f,d+112+k*176,64)==1){return 0;}k=k+1;}}
-if(*(d+104)==5){if((*(f+160)!=j)|(*(f+168)!=1)|((*(f+72)==0)&((*(f+64)==4)|((j!=0)&(*(f+64)==3))))){return 0;}}
+if(*(d+104)==5){if((*(f+160)!=j)|(*(f+168)!=1)|(tcallref(b,f+64,j)==0)){return 0;}}
 else{size=0;al=1;child=0;
 if(*(f+72)!=0){size=16;al=16;}
 else{if(*(f+64)==1){size=8;al=8;}if((*(f+64)==2)|((5<=*(f+64))&(*(f+64)<=7))){size=1;}
@@ -216,10 +223,10 @@ j=0;lane=0;
 while((j<9)|(j<=count)){r=f+80+j*96;
 if(count<j){k=0;while(k<96){if(rb(r+k)!=0){return 0;}k=k+1;}}
 else{if(trefresolve(b,r)==0){return 0;}
-if((*(r+8)==0)&((*r==4)|((0<j)&(*r==3)))){return 0;}
+if(tcallref(b,r,j)==0){return 0;}
 wire=*(r+8)*1000+*r;want=*(sym+112);if(j!=0){want=*(sym+120+j*8);}
 if(wire!=want){return 0;}
-if(j!=0){if(*(r+8)!=0){lane=alignup(lane,2)+2;}else{lane=lane+1;}}}
+if(j!=0){if((*(r+8)!=0)|(*r==4)){lane=alignup(lane,2)+2;}else{lane=lane+1;}}}
 j=j+1;}i=i+1;}
 return 1;}
 
@@ -564,7 +571,7 @@ int lane=0;
 int p=0;
 limit=*(sym+120);
 while(p<limit){
-if(1000<=*(sym+128+p*8)){lane=alignup(lane,2)+2;}else{lane=lane+1;}
+if((1000<=*(sym+128+p*8))|(*(sym+128+p*8)==4)){lane=alignup(lane,2)+2;}else{lane=lane+1;}
 p=p+1;
 }
 
@@ -1150,10 +1157,11 @@ arg=q+128+j*96;
 if((tgwork()==0)|(trefresolve(b,arg)==0)){return 0;}
 if(j<fixed){
 param=sig+112+(j+1)*176+64;
+if((*arg==4)&(*(arg+8)==0)){if(teq(arg+16,param+16,64)==0){return 0;}}
 if((*arg!=*param)|(*(arg+8)!=*(param+8))|(*(arg+80)!=*(param+80))|(*(arg+88)!=*(param+88))){return 0;}
 }else{if(tmpromoted(arg)==0){return 0;}}
 if(spill==0){
-    if(*(arg+8)!=0){lanes=lanes+(lanes&1)+2;}
+    if((*(arg+8)!=0)|(*arg==4)){lanes=lanes+(lanes&1)+2;}
     else{lanes=lanes+1+(*arg==19);}
     if((j>=fixed)|(8<lanes)){spill=1;}
 }

@@ -305,3 +305,21 @@ fn tc159_qualifiers_survive_link_admission() {
         }
     }
 }
+
+#[test]
+fn tc170_value_parameters_require_complete_matching_records() {
+    let export = function("take", 1, ty(1,0,""), vec![ty(4,0,"Node")]);
+    let import = function("take", 2, ty(1,0,""), vec![ty(4,0,"Node")]);
+    let a = module(vec![node()], vec![export.clone()]);
+    let b = module(vec![node()], vec![import]);
+    let borrow = module(vec![node()], vec![function("take", 2, ty(1,0,""), vec![ty(4,1,"Node")])]);
+    let missing = module(vec![opaque("Node")], vec![export]);
+    assert_eq!(parse(&missing).unwrap_err(), TypeError::Signature);
+    let modules = [parse(&a).unwrap(), parse(&b).unwrap()];
+    CompatibleInterfaces::validate(&modules, &mut work()).unwrap();
+    let evidence = &modules[0];
+    assert_eq!(evidence.record_parameter_size(&ty(4,0,"Node"), &mut work()), Ok(32));
+    assert_eq!(evidence.record_parameter_size(&ty(4,1,"Node"), &mut work()), Err(TypeError::Signature));
+    let mismatch = [parse(&a).unwrap(), parse(&borrow).unwrap()];
+    assert!(CompatibleInterfaces::validate(&mismatch, &mut work()).is_err());
+}

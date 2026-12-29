@@ -83,3 +83,22 @@ fn tc144_retained_call_budget_is_checked_without_mutation(){
     assert!(!state.can_retain(1,usize::MAX,1,usize::MAX));
     assert_eq!(state.live_bytes,31);assert!(state.invocations.is_empty());
 }
+
+#[test]
+fn tc170_record_pair_layout_and_packet_budget() {
+    let mut policy = CompilerRunConfig::default();
+    let mut record = scalar();
+    record[..8].copy_from_slice(&4u64.to_le_bytes());
+    assert!(aggregate_argument(&record));
+    assert!(!pointer_type(&record));
+    let args = [scalar(), record, pointer(), scalar(), record, scalar()];
+    policy.call_packet_bytes = 32;
+    let layout = ArgumentLayout::new(&args, args.len(), policy).unwrap();
+    assert_eq!(layout.locations, vec![Location::Register(0), Location::Register(2),
+        Location::Register(4), Location::Register(6), Location::Packet(0), Location::Packet(16)]);
+    assert_eq!(layout.packet_bytes, 32);
+    policy.call_packet_bytes = 16;
+    assert!(ArgumentLayout::new(&args, args.len(), policy).is_err());
+    assert!(ArgumentLayout::new(&[scalar(), record], 1, policy).is_err());
+    assert_eq!(ArgumentLayout::new(&[record; 4], 4, policy).unwrap().packet_bytes, 0);
+}

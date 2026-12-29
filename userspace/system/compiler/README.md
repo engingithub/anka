@@ -68,8 +68,14 @@ difference in elements within that view. Formal and native checks passed.
 The laptop verified the exact CC2 fixed point and all 29 TC169 cases on
 both protected guest paths.
 
-Remaining ordinary gaps include by-value aggregate call forms,
-floating point, additional
+[TC170](../../../docs/TC170-aggregate-parameters.md) adds fixed by-value
+struct and union parameters. Both compilers capture the value at argument
+evaluation and copy it into an independent callee local. Formal and native
+checks passed. The laptop verified the exact CC2 fixed point and all 34
+cases on both Stage3 and ABI2.
+
+Remaining ordinary gaps include aggregate returns, unnamed aggregate
+arguments in variadic calls, floating point, additional
 declaration and initializer forms, `realloc`, broader standard headers,
 language/library environment obligations and truthful dependency configuration.
 Some C behavior may conflict with protection, but each such restriction must

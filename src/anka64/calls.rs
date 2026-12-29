@@ -13,6 +13,11 @@ pub(crate) fn word(b:&[u8],at:usize)->Result<u64,FrameError>{
     Ok(u64::from_le_bytes(b.get(at..stop).ok_or(FrameError::Geometry)?.try_into().unwrap()))
 }
 pub(crate) fn pointer_type(r:&TypeRef)->bool {u64::from_le_bytes(r[8..16].try_into().unwrap())!=0}
+// TC170. A by-value record uses a tagged carrier but is never a
+// promoted pointer in a variadic tail.
+pub(crate) fn aggregate_argument(r: &TypeRef) -> bool {
+    !pointer_type(r) && r[..8] == 4u64.to_le_bytes()
+}
 impl ArgumentLayout {
     pub fn new(arguments:&[TypeRef],fixed:usize,policy:CompilerRunConfig)->Result<Self,FrameError>{
         if arguments.len()>policy.call_arguments || fixed>arguments.len(){return Err(FrameError::Capacity);}
@@ -31,7 +36,8 @@ impl ArgumentLayout {
         }
         let(mut lane,mut bytes,mut spill)=(0usize,0usize,false);
         for (i,r) in arguments.iter().enumerate(){
-            let pair=pointer_type(r);let lanes=if pair{2}else{1};
+            if i >= fixed && aggregate_argument(r) { return Err(FrameError::Manifest); }
+            let pair=pointer_type(r) || aggregate_argument(r);let lanes=if pair{2}else{1};
             if pair {lane=(lane+1)&!1;}
             spill|=i>=fixed || lane+lanes>8;
             if spill{

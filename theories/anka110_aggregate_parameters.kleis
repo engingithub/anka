@@ -1,0 +1,179 @@
+import "anka110_aggregate_parameters_core.kleis"
+
+define ap_ptr() = SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))
+define ap_v() = UXValue(cf_u(1),SGTwo(SGScalar(cf_id(42)),ap_ptr()))
+define ap_k() = SGTwoKinds(SGPlain,SGProtected)
+define ap_s() = ap_capture(cf_u(1),cf_u(2),ap_v(),ap_k(),cf_u(2),cf_u(2),cf_yes(),cf_yes())
+define ap_b() = ap_bind(ap_s(),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes())
+
+example "TC170 aggregate_parameters ap_admit success" {
+ assert(ap_admit(cf_u(0),cf_u(16),cf_id(7),cf_id(7),cf_yes(),cf_u(0)))
+}
+
+example "TC170 aggregate_parameters array" {
+ assert(ap_admit(cf_u(2),cf_u(16),cf_id(7),cf_id(7),cf_yes(),cf_u(0))=cf_no())
+}
+
+example "TC170 aggregate_parameters function" {
+ assert(ap_admit(cf_u(5),cf_u(16),cf_id(7),cf_id(7),cf_yes(),cf_u(0))=cf_no())
+}
+
+example "TC170 aggregate_parameters incomplete" {
+ assert(ap_admit(cf_u(0),cf_u(0),cf_id(7),cf_id(7),cf_yes(),cf_u(0))=cf_no())
+}
+
+example "TC170 aggregate_parameters same size distinct type" {
+ assert(ap_admit(cf_u(0),cf_u(16),cf_id(7),cf_id(8),cf_yes(),cf_u(0))=cf_no())
+}
+
+example "TC170 aggregate_parameters unnamed tail" {
+ assert(ap_admit(cf_u(0),cf_u(16),cf_id(7),cf_id(7),cf_no(),cf_u(0))=cf_no())
+}
+
+example "TC170 aggregate_parameters pointer confusion" {
+ assert(ap_admit(cf_u(0),cf_u(16),cf_id(7),cf_id(7),cf_yes(),cf_u(1))=cf_no())
+}
+
+example "TC170 aggregate_parameters complete kind 1" {
+ assert(ap_admit(cf_u(1),cf_u(1),cf_id(7),cf_id(7),cf_yes(),cf_u(0)))
+}
+
+example "TC170 aggregate_parameters complete kind 3" {
+ assert(ap_admit(cf_u(3),cf_u(1),cf_id(7),cf_id(7),cf_yes(),cf_u(0)))
+}
+
+example "TC170 aggregate_parameters complete kind 4" {
+ assert(ap_admit(cf_u(4),cf_u(1),cf_id(7),cf_id(7),cf_yes(),cf_u(0)))
+}
+
+example "TC170 aggregate_parameters aggregate pair" {
+ assert(ap_pair(cf_u(4),cf_u(0)))
+}
+
+example "TC170 aggregate_parameters pointer pair" {
+ assert(ap_pair(cf_u(4),cf_u(1)))
+}
+
+example "TC170 aggregate_parameters scalar" {
+ assert(¬ap_pair(cf_u(1),cf_u(0)))
+}
+
+example "TC170 aggregate_parameters align" {
+ assert(ap_align(cf_u(5))=cf_u(6))
+}
+
+example "TC170 aggregate_parameters final pair" {
+ assert(ap_register(cf_u(6),cf_no()))
+}
+
+example "TC170 aggregate_parameters split" {
+ assert(¬ap_register(cf_u(7),cf_no()))
+}
+
+example "TC170 aggregate_parameters sticky spill" {
+ assert(¬ap_register(cf_u(2),cf_yes()))
+}
+
+example "TC170 aggregate_parameters exact packet" {
+ assert(ap_packet(cf_u(16),cf_u(32)))
+}
+
+example "TC170 aggregate_parameters short packet" {
+ assert(¬ap_packet(cf_u(16),cf_u(31)))
+}
+
+example "TC170 aggregate_parameters misaligned" {
+ assert(¬ap_packet(cf_u(8),cf_u(32)))
+}
+
+example "TC170 aggregate_parameters overflow" {
+ assert(¬ap_packet(cf_u(18446744073709551600),cf_u(18446744073709551615)))
+}
+
+example "TC170 aggregate_parameters ap_capture success" {
+ assert(ap_capture(cf_u(1),cf_u(2),ap_v(),ap_k(),cf_u(2),cf_u(2),cf_yes(),cf_yes())=APSnapshot(cf_u(1),cf_u(2),ap_v()))
+}
+
+example "TC170 aggregate_parameters null source" {
+ assert(ap_capture(cf_u(0),cf_u(2),ap_v(),ap_k(),cf_u(2),cf_u(2),cf_yes(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters alias snapshot" {
+ assert(ap_capture(cf_u(1),cf_u(1),ap_v(),ap_k(),cf_u(2),cf_u(2),cf_yes(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters missing tag" {
+ assert(ap_capture(cf_u(1),cf_u(2),UXValue(cf_u(1),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(17)))),ap_k(),cf_u(2),cf_u(2),cf_yes(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters uninitialized" {
+ assert(ap_capture(cf_u(1),cf_u(2),UXValue(cf_u(1),SGTwo(SGUnset,SGNull)),ap_k(),cf_u(2),cf_u(2),cf_yes(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters inactive" {
+ assert(ap_capture(cf_u(1),cf_u(2),ap_v(),ap_k(),cf_u(2),cf_u(1),cf_yes(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters source denied" {
+ assert(ap_capture(cf_u(1),cf_u(2),ap_v(),ap_k(),cf_u(2),cf_u(2),cf_no(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters snapshot full" {
+ assert(ap_capture(cf_u(1),cf_u(2),ap_v(),ap_k(),cf_u(2),cf_u(2),cf_yes(),cf_no())=APDenied)
+}
+
+example "TC170 aggregate_parameters ap_bind success" {
+ assert(ap_bind(ap_s(),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes())=APBound(cf_u(3),ap_v()))
+}
+
+example "TC170 aggregate_parameters failed snapshot" {
+ assert(ap_bind(APDenied,cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters retired" {
+ assert(ap_bind(APRetired,cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters alias caller" {
+ assert(ap_bind(ap_s(),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters alias temp" {
+ assert(ap_bind(ap_s(),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters lost transport tag" {
+ assert(ap_bind(ap_s(),cf_u(3),cf_no(),cf_yes(),cf_yes(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters expired" {
+ assert(ap_bind(ap_s(),cf_u(3),cf_yes(),cf_no(),cf_yes(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters signature mismatch" {
+ assert(ap_bind(ap_s(),cf_u(3),cf_yes(),cf_yes(),cf_no(),cf_yes())=APDenied)
+}
+
+example "TC170 aggregate_parameters frame full" {
+ assert(ap_bind(ap_s(),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_no())=APDenied)
+}
+
+example "TC170 aggregate_parameters preserve arbitrary image and ancestry" {
+ assert(∀ v : UXValue . ap_bind(APSnapshot(cf_u(1),cf_u(2),v),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes())=APBound(cf_u(3),v))
+}
+
+example "TC170 aggregate_parameters parameter writes independent" {
+ assert(∀ v : UXValue . ap_store(ap_b(),cf_u(3),v)=APBound(cf_u(3),v) ∧ ap_store(ap_s(),cf_u(3),v)=ap_s())
+}
+
+example "TC170 aggregate_parameters caller writes independent" {
+ assert(∀ v : UXValue . ap_store(ap_b(),cf_u(1),v)=ap_b())
+}
+
+example "TC170 aggregate_parameters live only during call" {
+ assert(ap_live(ap_b(),cf_u(3)) ∧ ¬ap_live(ap_b(),cf_u(1)))
+}
+
+example "TC170 aggregate_parameters no escaping local" {
+ assert(∀ s : APState . ∀ p : BitVec64 . ¬ap_live(ap_return(s),p))
+}
