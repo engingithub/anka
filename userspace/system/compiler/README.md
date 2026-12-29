@@ -80,6 +80,12 @@ byte reservation with `ANKA_COMPILER_RUN_CONFIG`. The default function
 capacity is 512. Native and formal checks passed. The laptop verified
 the exact CC2 fixed point and all 34 cases on both Stage3 and ABI2.
 
+[TC172](../../../docs/TC172-function-parameters.md) adjusts function
+parameters such as `int (fn(int))` to the existing protected callback type.
+Both paths use the selected expression depth and call budgets. Formal
+and native checks passed. The laptop verified the exact CC2
+fixed point and all 45 cases on both Stage3 and ABI2.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
 declaration and initializer forms, broader standard headers,

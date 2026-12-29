@@ -548,3 +548,6 @@ mod aggregate_parameter_tests;
 
 #[cfg(test)]
 mod calloc_tests;
+
+#[cfg(test)]
+mod function_parameter_tests;

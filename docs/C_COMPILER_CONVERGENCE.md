@@ -166,7 +166,12 @@ member lifetime. TC140 now implements globals/static storage; its laptop runtime
 Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
-The next GNU regex diagnostic is at `lib/regcomp.c` line 42.
+
+[TC172](TC172-function-parameters.md) adjusts direct, grouped and unnamed
+function parameters to protected callback pointers. Both native paths now
+pass the tree visitor declarations in `lib/regcomp.c` and reach line 177.
+Laptop acceptance verified the exact CC2 fixed point and all 45 cases
+on both protected compiler paths.
 
 TC170 adds fixed by-value struct and union parameters for the GNU regex token
 case. Aggregate returns and unnamed aggregate arguments remain open. The broader C23 inventory below remains in force.

@@ -1,0 +1,153 @@
+import "anka110_function_parameters_core.kleis"
+define fp_k() = ca_u(17)
+define fp_t() = fp_adjust(FPFunction,fp_k())
+define fp_reg() = CALayout(ca_u(1),ca_u(0),ca_u(1),ca_no())
+define fp_last() = CALayout(ca_u(7),ca_u(0),ca_u(7),ca_no())
+
+example "TC172 function_parameters Function" {
+ assert(∀ k : BitVec64 . fp_adjust(FPFunction,k)=fp_adjust(FPExplicit,k))
+}
+
+example "TC172 function_parameters Function pair" {
+ assert(fp_place(fp_reg(),FPFunction,fp_k(),ca_u(2),ca_u(16))=CALayout(ca_u(4),ca_u(0),ca_u(2),ca_no()))
+}
+
+example "TC172 function_parameters Grouped" {
+ assert(∀ k : BitVec64 . fp_adjust(FPGrouped,k)=fp_adjust(FPExplicit,k))
+}
+
+example "TC172 function_parameters Grouped pair" {
+ assert(fp_place(fp_reg(),FPGrouped,fp_k(),ca_u(2),ca_u(16))=CALayout(ca_u(4),ca_u(0),ca_u(2),ca_no()))
+}
+
+example "TC172 function_parameters Abstract" {
+ assert(∀ k : BitVec64 . fp_adjust(FPAbstract,k)=fp_adjust(FPExplicit,k))
+}
+
+example "TC172 function_parameters Abstract pair" {
+ assert(fp_place(fp_reg(),FPAbstract,fp_k(),ca_u(2),ca_u(16))=CALayout(ca_u(4),ca_u(0),ca_u(2),ca_no()))
+}
+
+example "TC172 function_parameters Explicit" {
+ assert(∀ k : BitVec64 . fp_adjust(FPExplicit,k)=fp_adjust(FPExplicit,k))
+}
+
+example "TC172 function_parameters Explicit pair" {
+ assert(fp_place(fp_reg(),FPExplicit,fp_k(),ca_u(2),ca_u(16))=CALayout(ca_u(4),ca_u(0),ca_u(2),ca_no()))
+}
+
+example "TC172 function_parameters data" {
+ assert(¬fp_match(fp_adjust(FPData,fp_k()),fp_k()))
+}
+
+example "TC172 function_parameters changed signature" {
+ assert(∀ k : BitVec64 . k≠fp_k() → ¬fp_match(fp_t(),k))
+}
+
+example "TC172 function_parameters invalid key" {
+ assert(¬fp_match(CACode(ca_u(0)),ca_u(0)))
+}
+
+example "TC172 function_parameters spill" {
+ assert(fp_place(fp_last(),FPGrouped,fp_k(),ca_u(8),ca_u(16))=CALayout(ca_u(7),ca_u(16),ca_u(8),ca_yes()))
+}
+
+example "TC172 function_parameters no packet" {
+ assert(fp_place(fp_last(),FPFunction,fp_k(),ca_u(8),ca_u(15))=fp_last())
+}
+
+example "TC172 function_parameters no slot" {
+ assert(fp_place(fp_reg(),FPFunction,fp_k(),ca_u(1),ca_u(16))=fp_reg())
+}
+
+example "TC172 function_parameters prototype" {
+ assert(fp_accept(FPFunction,ca_u(17),ca_yes(),ca_yes(),ca_u(1),ca_no()))
+}
+
+example "TC172 function_parameters void" {
+ assert(fp_accept(FPFunction,ca_u(17),ca_yes(),ca_yes(),ca_u(0),ca_no()))
+}
+
+example "TC172 function_parameters variadic" {
+ assert(fp_accept(FPFunction,ca_u(17),ca_yes(),ca_yes(),ca_u(1),ca_yes()))
+}
+
+example "TC172 function_parameters ellipsis only" {
+ assert(¬fp_accept(FPFunction,ca_u(17),ca_yes(),ca_yes(),ca_u(0),ca_yes()))
+}
+
+example "TC172 function_parameters outside" {
+ assert(¬fp_accept(FPFunction,ca_u(17),ca_no(),ca_yes(),ca_u(1),ca_no()))
+}
+
+example "TC172 function_parameters bad result" {
+ assert(¬fp_accept(FPFunction,ca_u(17),ca_yes(),ca_no(),ca_u(1),ca_no()))
+}
+
+example "TC172 function_parameters missing key" {
+ assert(¬fp_accept(FPFunction,ca_u(0),ca_yes(),ca_yes(),ca_u(1),ca_no()))
+}
+
+example "TC172 function_parameters call" {
+ assert(fp_invoke(fp_t(),ca_u(17),ca_yes(),ca_yes()))
+}
+
+example "TC172 function_parameters expired" {
+ assert(¬fp_invoke(fp_t(),ca_u(17),ca_no(),ca_yes()))
+}
+
+example "TC172 function_parameters no authority" {
+ assert(¬fp_invoke(fp_t(),ca_u(17),ca_yes(),ca_no()))
+}
+
+example "TC172 function_parameters wrong target" {
+ assert(¬fp_invoke(fp_t(),ca_u(18),ca_yes(),ca_yes()))
+}
+
+example "TC172 function_parameters exact" {
+ assert(fp_room(ca_u(2),ca_u(2),ca_u(368),ca_u(3),ca_u(4),ca_u(8),ca_u(9)))
+}
+
+example "TC172 function_parameters count" {
+ assert(¬fp_room(ca_u(2),ca_u(1),ca_u(368),ca_u(3),ca_u(4),ca_u(8),ca_u(9)))
+}
+
+example "TC172 function_parameters bytes" {
+ assert(¬fp_room(ca_u(2),ca_u(2),ca_u(367),ca_u(3),ca_u(4),ca_u(8),ca_u(9)))
+}
+
+example "TC172 function_parameters depth" {
+ assert(¬fp_room(ca_u(2),ca_u(2),ca_u(368),ca_u(3),ca_u(3),ca_u(8),ca_u(9)))
+}
+
+example "TC172 function_parameters work" {
+ assert(¬fp_room(ca_u(2),ca_u(2),ca_u(368),ca_u(3),ca_u(4),ca_u(8),ca_u(8)))
+}
+
+example "TC172 function_parameters larger" {
+ assert(fp_room(ca_u(2),ca_u(4096),ca_u(368),ca_u(3),ca_u(4),ca_u(8),ca_u(9)))
+}
+
+example "TC172 function_parameters work wrap" {
+ assert(¬fp_room(ca_u(2),ca_u(2),ca_u(368),ca_u(3),ca_u(4),ca_u(18446744073709551615),ca_u(9)))
+}
+
+example "TC172 function_parameters depth wrap" {
+ assert(¬fp_room(ca_u(2),ca_u(2),ca_u(368),ca_u(18446744073709551615),ca_u(4),ca_u(8),ca_u(9)))
+}
+
+example "TC172 function_parameters table exact" {
+ assert(fp_emit(fp_room(ca_u(2),ca_u(2),ca_u(1272),ca_u(3),ca_u(4),ca_u(8),ca_u(9)),ca_u(1272),ca_u(1272)))
+}
+
+example "TC172 function_parameters table short" {
+ assert(¬fp_emit(fp_room(ca_u(2),ca_u(2),ca_u(1264),ca_u(3),ca_u(4),ca_u(8),ca_u(9)),ca_u(1272),ca_u(1264)))
+}
+
+example "TC172 function_parameters table misaligned" {
+ assert(¬fp_emit(ca_yes(),ca_u(1272),ca_u(1273)))
+}
+
+example "TC172 function_parameters failed parse" {
+ assert(∀ cap : BitVec64 . ¬fp_emit(ca_no(),ca_u(1272),cap))
+}

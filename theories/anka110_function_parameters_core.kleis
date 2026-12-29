@@ -1,0 +1,25 @@
+// TC172. The type validator supplies canonical keys including result,
+// ordered adjusted argument types and variadic flag. Grouping and names
+// do not participate. No signature key constitutes execution authority.
+import "anka110_calls_layout_core.kleis"
+data FPForm = FPFunction | FPGrouped | FPAbstract | FPExplicit | FPData
+define fp_adjust(form : FPForm,key : BitVec64) : CAType =
+ if form=FPData then CAData(key) else CACode(key)
+define fp_accept(form : FPForm,key : BitVec64,parameter : Bool,valid : Bool,n : BitVec64,v : Bool) =
+ parameter ∧ valid ∧ ca_parameter(fp_adjust(form,key)) ∧ (¬v ∨ n≠ca_u(0))
+define fp_match(t : CAType,k : BitVec64) = ca_parameter(t) ∧ t=CACode(k)
+define fp_invoke(t : CAType,k : BitVec64,live : Bool,authorized : Bool) =
+ fp_match(t,k) ∧ live ∧ authorized
+// Nonempty q48 signature lists reserve a fixed header and per-argument
+// storage. Encoding bounds are independent of operator-selected budgets.
+define fp_room(n : BitVec64,args : BitVec64,bytes : BitVec64,depth : BitVec64,depthCap : BitVec64,work : BitVec64,workCap : BitVec64) =
+ bvule(n,args) ∧ bvule(n,ca_u(131072)) ∧
+ (n=ca_u(0) ∨ ca_add(ca_u(176),bvmul(ca_u(96),n),bytes)) ∧
+ ca_add(depth,ca_u(1),depthCap) ∧ ca_add(work,ca_u(1),workCap)
+define fp_place(s : CALayout,f : FPForm,k : BitVec64,n : BitVec64,b : BitVec64) =
+ ca_place(s,ca_kind(fp_adjust(f,k)),ca_no(),n,b)
+
+// The serialized type table is measured after all declarations are known.
+// A successful parse alone cannot authorize publication.
+define fp_emit(parsed : Bool,serialized : BitVec64,cap : BitVec64) =
+ parsed ∧ bvult(ca_u(0),cap) ∧ ca_host(cap) ∧ ca_aligned(cap,ca_u(8)) ∧ bvule(serialized,cap)
