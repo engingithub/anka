@@ -39,4 +39,11 @@ or --guest-only (storage and protected execution). Each run prints its log
 directory under target/void-discard-acceptance by default. The wider release
 library regression is separate.
 
-    cargo test --release --locked --lib -- --test-threads=1
+    bash scripts/check-anka110-void-discard-runtime.sh --storage-only
+    bash scripts/check-anka110-void-discard-runtime.sh --library-only
+
+Both modes use config/compiler-storage-large.conf when
+ANKA_COMPILER_STORAGE_CONFIG is unset. They retain the caller's service memory
+and Cargo target settings. The first runs FM150 and TC145 with exact names
+and uncaptured diagnostics. The second repeats that check before running the
+ordinary release library serially. It stops if either preflight fails.
