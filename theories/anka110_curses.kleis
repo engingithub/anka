@@ -1,0 +1,157 @@
+import "anka110_curses_core.kleis"
+
+example "TC186 curses window edge" {
+ assert(sc_window(cf_yes(),cf_yes(),cf_no(),cf_u(3),cf_u(4),cf_u(3),cf_u(8),cf_u(6),cf_u(12)))
+}
+
+example "TC186 curses window closed" {
+ assert(¬sc_window(cf_no(),cf_yes(),cf_no(),cf_u(3),cf_u(4),cf_u(3),cf_u(8),cf_u(6),cf_u(12)))
+}
+
+example "TC186 curses window foreign" {
+ assert(¬sc_window(cf_yes(),cf_no(),cf_no(),cf_u(3),cf_u(4),cf_u(3),cf_u(8),cf_u(6),cf_u(12)))
+}
+
+example "TC186 curses window reentrant" {
+ assert(¬sc_window(cf_yes(),cf_yes(),cf_yes(),cf_u(3),cf_u(4),cf_u(3),cf_u(8),cf_u(6),cf_u(12)))
+}
+
+example "TC186 curses window row outside" {
+ assert(¬sc_window(cf_yes(),cf_yes(),cf_no(),cf_u(4),cf_u(4),cf_u(3),cf_u(8),cf_u(6),cf_u(12)))
+}
+
+example "TC186 curses window col outside" {
+ assert(¬sc_window(cf_yes(),cf_yes(),cf_no(),cf_u(3),cf_u(5),cf_u(3),cf_u(8),cf_u(6),cf_u(12)))
+}
+
+example "TC186 curses window negative origin" {
+ assert(¬sc_window(cf_yes(),cf_yes(),cf_no(),cf_max(),cf_u(4),cf_u(3),cf_u(8),cf_u(6),cf_u(12)))
+}
+
+example "TC186 curses plane exact" {
+ assert(sc_plane(cf_u(6),cf_u(12),cf_u(4),cf_u(288)))
+}
+
+example "TC186 curses plane short" {
+ assert(¬sc_plane(cf_u(6),cf_u(12),cf_u(4),cf_u(287)))
+}
+
+example "TC186 curses plane zero rows" {
+ assert(¬sc_plane(cf_u(0),cf_u(12),cf_u(4),cf_u(288)))
+}
+
+example "TC186 curses plane zero cols" {
+ assert(¬sc_plane(cf_u(6),cf_u(0),cf_u(4),cf_u(288)))
+}
+
+example "TC186 curses plane bad stride" {
+ assert(¬sc_plane(cf_u(6),cf_u(12),cf_u(1),cf_u(288)))
+}
+
+example "TC186 curses plane overflow" {
+ assert(¬sc_plane(cf_max(),cf_u(12),cf_u(4),cf_u(288)))
+}
+
+example "TC186 curses replace exact" {
+ assert(sc_replace(cf_u(6),cf_u(12),cf_u(4),cf_u(576),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC186 curses replace short" {
+ assert(¬sc_replace(cf_u(6),cf_u(12),cf_u(4),cf_u(575),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC186 curses replace first failed" {
+ assert(¬sc_replace(cf_u(6),cf_u(12),cf_u(4),cf_u(576),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC186 curses replace second failed" {
+ assert(¬sc_replace(cf_u(6),cf_u(12),cf_u(4),cf_u(576),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC186 curses replace resume failed" {
+ assert(¬sc_replace(cf_u(6),cf_u(12),cf_u(4),cf_u(576),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC186 curses preserve width" {
+ assert(sc_commit(cf_u(12),cf_u(6),sc_replace(cf_u(4),cf_u(6),cf_u(4),cf_u(192),cf_yes(),cf_no(),cf_yes()))=cf_u(12))
+}
+
+example "TC186 curses update width" {
+ assert(sc_commit(cf_u(12),cf_u(6),sc_replace(cf_u(4),cf_u(6),cf_u(4),cf_u(192),cf_yes(),cf_yes(),cf_yes()))=cf_u(6))
+}
+
+example "TC186 curses mouse click" {
+ assert(sc_mouse(cf_u(5),cf_u(11),cf_u(6),cf_u(12),cf_u(15),cf_u(2),cf_no()))
+}
+
+example "TC186 curses mouse unread" {
+ assert(¬sc_mouse(cf_u(5),cf_u(11),cf_u(6),cf_u(12),cf_u(15),cf_u(2),cf_yes()))
+}
+
+example "TC186 curses mouse below" {
+ assert(¬sc_mouse(cf_u(6),cf_u(11),cf_u(6),cf_u(12),cf_u(15),cf_u(2),cf_no()))
+}
+
+example "TC186 curses mouse right" {
+ assert(¬sc_mouse(cf_u(5),cf_u(12),cf_u(6),cf_u(12),cf_u(15),cf_u(2),cf_no()))
+}
+
+example "TC186 curses mouse disabled" {
+ assert(¬sc_mouse(cf_u(5),cf_u(11),cf_u(6),cf_u(12),cf_u(0),cf_u(2),cf_no()))
+}
+
+example "TC186 curses mouse empty" {
+ assert(¬sc_mouse(cf_u(5),cf_u(11),cf_u(6),cf_u(12),cf_u(15),cf_u(0),cf_no()))
+}
+
+example "TC186 curses mouse unselected" {
+ assert(¬sc_mouse(cf_u(5),cf_u(11),cf_u(6),cf_u(12),cf_u(2),cf_u(6),cf_no()))
+}
+
+example "TC186 curses glyph 11 1" {
+ assert(sc_glyph(cf_u(11),cf_u(1),cf_u(12)))
+}
+
+example "TC186 curses glyph 10 2" {
+ assert(sc_glyph(cf_u(10),cf_u(2),cf_u(12)))
+}
+
+example "TC186 curses glyph 11 2" {
+ assert(¬sc_glyph(cf_u(11),cf_u(2),cf_u(12)))
+}
+
+example "TC186 curses glyph 12 1" {
+ assert(¬sc_glyph(cf_u(12),cf_u(1),cf_u(12)))
+}
+
+example "TC186 curses glyph 0 3" {
+ assert(¬sc_glyph(cf_u(0),cf_u(3),cf_u(12)))
+}
+
+example "TC186 curses glyph 0 0" {
+ assert(¬sc_glyph(cf_u(0),cf_u(0),cf_u(12)))
+}
+
+example "TC186 curses poll overrides delay" {
+ assert(sc_delay(cf_yes(),cf_u(8))=cf_u(0))
+}
+
+example "TC186 curses timed key" {
+ assert(sc_delay(cf_no(),cf_u(8))=cf_u(800))
+}
+
+example "TC186 curses push fresh" {
+ assert(sc_push(cf_yes(),cf_no(),cf_u(1278)))
+}
+
+example "TC186 curses push pending" {
+ assert(¬sc_push(cf_yes(),cf_yes(),cf_u(1278)))
+}
+
+example "TC186 curses push negative" {
+ assert(¬sc_push(cf_yes(),cf_no(),cf_max()))
+}
+
+example "TC186 curses push closed" {
+ assert(¬sc_push(cf_no(),cf_no(),cf_u(1)))
+}

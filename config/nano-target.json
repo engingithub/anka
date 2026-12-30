@@ -72,15 +72,15 @@
     "HAVE_SYS_STAT_H": "userspace/include/sys/stat.h",
     "HAVE_STDINT_H": "userspace/include/stdint.h",
     "HAVE_LIBINTL_H": "userspace/include/libintl.h",
-    "HAVE_UCHAR_H": "userspace/include/uchar.h"
+    "HAVE_UCHAR_H": "userspace/include/uchar.h",
+    "HAVE_CURSES_H": "userspace/include/curses.h"
   },
   "absent_header_macros": [
     "HAVE_SYS_PARAM_H",
     "HAVE_PWD_H",
     "HAVE_TERM_H",
     "HAVE_TERMIOS_H",
-    "HAVE_NCURSES_H",
-    "HAVE_CURSES_H"
+    "HAVE_NCURSES_H"
   ],
   "data_model": {
     "verified_current": {
@@ -113,7 +113,7 @@
     "rule": "Record existing widths without declaring LP64, copying host typedefs, or emitting invented SIZEOF/BITSIZEOF macros. Resolve missing types in Kleis before implementation."
   },
   "dependencies": {
-    "curses": "Required wide-character and mouse-capable interface over the planned browser/HTTP terminal; implementation/version unselected and unavailable.",
+    "curses": "TC186 nano subset with protected window pointers and synchronous screen driver. Browser session integration remains open.",
     "libc": "Existing protected malloc/free and byte string library are partial foundations; current signatures are not a complete nano libc ABI.",
     "gettext": "NLS retained; gettext/ngettext, catalog lookup and target library version unresolved.",
     "gnulib": "Use lib/ and m4/ from this pinned nano archive. Replacement-object selection and generated wrappers remain unresolved; do not import host configure results.",

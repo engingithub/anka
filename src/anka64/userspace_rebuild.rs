@@ -590,3 +590,6 @@ mod gettext_tests;
 
 #[cfg(test)]
 mod regex_execution_tests;
+
+#[cfg(test)]
+mod curses_tests;

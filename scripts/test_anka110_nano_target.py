@@ -81,7 +81,7 @@ wrong_tiny_mode
 
     def test_changed_scope_or_unverified_header_is_rejected(self):
         for group, name, value in [('feature_defines', 'ENABLE_UTF8', '0'),
-                                   ('available_header_defines', 'HAVE_CURSES_H', 'userspace/include/curses.h')]:
+                                   ('available_header_defines', 'HAVE_NCURSES_H', 'userspace/include/ncurses.h')]:
             p = copy.deepcopy(self.profile)
             p[group][name] = value
             with tempfile.TemporaryDirectory() as d:

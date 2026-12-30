@@ -1,0 +1,27 @@
+// TC186 bounded interface decisions. Authority and driver completion are
+// trusted observations, never values reconstructed from guest addresses.
+import "anka110_compiler_foundations_core.kleis"
+
+define sc_span(pos : BitVec64, size : BitVec64, limit : BitVec64) =
+ size≠cf_u(0) ∧ bvule(pos,limit) ∧ bvule(size,bvsub(limit,pos))
+define sc_window(active : Bool, member : Bool, busy : Bool,
+ top : BitVec64, left : BitVec64, h : BitVec64, w : BitVec64, rows : BitVec64, cols : BitVec64) =
+ active ∧ member ∧ ¬busy ∧ sc_span(top,h,rows) ∧ sc_span(left,w,cols)
+// Slots charged in int words, including one base, one attribute and marks.
+define sc_plane(h : BitVec64, w : BitVec64, stride : BitVec64, free : BitVec64) =
+ bvule(cf_u(2),stride) ∧ h≠cf_u(0) ∧ w≠cf_u(0) ∧ bvule(h,bvudiv(bvudiv(free,stride),w))
+define sc_replace(h : BitVec64, w : BitVec64, stride : BitVec64, free : BitVec64,
+ first : Bool, second : Bool, resumed : Bool) =
+ sc_plane(h,w,stride,bvudiv(free,cf_u(2))) ∧ first ∧ second ∧ resumed
+define sc_commit(old : BitVec64, fresh : BitVec64, accepted : Bool) =
+ if accepted then fresh else old
+define sc_mouse(y : BitVec64, x : BitVec64, rows : BitVec64, cols : BitVec64,
+ mask : BitVec64, event : BitVec64, pending : Bool) =
+ ¬pending ∧ bvult(y,rows) ∧ bvult(x,cols) ∧ event≠cf_u(0) ∧
+ bvand(mask,cf_u(15))=mask ∧ bvand(mask,event)=event
+define sc_delay(poll : Bool, tenths : BitVec64) =
+ if poll then cf_u(0) else bvmul(tenths,cf_u(100))
+define sc_glyph(column : BitVec64, width : BitVec64, columns : BitVec64) =
+ bvule(width,cf_u(2)) ∧ sc_span(column,width,columns)
+define sc_push(active : Bool, pending : Bool, key : BitVec64) =
+ active ∧ ¬pending ∧ bvult(key,cf_u(9223372036854775808))

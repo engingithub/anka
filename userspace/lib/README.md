@@ -8,6 +8,7 @@ interfaces against Anka64's native protected facilities, not against host libc.
 
 | Source | Scope |
 | --- | --- |
+| [curses.c](curses.c), [screen_terminal.c](screen_terminal.c) | [TC186 nano screen interface and dependency inventory](../../docs/TC186-curses.md) |
 | [string.c](string.c) | Protected string and byte operations |
 | [ctype.c](ctype.c), [wctype.c](wctype.c), [locale.c](locale.c), [multibyte.c](multibyte.c), [unicode](unicode) | Character classes, selected locale and multibyte interfaces, generated Unicode tables |
 | [btowc.c](btowc.c) | [TC176 protected btowc and gnulib btoc32](../../docs/TC176-btowc.md) |
