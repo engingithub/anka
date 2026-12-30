@@ -167,6 +167,12 @@ Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
 
+[TC179](TC179-regex-index.md) passes a protected snapshot of the GNU
+subexpression index through the existing callback ABI. All 23 Kleis
+checks and 31 native cases passed. Stock GNU stops on line 2614 and
+the optional port reaches line 3510. Laptop acceptance verified the
+exact CC2 fixed point and all 31 cases on both Stage3 and ABI2.
+
 [TC178](TC178-fallthrough.md) supplies gnulib's portable FALLTHROUGH
 fallback through the partial regex configuration. Both compilers passed
 35 native cases and advanced to uintptr_t at lib/regcomp.c line 2614.

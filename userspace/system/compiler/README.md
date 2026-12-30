@@ -125,6 +125,12 @@ the resulting `((void) 0)` using TC167. Ordinary source still needs
 its own declarations or macros. The laptop verified the exact CC2
 fixed point and all 35 cases on both Stage3 and ABI2.
 
+[TC179](../../../docs/TC179-regex-index.md) uses an addressable Idx
+snapshot for GNU regex callbacks. Both paths use ordinary protected
+data pointers. The opt-in source port leaves integer-pointer conversions
+unsupported. The laptop verified the exact CC2 fixed point and all
+31 cases on both Stage3 and ABI2.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
 declaration and initializer forms, broader standard headers,

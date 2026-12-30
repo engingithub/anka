@@ -569,3 +569,6 @@ mod loop_termination_tests;
 
 #[cfg(test)]
 mod fallthrough_tests;
+
+#[cfg(test)]
+mod regex_index_tests;

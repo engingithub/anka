@@ -1,0 +1,94 @@
+import "anka110_regex_index_core.kleis"
+define ri_box(x : BitVec64) = RIBox(ca_u(7),bvconst(1,32),x)
+
+example "TC179 regex_index snapshot all bits" {
+ assert(∀ i : BitVec64 . ri_load(ri_box(i),ri_address(ri_box(i)),ca_yes(),ca_yes(),ca_yes(),ca_yes())=RIIndex(i))
+}
+
+example "TC179 regex_index data authority only" {
+ assert(∀ b : RIBox . ca_value_kind(ri_address(b))=ca_u(1))
+}
+
+example "TC179 regex_index payload independent address" {
+ assert(∀ i : BitVec64 . ∀ j : BitVec64 . ri_address(ri_box(i))=ri_address(ri_box(j)))
+}
+
+example "TC179 regex_index typed transport" {
+ assert(∀ b : RIBox . ca_typed_copy(ri_address(b),CAPlain(ca_u(0)),ca_u(1),ca_yes(),ca_yes(),ca_yes())=ri_address(b))
+}
+
+example "TC179 regex_index wrong cell" {
+ assert(∀ b : RIBox . ∀ p : CAValue . p=ri_address(b) ∨ ri_load(b,p,ca_yes(),ca_yes(),ca_yes(),ca_yes())=RIFault)
+}
+
+example "TC179 regex_index expired" {
+ assert(∀ b : RIBox . ∀ p : CAValue . ri_load(b,p,ca_no(),ca_yes(),ca_yes(),ca_yes())=RIFault)
+}
+
+example "TC179 regex_index unreadable" {
+ assert(∀ b : RIBox . ∀ p : CAValue . ri_load(b,p,ca_yes(),ca_no(),ca_yes(),ca_yes())=RIFault)
+}
+
+example "TC179 regex_index unauthenticated" {
+ assert(∀ b : RIBox . ∀ p : CAValue . ri_load(b,p,ca_yes(),ca_yes(),ca_no(),ca_yes())=RIFault)
+}
+
+example "TC179 regex_index limit" {
+ assert(∀ b : RIBox . ∀ p : CAValue . ri_load(b,p,ca_yes(),ca_yes(),ca_yes(),ca_no())=RILimit)
+}
+
+example "TC179 regex_index integer" {
+ assert(∀ i : BitVec64 . ri_load(ri_box(i),CAPlain(i),ca_yes(),ca_yes(),ca_yes(),ca_yes())=RIFault)
+}
+
+example "TC179 regex_index byte copy" {
+ assert(∀ i : BitVec64 . ri_load(ri_box(i),ca_byte_write(i),ca_yes(),ca_yes(),ca_yes(),ca_yes())=RIFault)
+}
+
+example "TC179 regex_index null" {
+ assert(∀ i : BitVec64 . ri_load(ri_box(i),CANull(ca_u(1)),ca_yes(),ca_yes(),ca_yes(),ca_yes())=RIFault)
+}
+
+example "TC179 regex_index stale" {
+ assert(∀ i : BitVec64 . ri_load(ri_box(i),CADataValue(ca_u(7),bvconst(2,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),ca_yes(),ca_yes(),ca_yes(),ca_yes())=RIFault)
+}
+
+example "TC179 regex_index short" {
+ assert(∀ i : BitVec64 . ri_load(ri_box(i),CADataValue(ca_u(7),bvconst(1,32),ca_u(0),ca_u(0),ca_u(7),ca_u(0)),ca_yes(),ca_yes(),ca_yes(),ca_yes())=RIFault)
+}
+
+example "TC179 regex_index one past" {
+ assert(∀ i : BitVec64 . ri_load(ri_box(i),CADataValue(ca_u(7),bvconst(1,32),ca_u(8),ca_u(0),ca_u(8),ca_u(0)),ca_yes(),ca_yes(),ca_yes(),ca_yes())=RIFault)
+}
+
+example "TC179 regex_index no generation" {
+ assert(∀ i : BitVec64 . ∀ p : CAValue . ri_load(RIBox(ca_u(7),bvconst(0,32),i),p,ca_yes(),ca_yes(),ca_yes(),ca_yes())=RIFault)
+}
+
+example "TC179 regex_index no slot" {
+ assert(∀ i : BitVec64 . ∀ p : CAValue . ri_load(RIBox(ca_u(0),bvconst(1,32),i),p,ca_yes(),ca_yes(),ca_yes(),ca_yes())=RIFault)
+}
+
+example "TC179 regex_index snapshot to mark" {
+ assert(∀ i : BitVec64 . ∀ j : BitVec64 . ∀ sub : Bool . ∀ old : Bool . ri_visit(ri_load(ri_box(i),ri_address(ri_box(i)),ca_yes(),ca_yes(),ca_yes(),ca_yes()),sub,j,old)=RINode(old ∨ (sub ∧ j=i)))
+}
+
+example "TC179 regex_index mark equal" {
+ assert(∀ i : BitVec64 . ri_visit(RIIndex(i),ca_yes(),i,ca_no())=RINode(ca_yes()))
+}
+
+example "TC179 regex_index non subexpression" {
+ assert(∀ i : BitVec64 . ri_visit(RIIndex(i),ca_no(),i,ca_no())=RINode(ca_no()))
+}
+
+example "TC179 regex_index preserve mark" {
+ assert(∀ i : BitVec64 . ∀ j : BitVec64 . ri_visit(RIIndex(i),ca_yes(),j,ca_yes())=RINode(ca_yes()))
+}
+
+example "TC179 regex_index RIFault" {
+ assert(∀ j : BitVec64 . ∀ sub : Bool . ∀ old : Bool . ri_visit(RIFault,sub,j,old)=RIStop)
+}
+
+example "TC179 regex_index RILimit" {
+ assert(∀ j : BitVec64 . ∀ sub : Bool . ∀ old : Bool . ri_visit(RILimit,sub,j,old)=RIRefused)
+}

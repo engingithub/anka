@@ -11,6 +11,13 @@ Source identity is the nano 9.3 archive and file hashes in
 is asserted. Anka port revision is **0**, with no source patches.
 Regex files retain GNU C Library copyright and LGPL 2.1-or-later notices; bundled support has its own notices. Preserve these and nano’s license material.
 
+[TC179](../../docs/TC179-regex-index.md) adds a separate opt-in
+[protected-index variant](index-port.json), revision 1. It uses a
+caller-local Idx for the synchronous postorder callback. The stock recipe
+above remains unchanged. The TC179 GNU gate checks both source identities.
+The laptop passed all 31 callback and protection cases on Stage3 and ABI2.
+The full ported regex unit still stops at lib/regcomp.c line 3510.
+
 The recipe distinguishes required and conditional allocation, Unicode, locale and locking support. `lib/regex.c` includes `regex_internal.c`, `regcomp.c` and `regexec.c` as a single translation unit; do not link these as independent duplicates. TC146, TC151 and TC152 supply checked integers, array counting and truthful
 integer-header support. The [TC152 native audit](../../docs/INTEGER_HEADER_DEPENDENCY_AUDIT.md)
 advances the first selected regex preprocessing blocker to

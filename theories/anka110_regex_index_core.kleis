@@ -1,0 +1,18 @@
+// TC179. The cell is a fresh caller local. Fabric authenticates the
+// pointer, including its protected kind, before scope and view checks.
+import "anka110_calls_storage_core.kleis"
+data RIBox = RIBox(slot : BitVec64, gen : BitVec32, saved : BitVec64)
+data RIRead = RIFault | RILimit | RIIndex(value : BitVec64)
+data RIMark = RIStop | RIRefused | RINode(marked : Bool)
+define ri_address(b : RIBox) = match b {
+ RIBox(s,g,i) => CADataValue(s,g,ca_u(0),ca_u(0),ca_u(8),ca_u(0)) }
+define ri_valid(b : RIBox) = match b {
+ RIBox(s,g,i) => s≠ca_u(0) ∧ g≠bvconst(0,32) }
+define ri_load(b : RIBox,p : CAValue,live : Bool,readable : Bool,auth : Bool,room : Bool) =
+ match b { RIBox(s,g,i) =>
+ if ¬room then RILimit else
+ if ri_valid(b) ∧ auth ∧ readable ∧ p=ri_address(b) ∧
+ ca_data_live(p,s,g,ca_u(8),ca_u(8),live,ca_yes()) then RIIndex(i) else RIFault }
+define ri_visit(r : RIRead,sub : Bool,node : BitVec64,prior : Bool) = match r {
+ RIFault => RIStop | RILimit => RIRefused |
+ RIIndex(i) => RINode(prior ∨ (sub ∧ node=i)) }

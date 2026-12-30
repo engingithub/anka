@@ -1,0 +1,10 @@
+{
+  "package": "gnu-regex",
+  "variant": "protected-index",
+  "revision": 1,
+  "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+  "stock_recipe_sha256": "4b77be82a003bd9ac3a12bfec12ca7008d29dc74a6e02e26c9df6ae9f49f1b99",
+  "member": "lib/regcomp.c",
+  "upstream_sha256": "5ecede1fe82c36a470a7224dcc8601f948b156211921307915bc4ab0d86ac004",
+  "ported_sha256": "ed969d16b7a73fe43cea638ab8b1663e8743a8de2fa12812b742ea81206e0bf2"
+}
