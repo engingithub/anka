@@ -36,14 +36,15 @@ class Arg(ctypes.Structure):
     _fields_=[('kind',ctypes.c_uint64),('value',ctypes.c_uint64),('pointer',ctypes.c_void_p)]
 
 class Native:
-    def __init__(self):
+    def __init__(self, *, termination=False):
         self.temp=tempfile.TemporaryDirectory(prefix='anka-tc145-')
         # Header guards apply to the single diagnostic TU. Remove duplicate
         # declarations, keeping struct/typedef definitions once.
         engine=Engine()
         try:
+            units=('stdio.c','format.c','exit.c') if termination else ('stdio.c','format.c')
             source=preprocess(engine,b'\n'.join((ROOT/'userspace/lib'/n).read_bytes()
-                              for n in ('stdio.c','format.c'))).decode()
+                              for n in units)).decode()
         finally:engine.close()
         names=set(re.findall(r'\b(?:int|long|size_t|void|FILE|char|struct\s+\w+)\s*\**\s*(\w+)\s*\(',source))
         # The native host prefix includes host stdint.h; keep target aliases
@@ -59,6 +60,10 @@ class Native:
         source=re.sub(r'\bint\b','int64_t',source)
         prefix=(ROOT/'scripts/stdio-native-prefix.c').read_text()
         suffix=(ROOT/'scripts/stdio-native-suffix.c').read_text()
+        if termination:
+            prefix += (ROOT/'scripts/fixtures/exit/trap.c').read_text()
+            suffix=suffix.replace('return op==28', 'if(op==0)return terminal_trap(field,a,b);return op==28')
+            suffix=suffix.replace('if(op==5){', 'if(op==5){write_attempts++;')
         file=Path(self.temp.name)/'native.c';file.write_text(prefix+'\n'+source+'\n'+suffix)
         out=file.with_suffix('.so')
         subprocess.run(['cc','-std=c11','-O1','-fno-builtin','-fPIC','-shared',str(file),'-o',str(out)],check=True)

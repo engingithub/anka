@@ -7,6 +7,12 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC189 diagnostic checkpoint.** [Process termination](TC189-exit.md)
+clears exit(final_status) on both compiler paths. The next nano.c stop
+is getpid() in emergency_save at line 332. Twelve units preprocess and
+three produce matching objects. Both machines still need the remaining
+build dependencies and separate execution evidence.
+
 **TC188 diagnostic checkpoint.** [Option parsing](TC188-getopt.md) clears
 getopt.h. Twelve units now reach both compilers. The first nano.c stop is
 exit(final_status) at line 263. The same build gaps affect both machines.

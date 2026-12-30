@@ -3,3 +3,6 @@ void free(void *pointer);
 void *realloc(void *pointer, unsigned long bytes);
 void *calloc(unsigned long count, unsigned long size);
 void abort(void);
+#define EXIT_SUCCESS 0
+#define EXIT_FAILURE 1
+void exit(int status);

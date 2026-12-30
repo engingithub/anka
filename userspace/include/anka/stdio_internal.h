@@ -18,4 +18,5 @@
 int si_limit(int index);
 int si_span(const void *p,size_t n,int write);
 int si_fail(int error);
+int si_shutdown(void);
 #endif

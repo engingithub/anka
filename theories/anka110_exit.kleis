@@ -1,0 +1,181 @@
+import "anka110_exit_core.kleis"
+
+example "TC189 exit attempt False False" {
+ assert(ex_attempt(cf_no(),cf_no()))
+}
+
+example "TC189 exit clean False False False" {
+ assert(¬ex_clean(cf_no(),cf_no(),cf_no()))
+}
+
+example "TC189 exit accept False False 0" {
+ assert(¬ex_accept(cf_no(),cf_no(),cf_u(0)))
+}
+
+example "TC189 exit clean False False True" {
+ assert(¬ex_clean(cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC189 exit accept False False 1" {
+ assert(¬ex_accept(cf_no(),cf_no(),cf_u(1)))
+}
+
+example "TC189 exit attempt False True" {
+ assert(¬ex_attempt(cf_no(),cf_yes()))
+}
+
+example "TC189 exit clean False True False" {
+ assert(¬ex_clean(cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC189 exit accept False True 0" {
+ assert(¬ex_accept(cf_no(),cf_yes(),cf_u(0)))
+}
+
+example "TC189 exit clean False True True" {
+ assert(¬ex_clean(cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC189 exit accept False True 1" {
+ assert(¬ex_accept(cf_no(),cf_yes(),cf_u(1)))
+}
+
+example "TC189 exit attempt True False" {
+ assert(¬ex_attempt(cf_yes(),cf_no()))
+}
+
+example "TC189 exit clean True False False" {
+ assert(¬ex_clean(cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC189 exit accept True False 0" {
+ assert(¬ex_accept(cf_yes(),cf_no(),cf_u(0)))
+}
+
+example "TC189 exit clean True False True" {
+ assert(¬ex_clean(cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC189 exit accept True False 1" {
+ assert(¬ex_accept(cf_yes(),cf_no(),cf_u(1)))
+}
+
+example "TC189 exit attempt True True" {
+ assert(¬ex_attempt(cf_yes(),cf_yes()))
+}
+
+example "TC189 exit clean True True False" {
+ assert(¬ex_clean(cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC189 exit accept True True 0" {
+ assert(ex_accept(cf_yes(),cf_yes(),cf_u(0)))
+}
+
+example "TC189 exit clean True True True" {
+ assert(ex_clean(cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC189 exit accept True True 1" {
+ assert(¬ex_accept(cf_yes(),cf_yes(),cf_u(1)))
+}
+
+example "TC189 exit chunk 0 0 True" {
+ assert(¬ex_chunk(cf_u(0),cf_u(0),cf_yes()))
+}
+
+example "TC189 exit chunk 6 6 True" {
+ assert(ex_chunk(cf_u(6),cf_u(6),cf_yes()))
+}
+
+example "TC189 exit chunk 6 5 True" {
+ assert(¬ex_chunk(cf_u(6),cf_u(5),cf_yes()))
+}
+
+example "TC189 exit chunk 6 7 False" {
+ assert(¬ex_chunk(cf_u(6),cf_u(7),cf_no()))
+}
+
+example "TC189 exit chunk 1 2 True" {
+ assert(ex_chunk(cf_u(1),cf_u(2),cf_yes()))
+}
+
+example "TC189 exit status 0 False" {
+ assert(ex_status(cf_u(0),cf_no())=cf_u(1))
+}
+
+example "TC189 exit status 0 True" {
+ assert(ex_status(cf_u(0),cf_yes())=cf_u(0))
+}
+
+example "TC189 exit status 1 False" {
+ assert(ex_status(cf_u(1),cf_no())=cf_u(1))
+}
+
+example "TC189 exit status 1 True" {
+ assert(ex_status(cf_u(1),cf_yes())=cf_u(1))
+}
+
+example "TC189 exit status 2 False" {
+ assert(ex_status(cf_u(2),cf_no())=cf_u(2))
+}
+
+example "TC189 exit status 2 True" {
+ assert(ex_status(cf_u(2),cf_yes())=cf_u(2))
+}
+
+example "TC189 exit status 4 False" {
+ assert(ex_status(cf_u(4),cf_no())=cf_u(4))
+}
+
+example "TC189 exit status 4 True" {
+ assert(ex_status(cf_u(4),cf_yes())=cf_u(4))
+}
+
+example "TC189 exit status 5 False" {
+ assert(ex_status(cf_u(5),cf_no())=cf_u(5))
+}
+
+example "TC189 exit status 5 True" {
+ assert(ex_status(cf_u(5),cf_yes())=cf_u(5))
+}
+
+example "TC189 exit status 6 False" {
+ assert(ex_status(cf_u(6),cf_no())=cf_u(6))
+}
+
+example "TC189 exit status 6 True" {
+ assert(ex_status(cf_u(6),cf_yes())=cf_u(6))
+}
+
+example "TC189 exit status 11 False" {
+ assert(ex_status(cf_u(11),cf_no())=cf_u(11))
+}
+
+example "TC189 exit status 11 True" {
+ assert(ex_status(cf_u(11),cf_yes())=cf_u(11))
+}
+
+example "TC189 exit status 42 False" {
+ assert(ex_status(cf_u(42),cf_no())=cf_u(42))
+}
+
+example "TC189 exit status 42 True" {
+ assert(ex_status(cf_u(42),cf_yes())=cf_u(42))
+}
+
+example "TC189 exit status 256 False" {
+ assert(ex_status(cf_u(256),cf_no())=cf_u(256))
+}
+
+example "TC189 exit status 256 True" {
+ assert(ex_status(cf_u(256),cf_yes())=cf_u(256))
+}
+
+example "TC189 exit status 9223372036854775807 False" {
+ assert(ex_status(cf_u(9223372036854775807),cf_no())=cf_u(9223372036854775807))
+}
+
+example "TC189 exit status 9223372036854775807 True" {
+ assert(ex_status(cf_u(9223372036854775807),cf_yes())=cf_u(9223372036854775807))
+}

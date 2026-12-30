@@ -129,16 +129,35 @@ int si_retire(struct si_stream *s){
     if(!s->external)free(s->buffer);free(s->push);
     anka_stdio_io(s->lease,0,6,0);anka_stdio_io(s,0,4,0);free(s);return 0;
 }
-int fclose(FILE *stream){
+static int si_close_work(FILE *stream,size_t *work){
     struct si_stream *s=si_lookup(stream);int result=0;int input=0;int output=0;int error=0;if(s==0)return EOF;
     /* Token comparisons require a live capability. Keep only scalar decisions
        across public retirement; a failed retirement leaves bindings intact. */
     input=stdin==stream;output=stdout==stream;error=stderr==stream;
     if(anka_stdio_io(stream,0,3,0)<0)return si_error(s,EINVAL);
     s->closed=1;if(input)stdin=0;if(output)stdout=0;if(error)stderr=0;
-    result=si_flush(s);
+    result=si_flush_work(s,work);
     if(s->request!=0)return EOF;
     s->dirty=0;if(si_retire(s)<0)return EOF;return result;
+}
+int fclose(FILE *stream){
+    size_t work=si_limit(SI_WORK);
+    return si_close_work(stream,&work);
+}
+/* Terminal pass. A pending receipt is never resubmitted or discarded as
+   success. Save next before close can retire the current stream. */
+int si_shutdown(void){
+    struct si_stream *s=si_streams;
+    struct si_stream *next=0;
+    size_t work=si_limit(SI_WORK);
+    int result=0;
+    while(s!=0){
+        next=s->next;
+        if(s->closed || s->request!=0)result=EOF;
+        else if(si_close_work(s->token,&work)<0)result=EOF;
+        s=next;
+    }
+    return result;
 }
 int anka_stdio_observe(void){
     struct si_stream *s=si_streams;struct si_stream *next=0;int result=0;int effect=0;int n=0;size_t i=0;size_t work=si_limit(SI_WORK);

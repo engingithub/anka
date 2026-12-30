@@ -44,8 +44,12 @@ pub(crate) struct Namespace(std::path::PathBuf);
 impl Namespace{
     pub(crate) fn new()->Self{static NEXT:AtomicU64=AtomicU64::new(1);Self(std::env::temp_dir().join(format!("anka-tc139-{}-{}",std::process::id(),NEXT.fetch_add(1,Ordering::Relaxed))))}
     pub(crate) fn binding(&self)->crate::anka64::os::guest_directories::Binding{
+        self.open_binding(true)
+    }
+    pub(crate) fn open_binding(&self,fresh:bool)->crate::anka64::os::guest_directories::Binding{
         let profile=dr::Profile::parse(include_str!("../../../config/directories.conf"),fs129::Profile::parse(include_str!("../../../config/ordinary-file-snapshots.conf")).unwrap()).unwrap();
-        let store=dr::Store::provision(&self.0,namespace(),profile).unwrap();
+        let store=if fresh {dr::Store::provision(&self.0,namespace(),profile)}
+            else {dr::Store::open_existing(&self.0,namespace(),profile)}.unwrap();
         crate::anka64::os::guest_directories::Binding::new(store,dr::ALL,ordinary_file::READ|ordinary_file::WRITE,Box::new(Lab),Vec::new()).unwrap()
     }
 }

@@ -598,4 +598,7 @@ mod curses_tests;
 mod fd_tests;
 
 #[cfg(test)]
+mod exit_tests;
+
+#[cfg(test)]
 mod getopt_tests;
