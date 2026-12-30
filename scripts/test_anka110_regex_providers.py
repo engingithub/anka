@@ -1,14 +1,16 @@
 """TC182. Audit real AOM providers, including imports beyond the first linker error."""
 from collections import defaultdict
+import argparse
 import ctypes
 import json
 import os
 from pathlib import Path
-import sys
 
 from anka_dependency_headers import generate_dependency_headers, package_members
 from anka_preprocessing_native import Engine
 from anka_regex_audit import ROOT, Compilers, limits, make_bundle, read_archive, sha
+from anka_regex_case_folding import MEMBER, case_folding_sources
+from test_anka110_goto_runtime import reject
 from anka_regex_index import protected_index_sources
 from anka_uchar_native import pp_run
 from test_anka110_c32_runtime import compile_pair, require
@@ -48,7 +50,7 @@ def gettext_probes(pp):
     return rows
 
 
-def build(pp, cc, report):
+def build(pp, cc, report, folding):
     recipe, files = pinned(cc.selected)
     variant, receipt = protected_index_sources(files, recipe)
     report['variant'] = receipt
@@ -61,9 +63,11 @@ def build(pp, cc, report):
         report['modules'][name] = record
         if name == 'localeinfo':
             image, rows = compile_pair(cc, data, path, regex=True)
-            require(image is None and all((r['status'], r['cursor']) == (10, 18231)
+            require(image is None and all((r['status'], r['cursor']) == (7, 18462)
                     for r in rows.values()), rows)
-            record.update(status=10, cursor=18231)
+            require(b'mbszero' in data[18462-16:18462], 'full localeinfo frontier')
+            print('Full localeinfo reached mbszero, status 7 cursor 18462')
+            record.update(status=7, cursor=18462)
             return
         image, _ = compile_pair(cc, data, path)
         record.update(aom_sha256=sha(image), size=len(image))
@@ -81,6 +85,32 @@ def build(pp, cc, report):
         result = pp.run(members.pop(path), members.items(), root=path,
                         bindings=bindings, predefines=PRE)
         add(Path(path).stem, path, source[path], result)
+    if folding:
+        for bad in ({**files, MEMBER: files[MEMBER]+b' '}, {**files, MEMBER: b''}):
+            try:
+                case_folding_sources(bad, recipe)
+            except ValueError:
+                continue
+            raise AssertionError('unlocked localeinfo accepted')
+        selected, spec = case_folding_sources(files, recipe)
+        report['folding_variant'] = spec
+        raw = selected[MEMBER]
+        require(sha(files[MEMBER]) == spec['upstream_sha256'], 'stock source changed')
+
+        def preprocess(data):
+            members, edges, _ = make_bundle({**files, MEMBER: data}, MEMBER, recipe)
+            result = pp.run(members.pop(MEMBER), members.items(), root=MEMBER,
+                            bindings=edges, predefines=PRE)
+            require(not result.status and result.output.count(b'_gl_verify_function') == 2,
+                    ('GNU verify expansions', result.status))
+            return result
+
+        add('folding', MEMBER, raw, preprocess(raw))
+        # Negative controls change one comparison only, never the selected unit.
+        for old, new in [(b'MB_LEN_MAX <=', b'MB_LEN_MAX >'),
+                         (b'<= CASE_FOLDED_BUFSIZE', b'> CASE_FOLDED_BUFSIZE')]:
+            require(raw.count(old) == 1, old)
+            reject(cc, preprocess(raw.replace(old, new)).output, old.decode(), {13})
     require(sha(images['regex']) == '14cc620d2fc5c299724324b18beaf10df5bde96d36853054756664d457243eac',
             'review protected-index import contract')
     libs = ('errno ctype string locale multibyte uchar btowc c32_class c32_lookup '
@@ -118,7 +148,13 @@ def audit(ld, images, profile, excluded):
                 queue.append(dest)
             edges.append(dict(owner=owner, symbol=name, provider=dest,
                               offset=at, group_status=0 if dest else 4))
-    require(len(imports['regex']) == 37 and missing == {('regex', n) for n in OPEN}, missing)
+    folded = 'folding' in images
+    expected = OPEN - {'case_folded_counterparts'} if folded else OPEN
+    if folded:
+        require(definitions['case_folded_counterparts'] == ['folding'] and
+                set(imports['folding']) == {'btoc32', 'c32toupper', 'c32tolower', '__anka_mb_cur_max'},
+                'review folding ABI and dependencies')
+    require(len(imports['regex']) == 37 and missing == {('regex', n) for n in expected}, missing)
     main = ld.compile('int main(){return 42;}')
     providers = [images[k] for k in queue[1:]] + [main]
     status, _, _, linked = ld.link(providers, 3)
@@ -137,19 +173,19 @@ def audit(ld, images, profile, excluded):
             i = order.index(edge['owner'])
             actual = group(i, lib.get(directory+16*i)+edge['offset'])
             require(actual == edge['group_status'] and lib.get(131200) > 0, (edge, actual))
-    require(len(edges)-len(missing) == 103, 'review provider closure')
-    print(profile, len(queue)-1, 'provider modules, 33/37 imports,',
-          len(edges)-len(missing), 'compatible edges in both orders, open', sorted(OPEN))
+    require(len(edges)-len(missing) == (108 if folded else 103), 'review provider closure')
+    print(profile, len(queue)-1, f'provider modules, {37-len(expected)}/37 imports,',
+          len(edges)-len(missing), 'compatible edges in both orders, open', sorted(expected))
     return dict(providers=queue[1:], linked_provider_sha256=sha(linked), edges=edges)
 
 
-def run(output):
+def run(output, folding=False):
     pp = Engine()
     report = dict(modules={}, profiles={})
     try:
         cc = Compilers(limits())
         try:
-            images = build(pp, cc, report)
+            images = build(pp, cc, report, folding)
             report['gettext'] = gettext_probes(pp)
             EntryChecks.setUpClass()
             ld = EntryChecks('test_output_capacity_and_unresolved_import_fail_before_output')
@@ -172,4 +208,8 @@ def run(output):
 
 
 if __name__ == '__main__':
-    run(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser()
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--case-folding', action='store_true')
+    args = parser.parse_args()
+    run(args.output, args.case_folding)

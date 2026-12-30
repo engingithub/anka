@@ -1,0 +1,10 @@
+{
+  "package": "gnu-regex",
+  "variant": "case-folding-only",
+  "revision": 1,
+  "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+  "stock_recipe_sha256": "4b77be82a003bd9ac3a12bfec12ca7008d29dc74a6e02e26c9df6ae9f49f1b99",
+  "member": "lib/localeinfo.c",
+  "upstream_sha256": "12144d49b6cf7202221acdaf4fb87ca51609c5e9be64bf979e1216ca2b22899d",
+  "ported_sha256": "08e25e80f65f2ee322e6cb95ceb989005b35eadfef75de14bea0a240bbfcf000"
+}

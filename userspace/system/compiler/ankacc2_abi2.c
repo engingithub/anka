@@ -2073,17 +2073,26 @@ return 0;
 return 0;
 }
 int q53(int **cx,int w,int name,int spec){
-int ns=name>>8;int nl=name&255;int k=0;int c=0;int fi=0;int f=0;
+int group=spec>>16;int ns=name>>8;int nl=name&255;int k=0;int c=0;int fi=0;int f=0;
 int body=0;int pc=0;int oldresult=(*qptr(cx,49344));int oldcount=(*qptr(cx,49352));
 int oldparams=(*qptr(cx,69832));int oldvar=(*qptr(cx,69840));
 int fixes=0;int lits=0;int last=0;int pool=0;int sites=0;int calls=0;int refs=0;int globals=0;
+spec=spec&65535;
 if((100<=w)&(w<4196)){q3(cx,12);return 0;}
-if(((*qptr(cx,49184))!=5)|(nl==0)){q3(cx,10);return 0;}
+if(((group==0)&(*qptr(cx,49184)!=5))|(nl==0)){q3(cx,10);return 0;}
 if(qcfcharge(cx,4)==0){return 0;}
-(*qptr(cx,49344))=w;q14(cx);k=q48(cx);(*qptr(cx,49352))=k;
-if((*qptr(cx,49176))!=0){return 0;}
-if((*qptr(cx,49184))!=6){q3(cx,12);return 0;}
-q14(cx);body=(*qptr(cx,49184))==7;
+*qptr(cx,49344)=w;
+if(group!=0){
+if(q18(cx,w)==0){q3(cx,12);return 0;}
+if(qaarray(cx,q19(cx,w))==0){q3(cx,12);return 0;}
+if(q24(cx,q19(cx,w))<=0){q3(cx,13);return 0;}
+*qptr(cx,69832)=*qptr(cx,group+16);*qptr(cx,69840)=*qptr(cx,group+24)&1;k=(*qptr(cx,group+24))>>1;
+}else{
+q14(cx);k=q48(cx);
+if(*qptr(cx,49176)!=0){return 0;}
+if(*qptr(cx,49184)!=6){q3(cx,12);return 0;}
+q14(cx);}
+*qptr(cx,49352)=k;body=*qptr(cx,49184)==7;
 if(body==0){
 if(((*qptr(cx,49184))!=9)&((*qptr(cx,49184))!=10)){q3(cx,10);return 0;}}
 else{
@@ -2124,7 +2133,7 @@ int q54(int **cx ) { int d = 0 ;
  int base = 0 ;
  int out = 0 ;
  int storage = 0 ;
- int fi = 0 ;
+ int group=0;int chain=0;
  if(*qptr(cx, 49184 ) == 16 ) { isalias = 1 ;
  q14(cx ) ;
  }
@@ -2156,7 +2165,9 @@ int q54(int **cx ) { int d = 0 ;
  out = qtalloc(cx , 16 ) ;
  if(out == 0 ) { return 0 ;
  }
- w = qadecl(cx , base , 1 , out ) ;
+ group=0;chain=qachain(cx,3,out);if(*qptr(cx,49176)!=0){return 0;}
+if(chain!=0){if(*qptr(cx,chain+8)==4){group=chain;chain=*qptr(cx,chain);}}
+w=qaapply(cx,base,chain);if(*qptr(cx,49176)!=0){return 0;}
 if(*qptr(cx,49184)==111){
 if((((storage!=0)&(storage!=65)))|(w!=3)|(*qptr(cx,(out+8))!=0)){q3(cx,9);return 0;}
 q14(cx);if(*qptr(cx,49184)!=5){q3(cx,10);return 0;}q14(cx);
@@ -2193,8 +2204,8 @@ builtin=*qptr(cx,49184);
  cd=(*qptr(cx,out));cf=(*qptr(cx,out+8));
 while((*qptr(cx,49176))==0){
 if(cf==0){q3(cx,10);return 0;}
-if((*qptr(cx,49184))==5){
-if(q53(cx,w,(cd<<8)|cf,storage)==1){return 0;}}
+if((group!=0)|(*qptr(cx,49184)==5)){
+if(q53(cx,w,(cd<<8)|cf,storage|(group<<16))==1){return 0;}}
 else{
 if((storage&256)!=0){q3(cx,10);return 0;}
 qgdecl(cx,(cd<<8)|cf,w,storage&255);}
@@ -2202,7 +2213,9 @@ if((*qptr(cx,49176))!=0){return 0;}
 if((*qptr(cx,49184))==9){q14(cx);return 0;}
 if((*qptr(cx,49184))!=10){q3(cx,10);return 0;}
 storage=storage|512;q14(cx);
-out=qtalloc(cx,16);if(out==0){return 0;}w=qadecl(cx,base,0,out);cd=(*qptr(cx,out));cf=(*qptr(cx,out+8));}
+out=qtalloc(cx,16);if(out==0){return 0;}group=0;chain=qachain(cx,3,out);if(*qptr(cx,49176)!=0){return 0;}
+if(chain!=0){if(*qptr(cx,chain+8)==4){group=chain;chain=*qptr(cx,chain);}}
+w=qaapply(cx,base,chain);if(*qptr(cx,49176)!=0){return 0;}cd=(*qptr(cx,out));cf=(*qptr(cx,out+8));}
 return 0;}
 int q55(int **cx,int i){
 int c=0;
@@ -3789,7 +3802,16 @@ int count = *qptr(cx,rec + 24) ;
 
 int qachain(int **cx, int mode , int out ) { int opened=0; int params = 0 ; int total = 0 ; int vararg = 0 ; int oldparams = 0 ; int oldvar = 0 ; int pointers = 0 ; int head = 0 ; int tail = 0 ; int node = 0 ; int qual = 0 ; int count = 0 ; int olduneval=0;int oldinactive=0; if ( qcfcharge(cx, 1 ) == 0 ) { return 0 ; } while ( ( (*qptr(cx,49184)) == 11 ) & ( (*qptr(cx,49176)) == 0 ) ) { q14(cx) ; qual = 0 ; while ( ( (*qptr(cx,49184)) == 62 ) | ( (*qptr(cx,49184)) == 63 ) ) { qual = qual | ( 1 << ( (*qptr(cx,49184)) - 62 ) ) ; q14(cx) ; } node = qtalloc(cx, 24 ) ; if ( node == 0 ) { return 0 ; } (*qptr(cx,node)) = pointers ; (*qptr(cx,node + 8)) = 1 ; (*qptr(cx,node + 16)) = qual ; pointers = node ; } if ( (*qptr(cx,49184)) == 5 ) { q14(cx);
 if(mode==2){opened=(*qptr(cx,49184)==6)|qtstart(cx);}
-if(opened==0){head=qachain(cx,mode,out);if(*qptr(cx,49184)!=6){q3(cx,10);return 0;}q14(cx);} } else { if ( (*qptr(cx,49184)) == 3 ) { (*qptr(cx,out)) = (*qptr(cx,49200)) ; (*qptr(cx,out + 8)) = (*qptr(cx,49208)) ; q14(cx) ; } else { if ( mode == 0 ) { q3(cx, 10 ) ; return 0 ; } } } tail = head ; if ( tail != 0 ) { while ( (*qptr(cx,tail)) != 0 ) { tail = (*qptr(cx,tail)) ; } } while ( ( (*qptr(cx,49184)) == 13 ) & ( (*qptr(cx,49176)) == 0 ) ) { q14(cx) ; count = 0 ; if ( (*qptr(cx,49184)) != 14 ) { olduneval=*qptr(cx,49424);oldinactive=*qptr(cx,49488);if(*qptr(cx,49576)!=0){*qptr(cx,49424)=0;*qptr(cx,49488)=0;}count = qtice(cx, 1 ) ;*qptr(cx,49424)=olduneval;*qptr(cx,49488)=oldinactive; if ( ( count <= 0 ) | ( qsglimit(cx, 2 ) < count ) ) { q3(cx, 13 ) ; return 0 ; } } if ( (*qptr(cx,49184)) != 14 ) { q3(cx, 10 ) ; return 0 ; } q14(cx) ; node = qtalloc(cx, 24 ) ; if ( node == 0 ) { return 0 ; } (*qptr(cx,node + 8)) = 2 ; (*qptr(cx,node + 16)) = count ; if ( tail == 0 ) { head = node ; } else { (*qptr(cx,tail)) = node ; } tail = node ; } if((opened==1)|((*qptr(cx,49184)==5)&((head!=0)|(mode==2)))){
+if(opened==0){head=qachain(cx,mode+(mode==3),out);if(*qptr(cx,49184)!=6){q3(cx,10);return 0;}q14(cx);} } else { if ( (*qptr(cx,49184)) == 3 ) { (*qptr(cx,out)) = (*qptr(cx,49200)) ; (*qptr(cx,out + 8)) = (*qptr(cx,49208)) ; q14(cx) ; } else { if ( mode == 0 ) { q3(cx, 10 ) ; return 0 ; } } }
+if((mode==4)&(head==0)&(pointers!=0)&(*qptr(cx,out+8)!=0)&(*qptr(cx,49184)==5)){
+oldparams=*qptr(cx,69832);oldvar=*qptr(cx,69840);q14(cx);total=q48(cx);
+params=*qptr(cx,69832);vararg=*qptr(cx,69840);*qptr(cx,69832)=oldparams;*qptr(cx,69840)=oldvar;
+if((*qptr(cx,49176)!=0)|(*qptr(cx,49184)!=6)){q3(cx,12);return 0;}
+q14(cx);if(*qptr(cx,49184)!=6){q3(cx,10);return 0;}
+node=qtalloc(cx,32);if(node==0){return 0;}
+*qptr(cx,node+8)=4;*qptr(cx,node+16)=params;*qptr(cx,node+24)=total*2+vararg;head=node;
+}
+ tail = head ; if ( tail != 0 ) { while ( (*qptr(cx,tail)) != 0 ) { tail = (*qptr(cx,tail)) ; } } while ( ( (*qptr(cx,49184)) == 13 ) & ( (*qptr(cx,49176)) == 0 ) ) { q14(cx) ; count = 0 ; if ( (*qptr(cx,49184)) != 14 ) { olduneval=*qptr(cx,49424);oldinactive=*qptr(cx,49488);if(*qptr(cx,49576)!=0){*qptr(cx,49424)=0;*qptr(cx,49488)=0;}count = qtice(cx, 1 ) ;*qptr(cx,49424)=olduneval;*qptr(cx,49488)=oldinactive; if ( ( count <= 0 ) | ( qsglimit(cx, 2 ) < count ) ) { q3(cx, 13 ) ; return 0 ; } } if ( (*qptr(cx,49184)) != 14 ) { q3(cx, 10 ) ; return 0 ; } q14(cx) ; node = qtalloc(cx, 24 ) ; if ( node == 0 ) { return 0 ; } (*qptr(cx,node + 8)) = 2 ; (*qptr(cx,node + 16)) = count ; if ( tail == 0 ) { head = node ; } else { (*qptr(cx,tail)) = node ; } tail = node ; } if((opened==1)|((*qptr(cx,49184)==5)&((head!=0)|(mode==2)))){
 if(head==0){
 node=qtalloc(cx,24);if(node==0){return 0;}*qptr(cx,node+8)=1;head=node;tail=node;}
 oldparams=*qptr(cx,69832);oldvar=*qptr(cx,69840);if(opened==0){q14(cx);}total=q48(cx); params = (*qptr(cx,69832)) ; vararg = (*qptr(cx,69840)) ; (*qptr(cx,69832)) = oldparams ; (*qptr(cx,69840)) = oldvar ; if ( (*qptr(cx,49184)) != 6 ) { q3(cx, 12 ) ; return 0 ; } q14(cx) ; node = qtalloc(cx, 40 ) ; if ( node == 0 ) { return 0 ; } (*qptr(cx,node + 8)) = 3 ; (*qptr(cx,node + 16)) = params ; (*qptr(cx,node + 24)) = total * 2 + vararg ; if ( tail == 0 ) { head = node ; } else { (*qptr(cx,tail)) = node ; } tail = node ; } if ( tail == 0 ) { head = pointers ; } else { (*qptr(cx,tail)) = pointers ; } (*qptr(cx,69672)) = (*qptr(cx,69672)) - 1 ; return head ; }

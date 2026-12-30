@@ -1,0 +1,125 @@
+import "anka110_case_folding_core.kleis"
+
+example "TC183 case_folding function returns row pointer" {
+ assert(fold_decl(ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(7),ca_u(1),ca_u(3),ca_u(3))=FoldFunction(ca_u(7),ca_u(1),ca_u(3)))
+}
+
+example "TC183 case_folding object distinction" {
+ assert(fold_decl(ca_no(),ca_yes(),ca_yes(),ca_yes(),ca_u(7),ca_u(1),ca_u(3),ca_u(3))=FoldRowPointer(ca_u(1),ca_u(3)))
+}
+
+example "TC183 case_folding row extent belongs to signature" {
+ assert(fold_decl(ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(7),ca_u(1),ca_u(3),ca_u(3))≠FoldFunction(ca_u(7),ca_u(1),ca_u(2)))
+}
+
+example "TC183 case_folding parameter identity" {
+ assert(fold_decl(ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(7),ca_u(1),ca_u(3),ca_u(3))≠FoldFunction(ca_u(8),ca_u(1),ca_u(3)))
+}
+
+example "TC183 case_folding pointer required" {
+ assert(fold_decl(ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_u(7),ca_u(1),ca_u(3),ca_u(3))=FoldRefused)
+}
+
+example "TC183 case_folding closing group required" {
+ assert(fold_decl(ca_yes(),ca_yes(),ca_no(),ca_yes(),ca_u(7),ca_u(1),ca_u(3),ca_u(3))=FoldRefused)
+}
+
+example "TC183 case_folding invalid array bound" {
+ assert(fold_decl(ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_u(7),ca_u(1),ca_u(3),ca_u(3))=FoldRefused)
+}
+
+example "TC183 case_folding zero extent" {
+ assert(fold_decl(ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(7),ca_u(1),ca_u(0),ca_u(3))=FoldRefused)
+}
+
+example "TC183 case_folding one short" {
+ assert(fold_decl(ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(7),ca_u(1),ca_u(3),ca_u(2))=FoldRefused)
+}
+
+example "TC183 case_folding valid verify" {
+ assert(fold_verify(ca_yes(),bvule(ca_u(4),ca_u(127))))
+}
+
+example "TC183 case_folding negative width" {
+ assert(¬fold_verify(ca_yes(),ca_no()))
+}
+
+example "TC183 case_folding nonconstant" {
+ assert(¬fold_verify(ca_no(),ca_yes()))
+}
+
+example "TC183 case_folding table fits" {
+ assert(fold_budget(ca_u(28),ca_u(255)))
+}
+
+example "TC183 case_folding exact table" {
+ assert(fold_budget(ca_u(28),ca_u(30)))
+}
+
+example "TC183 case_folding table short" {
+ assert(¬fold_budget(ca_u(28),ca_u(29)))
+}
+
+example "TC183 case_folding no wrap" {
+ assert(¬fold_budget(bvsub(ca_u(0),ca_u(1)),ca_u(255)))
+}
+
+example "TC183 case_folding bound implies room" {
+ assert(∀ t : BitVec64 . ∀ c : BitVec64 . fold_budget(t,c) → bvule(bvadd(t,ca_u(2)),c))
+}
+
+example "TC183 case_folding micro sign maps to capital mu" {
+ assert(fold_emit(ca_u(956),ca_u(924),ca_u(956),ca_u(181),ca_u(924)))
+}
+
+example "TC183 case_folding exclude original" {
+ assert(∀ c : BitVec64 . ¬fold_emit(c,ca_u(924),ca_u(956),c,ca_u(924)))
+}
+
+example "TC183 case_folding exclude unrelated" {
+ assert(¬fold_emit(ca_u(956),ca_u(924),ca_u(956),ca_u(97),ca_u(65)))
+}
+
+example "TC183 case_folding bounded append" {
+ assert(∀ n : BitVec64 . ∀ c : BitVec64 . bvule(n,c) → bvule(fold_store(n,c,ca_yes(),ca_yes()),c))
+}
+
+example "TC183 case_folding one past" {
+ assert(fold_store(ca_u(3),ca_u(3),ca_yes(),ca_yes())=ca_u(3))
+}
+
+example "TC183 case_folding read only" {
+ assert(fold_store(ca_u(1),ca_u(3),ca_no(),ca_yes())=ca_u(1))
+}
+
+example "TC183 case_folding expired" {
+ assert(fold_store(ca_u(1),ca_u(3),ca_yes(),ca_no())=ca_u(1))
+}
+
+example "TC183 case_folding pin" {
+ assert(¬fold_provider(ca_no(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes()))
+}
+
+example "TC183 case_folding table" {
+ assert(¬fold_provider(ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_yes(),ca_yes()))
+}
+
+example "TC183 case_folding body" {
+ assert(¬fold_provider(ca_yes(),ca_yes(),ca_no(),ca_yes(),ca_yes(),ca_yes()))
+}
+
+example "TC183 case_folding checks" {
+ assert(¬fold_provider(ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_yes(),ca_yes()))
+}
+
+example "TC183 case_folding signature" {
+ assert(¬fold_provider(ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no(),ca_yes()))
+}
+
+example "TC183 case_folding closure" {
+ assert(¬fold_provider(ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_no()))
+}
+
+example "TC183 case_folding all verified" {
+ assert(fold_provider(ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes()))
+}

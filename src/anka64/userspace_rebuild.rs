@@ -581,3 +581,6 @@ mod postfix_chain_tests;
 
 #[cfg(test)]
 mod struct_values_tests;
+
+#[cfg(test)]
+mod case_folding_tests;

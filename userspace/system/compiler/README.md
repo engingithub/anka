@@ -152,6 +152,13 @@ exact CC2 fixed point. Run `bash scripts/check-anka110-struct-values-runtime.sh 
 for focused acceptance. The separate `--gnu` audit reports 33 compatible
 providers for 37 direct regex imports and records transitive dependencies.
 
+[TC183](../../../docs/TC183-case-folding.md) accepts declarations such
+as `extern int (*f(void))[1];` and preserves both GNU folding checks.
+The laptop verified 29 cases per path and the exact CC2 fixed point with
+`bash scripts/check-anka110-case-folding-runtime.sh --all`. The separate
+`--gnu` mode selects the pinned folding-only variant and matches 34 of
+37 direct regex imports. Full upstream localeinfo still stops at `mbszero`.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
 declaration and initializer forms, broader standard headers,

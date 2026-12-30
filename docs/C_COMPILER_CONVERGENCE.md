@@ -167,6 +167,12 @@ Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
 
+[TC183](TC183-case-folding.md) adds file-scope functions returning
+pointers to complete arrays. Both compiler paths passed 29 laptop cases
+and the exact CC2 fixed point. The opt-in GNU folding provider brings the
+native audit to 34 of 37 direct imports and 108 compatible references
+per C32 selection. Three gettext imports still block linking.
+
 [TC182](TC182-regex-providers.md) adds protected flat struct values
 to Stage3 and ABI2. Both compile unchanged GNU dynarray finalize.
 The laptop verified the exact CC2 fixed point and 28 cases on each path.

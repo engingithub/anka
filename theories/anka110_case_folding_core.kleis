@@ -1,0 +1,21 @@
+// TC183. The operator next to the name binds first. A grouped function
+// returns a pointer to a row. An object pointer to a row is distinct.
+import "anka110_struct_values_core.kleis"
+data FoldDecl = FoldRefused | FoldRowPointer(base : BitVec64,width : BitVec64)
+ | FoldFunction(signature : BitVec64,element : BitVec64,count : BitVec64)
+define fold_decl(function : Bool,pointer : Bool,closed : Bool,bound_ok : Bool,
+ sig : BitVec64,base : BitVec64,n : BitVec64,limit : BitVec64) =
+ if ¬pointer ∨ ¬closed ∨ ¬bound_ok ∨ n=ca_u(0) ∨ bvult(limit,n) then FoldRefused
+ else if function then FoldFunction(sig,base,n) else FoldRowPointer(base,n)
+// A GNU verify bound has truth value one only after its bit-field width
+// is checked. An invalid field cannot be hidden by unevaluated sizeof.
+define fold_verify(constant : Bool,predicate : Bool) = constant ∧ predicate
+define fold_budget(table : BitVec64,cap : BitVec64) =
+ bvule(ca_u(2),cap) ∧ bvule(table,bvsub(cap,ca_u(2)))
+define fold_emit(input : BitVec64,upper : BitVec64,lower : BitVec64,
+ candidate : BitVec64,mapped : BitVec64) =
+ candidate≠input ∧ candidate≠upper ∧ candidate≠lower ∧ mapped=upper
+define fold_store(n : BitVec64,cap : BitVec64,write : Bool,live : Bool) =
+ if write ∧ live ∧ bvult(n,cap) then bvadd(n,ca_u(1)) else n
+define fold_provider(pin : Bool,table : Bool,body : Bool,checks : Bool,abi : Bool,deps : Bool) =
+ pin ∧ table ∧ body ∧ checks ∧ sv_link(ca_u(1),ca_yes(),abi,deps)
