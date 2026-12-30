@@ -7,6 +7,12 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC193 diagnostic checkpoint.** The [signal port](TC193-nano-signals.md)
+uses SA148 for Ctrl-C, resize and cooperative shutdown. The pinned variant
+clears the stock crash registration blocker. Both compilers next stop at
+nano.c line 1607 on a conditional function pointer. Both machines still
+need the trusted terminal launch integration and interactive acceptance.
+
 **TC192 diagnostic checkpoint.** [Process environment](TC192-getenv.md)
 clears the first getenv calls in nano.c, history.c and utils.c. The next
 stops are SA_RESETHAND, getline and strtol respectively. Twelve units

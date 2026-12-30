@@ -1,0 +1,17 @@
+// TC193. The adapter protects one saved Ctrl-C action per execution context.
+import "anka110_compiler_foundations_core.kleis"
+
+define ns_begin(installed : Bool, ordinary : Bool, accepted : Bool) =
+ ¬installed ∧ ordinary ∧ accepted
+define ns_live(installed : Bool, beginOp : Bool, ordinary : Bool, accepted : Bool) =
+ if beginOp then installed ∨ ns_begin(installed,ordinary,accepted)
+ else installed ∧ ¬accepted
+define ns_resize(emptyOk : Bool, addOk : Bool, maskOk : Bool, before : Bool, block : Bool) =
+ if emptyOk ∧ addOk ∧ maskOk then block else before
+define ns_start(charged : Bool, size : BitVec64, shape : Bool, admitted : Bool) =
+ charged ∧ size=cf_u(64) ∧ shape ∧ admitted
+define ns_terminal(route : Bool, exact : Bool, pending : Bool, blocked : Bool, active : Bool) =
+ route ∧ exact ∧ pending ∧ ¬blocked ∧ ¬active
+// Only Anka labels 1..3 are local dispositions. Terminal outcomes have no handler.
+define ns_callback(label : BitVec64, running : Bool) =
+ running ∧ bvule(cf_u(1),label) ∧ bvule(label,cf_u(3))

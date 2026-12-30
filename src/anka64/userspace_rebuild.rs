@@ -608,6 +608,8 @@ mod strerror_tests;
 
 #[cfg(test)]
 mod getenv_tests;
+#[cfg(test)]
+mod nano_signals_tests;
 
 #[cfg(test)]
 mod getopt_tests;

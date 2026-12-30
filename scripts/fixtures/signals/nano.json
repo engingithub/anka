@@ -1,0 +1,403 @@
+{
+  "archive": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+  "calls": {
+    "sigaction": [
+      "src/nano.c:828",
+      "src/nano.c:834",
+      "src/nano.c:902",
+      "src/nano.c:914",
+      "src/nano.c:924",
+      "src/nano.c:945",
+      "src/nano.c:946"
+    ],
+    "sigaddset": [
+      "src/nano.c:1029"
+    ],
+    "sigemptyset": [
+      "src/nano.c:1028"
+    ],
+    "sigprocmask": [
+      "src/nano.c:1030"
+    ]
+  },
+  "checked": [
+    "alarm",
+    "kill",
+    "killpg",
+    "pause",
+    "pthread_kill",
+    "pthread_sigmask",
+    "raise",
+    "sa_flags",
+    "sa_handler",
+    "sa_mask",
+    "sa_sigaction",
+    "sig_atomic_t",
+    "sigaction",
+    "sigaddset",
+    "sigaltstack",
+    "sigdelset",
+    "sigemptyset",
+    "sigfillset",
+    "siginfo_t",
+    "siginterrupt",
+    "sigismember",
+    "signal",
+    "sigpending",
+    "sigprocmask",
+    "sigqueue",
+    "sigset_t",
+    "sigsuspend",
+    "sigtimedwait",
+    "sigwait",
+    "sigwaitinfo"
+  ],
+  "config": "cb7fc99dddd4c6770b8d11a849ce26cce396a0119c556e29d70361f1f78c8b1e",
+  "data": {
+    "SA_RESETHAND": [
+      "src/nano.c:944"
+    ],
+    "SIGABRT": [
+      "src/nano.c:946"
+    ],
+    "SIGINT": [
+      "src/nano.c:828",
+      "src/nano.c:834",
+      "src/nano.c:914"
+    ],
+    "SIGSEGV": [
+      "src/nano.c:945"
+    ],
+    "SIGTERM": [
+      "src/nano.c:924"
+    ],
+    "SIGWINCH": [
+      "src/nano.c:902",
+      "src/nano.c:1029"
+    ],
+    "SIG_BLOCK": [
+      "src/nano.c:1030"
+    ],
+    "SIG_IGN": [
+      "src/nano.c:913"
+    ],
+    "SIG_UNBLOCK": [
+      "src/nano.c:1030"
+    ],
+    "sa_flags": [
+      "src/nano.c:827",
+      "src/nano.c:944"
+    ],
+    "sa_handler": [
+      "src/nano.c:826",
+      "src/nano.c:901",
+      "src/nano.c:913",
+      "src/nano.c:920",
+      "src/nano.c:943"
+    ],
+    "sig_atomic_t": [
+      "src/prototypes.h:26",
+      "src/prototypes.h:27",
+      "src/global.c:33",
+      "src/global.c:35"
+    ],
+    "sigset_t": [
+      "src/nano.c:1026"
+    ],
+    "struct sigaction": [
+      "src/nano.c:63",
+      "src/nano.c:899",
+      "src/nano.c:910"
+    ]
+  },
+  "editor": {
+    "data": {
+      "block_sigwinch": [
+        "src/prototypes.h:433",
+        "src/files.c:688",
+        "src/files.c:754",
+        "src/files.c:861",
+        "src/files.c:870",
+        "src/files.c:1799",
+        "src/files.c:1811",
+        "src/nano.c:1023"
+      ],
+      "cancel_the_command": [
+        "src/files.c:938"
+      ],
+      "continue_nano": [
+        "src/prototypes.h:431",
+        "src/nano.c:1002"
+      ],
+      "control_C_was_pressed": [
+        "src/prototypes.h:56",
+        "src/files.c:699",
+        "src/files.c:705",
+        "src/files.c:769",
+        "src/global.c:86",
+        "src/nano.c:816",
+        "src/nano.c:850"
+      ],
+      "disable_kb_interrupt": [
+        "src/prototypes.h:439",
+        "src/nano.c:835",
+        "src/nano.c:1165",
+        "src/nano.c:1231",
+        "src/winio.c:212"
+      ],
+      "enable_kb_interrupt": [
+        "src/prototypes.h:440",
+        "src/nano.c:823",
+        "src/nano.c:1177"
+      ],
+      "handle_crash": [
+        "src/prototypes.h:427",
+        "src/nano.c:943",
+        "src/nano.c:959"
+      ],
+      "handle_hupterm": [
+        "src/prototypes.h:425",
+        "src/nano.c:920",
+        "src/nano.c:952"
+      ],
+      "handle_sigwinch": [
+        "src/prototypes.h:436",
+        "src/nano.c:901",
+        "src/nano.c:1037"
+      ],
+      "install_handler_for_Ctrl_C": [
+        "src/prototypes.h:420",
+        "src/files.c:464",
+        "src/files.c:862",
+        "src/files.c:1801",
+        "src/nano.c:820",
+        "src/nano.c:877"
+      ],
+      "make_a_note": [
+        "src/nano.c:814",
+        "src/nano.c:826"
+      ],
+      "resized_for_browser": [
+        "src/prototypes.h:27",
+        "src/browser.c:425",
+        "src/browser.c:655",
+        "src/global.c:35",
+        "src/nano.c:1041"
+      ],
+      "restore_handler_for_Ctrl_C": [
+        "src/prototypes.h:421",
+        "src/files.c:468",
+        "src/files.c:869",
+        "src/files.c:1810",
+        "src/nano.c:832",
+        "src/nano.c:887"
+      ],
+      "set_up_signal_handlers": [
+        "src/nano.c:908",
+        "src/nano.c:2445"
+      ],
+      "set_up_sigwinch_handler": [
+        "src/nano.c:896",
+        "src/nano.c:2157"
+      ],
+      "suspend_nano": [
+        "src/prototypes.h:429",
+        "src/nano.c:967",
+        "src/nano.c:995"
+      ],
+      "the_window_resized": [
+        "src/prototypes.h:26",
+        "src/global.c:33",
+        "src/nano.c:1011",
+        "src/nano.c:1040",
+        "src/nano.c:1048",
+        "src/search.c:230",
+        "src/search.c:289",
+        "src/winio.c:221",
+        "src/winio.c:223"
+      ]
+    },
+    "inactive": {
+      "block_sigwinch": [
+        "src/text.c:2159",
+        "src/text.c:2161",
+        "src/text.c:2463",
+        "src/text.c:2481",
+        "src/text.c:2698",
+        "src/text.c:2717"
+      ],
+      "cancel_the_command": [
+        "src/files.c:1097"
+      ],
+      "continue_nano": [
+        "src/nano.c:934"
+      ],
+      "enable_kb_interrupt": [
+        "src/files.c:1094"
+      ],
+      "suspend_nano": [
+        "src/nano.c:929"
+      ],
+      "the_window_resized": [
+        "src/text.c:2172"
+      ]
+    }
+  },
+  "guards": {
+    "src/files.c:940": "#ifdef SIGKILL",
+    "src/nano.c:1025": "#ifdef SIGWINCH",
+    "src/nano.c:898": "#ifdef SIGWINCH",
+    "src/nano.c:915": "#ifdef SIGQUIT",
+    "src/nano.c:921": "#ifdef SIGHUP",
+    "src/nano.c:926": "#if defined(SIGTSTP) && !defined(NANO_TINY)",
+    "src/nano.c:932": "#ifdef SIGCONT",
+    "src/nano.c:983": "#ifdef SIGSTOP"
+  },
+  "inactive": {
+    "SIGCONT": [
+      "src/nano.c:935"
+    ],
+    "SIGHUP": [
+      "src/nano.c:922"
+    ],
+    "SIGINT": [
+      "src/files.c:1099",
+      "src/files.c:1135"
+    ],
+    "SIGKILL": [
+      "src/files.c:942",
+      "src/files.c:944"
+    ],
+    "SIGQUIT": [
+      "src/nano.c:916"
+    ],
+    "SIGSTOP": [
+      "src/nano.c:985"
+    ],
+    "SIGTSTP": [
+      "src/nano.c:930"
+    ],
+    "kill": [
+      "src/files.c:942",
+      "src/files.c:944",
+      "src/nano.c:985"
+    ],
+    "sa_flags": [
+      "src/files.c:1098"
+    ],
+    "sa_handler": [
+      "src/files.c:1097",
+      "src/nano.c:929",
+      "src/nano.c:934"
+    ],
+    "sa_mask": [
+      "src/nano.c:928",
+      "src/nano.c:933"
+    ],
+    "sigaction": [
+      "src/files.c:1099",
+      "src/files.c:1135",
+      "src/nano.c:916",
+      "src/nano.c:922",
+      "src/nano.c:930",
+      "src/nano.c:935"
+    ],
+    "sigfillset": [
+      "src/nano.c:928",
+      "src/nano.c:933"
+    ],
+    "struct sigaction": [
+      "src/files.c:978"
+    ]
+  },
+  "includes": [
+    "src/definitions.h:64"
+  ],
+  "members": {
+    "src/browser.c": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b",
+    "src/chars.c": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730",
+    "src/color.c": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a",
+    "src/cut.c": "995700e56931087015afc65c533b24037cc422808a035c2e5118a3fb3e200c13",
+    "src/definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+    "src/files.c": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd",
+    "src/global.c": "198bd507cbc8bc4374be4219d39cb1261c881cfee7652872981311bc40b12b74",
+    "src/help.c": "08e21020bc2bf876cf4caad08af69c948700de0f1c57f0f09649a0b782cbfe67",
+    "src/history.c": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5",
+    "src/move.c": "8a884cd3449a05d51b4b30df4c3ebff154c8d3075cf3ff5ec9cb17791048cd6a",
+    "src/nano.c": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783",
+    "src/prompt.c": "734674c4706a2047f66d92084748b3ca8e0613eaf08d1682bbaac86cad90f26d",
+    "src/prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+    "src/rcfile.c": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18",
+    "src/search.c": "30df8520afea9c4a084904fe8cd76031a74f3e7c281ab4873f169b6b58d00535",
+    "src/text.c": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38",
+    "src/utils.c": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55",
+    "src/winio.c": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8"
+  },
+  "references": {
+    "src/files.c:1097": "newaction.sa_handler = cancel_the_command;",
+    "src/files.c:1098": "newaction.sa_flags = 0;",
+    "src/files.c:1099": "sigaction(SIGINT, &newaction, &oldaction);",
+    "src/files.c:1135": "sigaction(SIGINT, &oldaction, NULL);",
+    "src/files.c:942": "kill(pid_of_command, SIGKILL);",
+    "src/files.c:944": "kill(pid_of_sender, SIGKILL);",
+    "src/files.c:978": "struct sigaction oldaction, newaction = {{0}};",
+    "src/global.c:33": "volatile sig_atomic_t the_window_resized = FALSE;",
+    "src/global.c:35": "volatile sig_atomic_t resized_for_browser = FALSE;",
+    "src/nano.c:1026": "sigset_t winch;",
+    "src/nano.c:1028": "sigemptyset(&winch);",
+    "src/nano.c:1029": "sigaddset(&winch, SIGWINCH);",
+    "src/nano.c:1030": "sigprocmask(blockit ? SIG_BLOCK : SIG_UNBLOCK, &winch, NULL);",
+    "src/nano.c:63": "static struct sigaction oldaction, newaction;",
+    "src/nano.c:826": "newaction.sa_handler = make_a_note;",
+    "src/nano.c:827": "newaction.sa_flags = 0;",
+    "src/nano.c:828": "sigaction(SIGINT, &newaction, &oldaction);",
+    "src/nano.c:834": "sigaction(SIGINT, &oldaction, NULL);",
+    "src/nano.c:899": "struct sigaction deed = {{0}};",
+    "src/nano.c:901": "deed.sa_handler = handle_sigwinch;",
+    "src/nano.c:902": "sigaction(SIGWINCH, &deed, NULL);",
+    "src/nano.c:910": "struct sigaction deed = {{0}};",
+    "src/nano.c:913": "deed.sa_handler = SIG_IGN;",
+    "src/nano.c:914": "sigaction(SIGINT, &deed, NULL);",
+    "src/nano.c:916": "sigaction(SIGQUIT, &deed, NULL);",
+    "src/nano.c:920": "deed.sa_handler = handle_hupterm;",
+    "src/nano.c:922": "sigaction(SIGHUP, &deed, NULL);",
+    "src/nano.c:924": "sigaction(SIGTERM, &deed, NULL);",
+    "src/nano.c:928": "sigfillset(&deed.sa_mask);",
+    "src/nano.c:929": "deed.sa_handler = suspend_nano;",
+    "src/nano.c:930": "sigaction(SIGTSTP, &deed, NULL);",
+    "src/nano.c:933": "sigfillset(&deed.sa_mask);",
+    "src/nano.c:934": "deed.sa_handler = continue_nano;",
+    "src/nano.c:935": "sigaction(SIGCONT, &deed, NULL);",
+    "src/nano.c:943": "deed.sa_handler = handle_crash;",
+    "src/nano.c:944": "deed.sa_flags |= SA_RESETHAND;",
+    "src/nano.c:945": "sigaction(SIGSEGV, &deed, NULL);",
+    "src/nano.c:946": "sigaction(SIGABRT, &deed, NULL);",
+    "src/nano.c:985": "kill(0, SIGSTOP);",
+    "src/prototypes.h:26": "extern volatile sig_atomic_t the_window_resized;",
+    "src/prototypes.h:27": "extern volatile sig_atomic_t resized_for_browser;"
+  },
+  "switches": {
+    "ANKA_NANO_CONFIGURATION_AUDIT": "1",
+    "A_ITALIC": "1024",
+    "F_GETFL": "1",
+    "F_SETFL": "2",
+    "HAVE_CONFIG_H": "1",
+    "KEY_EOL": "269",
+    "KEY_RESIZE": "276",
+    "KEY_SDOWN": "281",
+    "KEY_SEND": "282",
+    "KEY_SF": "283",
+    "KEY_SHOME": "284",
+    "KEY_SNEXT": "287",
+    "KEY_SPREVIOUS": "288",
+    "KEY_SR": "289",
+    "KEY_SUP": "292",
+    "NCURSES_MOUSE_VERSION": "2",
+    "SIGINT": "1",
+    "SIGTERM": "3",
+    "SIGWINCH": "2",
+    "SIG_BLOCK": "1",
+    "SIG_SETMASK": "3",
+    "SIG_UNBLOCK": "2"
+  }
+}

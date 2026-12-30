@@ -1,0 +1,529 @@
+import "anka110_nano_signals_core.kleis"
+
+example "TC193 nano_signals begin 0 0 0" {
+ assert(¬ns_begin(cf_no(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals live 0 0 0 0" {
+ assert(¬ns_live(cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals live 0 1 0 0" {
+ assert(¬ns_live(cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals start 0 0 0 0" {
+ assert(¬ns_start(cf_no(),cf_u(0),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals start 0 63 0 0" {
+ assert(¬ns_start(cf_no(),cf_u(63),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals start 0 64 0 0" {
+ assert(¬ns_start(cf_no(),cf_u(64),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals start 0 65 0 0" {
+ assert(¬ns_start(cf_no(),cf_u(65),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals begin 0 0 1" {
+ assert(¬ns_begin(cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals live 0 0 0 1" {
+ assert(¬ns_live(cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals live 0 1 0 1" {
+ assert(¬ns_live(cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals start 0 0 0 1" {
+ assert(¬ns_start(cf_no(),cf_u(0),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals start 0 63 0 1" {
+ assert(¬ns_start(cf_no(),cf_u(63),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals start 0 64 0 1" {
+ assert(¬ns_start(cf_no(),cf_u(64),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals start 0 65 0 1" {
+ assert(¬ns_start(cf_no(),cf_u(65),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals begin 0 1 0" {
+ assert(¬ns_begin(cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals live 0 0 1 0" {
+ assert(¬ns_live(cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals live 0 1 1 0" {
+ assert(¬ns_live(cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals start 0 0 1 0" {
+ assert(¬ns_start(cf_no(),cf_u(0),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals start 0 63 1 0" {
+ assert(¬ns_start(cf_no(),cf_u(63),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals start 0 64 1 0" {
+ assert(¬ns_start(cf_no(),cf_u(64),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals start 0 65 1 0" {
+ assert(¬ns_start(cf_no(),cf_u(65),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals begin 0 1 1" {
+ assert(ns_begin(cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals live 0 0 1 1" {
+ assert(¬ns_live(cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals live 0 1 1 1" {
+ assert(ns_live(cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals start 0 0 1 1" {
+ assert(¬ns_start(cf_no(),cf_u(0),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals start 0 63 1 1" {
+ assert(¬ns_start(cf_no(),cf_u(63),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals start 0 64 1 1" {
+ assert(¬ns_start(cf_no(),cf_u(64),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals start 0 65 1 1" {
+ assert(¬ns_start(cf_no(),cf_u(65),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals begin 1 0 0" {
+ assert(¬ns_begin(cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals live 1 0 0 0" {
+ assert(ns_live(cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals live 1 1 0 0" {
+ assert(ns_live(cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals start 1 0 0 0" {
+ assert(¬ns_start(cf_yes(),cf_u(0),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals start 1 63 0 0" {
+ assert(¬ns_start(cf_yes(),cf_u(63),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals start 1 64 0 0" {
+ assert(¬ns_start(cf_yes(),cf_u(64),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals start 1 65 0 0" {
+ assert(¬ns_start(cf_yes(),cf_u(65),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals begin 1 0 1" {
+ assert(¬ns_begin(cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals live 1 0 0 1" {
+ assert(¬ns_live(cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals live 1 1 0 1" {
+ assert(ns_live(cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals start 1 0 0 1" {
+ assert(¬ns_start(cf_yes(),cf_u(0),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals start 1 63 0 1" {
+ assert(¬ns_start(cf_yes(),cf_u(63),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals start 1 64 0 1" {
+ assert(¬ns_start(cf_yes(),cf_u(64),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals start 1 65 0 1" {
+ assert(¬ns_start(cf_yes(),cf_u(65),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals begin 1 1 0" {
+ assert(¬ns_begin(cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals live 1 0 1 0" {
+ assert(ns_live(cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals live 1 1 1 0" {
+ assert(ns_live(cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals start 1 0 1 0" {
+ assert(¬ns_start(cf_yes(),cf_u(0),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals start 1 63 1 0" {
+ assert(¬ns_start(cf_yes(),cf_u(63),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals start 1 64 1 0" {
+ assert(¬ns_start(cf_yes(),cf_u(64),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals start 1 65 1 0" {
+ assert(¬ns_start(cf_yes(),cf_u(65),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals begin 1 1 1" {
+ assert(¬ns_begin(cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals live 1 0 1 1" {
+ assert(¬ns_live(cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals live 1 1 1 1" {
+ assert(ns_live(cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals start 1 0 1 1" {
+ assert(¬ns_start(cf_yes(),cf_u(0),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals start 1 63 1 1" {
+ assert(¬ns_start(cf_yes(),cf_u(63),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals start 1 64 1 1" {
+ assert(ns_start(cf_yes(),cf_u(64),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals start 1 65 1 1" {
+ assert(¬ns_start(cf_yes(),cf_u(65),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 0 0 0 0 0" {
+ assert(¬ns_resize(cf_no(),cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 0 0 0 0 0" {
+ assert(¬ns_terminal(cf_no(),cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals resize 0 0 0 0 1" {
+ assert(¬ns_resize(cf_no(),cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 0 0 0 0 1" {
+ assert(¬ns_terminal(cf_no(),cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 0 0 0 1 0" {
+ assert(ns_resize(cf_no(),cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 0 0 0 1 0" {
+ assert(¬ns_terminal(cf_no(),cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals resize 0 0 0 1 1" {
+ assert(ns_resize(cf_no(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 0 0 0 1 1" {
+ assert(¬ns_terminal(cf_no(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 0 0 1 0 0" {
+ assert(¬ns_resize(cf_no(),cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 0 0 1 0 0" {
+ assert(¬ns_terminal(cf_no(),cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals resize 0 0 1 0 1" {
+ assert(¬ns_resize(cf_no(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 0 0 1 0 1" {
+ assert(¬ns_terminal(cf_no(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 0 0 1 1 0" {
+ assert(ns_resize(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 0 0 1 1 0" {
+ assert(¬ns_terminal(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals resize 0 0 1 1 1" {
+ assert(ns_resize(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 0 0 1 1 1" {
+ assert(¬ns_terminal(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 0 1 0 0 0" {
+ assert(¬ns_resize(cf_no(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 0 1 0 0 0" {
+ assert(¬ns_terminal(cf_no(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals resize 0 1 0 0 1" {
+ assert(¬ns_resize(cf_no(),cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 0 1 0 0 1" {
+ assert(¬ns_terminal(cf_no(),cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 0 1 0 1 0" {
+ assert(ns_resize(cf_no(),cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 0 1 0 1 0" {
+ assert(¬ns_terminal(cf_no(),cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals resize 0 1 0 1 1" {
+ assert(ns_resize(cf_no(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 0 1 0 1 1" {
+ assert(¬ns_terminal(cf_no(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 0 1 1 0 0" {
+ assert(¬ns_resize(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 0 1 1 0 0" {
+ assert(¬ns_terminal(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals resize 0 1 1 0 1" {
+ assert(¬ns_resize(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 0 1 1 0 1" {
+ assert(¬ns_terminal(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 0 1 1 1 0" {
+ assert(ns_resize(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 0 1 1 1 0" {
+ assert(¬ns_terminal(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals resize 0 1 1 1 1" {
+ assert(ns_resize(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 0 1 1 1 1" {
+ assert(¬ns_terminal(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 1 0 0 0 0" {
+ assert(¬ns_resize(cf_yes(),cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 1 0 0 0 0" {
+ assert(¬ns_terminal(cf_yes(),cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals resize 1 0 0 0 1" {
+ assert(¬ns_resize(cf_yes(),cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 1 0 0 0 1" {
+ assert(¬ns_terminal(cf_yes(),cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 1 0 0 1 0" {
+ assert(ns_resize(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 1 0 0 1 0" {
+ assert(¬ns_terminal(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals resize 1 0 0 1 1" {
+ assert(ns_resize(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 1 0 0 1 1" {
+ assert(¬ns_terminal(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 1 0 1 0 0" {
+ assert(¬ns_resize(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 1 0 1 0 0" {
+ assert(¬ns_terminal(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals resize 1 0 1 0 1" {
+ assert(¬ns_resize(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 1 0 1 0 1" {
+ assert(¬ns_terminal(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 1 0 1 1 0" {
+ assert(ns_resize(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 1 0 1 1 0" {
+ assert(¬ns_terminal(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals resize 1 0 1 1 1" {
+ assert(ns_resize(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 1 0 1 1 1" {
+ assert(¬ns_terminal(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 1 1 0 0 0" {
+ assert(¬ns_resize(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 1 1 0 0 0" {
+ assert(¬ns_terminal(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals resize 1 1 0 0 1" {
+ assert(¬ns_resize(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 1 1 0 0 1" {
+ assert(¬ns_terminal(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 1 1 0 1 0" {
+ assert(ns_resize(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 1 1 0 1 0" {
+ assert(¬ns_terminal(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals resize 1 1 0 1 1" {
+ assert(ns_resize(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 1 1 0 1 1" {
+ assert(¬ns_terminal(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 1 1 1 0 0" {
+ assert(¬ns_resize(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 1 1 1 0 0" {
+ assert(ns_terminal(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC193 nano_signals resize 1 1 1 0 1" {
+ assert(ns_resize(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 1 1 1 0 1" {
+ assert(¬ns_terminal(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC193 nano_signals resize 1 1 1 1 0" {
+ assert(¬ns_resize(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals terminal 1 1 1 1 0" {
+ assert(¬ns_terminal(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC193 nano_signals resize 1 1 1 1 1" {
+ assert(ns_resize(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals terminal 1 1 1 1 1" {
+ assert(¬ns_terminal(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC193 nano_signals callback 0 0" {
+ assert(¬ns_callback(cf_u(0),cf_no()))
+}
+
+example "TC193 nano_signals callback 0 1" {
+ assert(¬ns_callback(cf_u(0),cf_yes()))
+}
+
+example "TC193 nano_signals callback 1 0" {
+ assert(¬ns_callback(cf_u(1),cf_no()))
+}
+
+example "TC193 nano_signals callback 1 1" {
+ assert(ns_callback(cf_u(1),cf_yes()))
+}
+
+example "TC193 nano_signals callback 2 0" {
+ assert(¬ns_callback(cf_u(2),cf_no()))
+}
+
+example "TC193 nano_signals callback 2 1" {
+ assert(ns_callback(cf_u(2),cf_yes()))
+}
+
+example "TC193 nano_signals callback 3 0" {
+ assert(¬ns_callback(cf_u(3),cf_no()))
+}
+
+example "TC193 nano_signals callback 3 1" {
+ assert(ns_callback(cf_u(3),cf_yes()))
+}
+
+example "TC193 nano_signals callback 4 0" {
+ assert(¬ns_callback(cf_u(4),cf_no()))
+}
+
+example "TC193 nano_signals callback 4 1" {
+ assert(¬ns_callback(cf_u(4),cf_yes()))
+}
+
+example "TC193 nano_signals callback 255 0" {
+ assert(¬ns_callback(cf_u(255),cf_no()))
+}
+
+example "TC193 nano_signals callback 255 1" {
+ assert(¬ns_callback(cf_u(255),cf_yes()))
+}
