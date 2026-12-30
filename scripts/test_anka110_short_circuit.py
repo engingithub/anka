@@ -13,6 +13,7 @@ import unittest
 from test_anka110_compiler_comments import function
 from test_anka110_bootstrap_tables import native_memory,header,BASE
 from anka_compiler_policy import selected as compiler_policy
+from anka_regex_audit import selected_policy
 
 ROOT=Path(__file__).resolve().parents[1]
 COMPILER=ROOT/'userspace/system/compiler'
@@ -254,7 +255,9 @@ word tc_sealed(void){return sealed;}
         """
         self.reset()
         policy=compiler_policy()
-        words=header(policy['bootstrap_functions'],policy['bootstrap_fixups'],structures=(1048576,131056,4095,2048,64),
+        shapes=selected_policy('ANKA_STRUCTURES_CONFIG','structures.conf')
+        words=header(policy['bootstrap_functions'],policy['bootstrap_fixups'],
+            structures=tuple(shapes[k] for k in ('object_bytes','frame_bytes','array_elements','shape_records','nesting')),
             counts=tuple(policy[k] for k in ('bootstrap_aliases','bootstrap_locals','bootstrap_enums')))
         table=(73728+policy['producer_output_bytes']+4095)&~4095
         source_at=(table+max(words[2],policy['bootstrap_table_bytes'])+4095)&~4095
@@ -286,15 +289,18 @@ word tc_sealed(void){return sealed;}
             base=table+i*80
             start,length,entry,defined=[self.lib.tc_get(base+j*8) for j in range(4)]
             if defined==1:names[source[start:start+length].decode()]=by_entry[entry-112]
+        # The frame manifest includes generated temporaries. The named-local
+        # directory is a separate parser resource.
+        self.assertEqual(len(names), count)
+        self.assertLessEqual(len(names), policy['bootstrap_functions'])
+        self.assertLessEqual(max(names.values()), shapes['compiler_live_locals'])
         return names
 
     def test_recursive_parser_frame_stays_small(self):
         frames=self.producer_frames()
         # The first laptop failure used 419 locals in every active q47 frame.
         # Eager lowering has no recursive parse call and need not stay live.
-        self.assertLessEqual(frames['q47'],2048)  # selected named-local table capacity
-        self.assertLessEqual(max(frames.values()),2048)
-        self.assertLessEqual(len(frames),256)  # TC135 includes aggregate helpers and checked scaled offsets.
+        self.assertLessEqual(frames['q47'],compiler_policy()['bootstrap_locals'])
         self.assertLessEqual(frames['qfile'],128)
 
     def test_eager_binary_helper_keeps_scalar_ops_and_type_rejections(self):

@@ -1,0 +1,14 @@
+// TC174. The TC134 decoder supplies the ordinary literal payload in bytes.
+// Grammar and decoding are premises. No array decay or pointer authority.
+import "anka110_strings_lowering_core.kleis"
+data SZResult = SZReject | SZSizeT(bytes : BitVec64)
+define sz_syntax(profile : LLProfile,prefix : BitVec64,decoded : Bool,whole : Bool,opens : BitVec64,closes : BitVec64) =
+ ll_profile(profile) ∧ ll_prefix(prefix) ∧ decoded ∧ whole ∧ opens=closes
+define sz_room(payload : BitVec64,elements : BitVec64,bytes : BitVec64) =
+ st_literal_fits(payload,elements) ∧ st_literal_fits(payload,bytes)
+define sz_budget(groups : BitVec64,depth : BitVec64,cap : BitVec64,work : BitVec64,allowance : BitVec64) =
+ st_span(depth,groups,cap) ∧ bvult(work,allowance)
+define sz_fold(valid : Bool,budget : Bool,payload : BitVec64,elements : BitVec64,bytes : BitVec64) =
+ if valid ∧ budget ∧ sz_room(payload,elements,bytes) then SZSizeT(ll_sizeof(payload)) else SZReject
+define sz_join(a : BitVec64,b : BitVec64,limit : BitVec64) =
+ if st_concat_fits(a,b,limit) then SZSizeT(st_concat_extent(a,b)) else SZReject

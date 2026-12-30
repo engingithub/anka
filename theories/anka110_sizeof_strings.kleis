@@ -1,0 +1,150 @@
+import "anka110_sizeof_strings_core.kleis"
+define sz_value(n : BitVec64) = sz_fold(st_yes(),st_yes(),n,st_limit(),st_limit())
+
+example "TC174 sizeof_strings Stage3 bare" {
+ assert(sz_syntax(LLStage3,st_u(0),st_yes(),st_yes(),st_u(0),st_u(0)))
+}
+
+example "TC174 sizeof_strings Stage3 grouped" {
+ assert(sz_syntax(LLStage3,st_u(0),st_yes(),st_yes(),st_u(3),st_u(3)))
+}
+
+example "TC174 sizeof_strings Stage3 prefix" {
+ assert(¬sz_syntax(LLStage3,st_u(1),st_yes(),st_yes(),st_u(0),st_u(0)))
+}
+
+example "TC174 sizeof_strings Stage3 invalid escape" {
+ assert(¬sz_syntax(LLStage3,st_u(0),st_no(),st_yes(),st_u(1),st_u(1)))
+}
+
+example "TC174 sizeof_strings Stage3 expression" {
+ assert(¬sz_syntax(LLStage3,st_u(0),st_yes(),st_no(),st_u(0),st_u(0)))
+}
+
+example "TC174 sizeof_strings Stage3 unbalanced" {
+ assert(¬sz_syntax(LLStage3,st_u(0),st_yes(),st_yes(),st_u(2),st_u(1)))
+}
+
+example "TC174 sizeof_strings ABI2 bare" {
+ assert(sz_syntax(LLABI2,st_u(0),st_yes(),st_yes(),st_u(0),st_u(0)))
+}
+
+example "TC174 sizeof_strings ABI2 grouped" {
+ assert(sz_syntax(LLABI2,st_u(0),st_yes(),st_yes(),st_u(3),st_u(3)))
+}
+
+example "TC174 sizeof_strings ABI2 prefix" {
+ assert(¬sz_syntax(LLABI2,st_u(1),st_yes(),st_yes(),st_u(0),st_u(0)))
+}
+
+example "TC174 sizeof_strings ABI2 invalid escape" {
+ assert(¬sz_syntax(LLABI2,st_u(0),st_no(),st_yes(),st_u(1),st_u(1)))
+}
+
+example "TC174 sizeof_strings ABI2 expression" {
+ assert(¬sz_syntax(LLABI2,st_u(0),st_yes(),st_no(),st_u(0),st_u(0)))
+}
+
+example "TC174 sizeof_strings ABI2 unbalanced" {
+ assert(¬sz_syntax(LLABI2,st_u(0),st_yes(),st_yes(),st_u(2),st_u(1)))
+}
+
+example "TC174 sizeof_strings empty" {
+ assert(sz_value(st_u(0))=SZSizeT(st_u(1)))
+}
+
+example "TC174 sizeof_strings embedded zero" {
+ assert(sz_value(st_u(3))=SZSizeT(st_u(4)))
+}
+
+example "TC174 sizeof_strings GNU Success" {
+ assert(sz_value(st_u(7))=SZSizeT(st_u(8)))
+}
+
+example "TC174 sizeof_strings UTF8 pair" {
+ assert(sz_value(st_u(2))=SZSizeT(st_u(3)))
+}
+
+example "TC174 sizeof_strings above packed expression" {
+ assert(sz_value(st_u(65535))=SZSizeT(st_u(65536)))
+}
+
+example "TC174 sizeof_strings larger policy" {
+ assert(sz_value(st_u(65536))=SZSizeT(st_u(65537)))
+}
+
+example "TC174 sizeof_strings no decay" {
+ assert(¬ll_decays(LLSizeof))
+}
+
+example "TC174 sizeof_strings terminal zero" {
+ assert(∀ n : BitVec64 . st_literal_fits(n,st_limit()) → bvugt(ll_sizeof(n),n))
+}
+
+example "TC174 sizeof_strings invalid syntax" {
+ assert(sz_fold(st_no(),st_yes(),st_u(3),st_u(4),st_u(4))=SZReject)
+}
+
+example "TC174 sizeof_strings exhausted" {
+ assert(sz_fold(st_yes(),st_no(),st_u(3),st_u(4),st_u(4))=SZReject)
+}
+
+example "TC174 sizeof_strings no wrap" {
+ assert(sz_value(st_max())=SZReject)
+}
+
+example "TC174 sizeof_strings host range" {
+ assert(sz_value(st_limit())=SZReject)
+}
+
+example "TC174 sizeof_strings joined tokens" {
+ assert(sz_join(st_u(2),st_u(1),st_u(4))=SZSizeT(st_u(4)))
+}
+
+example "TC174 sizeof_strings empty joined" {
+ assert(sz_join(st_u(0),st_u(0),st_u(1))=SZSizeT(st_u(1)))
+}
+
+example "TC174 sizeof_strings joined over" {
+ assert(sz_join(st_u(2),st_u(1),st_u(3))=SZReject)
+}
+
+example "TC174 sizeof_strings joined wrap" {
+ assert(sz_join(st_u(2),st_max(),st_limit())=SZReject)
+}
+
+example "TC174 sizeof_strings message index" {
+ assert(bvadd(ll_sizeof(st_u(7)),ll_sizeof(st_u(8)))=st_u(17))
+}
+
+example "TC174 sizeof_strings exact" {
+ assert(sz_room(st_u(7),st_u(8),st_u(8)))
+}
+
+example "TC174 sizeof_strings elements" {
+ assert(¬sz_room(st_u(7),st_u(7),st_u(8)))
+}
+
+example "TC174 sizeof_strings bytes" {
+ assert(¬sz_room(st_u(7),st_u(8),st_u(7)))
+}
+
+example "TC174 sizeof_strings zero budget" {
+ assert(¬sz_room(st_u(0),st_u(0),st_u(1)))
+}
+
+example "TC174 sizeof_strings depth exact" {
+ assert(sz_budget(st_u(3),st_u(1),st_u(4),st_u(9),st_u(10)))
+}
+
+example "TC174 sizeof_strings depth short" {
+ assert(¬sz_budget(st_u(3),st_u(1),st_u(3),st_u(9),st_u(10)))
+}
+
+example "TC174 sizeof_strings work short" {
+ assert(¬sz_budget(st_u(3),st_u(1),st_u(4),st_u(10),st_u(10)))
+}
+
+example "TC174 sizeof_strings depth wrap" {
+ assert(¬sz_budget(st_u(18446744073709551615),st_u(1),st_u(4),st_u(0),st_u(1)))
+}

@@ -92,6 +92,14 @@ and byte budgets use the selected structures profile. Formal and native
 checks passed. The laptop verified the exact CC2 fixed point and all 46
 cases on both Stage3 and ABI2.
 
+[TC174](../../../docs/TC174-sizeof-strings.md) folds `sizeof "text"` and
+grouped or adjacent ordinary strings in integer constant expressions.
+Both paths count decoded bytes plus one terminator without emitting the
+literal. The selected structures and compiler-run profiles govern capacity.
+ABI2 now needs at least 257 bootstrap function entries. The laptop
+verified the exact CC2 fixed point and all 49 TC174 cases on Stage3
+and ABI2 with `--guest-only`.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
 declaration and initializer forms, broader standard headers,

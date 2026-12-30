@@ -4,7 +4,7 @@ use crate::anka64::compiler_adapter::producer::PreparedProducer;
 use crate::anka64::os::{ProcessResult, compiler_retry::service::RebuildService};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(super) enum Outcome { Exit, Fault, CompileReject, LinkReject }
+pub(super) enum Outcome { Exit, Fault, PreprocessReject(u64), CompileReject, LinkReject }
 use self::Outcome::*;
 
 pub(super) type Case = (&'static str, Outcome, &'static [&'static [u8]]);
@@ -80,6 +80,13 @@ pub(super) fn run_cases(suite: &str, debug_label: &'static str, cases: &[Case], 
         for &source in sources {
             let before = store.epoch();
             let result = store.compile_module(before, &lineage, &bundle(source), Some(&exec), Some(&auth));
+            if let PreprocessReject(code) = outcome {
+                assert!(matches!(&result,
+                    Err(CompilerAdapterError::Preprocess(AnkaPreprocessError::PreprocessorRejected(n)))
+                        if *n == code), "{label}: {result:?}");
+                assert_eq!(store.epoch(), before);
+                break;
+            }
             if outcome == CompileReject {
                 assert!(result.is_err(), "{label}");
                 assert_eq!(store.epoch(), before);
@@ -87,7 +94,7 @@ pub(super) fn run_cases(suite: &str, debug_label: &'static str, cases: &[Case], 
             }
             epochs.push(result.unwrap());
         }
-        if outcome == CompileReject { continue; }
+        if matches!(outcome, CompileReject | PreprocessReject(_)) { continue; }
         assert!(store.freeze_modules(&[epochs[0], epochs[0]]).is_err());
         for _ in 0..(if epochs.len() > 1 { 2 } else { 1 }) {
             let before = store.epoch();
@@ -118,9 +125,15 @@ pub(super) fn run_cases(suite: &str, debug_label: &'static str, cases: &[Case], 
                 service.storage_counts("before submit").unwrap();
             }
             let before = service.kernel.compiler_publication_epoch();
-            let job = service.submit(&bundle(source), run.application_output_bytes as u64,
-                run.compile_dispatches as u64, &exec, &auth)
-                .unwrap_or_else(|e| panic!("{suite} {label} submit module {}/{}: {e:?}", index + 1, sources.len()));
+            let submission = service.submit(&bundle(source), run.application_output_bytes as u64,
+                run.compile_dispatches as u64, &exec, &auth);
+            // Preprocessing runs synchronously, before a pollable job exists.
+            if let PreprocessReject(code) = outcome {
+                assert_eq!(submission.unwrap_err(), format!("Preprocess(PreprocessorRejected({code}))"), "{label}");
+                assert_eq!(service.kernel.compiler_publication_epoch(), before);
+                break;
+            }
+            let job = submission.unwrap_or_else(|e| panic!("{suite} {label} submit module {}/{}: {e:?}", index + 1, sources.len()));
             let mut debug = crate::anka64::execution_debug::ExecutionDebug::new(debug_label).unwrap();
             let mut polls = 0;
             let result = loop {
@@ -141,7 +154,7 @@ pub(super) fn run_cases(suite: &str, debug_label: &'static str, cases: &[Case], 
             }
             epochs.push(result.unwrap());
         }
-        if outcome != CompileReject {
+        if !matches!(outcome, CompileReject | PreprocessReject(_)) {
             let before = service.kernel.compiler_publication_epoch();
             assert!(service.link(&[epochs[0], epochs[0]], &exec, &auth).is_err());
             assert_eq!(service.kernel.compiler_publication_epoch(), before);

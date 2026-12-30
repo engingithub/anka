@@ -167,9 +167,15 @@ Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
 
+[TC174](TC174-sizeof-strings.md) folds ordinary string literal sizes in
+integer constant expressions. Both paths passed the 49 native cases and
+advanced the GNU regex probe to `abort ()` at `lib/regcomp.c` line 528.
+All 37 Kleis checks passed. The laptop verified the exact CC2 fixed
+point and all 49 cases on both Stage3 and ABI2 with `--guest-only`.
+
 [TC173](TC173-braced-strings.md) supports braced ordinary string literals
-in character array initializers. Both paths pass the GNU message array and
-reach the index expression at `lib/regcomp.c` line 182. Formal and native
+in character array initializers. The TC173 probe passed the GNU message array and
+reached the index expression at `lib/regcomp.c` line 182. Formal and native
 checks passed. The laptop verified the exact CC2 fixed point and all 46
 cases on both Stage3 and ABI2.
 

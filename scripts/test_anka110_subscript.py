@@ -338,8 +338,11 @@ class SubscriptChecks(unittest.TestCase):
     def test_stage3_self_source_and_bootstrap_named_locals(self):
         # Exact-source bootstrap must resolve declarations/calls in Stage-3's
         # self-compilation using the active configured named-local reservation.
-        self.stage.reset();words=header(256,4096,structures=(1048576,131056,4095,2048,64))
-        policy=dict(line.split('=',1) for line in (ROOT/'config/compiler-run.conf').read_text().splitlines() if line and not line.startswith('#'))
+        policy=compiler_policy()
+        self.stage.reset()
+        words=header(policy['bootstrap_functions'],policy['bootstrap_fixups'],
+                     structures=(1048576,131056,4095,2048,64),
+                     counts=tuple(policy[k] for k in ('bootstrap_aliases','bootstrap_locals','bootstrap_enums')))
         capacity=int(policy['bootstrap_output_bytes'])
         source=(ROOT/'userspace/system/compiler/ankacc2_stage3.c').read_bytes()
         source_at=73728+capacity;tables_at=(source_at+len(source)+8+4095)&~4095
@@ -355,8 +358,7 @@ class SubscriptChecks(unittest.TestCase):
 
     def test_recursive_frame_and_bootstrap_profile_stay_bounded(self):
         frames=self.stage.producer_frames()
-        self.assertLessEqual(frames['q47'],2048)  # selected named-local table capacity
-        self.assertLessEqual(len(frames),256)
+        self.assertLessEqual(frames['q47'],logic.compiler_policy()['bootstrap_locals'])
         self.assertIn('qindex',frames);self.assertIn('qvalue',frames)
 
 if __name__=='__main__':unittest.main(verbosity=2)

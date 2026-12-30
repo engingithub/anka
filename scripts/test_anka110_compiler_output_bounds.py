@@ -11,9 +11,8 @@ from test_anka110_subscript import AbiCompiler
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = 73728
-APPLICATION_CAPACITY = int(dict(line.split("=",1) for line in (ROOT/"config/compiler-run.conf").read_text().splitlines() if line and not line.startswith("#"))["application_output_bytes"])
-POLICY = {k:int(v) for k,v in (line.split("=",1) for line in
-    (ROOT/"config/compiler-run.conf").read_text().splitlines() if line and not line.startswith("#"))}
+POLICY = logic.compiler_policy()
+APPLICATION_CAPACITY = POLICY["application_output_bytes"]
 BOOTSTRAP_CAPACITY = POLICY["bootstrap_output_bytes"]
 
 
@@ -42,7 +41,7 @@ class OutputBounds(unittest.TestCase):
         source_at = OUT+capacity
         tables_at = (source_at+len(source)+8+4095)&~4095
         self.stage.reset()
-        words = header(256,4096,structures=(1048576,131056,4095,2048,64), counts=(256,2048,named_locals))
+        words = header(POLICY['bootstrap_functions'], POLICY['bootstrap_fixups'], structures=(1048576,131056,4095,2048,64), counts=(256,2048,named_locals))
         for index in (5, 6, 7):
             words[index] += tables_at-BASE
         self.stage.lib.tc_put(73216, tables_at)
@@ -144,7 +143,7 @@ class OutputBounds(unittest.TestCase):
         source = (ROOT/'userspace/system/compiler/ankacc2_abi2.c').read_bytes()
         self.assertLessEqual(len(source)+8, POLICY["producer_source_bytes"])
         frames = self.stage.producer_frames()
-        self.assertLessEqual(len(frames), 256)
+        self.assertLessEqual(len(frames), POLICY['bootstrap_functions'])
         self.assertLessEqual(self.stage.lib.tc_get(49224), POLICY["producer_output_bytes"])
         self.assertEqual(self.stage.lib.tc_sealed(), 1)
 

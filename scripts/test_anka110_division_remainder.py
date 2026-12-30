@@ -173,8 +173,7 @@ class DivisionRemainder(unittest.TestCase):
         # The privileged producer uses trusted construction profile 3. It is
         # word-oriented implementation code, not an ordinary application TU.
         frames=self.stage.producer_frames()
-        self.assertLessEqual(frames['q47'],2048)
-        self.assertLessEqual(len(frames),256)
+        self.assertLessEqual(frames['q47'],logic.compiler_policy()['bootstrap_locals'])
         self.assertNotIn('qdivrem',frames)
 
     def test_cpu_opcode_contract_matches_both_emitters(self):

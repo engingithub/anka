@@ -119,6 +119,7 @@ int qlpeek();
 int qlget();
 int qlput(int out,int at,int byte);
 int qlutf(int out,int at,int c);
+int qszlit();
 int qlscan(int out,int quote);
 int qlliteral(int quote);
 int q14();
@@ -566,6 +567,23 @@ else{if(c<=65535){at=qlput(out,at,224|(c>>12));}
 else{at=qlput(out,at,240|(c>>18));at=qlput(out,at,128|((c>>12)&63));}
 at=qlput(out,at,128|((c>>6)&63));}
 return qlput(out,at,128|(c&63));
+}
+int qszlit(){
+int start=*49152;int depth=*69672;int groups=0;int n=0;int ch=0;
+q4();
+while((q1()==40)&(*49176==0)){
+if(qcfcharge(1)==0){*69672=depth;return 0;}
+groups=groups+1;q2();q4();}
+*69672=depth;
+if(q1()!=34){*49152=start;return 0;}
+n=qlscan(0,34);
+if(*49176!=0){return 0;}
+while((0<groups)&(q1()==41)&(*49176==0)){q2();q4();groups=groups-1;}
+ch=q1();
+if((groups!=0)|(ch==91)|(ch==40)|(ch==46)){*49152=start;return 0;}
+if(qcfcharge(4)==0){return 0;}
+if((qsglimit(2)<=n)|(qsglimit(0)<=n)){q3(13);return 0;}
+q14();return n+1;
 }
 int qlscan(int out,int quote){
 int at=0;int c=0;int d=0;int n=0;int value=0;int width=0;int low=0;int high=0;
@@ -1620,7 +1638,8 @@ j=*49184;
 if(((102<=j)&(j<=106))|(j==86)|(j==87)){if(j==106){value=qcountparse();q37(value);o=12;known=1;}else{if(j==105){o=qneparse();}else{if((102<=j)&(j<=104)){o=qckparse(j-102);}else{q14();at=q47(267);o=qcfupdate(at,21+(j==87),0);}}}}else{
 if(j==56){if(*49576!=0){o=qamake(2,*(*49408+8));}else{o=qlemit(*49408);}ref=1;q14();}
 else{if(j==23){
-t0=0;dt=0;i=1;cp=*49224;ap=*49416;c6=0;sz=0;
+t0=0;dt=0;i=1;cp=*49224;ap=*49416;c6=0;sz=qszlit();if(*49176!=0){return 0;}
+if(sz==0){
 *49424=*49424+1;
 q14();if(*49184==5){t0=1;q14();}
 if(qtstart()==1){
@@ -1633,7 +1652,7 @@ if(t0==1){if(*49184!=6){q3(4);return 0;}q14();}
 sz=q24(dt);if((sz==0)|(*49176!=0)){q3(9);return 0;}
 *49224=cp;*49416=ap;c6=*49400;
 while(c6!=0){if(cp-112<=*(c6+16)){*(c6+16)=0-1;}c6=*c6;}
-*49424=*49424-1;q37(sz*i);o=12;known=1;value=sz*i;
+*49424=*49424-1;}q37(sz*i);o=12;known=1;value=sz*i;
 }
 else{
 if(((53<=j)&(j<=55))|(j==98)|(j==99)|(j==100)|(j==101)){
@@ -3094,11 +3113,14 @@ else{if(j==5){q14();if(qtstart()==1){type=q26();if((qtint(type)==0)|(*49184!=6))
 else{if((j==21)|(j==22)|(j==73)|(j==74)){
 q14();a=qtice(11);type=qtpromote(*49480);
 if(j==22){a=qtfold(22|(type<<8),0,a);}if(j==74){a=(0-1)-a;}if(j==73){a=a==0;type=1;}}
-else{if(j==23){q14();
+else{if(j==23){
+a=qszlit();if(*49176!=0){return 0;}
+if(a==0){q14();
 if(*49184==5){q14();if(qtstart()==1){type=q26();}else{inactive=*49488;*49488=1;qtice(1);*49488=inactive;type=*49480;}
 if(*49184!=6){q3(33);return 0;}q14();}
-else{if(*49184!=4){q3(33);return 0;}type=*49456;q14();}
-a=q24(type);if(a<=0){q3(33);return 0;}type=12;}
+else{if(*49184==23){qtice(11);type=*49480;}else{if(*49184!=4){q3(33);return 0;}type=*49456;q14();}}
+a=q24(type);if(a<=0){q3(33);return 0;}}
+type=12;}
 else{q3(33);return 0;}}}}}}
 while(*49176==0){op=*49184;prec=qtprec(op);if((prec==0)|(prec<floor)){*49480=type;return a;}
 q14();inactive=*49488;if(((op==44)&(a==0))|((op==45)&(a!=0))){*49488=1;}
