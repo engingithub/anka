@@ -1,0 +1,237 @@
+import "anka110_getpid_core.kleis"
+
+example "TC190 getpid request True 42 0 0 0 False False" {
+ assert(gp_request(cf_yes(),cf_u(42),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no()))
+}
+
+example "TC190 getpid request False 42 0 0 0 False False" {
+ assert(¬gp_request(cf_no(),cf_u(42),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no()))
+}
+
+example "TC190 getpid request True 41 0 0 0 False False" {
+ assert(¬gp_request(cf_yes(),cf_u(41),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no()))
+}
+
+example "TC190 getpid request True 42 1 0 0 False False" {
+ assert(¬gp_request(cf_yes(),cf_u(42),cf_u(1),cf_u(0),cf_u(0),cf_no(),cf_no()))
+}
+
+example "TC190 getpid request True 42 0 1 0 False False" {
+ assert(¬gp_request(cf_yes(),cf_u(42),cf_u(0),cf_u(1),cf_u(0),cf_no(),cf_no()))
+}
+
+example "TC190 getpid request True 42 0 0 1 False False" {
+ assert(¬gp_request(cf_yes(),cf_u(42),cf_u(0),cf_u(0),cf_u(1),cf_no(),cf_no()))
+}
+
+example "TC190 getpid request True 42 0 0 0 True False" {
+ assert(¬gp_request(cf_yes(),cf_u(42),cf_u(0),cf_u(0),cf_u(0),cf_yes(),cf_no()))
+}
+
+example "TC190 getpid request True 42 0 0 0 False True" {
+ assert(¬gp_request(cf_yes(),cf_u(42),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_yes()))
+}
+
+example "TC190 getpid reply True 0 0 False" {
+ assert(gp_reply(cf_yes(),cf_u(0),cf_u(0),cf_no()))
+}
+
+example "TC190 getpid reply True 0 1 False" {
+ assert(¬gp_reply(cf_yes(),cf_u(0),cf_u(1),cf_no()))
+}
+
+example "TC190 getpid reply True 0 0 True" {
+ assert(¬gp_reply(cf_yes(),cf_u(0),cf_u(0),cf_yes()))
+}
+
+example "TC190 getpid reply False 0 0 False" {
+ assert(¬gp_reply(cf_no(),cf_u(0),cf_u(0),cf_no()))
+}
+
+example "TC190 getpid assignable 0" {
+ assert(gp_assignable(cf_u(0)))
+}
+
+example "TC190 getpid lock_fits 0" {
+ assert(gp_lock_fits(cf_u(0)))
+}
+
+example "TC190 getpid reply True 1 1 False" {
+ assert(gp_reply(cf_yes(),cf_u(1),cf_u(1),cf_no()))
+}
+
+example "TC190 getpid reply True 1 2 False" {
+ assert(¬gp_reply(cf_yes(),cf_u(1),cf_u(2),cf_no()))
+}
+
+example "TC190 getpid reply True 1 1 True" {
+ assert(¬gp_reply(cf_yes(),cf_u(1),cf_u(1),cf_yes()))
+}
+
+example "TC190 getpid reply False 1 1 False" {
+ assert(¬gp_reply(cf_no(),cf_u(1),cf_u(1),cf_no()))
+}
+
+example "TC190 getpid assignable 1" {
+ assert(gp_assignable(cf_u(1)))
+}
+
+example "TC190 getpid lock_fits 1" {
+ assert(gp_lock_fits(cf_u(1)))
+}
+
+example "TC190 getpid reply True 2 2 False" {
+ assert(gp_reply(cf_yes(),cf_u(2),cf_u(2),cf_no()))
+}
+
+example "TC190 getpid reply True 2 3 False" {
+ assert(¬gp_reply(cf_yes(),cf_u(2),cf_u(3),cf_no()))
+}
+
+example "TC190 getpid reply True 2 2 True" {
+ assert(¬gp_reply(cf_yes(),cf_u(2),cf_u(2),cf_yes()))
+}
+
+example "TC190 getpid reply False 2 2 False" {
+ assert(¬gp_reply(cf_no(),cf_u(2),cf_u(2),cf_no()))
+}
+
+example "TC190 getpid assignable 2" {
+ assert(gp_assignable(cf_u(2)))
+}
+
+example "TC190 getpid lock_fits 2" {
+ assert(gp_lock_fits(cf_u(2)))
+}
+
+example "TC190 getpid reply True 4294967295 4294967295 False" {
+ assert(gp_reply(cf_yes(),cf_u(4294967295),cf_u(4294967295),cf_no()))
+}
+
+example "TC190 getpid reply True 4294967295 4294967296 False" {
+ assert(¬gp_reply(cf_yes(),cf_u(4294967295),cf_u(4294967296),cf_no()))
+}
+
+example "TC190 getpid reply True 4294967295 4294967295 True" {
+ assert(¬gp_reply(cf_yes(),cf_u(4294967295),cf_u(4294967295),cf_yes()))
+}
+
+example "TC190 getpid reply False 4294967295 4294967295 False" {
+ assert(¬gp_reply(cf_no(),cf_u(4294967295),cf_u(4294967295),cf_no()))
+}
+
+example "TC190 getpid assignable 4294967295" {
+ assert(gp_assignable(cf_u(4294967295)))
+}
+
+example "TC190 getpid lock_fits 4294967295" {
+ assert(gp_lock_fits(cf_u(4294967295)))
+}
+
+example "TC190 getpid reply True 4294967296 4294967296 False" {
+ assert(gp_reply(cf_yes(),cf_u(4294967296),cf_u(4294967296),cf_no()))
+}
+
+example "TC190 getpid reply True 4294967296 4294967297 False" {
+ assert(¬gp_reply(cf_yes(),cf_u(4294967296),cf_u(4294967297),cf_no()))
+}
+
+example "TC190 getpid reply True 4294967296 4294967296 True" {
+ assert(¬gp_reply(cf_yes(),cf_u(4294967296),cf_u(4294967296),cf_yes()))
+}
+
+example "TC190 getpid reply False 4294967296 4294967296 False" {
+ assert(¬gp_reply(cf_no(),cf_u(4294967296),cf_u(4294967296),cf_no()))
+}
+
+example "TC190 getpid assignable 4294967296" {
+ assert(gp_assignable(cf_u(4294967296)))
+}
+
+example "TC190 getpid lock_fits 4294967296" {
+ assert(¬gp_lock_fits(cf_u(4294967296)))
+}
+
+example "TC190 getpid reply True 9223372036854775808 9223372036854775808 False" {
+ assert(gp_reply(cf_yes(),bvadd(cf_u(9223372036854775807),cf_u(1)),bvadd(cf_u(9223372036854775807),cf_u(1)),cf_no()))
+}
+
+example "TC190 getpid reply True 9223372036854775808 9223372036854775809 False" {
+ assert(¬gp_reply(cf_yes(),bvadd(cf_u(9223372036854775807),cf_u(1)),bvsub(cf_u(0),cf_u(9223372036854775807)),cf_no()))
+}
+
+example "TC190 getpid reply True 9223372036854775808 9223372036854775808 True" {
+ assert(¬gp_reply(cf_yes(),bvadd(cf_u(9223372036854775807),cf_u(1)),bvadd(cf_u(9223372036854775807),cf_u(1)),cf_yes()))
+}
+
+example "TC190 getpid reply False 9223372036854775808 9223372036854775808 False" {
+ assert(¬gp_reply(cf_no(),bvadd(cf_u(9223372036854775807),cf_u(1)),bvadd(cf_u(9223372036854775807),cf_u(1)),cf_no()))
+}
+
+example "TC190 getpid assignable 9223372036854775808" {
+ assert(gp_assignable(bvadd(cf_u(9223372036854775807),cf_u(1))))
+}
+
+example "TC190 getpid lock_fits 9223372036854775808" {
+ assert(¬gp_lock_fits(bvadd(cf_u(9223372036854775807),cf_u(1))))
+}
+
+example "TC190 getpid reply True 18446744073709551614 18446744073709551614 False" {
+ assert(gp_reply(cf_yes(),bvsub(cf_u(0),cf_u(2)),bvsub(cf_u(0),cf_u(2)),cf_no()))
+}
+
+example "TC190 getpid reply True 18446744073709551614 18446744073709551615 False" {
+ assert(¬gp_reply(cf_yes(),bvsub(cf_u(0),cf_u(2)),bvsub(cf_u(0),cf_u(1)),cf_no()))
+}
+
+example "TC190 getpid reply True 18446744073709551614 18446744073709551614 True" {
+ assert(¬gp_reply(cf_yes(),bvsub(cf_u(0),cf_u(2)),bvsub(cf_u(0),cf_u(2)),cf_yes()))
+}
+
+example "TC190 getpid reply False 18446744073709551614 18446744073709551614 False" {
+ assert(¬gp_reply(cf_no(),bvsub(cf_u(0),cf_u(2)),bvsub(cf_u(0),cf_u(2)),cf_no()))
+}
+
+example "TC190 getpid assignable 18446744073709551614" {
+ assert(gp_assignable(bvsub(cf_u(0),cf_u(2))))
+}
+
+example "TC190 getpid lock_fits 18446744073709551614" {
+ assert(¬gp_lock_fits(bvsub(cf_u(0),cf_u(2))))
+}
+
+example "TC190 getpid assignable 18446744073709551615" {
+ assert(¬gp_assignable(bvsub(cf_u(0),cf_u(1))))
+}
+
+example "TC190 getpid name_fits 0 28" {
+ assert(¬gp_name_fits(cf_u(0),cf_u(28)))
+}
+
+example "TC190 getpid name_fits 1 7" {
+ assert(gp_name_fits(cf_u(1),cf_u(7)))
+}
+
+example "TC190 getpid name_fits 1 6" {
+ assert(¬gp_name_fits(cf_u(1),cf_u(6)))
+}
+
+example "TC190 getpid name_fits 20 26" {
+ assert(gp_name_fits(cf_u(20),cf_u(26)))
+}
+
+example "TC190 getpid name_fits 20 25" {
+ assert(¬gp_name_fits(cf_u(20),cf_u(25)))
+}
+
+example "TC190 getpid name_fits 20 28" {
+ assert(gp_name_fits(cf_u(20),cf_u(28)))
+}
+
+example "TC190 getpid name_fits 21 28" {
+ assert(¬gp_name_fits(cf_u(21),cf_u(28)))
+}
+
+example "TC190 getpid name_fits 18446744073709551615 28" {
+ assert(¬gp_name_fits(bvsub(cf_u(0),cf_u(1)),cf_u(28)))
+}

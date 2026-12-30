@@ -8,6 +8,7 @@ interfaces against Anka64's native protected facilities, not against host libc.
 
 | Source | Scope |
 | --- | --- |
+| [getpid.c](getpid.c) | [TC190 protected process identity](../../docs/TC190-getpid.md) |
 | [exit.c](exit.c) | [TC189 process termination and stream cleanup](../../docs/TC189-exit.md) |
 | [getopt.c](getopt.c) | [TC188 option parsing and protected argument vectors](../../docs/TC188-getopt.md) |
 | [fd.c](fd.c), [stdio.c](stdio.c) | [TC187 nano file descriptors and snapshot truncation](../../docs/TC187-fd.md) |

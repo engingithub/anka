@@ -601,4 +601,7 @@ mod fd_tests;
 mod exit_tests;
 
 #[cfg(test)]
+mod getpid_tests;
+
+#[cfg(test)]
 mod getopt_tests;

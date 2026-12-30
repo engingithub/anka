@@ -87,6 +87,8 @@ pub const SYS_REALLOC:u64=39;
 pub const SYS_ALLOC_LAYOUT:u64=40;
 /// Protected, zero-argument, non-returning self-termination.
 pub const SYS_ABORT: u64 = 41;
+/// Protected query for the issuing process's numeric identity only.
+pub const SYS_GETPID: u64 = 42;
 pub const SYS_MALLOC: u64 = 21;
 pub const SYS_FREE: u64 = 22;
 pub const SYS_READ_BYTES: u64 = 20; // protected R2/R3 destination, R4 capacity
@@ -228,6 +230,12 @@ pub struct OwnedResources {
 // ───────────────────────────────────────────────────────────────────
 // Result encoding (Rule 28: one authoritative encoder per ABI)
 // ───────────────────────────────────────────────────────────────────
+
+// The C syscall builtin supplies R0..R3. R4 and above are caller temporaries.
+fn getpid_request(words: &[u64; 16], kinds: &[Option<super::scoped_pointers::ScopedPointer>; 6]) -> bool {
+    words[0] == SYS_GETPID && words[1..4].iter().all(|&word| word == 0)
+        && kinds[..2].iter().all(Option::is_none)
+}
 
 // Called only with the verified saved image of the issuing protected process.
 // R0..R5 form three pairs. No argument or pointer authority is accepted.
@@ -2910,6 +2918,11 @@ impl Kernel {
                 self.finish_process(idx, ProcessResult::ProtectionFault); return;
             };
             match words[R0 as usize] {
+                SYS_GETPID if getpid_request(&words, &kinds) => {
+                    let pid = self.processes[idx].pid;
+                    self.processes[idx].core.write_syscall_result(R0 as usize, pid);
+                    self.resume_from_trap(idx);
+                }
                 SYS_ABORT => self.finish_process(idx, abort_result(&words, &kinds)),
                 SYS_EXIT if kinds[0].is_none() => {
                     self.finish_process(idx, ProcessResult::Exited(words[R1 as usize]));
@@ -5790,6 +5803,76 @@ pub(crate) fn emit_spawn_default(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tc190_getpid_rejects_arguments_and_tags() {
+        let (mut kernel, _) = typed_io_fixture(0, 0, SYS_GETPID);
+        let (_, tagged) = kernel.processes[0].core.protected_syscall_image().unwrap();
+        assert!(tagged[1].is_some());
+        let mut words = [0; 16];
+        words[0] = SYS_GETPID;
+        words[4] = 123; // Outside the generic four-word syscall ABI.
+        assert!(getpid_request(&words, &[None; 6]));
+        for lane in 0..4 {
+            let mut dirty = words;
+            dirty[lane] ^= 1;
+            assert!(!getpid_request(&dirty, &[None; 6]));
+        }
+        for pair in 0..2 {
+            let mut kinds = [None; 6];
+            kinds[pair] = tagged[1];
+            assert!(!getpid_request(&words, &kinds));
+        }
+        kernel.handle_syscall(0);
+        assert_eq!(kernel.processes[0].result, Some(ProcessResult::ProtectionFault));
+        assert_eq!(kernel.byte_output, [90]);
+    }
+
+    #[test]
+    fn tc190_getpid_saved_return_and_slot_reuse() {
+        use super::super::pointer_frames::{ValidatedPointerProgram, FrameManifest};
+        let mut kernel = Kernel::new(Fabric::new(0x400000));
+        for (agent, base, expected) in [(AgentId(0), 0, 0), (AgentId(1), 0x40000, 1), (AgentId(2), 0x80000, u64::MAX - 1)] {
+            // Exercise the last assignable PID without spawning billions of processes.
+            if expected > 1 { kernel.next_pid = expected; }
+            let (mut core, domain, text, _, _) = create_process(
+                &mut kernel.fabric, agent, "getpid", base, base + 0x10000, base + 0x20000);
+            let mut asm = Asm64::new();
+            asm.pframe(0);
+            for _ in 0..2 {
+                asm.movi(R0, SYS_GETPID as i32);
+                asm.movi(R1, 0);
+                asm.movi(R2, 0);
+                asm.movi(R3, 0);
+                asm.trap(0);
+            }
+            let exit = asm.here() as u64 * 4;
+            asm.punframe();
+            asm.ret();
+            let code = asm.to_bytes();
+            kernel.fabric.write_physical(base, &code);
+            seal_code_object(&mut kernel.fabric, text, domain);
+            kernel.fabric.register_agent(agent, AgentKind::Cpu(CoreId(agent.0)), domain);
+            let program = ValidatedPointerProgram::validate(&code, vec![FrameManifest {
+                entry: 0, end: code.len() as u64, size: 16, exits: vec![exit], locals: vec![],
+            }]).unwrap();
+            core.admit_pointer_program(&mut kernel.fabric, program, 0, 0x20000, 0x24000).unwrap();
+            let key = kernel.spawn(core);
+            assert_eq!(key.slot, 0);
+            assert_eq!(kernel.processes[0].pid, expected);
+            for _ in 0..2 {
+                for _ in 0..16 {
+                    if matches!(kernel.processes[0].core.step(&mut kernel.fabric), StepResult::Halted) { break; }
+                }
+                assert!(kernel.processes[0].core.protected_syscall_image().is_some());
+                kernel.handle_syscall(0);
+                assert!(kernel.processes[0].result.is_none());
+                assert_eq!(kernel.processes[0].core.r[R0 as usize], expected);
+            }
+            kernel.finish_process(0, ProcessResult::Exited(0));
+            kernel.reclaim_process(0);
+        }
+    }
 
     #[test]
     fn tc175_abort_wait_and_register_contract() {

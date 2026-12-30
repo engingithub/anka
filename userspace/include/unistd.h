@@ -8,6 +8,7 @@
 #define X_OK 1
 #define W_OK 2
 #define R_OK 4
+pid_t getpid(void);
 int close(int fd);
 ssize_t read(int fd,void *dest,size_t bytes);
 int isatty(int fd);

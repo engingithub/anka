@@ -17,12 +17,15 @@ def run():
                                  text=True,input=unit,cwd=ROOT)
     # Match TC145's host adapter. Keep application symbols off the host ABI.
     names=set(re.findall(r'\b(?:int|long|size_t|ssize_t|void|FILE|char)\s*\**\s*(\w+)\s*\(',code))
-    names.update('stdin stdout stderr syscall anka_file_io anka_file_ref anka_stdio_io anka_stdio_ref anka_byte_pair mode_t dev_t ino_t off_t timespec stat'.split())
+    names.update('stdin stdout stderr syscall anka_file_io anka_file_ref anka_stdio_io anka_stdio_ref anka_byte_pair pid_t getpid mode_t dev_t ino_t off_t timespec stat'.split())
     code=re.sub(r'\b[A-Za-z_]\w*\b',lambda m:'tc_'+m[0] if m[0] in names else m[0],code)
     code=re.sub(r'\bunsigned int\b','uint64_t',code)
     code=re.sub(r'\bint\b','int64_t',code)
     code=code.replace('tc_anka_stdio_io(p,0,9+', 'tc_anka_stdio_io((void *)p,0,9+')
-    prefix=(ROOT/'scripts/stdio-native-prefix.c').read_text()
+    # Exercise the Darwin collision on every host, even when stdlib.h
+    # does not transitively declare the host process API.
+    prefix='#include <sys/types.h>\n#include <unistd.h>\n'
+    prefix+=(ROOT/'scripts/stdio-native-prefix.c').read_text()
     suffix=(ROOT/'scripts/stdio-native-suffix.c').read_text().split('static void *tc_anka_file_ref')[0]
     # Read-only host literals have no Anka registration. This diagnostic
     # checks algorithms only. The guest runner checks real pointer spans.

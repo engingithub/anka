@@ -1,0 +1,12 @@
+// TC190. Validate the saved generic syscall packet before selecting the
+// current process's PID. The return lane is scalar. No destination exists.
+import "anka110_compiler_foundations_core.kleis"
+
+define gp_request(saved : Bool, op : BitVec64, a : BitVec64, b : BitVec64, c : BitVec64, tag01 : Bool, tag23 : Bool) =
+ saved ∧ op=cf_u(42) ∧ a=cf_u(0) ∧ b=cf_u(0) ∧ c=cf_u(0) ∧ ¬tag01 ∧ ¬tag23
+define gp_reply(accepted : Bool, pid : BitVec64, returned : BitVec64, tagged : Bool) =
+ accepted ∧ returned=pid ∧ ¬tagged
+define gp_assignable(pid : BitVec64) = bvult(pid,bvadd(pid,cf_u(1)))
+define gp_lock_fits(pid : BitVec64) = bvult(pid,cf_u(4294967296))
+define gp_name_fits(digits : BitVec64, bytes : BitVec64) =
+ bvule(cf_u(1),digits) ∧ bvule(digits,cf_u(20)) ∧ bvule(bvadd(cf_u(6),digits),bytes)
