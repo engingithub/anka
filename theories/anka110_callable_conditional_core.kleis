@@ -1,0 +1,14 @@
+// TC194. Input classes for a conditional with at least one callable arm.
+// 0 incompatible or ordinary data, 1 integer zero, 2 void-pointer null,
+// 3 and 4 distinct canonical protected signatures. Output 0 is rejection.
+import "anka110_compiler_foundations_core.kleis"
+
+define cc194_fn(t : BitVec64) = t=cf_u(3) ∨ t=cf_u(4)
+define cc194_null(t : BitVec64) = t=cf_u(1) ∨ t=cf_u(2)
+define cc194_join(a : BitVec64, b : BitVec64) =
+ if cc194_fn(a) ∧ (a=b ∨ cc194_null(b)) then a
+ else if cc194_fn(b) ∧ cc194_null(a) then b else cf_u(0)
+define cc194_cast(plainVoid : Bool, integer : Bool, constantZero : Bool) =
+ plainVoid ∧ integer ∧ constantZero
+define cc194_invoke(a : BitVec64, b : BitVec64, test : Bool, live : Bool, exact : Bool) =
+ cc194_fn(cc194_join(a,b)) ∧ cc194_fn(if test then a else b) ∧ live ∧ exact

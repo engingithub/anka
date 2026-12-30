@@ -7,6 +7,12 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC194 diagnostic checkpoint.** [Conditional function pointers](TC194-callable-conditional.md)
+clear nano.c line 1607 in the TC193 port on both compiler paths. The next
+stop is the incompatible implant function cast at line 1666. The stock
+prompt.c unit separately stops on a direct NULL return at line 449.
+Both machines share these compiler gaps.
+
 **TC193 diagnostic checkpoint.** The [signal port](TC193-nano-signals.md)
 uses SA148 for Ctrl-C, resize and cooperative shutdown. The pinned variant
 clears the stock crash registration blocker. Both compilers next stop at

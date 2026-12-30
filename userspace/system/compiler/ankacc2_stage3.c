@@ -1902,7 +1902,7 @@ if((qctype(dt)!=0)|(qctype(o)!=0)){q3(9);return 0;}
 if(((qtbare(dt)!=q17(3))&(qctype(dt)==0))|(qtint(o)==0)){q3(9);return 0;}
 if(q42(dt,o)==0){q3(9);return 0;}
 }
-known=0;nz=0;
+known=0;nz=(qtbare(dt)==q17(3))&(qtint(o)==1)&(*49368==1);
 }else{
 if(qtint(dt)==0){q3(9);return 0;}
 if(qtint(o)==0){if((qtbare(dt)!=5)|(q18(o)==0)){q3(9);return 0;}qbooltruth(o);known=0;}
@@ -3334,6 +3334,7 @@ if((qtint(a)==1)&(qtint(b)==1)){return qtcommon(a,b);}
 if((q18(a)==1)&((right>>32)&1)){return a;}
 if((q18(b)==1)&((left>>32)&1)){return b;}
 if((q18(a)==1)&(q18(b)==1)){
+if((qctype(a)!=0)|(qctype(b)!=0)){if(qacompat(a,b)==0){q3(9);return 0;}return a;}
 aq=q19(a);bq=q19(b);base=qtbare(aq);
 if((base!=qtbare(bq))&(base!=3)&(qtbare(bq)!=3)){q3(9);return 0;}
 if(qtbare(bq)==3){base=3;}
