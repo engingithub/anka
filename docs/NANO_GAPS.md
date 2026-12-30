@@ -7,6 +7,12 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC192 diagnostic checkpoint.** [Process environment](TC192-getenv.md)
+clears the first getenv calls in nano.c, history.c and utils.c. The next
+stops are SA_RESETHAND, getline and strtol respectively. Twelve units
+preprocess and three produce matching objects. The source gaps apply to
+both machines. Full interactive startup still needs integration.
+
 **TC191 diagnostic checkpoint.** [Error reporting](TC191-strerror.md)
 clears strerror(errnumber) in nano.c. Both compilers next stop at
 getenv("NANO_NOCATCH") on line 939. Environment access also blocks

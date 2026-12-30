@@ -128,6 +128,9 @@ pub enum DevelopmentRunError {
     InvalidRunConfiguration(String),
     DeveloperExecutionAuthorityRequired,
     DeveloperInputAuthorityRequired,
+    DeveloperEnvironmentAuthorityRequired,
+    InvalidEnvironment,
+    EnvironmentProvisionRejected,
     InputTooLarge,
     InputProvisionRejected,
     SocketProvisionRejected,
@@ -258,7 +261,7 @@ pub(crate) fn run_accounted_c_application_with_directories(registry:&Development
     authority:&DeveloperExecutionAuthority,fabric:&mut Fabric,placement:&mut PhysicalPlacementManager,
     config:DevelopmentRunConfig,binding:super::os::guest_directories::Binding)->Result<DevelopmentRunReport,DevelopmentRunError>{
     let prepared=prepare_run(registry,authority,fabric,placement,"rebuilt-application",config)?;
-    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,None,Some(FilesystemBinding::Directory(binding)))
+    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,None,Some(FilesystemBinding::Directory(binding)),None)
 }
 
 /// Explicit file delegation to the exact new protected child before its first instruction.
@@ -268,7 +271,7 @@ pub(crate) fn run_c_application_with_files(registry:&DevelopmentArtifactRegistry
     let authority=authority.ok_or(DevelopmentRunError::DeveloperExecutionAuthorityRequired)?;
     let config=DevelopmentRunConfig::from_environment().map_err(DevelopmentRunError::InvalidRunConfiguration)?;
     let prepared=prepare_run(registry,authority,fabric,placement,"rebuilt-application",config)?;
-    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,None,Some(FilesystemBinding::File(binding)))
+    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,None,Some(FilesystemBinding::File(binding)),None)
 }
 
 /// Shared-service runner, selected only after parent-ledger admission.
@@ -278,6 +281,32 @@ pub(crate) fn run_accounted_c_application(
     config:DevelopmentRunConfig)->Result<DevelopmentRunReport,DevelopmentRunError> {
     let prepared=prepare_run(registry,authority,fabric,placement,"rebuilt-application",config)?;
     execute_prepared_run(fabric,placement,prepared,config,None,true,true)
+}
+
+/// Permission to supply an explicit byte image. Never consult the host environment.
+#[derive(Debug)]
+pub(crate) struct DeveloperEnvironmentAuthority { _private: () }
+impl DeveloperEnvironmentAuthority {
+    pub(crate) fn provision() -> Self { Self { _private: () } }
+}
+
+pub(crate) fn run_accounted_c_application_with_environment(
+    registry: &DevelopmentArtifactRegistry, authority: &DeveloperExecutionAuthority,
+    grant: Option<&DeveloperEnvironmentAuthority>, fabric: &mut Fabric,
+    placement: &mut PhysicalPlacementManager, config: DevelopmentRunConfig,
+    environment: &[u8], stdin: Option<(&DeveloperInputAuthority, &[u8])>,
+) -> Result<DevelopmentRunReport, DevelopmentRunError> {
+    grant.ok_or(DevelopmentRunError::DeveloperEnvironmentAuthorityRequired)?;
+    if !super::os::application_run::valid_environment(environment) {
+        return Err(DevelopmentRunError::InvalidEnvironment);
+    }
+    let input = stdin.map(|(_, bytes)| bytes);
+    if input.map_or(0, |bytes| bytes.len()) > super::os::application_run::INPUT_BYTES - environment.len() {
+        return Err(DevelopmentRunError::InputTooLarge);
+    }
+    let prepared = prepare_run(registry, authority, fabric, placement, "rebuilt-application", config)?;
+    execute_prepared_run_gated(fabric, placement, prepared, config, input, true, true,
+        None, None, None, None, Some(environment))
 }
 
 /// Explicit input image for the charged C realm. Separate authority and limits
@@ -638,7 +667,7 @@ fn execute_prepared_run_transport(fabric:&mut Fabric,placement:&mut PhysicalPlac
     bounded:bool,stream:Option<OrderedStream<'_>>,
     select:Option<super::os::compiler_retry::service::frame_port::tcp::outbound::SelectStream<'_>>)
     ->Result<DevelopmentRunReport,DevelopmentRunError> {
-    execute_prepared_run_gated(fabric,placement,prepared,config,input,callable_entry,bounded,stream,select,None,None)
+    execute_prepared_run_gated(fabric,placement,prepared,config,input,callable_entry,bounded,stream,select,None,None,None)
 }
 
 /// The stored-image caller supplies current execution admission. No developer
@@ -649,7 +678,7 @@ pub(crate) fn run_accounted_stored_application(
     config:DevelopmentRunConfig,admit:&mut dyn FnMut()->bool,
 )->Result<DevelopmentRunReport,DevelopmentRunError> {
     let prepared=prepare_run_geometry(registry,fabric,placement,"rebuilt-application",config)?;
-    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,Some(admit),None)
+    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,Some(admit),None,None)
 }
 /// RR110 bootstrap pump: current boot admission precedes the first child
 /// instruction, then the ordinary typed socket/NIC adapter runs that child.
@@ -659,14 +688,14 @@ pub(crate) fn run_accounted_stored_application_with_select(
     admit:&mut dyn FnMut()->bool,
 )->Result<DevelopmentRunReport,DevelopmentRunError> {
     let prepared=prepare_run_geometry(registry,fabric,placement,"rebuilt-application",config)?;
-    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,Some(select),Some(admit),None)
+    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,Some(select),Some(admit),None,None)
 }
 fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacementManager,
     prepared:PreparedRun,config:DevelopmentRunConfig,input:Option<&[u8]>,callable_entry:bool,
     bounded:bool,stream:Option<OrderedStream<'_>>,
     mut select:Option<super::os::compiler_retry::service::frame_port::tcp::outbound::SelectStream<'_>>,
     mut admit:Option<&mut dyn FnMut()->bool>,
-    mut files:Option<FilesystemBinding>)
+    mut files:Option<FilesystemBinding>, environment:Option<&[u8]>)
     ->Result<DevelopmentRunReport,DevelopmentRunError> {
     let gated=admit.is_some();
     let outbound=select.is_some();
@@ -756,7 +785,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
     }
     let mut input_rounds=0usize;
     let mut bridge=stream.map(socket_stream::Bridge::new);
-    if input.is_some() || bridge.is_some() || outbound || gated || files.is_some() {
+    if input.is_some() || bridge.is_some() || outbound || gated || files.is_some() || environment.is_some() {
         // One-instruction rounds until ordinary SYS_SPAWN publishes the child.
         // The scheduler captures its process range before running the parent;
         // a newly created child cannot execute in its birth round.
@@ -798,6 +827,13 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
                 super::os::typed_socket::select::download::scrub(&mut kernel.byte_output);
                 std::panic::resume_unwind(payload)
             }}
+        } else if let Some(bytes) = environment {
+            target.is_some_and(|key| {
+                let ready = input.is_none_or(|data| kernel.provision_process_input(key, data).is_ok())
+                    && kernel.bind_environment(key, bytes).is_ok();
+                if !ready { kernel.finish_process(key.slot, ProcessResult::ProtectionFault); }
+                ready
+            })
         } else if files.is_some() {target.is_some_and(|key|match files.take().unwrap(){FilesystemBinding::File(b)=>kernel.bind_guest_files(key,b).is_ok(),FilesystemBinding::Directory(b)=>kernel.bind_guest_directories(key,b).is_ok()})
         } else if gated { true } else {target.is_some_and(|key|match (&mut bridge,input) {
             (Some(b),None)=>b.attach(&mut kernel,key).is_ok(),
@@ -813,6 +849,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
             *fabric = kernel.into_fabric();
             return Err(if gated {DevelopmentRunError::StoredAdmissionRejected}
                 else if bridge.is_some() || outbound {DevelopmentRunError::SocketProvisionRejected}
+                else if environment.is_some() {DevelopmentRunError::EnvironmentProvisionRejected}
                 else{DevelopmentRunError::InputProvisionRejected});
         }
     }

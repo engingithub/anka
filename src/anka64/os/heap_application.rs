@@ -1,6 +1,7 @@
 //! C malloc/free dispatch and bounded Undertaker service. No user-supplied owner.
 use super::*;
 mod realloc;
+mod environment;
 use crate::anka64::core::HeapEventPermit;
 use crate::anka64::scoped_pointers::{
     ScopedPointer,
@@ -411,6 +412,10 @@ impl Kernel {
         };
         // Destroy any host candidate payload before closing its custodian's
         // account. Producer death does not match these independent owners.
+        // The charged snapshot is closed with the owner account below.
+        if self.environment.is_some_and(|(bound, _)| bound == owner) {
+            self.environment = None;
+        }
         self.discard_stdio_owned_by(owner);
         self.discard_locales_owned_by(owner);
         self.discard_guest_files_owned_by(owner);
@@ -425,6 +430,13 @@ impl Kernel {
         }
     }
     pub(super) fn stop_heap_service(&mut self) {
+        // A timed-out one-shot run can still have a live child. Retire the
+        // exact binding before the cleanup worker drains the owner's heap.
+        if let Some((owner, _)) = self.environment {
+            if self.process_heap_owner(owner.process.slot).ok() == Some(owner) {
+                self.finish_process(owner.process.slot, ProcessResult::Forced);
+            }
+        }
         while let Some(owner)=self.stdio_instances.first().map(|s|s.owner) {self.discard_stdio_owned_by(owner);}
         while let Some(owner)=self.locale_instances.first().map(|s|s.owner) {self.discard_locales_owned_by(owner);}
         self.discard_all_guest_files();

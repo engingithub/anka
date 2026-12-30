@@ -14,10 +14,15 @@ impl Kernel {
             let core=&mut self.processes[idx].core;
             if core.protected_syscall_image()!=Some((w,k)) || k[0].is_some() {return Err(());}
             if w[0]==SYS_STRING_STATE {
-                if w[1]>1 {return Err(());}
-                let p=if w[1]==0 {
+                if w[1]>2 {return Err(());}
+                let p=if w[1]!=1 {
                     if k[1].is_some() || w[2..4]!=[0,0] {return Err(());}
-                    core.string_cursor()
+                    if w[1]==0 { core.string_cursor() } else {
+                        // No supplied index or selector can address a peer.
+                        self.environment.and_then(|(owner,p)| {
+                            (owner.process.slot==idx && core.heap_owner().ok()==Some(owner)).then_some(p)
+                        })
+                    }
                 } else if k[1].is_none() && w[2..4]==[0,0] {None}
                     else {Some(pointer(&w,&k,2)?)};
                 if let Some(p)=p {core.string_span(&self.fabric,p,0,false).map_err(|_|())?;}
@@ -31,6 +36,10 @@ impl Kernel {
                     2 if w[1]==1=>u64::from(core.string_byte(&mut self.fabric,p,None).map_err(|_|())?),
                     3 if w[1]<=255=>{core.string_byte(&mut self.fabric,p,Some(w[1] as u8)).map_err(|_|())?;0},
                     4 if w[1]==16=>{core.string_state_slot(&self.fabric,p).map_err(|_|())?;0},
+                    5 if w[1]==0=>{
+                        core.string_span(&self.fabric,p,0,false).map_err(|_|())?;
+                        u64::from(core.is_literal_start(p))
+                    },
                     _=>return Err(()),
                 }
             } else if w[0]==SYS_BYTE_PAIR {

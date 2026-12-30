@@ -607,4 +607,7 @@ mod getpid_tests;
 mod strerror_tests;
 
 #[cfg(test)]
+mod getenv_tests;
+
+#[cfg(test)]
 mod getopt_tests;

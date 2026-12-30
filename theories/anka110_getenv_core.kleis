@@ -1,0 +1,17 @@
+// TC192. The launch environment shares the existing ingress envelope with
+// separately granted input. Use subtraction only after the first bound.
+import "anka110_compiler_foundations_core.kleis"
+
+define env_fit(image : BitVec64, input : BitVec64, limit : BitVec64) =
+ image≠cf_u(0) ∧ bvule(image,limit) ∧ bvule(input,bvsub(limit,image))
+define env_bind(grant : Bool, current : Bool, fresh : Bool, framed : Bool, charged : Bool) =
+ grant ∧ current ∧ fresh ∧ framed ∧ charged
+define env_record(nonempty : Bool, separator : Bool, increasing : Bool, terminated : Bool) =
+ nonempty ∧ separator ∧ increasing ∧ terminated
+define env_read(sameProcess : Bool, sameContext : Bool, sameDomain : Bool, live : Bool, write : Bool) =
+ sameProcess ∧ sameContext ∧ sameDomain ∧ live ∧ ¬write
+// 0 absent, 1 immutable image, 2 local literal. An empty value is present.
+define env_lookup(valid : Bool, inImage : Bool, local : Bool) =
+ if ¬valid then cf_u(0) else if local then cf_u(2) else if inImage then cf_u(1) else cf_u(0)
+define env_update(literal : Bool, valid : Bool, existing : Bool, reserved : Bool) =
+ literal ∧ valid ∧ (existing ∨ reserved)

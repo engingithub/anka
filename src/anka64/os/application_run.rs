@@ -64,3 +64,37 @@ impl Kernel {
 }
 #[cfg(test)]
 mod tests;
+
+// TC192. Strictly increasing bytewise names make duplicate rejection
+// linear without an auxiliary index. One empty record terminates the image.
+pub(crate) fn valid_environment(bytes: &[u8]) -> bool {
+    if bytes.len() > INPUT_BYTES || bytes.last() != Some(&0) { return false; }
+    let body = &bytes[..bytes.len()-1];
+    if body.is_empty() { return true; }
+    if body.last() != Some(&0) { return false; }
+    let mut previous: &[u8] = &[];
+    for record in body[..body.len()-1].split(|b| *b == 0) {
+        let Some(eq) = record.iter().position(|b| *b == b'=') else { return false; };
+        let name = &record[..eq];
+        if name <= previous { return false; }
+        previous = name;
+    }
+    true
+}
+
+#[cfg(test)]
+#[test]
+fn tc192_environment_framing_and_capacity() {
+    assert!(valid_environment(b"\0"));
+    assert!(valid_environment(b"A=\0AA=x=y\0a=\xff\0\0"));
+    for malformed in [b"".as_slice(), b"\0\0", b"=v\0\0", b"A\0\0", b"A=x\0",
+                      b"A=x\0\0B=z\0\0", b"A=x\0A=y\0\0", b"B=y\0A=x\0\0"] {
+        assert!(!valid_environment(malformed));
+    }
+    let mut full = vec![b'x'; INPUT_BYTES];
+    full[1] = b'=';
+    full[INPUT_BYTES-2..].fill(0);
+    assert!(valid_environment(&full));
+    full.insert(2, b'x');
+    assert!(!valid_environment(&full));
+}

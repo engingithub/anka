@@ -1,0 +1,453 @@
+import "anka110_getenv_core.kleis"
+
+example "TC192 getenv bind 00000" {
+ assert(¬env_bind(cf_no(),cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv bind 00001" {
+ assert(¬env_bind(cf_no(),cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv bind 00010" {
+ assert(¬env_bind(cf_no(),cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv bind 00011" {
+ assert(¬env_bind(cf_no(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv bind 00100" {
+ assert(¬env_bind(cf_no(),cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv bind 00101" {
+ assert(¬env_bind(cf_no(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv bind 00110" {
+ assert(¬env_bind(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv bind 00111" {
+ assert(¬env_bind(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv bind 01000" {
+ assert(¬env_bind(cf_no(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv bind 01001" {
+ assert(¬env_bind(cf_no(),cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv bind 01010" {
+ assert(¬env_bind(cf_no(),cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv bind 01011" {
+ assert(¬env_bind(cf_no(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv bind 01100" {
+ assert(¬env_bind(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv bind 01101" {
+ assert(¬env_bind(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv bind 01110" {
+ assert(¬env_bind(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv bind 01111" {
+ assert(¬env_bind(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv bind 10000" {
+ assert(¬env_bind(cf_yes(),cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv bind 10001" {
+ assert(¬env_bind(cf_yes(),cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv bind 10010" {
+ assert(¬env_bind(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv bind 10011" {
+ assert(¬env_bind(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv bind 10100" {
+ assert(¬env_bind(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv bind 10101" {
+ assert(¬env_bind(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv bind 10110" {
+ assert(¬env_bind(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv bind 10111" {
+ assert(¬env_bind(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv bind 11000" {
+ assert(¬env_bind(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv bind 11001" {
+ assert(¬env_bind(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv bind 11010" {
+ assert(¬env_bind(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv bind 11011" {
+ assert(¬env_bind(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv bind 11100" {
+ assert(¬env_bind(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv bind 11101" {
+ assert(¬env_bind(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv bind 11110" {
+ assert(¬env_bind(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv bind 11111" {
+ assert(env_bind(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv record 0000" {
+ assert(¬env_record(cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv record 0001" {
+ assert(¬env_record(cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv record 0010" {
+ assert(¬env_record(cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv record 0011" {
+ assert(¬env_record(cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv record 0100" {
+ assert(¬env_record(cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv record 0101" {
+ assert(¬env_record(cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv record 0110" {
+ assert(¬env_record(cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv record 0111" {
+ assert(¬env_record(cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv record 1000" {
+ assert(¬env_record(cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv record 1001" {
+ assert(¬env_record(cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv record 1010" {
+ assert(¬env_record(cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv record 1011" {
+ assert(¬env_record(cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv record 1100" {
+ assert(¬env_record(cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv record 1101" {
+ assert(¬env_record(cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv record 1110" {
+ assert(¬env_record(cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv record 1111" {
+ assert(env_record(cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv read 00000" {
+ assert(¬env_read(cf_no(),cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv read 00001" {
+ assert(¬env_read(cf_no(),cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv read 00010" {
+ assert(¬env_read(cf_no(),cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv read 00011" {
+ assert(¬env_read(cf_no(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv read 00100" {
+ assert(¬env_read(cf_no(),cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv read 00101" {
+ assert(¬env_read(cf_no(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv read 00110" {
+ assert(¬env_read(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv read 00111" {
+ assert(¬env_read(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv read 01000" {
+ assert(¬env_read(cf_no(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv read 01001" {
+ assert(¬env_read(cf_no(),cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv read 01010" {
+ assert(¬env_read(cf_no(),cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv read 01011" {
+ assert(¬env_read(cf_no(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv read 01100" {
+ assert(¬env_read(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv read 01101" {
+ assert(¬env_read(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv read 01110" {
+ assert(¬env_read(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv read 01111" {
+ assert(¬env_read(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv read 10000" {
+ assert(¬env_read(cf_yes(),cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv read 10001" {
+ assert(¬env_read(cf_yes(),cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv read 10010" {
+ assert(¬env_read(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv read 10011" {
+ assert(¬env_read(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv read 10100" {
+ assert(¬env_read(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv read 10101" {
+ assert(¬env_read(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv read 10110" {
+ assert(¬env_read(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv read 10111" {
+ assert(¬env_read(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv read 11000" {
+ assert(¬env_read(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv read 11001" {
+ assert(¬env_read(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv read 11010" {
+ assert(¬env_read(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv read 11011" {
+ assert(¬env_read(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv read 11100" {
+ assert(¬env_read(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv read 11101" {
+ assert(¬env_read(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv read 11110" {
+ assert(env_read(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv read 11111" {
+ assert(¬env_read(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv lookup 000" {
+ assert(env_lookup(cf_no(),cf_no(),cf_no())=cf_u(0))
+}
+
+example "TC192 getenv lookup 001" {
+ assert(env_lookup(cf_no(),cf_no(),cf_yes())=cf_u(0))
+}
+
+example "TC192 getenv lookup 010" {
+ assert(env_lookup(cf_no(),cf_yes(),cf_no())=cf_u(0))
+}
+
+example "TC192 getenv lookup 011" {
+ assert(env_lookup(cf_no(),cf_yes(),cf_yes())=cf_u(0))
+}
+
+example "TC192 getenv lookup 100" {
+ assert(env_lookup(cf_yes(),cf_no(),cf_no())=cf_u(0))
+}
+
+example "TC192 getenv lookup 101" {
+ assert(env_lookup(cf_yes(),cf_no(),cf_yes())=cf_u(2))
+}
+
+example "TC192 getenv lookup 110" {
+ assert(env_lookup(cf_yes(),cf_yes(),cf_no())=cf_u(1))
+}
+
+example "TC192 getenv lookup 111" {
+ assert(env_lookup(cf_yes(),cf_yes(),cf_yes())=cf_u(2))
+}
+
+example "TC192 getenv update 0000" {
+ assert(¬env_update(cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv update 0001" {
+ assert(¬env_update(cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv update 0010" {
+ assert(¬env_update(cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv update 0011" {
+ assert(¬env_update(cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv update 0100" {
+ assert(¬env_update(cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv update 0101" {
+ assert(¬env_update(cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv update 0110" {
+ assert(¬env_update(cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv update 0111" {
+ assert(¬env_update(cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv update 1000" {
+ assert(¬env_update(cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv update 1001" {
+ assert(¬env_update(cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv update 1010" {
+ assert(¬env_update(cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv update 1011" {
+ assert(¬env_update(cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv update 1100" {
+ assert(¬env_update(cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC192 getenv update 1101" {
+ assert(env_update(cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC192 getenv update 1110" {
+ assert(env_update(cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC192 getenv update 1111" {
+ assert(env_update(cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC192 getenv budget 0 0" {
+ assert(¬env_fit(cf_u(0),cf_u(0),cf_u(65536)))
+}
+
+example "TC192 getenv budget 1 0" {
+ assert(env_fit(cf_u(1),cf_u(0),cf_u(65536)))
+}
+
+example "TC192 getenv budget 65536 0" {
+ assert(env_fit(cf_u(65536),cf_u(0),cf_u(65536)))
+}
+
+example "TC192 getenv budget 65537 0" {
+ assert(¬env_fit(cf_u(65537),cf_u(0),cf_u(65536)))
+}
+
+example "TC192 getenv budget 65536 1" {
+ assert(¬env_fit(cf_u(65536),cf_u(1),cf_u(65536)))
+}
+
+example "TC192 getenv budget 1 65535" {
+ assert(env_fit(cf_u(1),cf_u(65535),cf_u(65536)))
+}
+
+example "TC192 getenv budget 2 65535" {
+ assert(¬env_fit(cf_u(2),cf_u(65535),cf_u(65536)))
+}
+
+example "TC192 getenv budget 1 65536" {
+ assert(¬env_fit(cf_u(1),cf_u(65536),cf_u(65536)))
+}
+
+example "TC192 getenv budget 1 9223372036854775807" {
+ assert(¬env_fit(cf_u(1),cf_u(9223372036854775807),cf_u(65536)))
+}

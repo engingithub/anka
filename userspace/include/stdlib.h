@@ -6,3 +6,6 @@ void abort(void);
 #define EXIT_SUCCESS 0
 #define EXIT_FAILURE 1
 void exit(int status);
+char *getenv(const char *name);
+/* Anka subset: only an immutable NAME=VALUE literal may be retained. */
+int putenv(char *assignment);

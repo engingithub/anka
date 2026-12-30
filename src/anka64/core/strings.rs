@@ -106,6 +106,10 @@ impl Anka64Core {
         saved.result_consumed=true;Ok(())
     }
 
+    pub(crate) fn is_literal_start(&self, pointer: ScopedPointer) -> bool {
+        self.literal_pointers.contains(&pointer)
+    }
+
     pub(crate) fn string_cursor(&self)->Option<ScopedPointer> {self.string_cursor}
 
     pub(crate) fn commit_string_cursor(&mut self,words:[u64;16],kinds:[Option<ScopedPointer>;6],
