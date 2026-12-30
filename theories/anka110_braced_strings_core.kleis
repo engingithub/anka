@@ -1,0 +1,23 @@
+// TC173. The decoder supplies the concatenated payload excluding its final
+// implicit zero. Interior zero bytes do not end the payload.
+import "anka110_strings_lowering_core.kleis"
+data BSShape = BSPlain | BSBraced | BSTrailingComma | BSExtra | BSUnclosed
+data BSElement = BSChar | BSSigned | BSUnsigned | BSPointer | BSRow | BSOther
+define bs_string(t : BSElement,s : BSShape,prefix : BitVec64) =
+ (t=BSChar ∨ t=BSSigned ∨ t=BSUnsigned) ∧ ll_prefix(prefix) ∧
+ (s=BSPlain ∨ s=BSBraced ∨ s=BSTrailingComma)
+define bs_count(payload : BitVec64,infer : Bool,bound : BitVec64) =
+ if infer then st_literal_extent(payload) else bound
+define bs_room(payload : BitVec64,infer : Bool,bound : BitVec64,elements : BitVec64,
+ bytes : BitVec64,depth : BitVec64,nesting : BitVec64) =
+ st_literal_fits(payload,st_limit()) ∧
+ st_array_fits(payload,bs_count(payload,infer,bound),elements) ∧
+ bvule(bs_count(payload,infer,bound),bytes) ∧ bvult(depth,nesting)
+define bs_init(profile : LLProfile,t : BSElement,s : BSShape,src : SBBytes,payload : BitVec64,
+ before : SBBytes,after : SBBytes,capacity : BitVec64,backing : BitVec64,limit : BitVec64) =
+ ll_profile(profile) ∧ bs_string(t,s,st_u(0)) ∧
+ ll_initialize(src,payload,before,after,capacity,backing,limit)
+
+// Only ordinary expression types encode the terminated extent in 16 bits.
+// Initializer copies use the destination shape instead.
+define bs_expr(payload : BitVec64) = st_literal_fits(payload,st_u(65535))

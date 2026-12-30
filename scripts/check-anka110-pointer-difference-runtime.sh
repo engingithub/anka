@@ -46,7 +46,7 @@ record = json.loads(path.read_text())
 for name in ('stage3', 'abi2'):
     row = record['paths'][name]
     origin = row['origin'] or {}
-    if (row['status'], row['cursor'], origin.get('member'), origin.get('physical_line')) == (33, 399746, 'lib/regcomp.c', 177):
+    if (row['status'], row['cursor'], origin.get('member'), origin.get('physical_line')) == (33, 399834, 'lib/regcomp.c', 182):
         continue
     if row['cursor'] <= 362068 or (row['status'] and
             (origin.get('member') != 'lib/regex_internal.c' or origin.get('physical_line', 0) <= 720)):

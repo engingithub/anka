@@ -86,6 +86,12 @@ Both paths use the selected expression depth and call budgets. Formal
 and native checks passed. The laptop verified the exact CC2
 fixed point and all 45 cases on both Stage3 and ABI2.
 
+[TC173](../../../docs/TC173-braced-strings.md) supports braced string
+initializers for automatic and static character arrays. Array dimensions
+and byte budgets use the selected structures profile. Formal and native
+checks passed. The laptop verified the exact CC2 fixed point and all 46
+cases on both Stage3 and ABI2.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
 declaration and initializer forms, broader standard headers,

@@ -167,9 +167,15 @@ Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
 
+[TC173](TC173-braced-strings.md) supports braced ordinary string literals
+in character array initializers. Both paths pass the GNU message array and
+reach the index expression at `lib/regcomp.c` line 182. Formal and native
+checks passed. The laptop verified the exact CC2 fixed point and all 46
+cases on both Stage3 and ABI2.
+
 [TC172](TC172-function-parameters.md) adjusts direct, grouped and unnamed
-function parameters to protected callback pointers. Both native paths now
-pass the tree visitor declarations in `lib/regcomp.c` and reach line 177.
+function parameters to protected callback pointers. The TC172 native probe
+passed the tree visitor declarations in `lib/regcomp.c` and reached line 177.
 Laptop acceptance verified the exact CC2 fixed point and all 45 cases
 on both protected compiler paths.
 

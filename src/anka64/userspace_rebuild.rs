@@ -551,3 +551,6 @@ mod calloc_tests;
 
 #[cfg(test)]
 mod function_parameter_tests;
+
+#[cfg(test)]
+mod braced_string_tests;

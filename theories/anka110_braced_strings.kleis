@@ -1,0 +1,159 @@
+import "anka110_braced_strings_core.kleis"
+define bs_data() = SBWord(st_u(4325441))
+define bs_zero() = SBWord(st_u(0))
+
+example "TC173 braced_strings Char" {
+ assert(bs_string(BSChar,BSBraced,st_u(0)))
+}
+
+example "TC173 braced_strings Signed" {
+ assert(bs_string(BSSigned,BSBraced,st_u(0)))
+}
+
+example "TC173 braced_strings Unsigned" {
+ assert(bs_string(BSUnsigned,BSBraced,st_u(0)))
+}
+
+example "TC173 braced_strings Pointer" {
+ assert(¬bs_string(BSPointer,BSBraced,st_u(0)))
+}
+
+example "TC173 braced_strings Row" {
+ assert(¬bs_string(BSRow,BSBraced,st_u(0)))
+}
+
+example "TC173 braced_strings Other" {
+ assert(¬bs_string(BSOther,BSBraced,st_u(0)))
+}
+
+example "TC173 braced_strings Plain" {
+ assert(bs_string(BSChar,BSPlain,st_u(0)))
+}
+
+example "TC173 braced_strings TrailingComma" {
+ assert(bs_string(BSChar,BSTrailingComma,st_u(0)))
+}
+
+example "TC173 braced_strings Extra" {
+ assert(¬bs_string(BSChar,BSExtra,st_u(0)))
+}
+
+example "TC173 braced_strings Unclosed" {
+ assert(¬bs_string(BSChar,BSUnclosed,st_u(0)))
+}
+
+example "TC173 braced_strings prefix" {
+ assert(¬bs_string(BSChar,BSBraced,st_u(1)))
+}
+
+example "TC173 braced_strings empty" {
+ assert(bs_count(st_u(0),st_yes(),st_u(0))=st_u(1))
+}
+
+example "TC173 braced_strings inferred" {
+ assert(∀ n : BitVec64 . st_literal_fits(n,st_limit()) → bvugt(bs_count(n,st_yes(),st_u(0)),n))
+}
+
+example "TC173 braced_strings explicit" {
+ assert(∀ n : BitVec64 . bs_count(n,st_no(),st_u(3))=st_u(3))
+}
+
+example "TC173 braced_strings concatenated" {
+ assert(ll_concat(SBWord(st_u(65)),st_u(2),SBWord(st_u(66)),st_u(1),bs_data(),st_u(8)))
+}
+
+example "TC173 braced_strings exact" {
+ assert(bs_room(st_u(3),st_no(),st_u(3),st_u(3),st_u(3),st_u(0),st_u(1)))
+}
+
+example "TC173 braced_strings inferred fit" {
+ assert(bs_room(st_u(3),st_yes(),st_u(0),st_u(4),st_u(4),st_u(0),st_u(1)))
+}
+
+example "TC173 braced_strings padding" {
+ assert(bs_room(st_u(3),st_no(),st_u(6),st_u(6),st_u(6),st_u(1),st_u(2)))
+}
+
+example "TC173 braced_strings too short" {
+ assert(¬bs_room(st_u(3),st_no(),st_u(2),st_u(6),st_u(6),st_u(0),st_u(1)))
+}
+
+example "TC173 braced_strings zero bound" {
+ assert(¬bs_room(st_u(0),st_no(),st_u(0),st_u(4),st_u(4),st_u(0),st_u(1)))
+}
+
+example "TC173 braced_strings element budget" {
+ assert(¬bs_room(st_u(3),st_yes(),st_u(0),st_u(3),st_u(4),st_u(0),st_u(1)))
+}
+
+example "TC173 braced_strings byte budget" {
+ assert(¬bs_room(st_u(3),st_yes(),st_u(0),st_u(4),st_u(3),st_u(0),st_u(1)))
+}
+
+example "TC173 braced_strings depth" {
+ assert(¬bs_room(st_u(3),st_yes(),st_u(0),st_u(4),st_u(4),st_u(1),st_u(1)))
+}
+
+example "TC173 braced_strings wrap" {
+ assert(¬bs_room(st_u(18446744073709551615),st_yes(),st_u(0),st_u(8),st_u(8),st_u(0),st_u(1)))
+}
+
+example "TC173 braced_strings large profile" {
+ assert(bs_room(st_u(65536),st_yes(),st_u(0),st_u(65537),st_u(65537),st_u(0),st_u(1)))
+}
+
+example "TC173 braced_strings Stage3 embedded" {
+ assert(bs_init(LLStage3,BSChar,BSTrailingComma,bs_data(),st_u(3),bs_zero(),SBWord(st_u(4325441)),st_u(4),st_u(6),st_u(6)))
+}
+
+example "TC173 braced_strings Stage3 exact" {
+ assert(bs_init(LLStage3,BSChar,BSTrailingComma,bs_data(),st_u(3),bs_zero(),SBWord(st_u(4325441)),st_u(3),st_u(6),st_u(6)))
+}
+
+example "TC173 braced_strings Stage3 padding" {
+ assert(bs_init(LLStage3,BSChar,BSTrailingComma,bs_data(),st_u(3),bs_zero(),SBWord(st_u(4325441)),st_u(6),st_u(6),st_u(6)))
+}
+
+example "TC173 braced_strings Stage3 lost tail" {
+ assert(¬bs_init(LLStage3,BSChar,BSTrailingComma,bs_data(),st_u(3),bs_zero(),SBWord(st_u(65)),st_u(4),st_u(6),st_u(6)))
+}
+
+example "TC173 braced_strings Stage3 dirty padding" {
+ assert(¬bs_init(LLStage3,BSChar,BSTrailingComma,bs_data(),st_u(3),bs_zero(),SBWord(st_u(1099515953217)),st_u(6),st_u(6),st_u(6)))
+}
+
+example "TC173 braced_strings ABI2 embedded" {
+ assert(bs_init(LLABI2,BSChar,BSTrailingComma,bs_data(),st_u(3),bs_zero(),SBWord(st_u(4325441)),st_u(4),st_u(6),st_u(6)))
+}
+
+example "TC173 braced_strings ABI2 exact" {
+ assert(bs_init(LLABI2,BSChar,BSTrailingComma,bs_data(),st_u(3),bs_zero(),SBWord(st_u(4325441)),st_u(3),st_u(6),st_u(6)))
+}
+
+example "TC173 braced_strings ABI2 padding" {
+ assert(bs_init(LLABI2,BSChar,BSTrailingComma,bs_data(),st_u(3),bs_zero(),SBWord(st_u(4325441)),st_u(6),st_u(6),st_u(6)))
+}
+
+example "TC173 braced_strings ABI2 lost tail" {
+ assert(¬bs_init(LLABI2,BSChar,BSTrailingComma,bs_data(),st_u(3),bs_zero(),SBWord(st_u(65)),st_u(4),st_u(6),st_u(6)))
+}
+
+example "TC173 braced_strings ABI2 dirty padding" {
+ assert(¬bs_init(LLABI2,BSChar,BSTrailingComma,bs_data(),st_u(3),bs_zero(),SBWord(st_u(1099515953217)),st_u(6),st_u(6),st_u(6)))
+}
+
+example "TC173 braced_strings neighbor" {
+ assert(bs_init(LLStage3,BSUnsigned,BSBraced,bs_data(),st_u(3),SBWord(st_u(16777216)),SBWord(st_u(21102657)),st_u(3),st_u(4),st_u(4)))
+}
+
+example "TC173 braced_strings expression fits" {
+ assert(bs_expr(st_u(65534)))
+}
+
+example "TC173 braced_strings expression overflow" {
+ assert(¬bs_expr(st_u(65535)))
+}
+
+example "TC173 braced_strings independent bound" {
+ assert(bs_room(st_u(65535),st_yes(),st_u(0),st_u(65536),st_u(65536),st_u(0),st_u(1)))
+}
