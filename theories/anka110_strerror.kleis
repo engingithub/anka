@@ -1,0 +1,473 @@
+import "anka110_strerror_core.kleis"
+
+example "TC191 strerror 0 saved errno" {
+ assert(se_observe(cf_u(0),cf_u(8),cf_u(8),cf_u(0)))
+}
+
+example "TC191 strerror 0 changed errno" {
+ assert(¬se_observe(cf_u(0),cf_u(8),cf_u(0),cf_u(0)))
+}
+
+example "TC191 strerror 0 terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(7),cf_u(8)))
+}
+
+example "TC191 strerror 0 one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(8),cf_u(8)))
+}
+
+example "TC191 strerror 0 immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(8)))
+}
+
+example "TC191 strerror 0 retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(8)))
+}
+
+example "TC191 strerror EDOM saved errno" {
+ assert(se_observe(cf_u(1),cf_u(8),cf_u(8),cf_u(1)))
+}
+
+example "TC191 strerror EDOM changed errno" {
+ assert(¬se_observe(cf_u(1),cf_u(8),cf_u(0),cf_u(1)))
+}
+
+example "TC191 strerror EDOM terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(32),cf_u(33)))
+}
+
+example "TC191 strerror EDOM one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(33),cf_u(33)))
+}
+
+example "TC191 strerror EDOM immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(33)))
+}
+
+example "TC191 strerror EDOM retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(33)))
+}
+
+example "TC191 strerror EILSEQ saved errno" {
+ assert(se_observe(cf_u(2),cf_u(8),cf_u(8),cf_u(2)))
+}
+
+example "TC191 strerror EILSEQ changed errno" {
+ assert(¬se_observe(cf_u(2),cf_u(8),cf_u(0),cf_u(2)))
+}
+
+example "TC191 strerror EILSEQ terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(21),cf_u(22)))
+}
+
+example "TC191 strerror EILSEQ one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(22),cf_u(22)))
+}
+
+example "TC191 strerror EILSEQ immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(22)))
+}
+
+example "TC191 strerror EILSEQ retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(22)))
+}
+
+example "TC191 strerror ERANGE saved errno" {
+ assert(se_observe(cf_u(3),cf_u(8),cf_u(8),cf_u(3)))
+}
+
+example "TC191 strerror ERANGE changed errno" {
+ assert(¬se_observe(cf_u(3),cf_u(8),cf_u(0),cf_u(3)))
+}
+
+example "TC191 strerror ERANGE terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(19),cf_u(20)))
+}
+
+example "TC191 strerror ERANGE one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(20),cf_u(20)))
+}
+
+example "TC191 strerror ERANGE immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(20)))
+}
+
+example "TC191 strerror ERANGE retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(20)))
+}
+
+example "TC191 strerror EINVAL saved errno" {
+ assert(se_observe(cf_u(4),cf_u(8),cf_u(8),cf_u(4)))
+}
+
+example "TC191 strerror EINVAL changed errno" {
+ assert(¬se_observe(cf_u(4),cf_u(8),cf_u(0),cf_u(4)))
+}
+
+example "TC191 strerror EINVAL terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(16),cf_u(17)))
+}
+
+example "TC191 strerror EINVAL one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(17),cf_u(17)))
+}
+
+example "TC191 strerror EINVAL immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(17)))
+}
+
+example "TC191 strerror EINVAL retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(17)))
+}
+
+example "TC191 strerror ENOMEM saved errno" {
+ assert(se_observe(cf_u(5),cf_u(8),cf_u(8),cf_u(5)))
+}
+
+example "TC191 strerror ENOMEM changed errno" {
+ assert(¬se_observe(cf_u(5),cf_u(8),cf_u(0),cf_u(5)))
+}
+
+example "TC191 strerror ENOMEM terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(22),cf_u(23)))
+}
+
+example "TC191 strerror ENOMEM one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(23),cf_u(23)))
+}
+
+example "TC191 strerror ENOMEM immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(23)))
+}
+
+example "TC191 strerror ENOMEM retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(23)))
+}
+
+example "TC191 strerror E2BIG saved errno" {
+ assert(se_observe(cf_u(6),cf_u(8),cf_u(8),cf_u(6)))
+}
+
+example "TC191 strerror E2BIG changed errno" {
+ assert(¬se_observe(cf_u(6),cf_u(8),cf_u(0),cf_u(6)))
+}
+
+example "TC191 strerror E2BIG terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(22),cf_u(23)))
+}
+
+example "TC191 strerror E2BIG one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(23),cf_u(23)))
+}
+
+example "TC191 strerror E2BIG immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(23)))
+}
+
+example "TC191 strerror E2BIG retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(23)))
+}
+
+example "TC191 strerror ENOENT saved errno" {
+ assert(se_observe(cf_u(7),cf_u(8),cf_u(8),cf_u(7)))
+}
+
+example "TC191 strerror ENOENT changed errno" {
+ assert(¬se_observe(cf_u(7),cf_u(8),cf_u(0),cf_u(7)))
+}
+
+example "TC191 strerror ENOENT terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(25),cf_u(26)))
+}
+
+example "TC191 strerror ENOENT one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(26),cf_u(26)))
+}
+
+example "TC191 strerror ENOENT immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(26)))
+}
+
+example "TC191 strerror ENOENT retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(26)))
+}
+
+example "TC191 strerror EACCES saved errno" {
+ assert(se_observe(cf_u(8),cf_u(8),cf_u(8),cf_u(8)))
+}
+
+example "TC191 strerror EACCES changed errno" {
+ assert(¬se_observe(cf_u(8),cf_u(8),cf_u(0),cf_u(8)))
+}
+
+example "TC191 strerror EACCES terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(17),cf_u(18)))
+}
+
+example "TC191 strerror EACCES one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(18),cf_u(18)))
+}
+
+example "TC191 strerror EACCES immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(18)))
+}
+
+example "TC191 strerror EACCES retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(18)))
+}
+
+example "TC191 strerror ENOTSUP saved errno" {
+ assert(se_observe(cf_u(9),cf_u(8),cf_u(8),cf_u(9)))
+}
+
+example "TC191 strerror ENOTSUP changed errno" {
+ assert(¬se_observe(cf_u(9),cf_u(8),cf_u(0),cf_u(9)))
+}
+
+example "TC191 strerror ENOTSUP terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(23),cf_u(24)))
+}
+
+example "TC191 strerror ENOTSUP one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(24),cf_u(24)))
+}
+
+example "TC191 strerror ENOTSUP immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(24)))
+}
+
+example "TC191 strerror ENOTSUP retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(24)))
+}
+
+example "TC191 strerror EIO saved errno" {
+ assert(se_observe(cf_u(10),cf_u(8),cf_u(8),cf_u(10)))
+}
+
+example "TC191 strerror EIO changed errno" {
+ assert(¬se_observe(cf_u(10),cf_u(8),cf_u(0),cf_u(10)))
+}
+
+example "TC191 strerror EIO terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(18),cf_u(19)))
+}
+
+example "TC191 strerror EIO one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(19),cf_u(19)))
+}
+
+example "TC191 strerror EIO immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(19)))
+}
+
+example "TC191 strerror EIO retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(19)))
+}
+
+example "TC191 strerror EAGAIN saved errno" {
+ assert(se_observe(cf_u(11),cf_u(8),cf_u(8),cf_u(11)))
+}
+
+example "TC191 strerror EAGAIN changed errno" {
+ assert(¬se_observe(cf_u(11),cf_u(8),cf_u(0),cf_u(11)))
+}
+
+example "TC191 strerror EAGAIN terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(32),cf_u(33)))
+}
+
+example "TC191 strerror EAGAIN one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(33),cf_u(33)))
+}
+
+example "TC191 strerror EAGAIN immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(33)))
+}
+
+example "TC191 strerror EAGAIN retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(33)))
+}
+
+example "TC191 strerror EOVERFLOW saved errno" {
+ assert(se_observe(cf_u(12),cf_u(8),cf_u(8),cf_u(12)))
+}
+
+example "TC191 strerror EOVERFLOW changed errno" {
+ assert(¬se_observe(cf_u(12),cf_u(8),cf_u(0),cf_u(12)))
+}
+
+example "TC191 strerror EOVERFLOW terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(29),cf_u(30)))
+}
+
+example "TC191 strerror EOVERFLOW one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(30),cf_u(30)))
+}
+
+example "TC191 strerror EOVERFLOW immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(30)))
+}
+
+example "TC191 strerror EOVERFLOW retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(30)))
+}
+
+example "TC191 strerror EBADF saved errno" {
+ assert(se_observe(cf_u(13),cf_u(8),cf_u(8),cf_u(13)))
+}
+
+example "TC191 strerror EBADF changed errno" {
+ assert(¬se_observe(cf_u(13),cf_u(8),cf_u(0),cf_u(13)))
+}
+
+example "TC191 strerror EBADF terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(19),cf_u(20)))
+}
+
+example "TC191 strerror EBADF one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(20),cf_u(20)))
+}
+
+example "TC191 strerror EBADF immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(20)))
+}
+
+example "TC191 strerror EBADF retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(20)))
+}
+
+example "TC191 strerror EEXIST saved errno" {
+ assert(se_observe(cf_u(14),cf_u(8),cf_u(8),cf_u(14)))
+}
+
+example "TC191 strerror EEXIST changed errno" {
+ assert(¬se_observe(cf_u(14),cf_u(8),cf_u(0),cf_u(14)))
+}
+
+example "TC191 strerror EEXIST terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(11),cf_u(12)))
+}
+
+example "TC191 strerror EEXIST one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(12),cf_u(12)))
+}
+
+example "TC191 strerror EEXIST immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(12)))
+}
+
+example "TC191 strerror EEXIST retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(12)))
+}
+
+example "TC191 strerror ENOTTY saved errno" {
+ assert(se_observe(cf_u(15),cf_u(8),cf_u(8),cf_u(15)))
+}
+
+example "TC191 strerror ENOTTY changed errno" {
+ assert(¬se_observe(cf_u(15),cf_u(8),cf_u(0),cf_u(15)))
+}
+
+example "TC191 strerror ENOTTY terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(30),cf_u(31)))
+}
+
+example "TC191 strerror ENOTTY one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(31),cf_u(31)))
+}
+
+example "TC191 strerror ENOTTY immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(31)))
+}
+
+example "TC191 strerror ENOTTY retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(31)))
+}
+
+example "TC191 strerror EINTR saved errno" {
+ assert(se_observe(cf_u(16),cf_u(8),cf_u(8),cf_u(16)))
+}
+
+example "TC191 strerror EINTR changed errno" {
+ assert(¬se_observe(cf_u(16),cf_u(8),cf_u(0),cf_u(16)))
+}
+
+example "TC191 strerror EINTR terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(23),cf_u(24)))
+}
+
+example "TC191 strerror EINTR one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(24),cf_u(24)))
+}
+
+example "TC191 strerror EINTR immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(24)))
+}
+
+example "TC191 strerror EINTR retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(24)))
+}
+
+example "TC191 strerror ENOSPC saved errno" {
+ assert(se_observe(cf_u(17),cf_u(8),cf_u(8),cf_u(17)))
+}
+
+example "TC191 strerror ENOSPC changed errno" {
+ assert(¬se_observe(cf_u(17),cf_u(8),cf_u(0),cf_u(17)))
+}
+
+example "TC191 strerror ENOSPC terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(23),cf_u(24)))
+}
+
+example "TC191 strerror ENOSPC one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(24),cf_u(24)))
+}
+
+example "TC191 strerror ENOSPC immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(24)))
+}
+
+example "TC191 strerror ENOSPC retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(24)))
+}
+
+example "TC191 strerror unknown saved errno" {
+ assert(se_observe(cf_u(18),cf_u(8),cf_u(8),cf_u(18)))
+}
+
+example "TC191 strerror unknown changed errno" {
+ assert(¬se_observe(cf_u(18),cf_u(8),cf_u(0),cf_u(18)))
+}
+
+example "TC191 strerror unknown terminator" {
+ assert(se_access(cf_yes(),cf_no(),cf_u(13),cf_u(14)))
+}
+
+example "TC191 strerror unknown one past" {
+ assert(¬se_access(cf_yes(),cf_no(),cf_u(14),cf_u(14)))
+}
+
+example "TC191 strerror unknown immutable" {
+ assert(¬se_access(cf_yes(),cf_yes(),cf_u(0),cf_u(14)))
+}
+
+example "TC191 strerror unknown retired" {
+ assert(¬se_access(cf_no(),cf_no(),cf_u(0),cf_u(14)))
+}
+
+example "TC191 strerror negative" {
+ assert(se_entry(bvsub(cf_u(0),cf_u(1)))=cf_u(18))
+}
+
+example "TC191 strerror wide" {
+ assert(se_entry(cf_u(4294967303))=cf_u(18))
+}
+
+example "TC191 strerror maximum" {
+ assert(se_entry(cf_u(9223372036854775807))=cf_u(18))
+}
+
+example "TC191 strerror minimum" {
+ assert(se_entry(bvadd(cf_u(9223372036854775807),cf_u(1)))=cf_u(18))
+}

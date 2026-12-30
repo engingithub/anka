@@ -1,0 +1,10 @@
+// TC191. Codes 0..17 select their own entries, 18 is the fallback.
+// The lookup compares all 64 bits, including the sign bit.
+import "anka110_compiler_foundations_core.kleis"
+
+define se_entry(code : BitVec64) =
+ if bvule(code,cf_u(17)) then code else cf_u(18)
+define se_observe(code : BitVec64, before : BitVec64, after : BitVec64, entry : BitVec64) =
+ before=after ∧ entry=se_entry(code)
+define se_access(live : Bool, write : Bool, offset : BitVec64, extent : BitVec64) =
+ live ∧ ¬write ∧ bvult(offset,extent)

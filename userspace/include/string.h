@@ -1,6 +1,8 @@
 #ifndef ANKA_STRING_H
 #define ANKA_STRING_H 1
 #include <stddef.h>
+/* TC191. The returned message is a read-only process literal. */
+char *strerror(int errnum);
 /* TC159. Protected byte interfaces. Case folding uses the C/POSIX locale. */
 size_t strlen(const char *s);
 size_t strnlen(const char *s,size_t count);

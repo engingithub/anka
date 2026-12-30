@@ -187,11 +187,10 @@ preserve the actual partial or complete result, and preserve actual native
 failure. An unrelated native cancellation is distinct from this interrupt.
 Execute the ordinary flag callback at a safe return cut before publishing
 the interrupted read outcome to the application; retain actual partial
-results and any pending ordinary attention. No automatic restart. The
-`EINTR` spelling is a planned C outcome, not a claim that the current
-target errno header already defines it. The current header lacks EINTR
-and the needed unsupported-operation spelling; review the target errno
-contract before allocation. No fake success or fabricated errno value.
+results and any pending ordinary attention. No automatic restart. TC191 defines
+`EINTR` in the target errno namespace for diagnostics. Its presence
+does not implement interrupted reads. Only a settled interruption with
+the required cause may be reported as such.
 
 A real service bridge must establish cause exclusivity/identity at ingress
 and settlement, retain the operation/window until reconciliation and

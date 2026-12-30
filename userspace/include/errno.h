@@ -16,6 +16,8 @@
 #define EBADF 13
 #define EEXIST 14
 #define ENOTTY 15
+#define EINTR 16
+#define ENOSPC 17
 int *__anka_errno_location(void);
 #define errno (*__anka_errno_location())
 #endif
