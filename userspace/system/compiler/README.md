@@ -145,6 +145,13 @@ and reads. The laptop verified the exact CC2 fixed point and all 30 cases
 on both paths. The separate GNU probe compiled the full protected-index
 unit to byte-identical AOMs.
 
+[TC182](../../../docs/TC182-regex-providers.md) supports positional and
+designated compound literals as protected flat struct values. Temporary
+addresses remain unavailable. Both paths passed 28 laptop cases and the
+exact CC2 fixed point. Run `bash scripts/check-anka110-struct-values-runtime.sh --all`
+for focused acceptance. The separate `--gnu` audit reports 33 compatible
+providers for 37 direct regex imports and records transitive dependencies.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
 declaration and initializer forms, broader standard headers,

@@ -1,0 +1,24 @@
+// TC182. A block-scope struct value is assembled privately before the
+// consumer's typed copy. Model the pointer and size leaves used by GNU.
+// The storage identity never becomes the value of a pointer leaf.
+import "anka110_qualified_cells_core.kleis"
+data SVResult = SVReject | SVFault | SVReady(slot : BitVec64,cell : CAValue,length : BitVec64)
+data SVImage = SVImage(cell : CAValue,length : BitVec64)
+define sv_admit(protected : Bool,complete : Bool,flat : Bool,address : Bool) =
+ protected ∧ complete ∧ flat ∧ ¬address
+define sv_cell() = QCLeaf(QCData,ca_no())
+define sv_build(allowed : Bool,id : BitVec64,room : Bool,write : Bool,auth : Bool,
+ hasptr : Bool,p : CAValue,haslen : Bool,n : BitVec64) =
+ if ¬allowed ∨ (hasptr ∧ ca_value_kind(p)≠ca_u(1)) then SVReject
+ else if id=ca_u(0) ∨ ¬room ∨ ¬write ∨ (hasptr ∧ ¬auth) then SVFault
+ else SVReady(id,if hasptr then qc_write(sv_cell(),ca_yes(),p,CANull(ca_u(1)),ca_yes(),write,auth)
+ else CANull(ca_u(1)),if haslen then n else ca_u(0))
+// Commit eligibility supplied by aggregate shape, view, permission and
+// live generation checks. Denial leaves the destination unchanged.
+define sv_copy(v : SVResult,dst : BitVec64,prior : SVImage,live : Bool,write : Bool,shape : Bool) =
+ match v { SVReady(id,p,n) => if id≠dst ∧ dst≠ca_u(0) ∧ live ∧ write ∧ shape
+ then SVImage(p,n) else prior | _ => prior }
+// An import needs exactly one selected external definition with a
+// compatible structural signature. Test-only providers do not qualify.
+define sv_link(count : BitVec64,selected : Bool,compatible : Bool,deps : Bool) =
+ count=ca_u(1) ∧ selected ∧ compatible ∧ deps

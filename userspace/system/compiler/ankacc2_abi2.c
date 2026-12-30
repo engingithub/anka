@@ -211,6 +211,7 @@ int qapcopy(int **cx,int d,int slot);
 int qsgassign(int **cx,int destination,int d);
 int qsgput(int **cx,int slot,int d,int offset);
 int qsginit(int **cx,int slot,int packed,int offset);
+int qsv(int **cx,int d);
 int qsgdecl(int **cx,int slot,int packed);
 int qsglimit(int **cx,int i);
 int qsgscale(int **cx,int size);
@@ -2454,6 +2455,7 @@ if(value==0){q35(cx,q32(22,5,0,0));nz=1;}
 }
 else if(j==5){
 q14(cx);if(qtstart(cx)==1){int d=q26(cx);if(*qptr(cx,49184)!=6){q3(cx,9);return 0;}q14(cx);
+if(*qptr(cx,49184)==7){o=qsv(cx,d);known=0;nz=0;}else{
 if(qctype(cx,d)!=0){if((*qptr(cx,49184)!=4)|(*qptr(cx,49192)!=0)|(*qptr(cx,49456)==5)|(q0(cx,*qptr(cx,49152)-1)==39)){q3(cx,9);return 0;}}
 o=q47(cx,11);
 if(qtbare(cx,d)==3){known=0;nz=0;cv=0;}else{
@@ -2470,7 +2472,7 @@ if(qtint(cx,d)==0){q3(cx,9);return 0;}
 if(qtint(cx,o)==0){if((qtbare(cx,d)!=5)|(q18(cx,o)==0)){q3(cx,9);return 0;}qbooltruth(cx,o);known=0;}
 else{qtconvert(cx,d);known=*qptr(cx,49552);cv=qtconstconvert(cx,*qptr(cx,49560),d);}}
 }
-o=qtbare(cx,d);}
+o=qtbare(cx,d);}}
 else{o=q47(cx,256);known=*qptr(cx,49552);cv=*qptr(cx,49560);nz=(o>>32)&1;
 if(*qptr(cx,49184)!=6){q3(cx,4);return 0;}
 q14(cx);}
@@ -3345,6 +3347,25 @@ return 0;
 }q14(cx);
 *qptr(cx,49440)=*qptr(cx,49440)-1;
 return 0;
+}
+int qsv(int **cx,int d){
+int i=0;int f=0;int t=0;int n=0;int slot=0;int temp=0;
+if((*qptr(cx,68480)!=2)|(d<100)|(4196<=d)){q3(cx,9);return 0;}
+if((qctype(cx,d)!=0)|(quunion(cx,d)!=0)|(q24(cx,d)<=0)){q3(cx,9);return 0;}
+n=*qptr(cx,qdir(cx,16)+(d-100)*48+24);
+while(i<n){
+if(qcfcharge(cx,4)==0){return 0;}
+f=qsgfield(cx,d,i);if(*qptr(cx,49176)!=0){return 0;}t=*qptr(cx,f+16);
+if((*qptr(cx,f+32)!=1)|((qtint(cx,t)==0)&(q18(cx,t)==0))){q3(cx,9);return 0;}
+i=i+1;
+}
+slot=q60(cx,d,1);if(*qptr(cx,49176)!=0){return 0;}
+qsgdecl(cx,slot,d|(1<<32));if(*qptr(cx,49176)!=0){return 0;}
+q35(cx,q32(45,4,0,slot));temp=q60(cx,65539,1);if(*qptr(cx,49176)!=0){return 0;}
+q61(cx,4|(temp<<8),65539);
+qsgcopy(cx,temp,d|(1<<32),0-1);if(*qptr(cx,49176)!=0){return 0;}
+qsginit(cx,temp,d|(1<<32),0);if(*qptr(cx,49176)!=0){return 0;}
+q35(cx,q32(45,4,0,slot));return d;
 }
 int qsgdecl(int **cx,int slot,int packed){
 int d=packed&((1<<32)-1);int e=packed>>32;

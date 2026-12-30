@@ -578,3 +578,6 @@ mod callback_storage_tests;
 
 #[cfg(test)]
 mod postfix_chain_tests;
+
+#[cfg(test)]
+mod struct_values_tests;

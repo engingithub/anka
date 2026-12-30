@@ -1,0 +1,119 @@
+import "anka110_struct_values_core.kleis"
+define sv_p() = CADataValue(ca_u(9),bvconst(2,32),ca_u(8),ca_u(0),ca_u(32),ca_u(0))
+define sv_old() = SVImage(CANull(ca_u(1)),ca_u(7))
+define sv_make(p : CAValue,n : BitVec64) =
+ sv_build(ca_yes(),ca_u(3),ca_yes(),ca_yes(),ca_yes(),ca_yes(),p,ca_yes(),n)
+define sv_good() = sv_make(sv_p(),ca_u(42))
+define sv_put(x : SVResult) = sv_copy(x,ca_u(4),sv_old(),ca_yes(),ca_yes(),ca_yes())
+
+example "TC182 struct_values complete flat protected struct" {
+ assert(sv_admit(ca_yes(),ca_yes(),ca_yes(),ca_no()))
+}
+
+example "TC182 struct_values no raw mode" {
+ assert(¬sv_admit(ca_no(),ca_yes(),ca_yes(),ca_no()))
+}
+
+example "TC182 struct_values no incomplete type" {
+ assert(¬sv_admit(ca_yes(),ca_no(),ca_yes(),ca_no()))
+}
+
+example "TC182 struct_values no escaping address" {
+ assert(¬sv_admit(ca_yes(),ca_yes(),ca_yes(),ca_yes()))
+}
+
+example "TC182 struct_values no unsupported subobjects" {
+ assert(¬sv_admit(ca_yes(),ca_yes(),ca_no(),ca_no()))
+}
+
+example "TC182 struct_values preserve tagged position and bounds" {
+ assert(∀ p : CAValue . ∀ n : BitVec64 . ca_value_kind(p)=ca_u(1) → sv_put(sv_make(p,n))=SVImage(p,n))
+}
+
+example "TC182 struct_values zero omitted fields" {
+ assert(sv_put(sv_build(ca_yes(),ca_u(3),ca_yes(),ca_yes(),ca_no(),ca_no(),sv_p(),ca_no(),ca_u(42)))=SVImage(CANull(ca_u(1)),ca_u(0)))
+}
+
+example "TC182 struct_values zero omitted count" {
+ assert(sv_put(sv_build(ca_yes(),ca_u(3),ca_yes(),ca_yes(),ca_yes(),ca_yes(),sv_p(),ca_no(),ca_u(42)))=SVImage(sv_p(),ca_u(0)))
+}
+
+example "TC182 struct_values null in empty result" {
+ assert(sv_put(sv_make(CANull(ca_u(1)),ca_u(0)))=SVImage(CANull(ca_u(1)),ca_u(0)))
+}
+
+example "TC182 struct_values fresh storage independent" {
+ assert(∀ i : BitVec64 . i≠ca_u(0) ∧ i≠ca_u(4) → sv_put(sv_build(ca_yes(),i,ca_yes(),ca_yes(),ca_yes(),ca_yes(),sv_p(),ca_yes(),ca_u(42)))=SVImage(sv_p(),ca_u(42)))
+}
+
+example "TC182 struct_values no forged pair" {
+ assert(∀ i : BitVec64 . sv_make(CAPlain(i),ca_u(1))=SVReject)
+}
+
+example "TC182 struct_values no code as data" {
+ assert(sv_make(CANull(ca_u(2)),ca_u(1))=SVReject)
+}
+
+example "TC182 struct_values no untrusted source" {
+ assert(sv_build(ca_yes(),ca_u(3),ca_yes(),ca_yes(),ca_no(),ca_yes(),sv_p(),ca_yes(),ca_u(42))=SVFault)
+}
+
+example "TC182 struct_values no room" {
+ assert(sv_build(ca_yes(),ca_u(3),ca_no(),ca_yes(),ca_yes(),ca_yes(),sv_p(),ca_yes(),ca_u(42))=SVFault)
+}
+
+example "TC182 struct_values no temporary write authority" {
+ assert(sv_build(ca_yes(),ca_u(3),ca_yes(),ca_no(),ca_yes(),ca_yes(),sv_p(),ca_yes(),ca_u(42))=SVFault)
+}
+
+example "TC182 struct_values no reuse of destination" {
+ assert(sv_copy(sv_good(),ca_u(3),sv_old(),ca_yes(),ca_yes(),ca_yes())=sv_old())
+}
+
+example "TC182 struct_values expired destination" {
+ assert(sv_copy(sv_good(),ca_u(4),sv_old(),ca_no(),ca_yes(),ca_yes())=sv_old())
+}
+
+example "TC182 struct_values read only destination" {
+ assert(sv_copy(sv_good(),ca_u(4),sv_old(),ca_yes(),ca_no(),ca_yes())=sv_old())
+}
+
+example "TC182 struct_values incompatible shape" {
+ assert(sv_copy(sv_good(),ca_u(4),sv_old(),ca_yes(),ca_yes(),ca_no())=sv_old())
+}
+
+example "TC182 struct_values fault before publication" {
+ assert(sv_put(SVFault)=sv_old())
+}
+
+example "TC182 struct_values stale copied referent" {
+ assert(¬ca_data_live(sv_p(),ca_u(9),bvconst(3,32),ca_u(32),ca_u(8),ca_yes(),ca_yes()))
+}
+
+example "TC182 struct_values one past view" {
+ assert(¬ca_data_live(sv_p(),ca_u(9),bvconst(2,32),ca_u(32),ca_u(25),ca_yes(),ca_yes()))
+}
+
+example "TC182 struct_values exactly one admitted provider" {
+ assert(sv_link(ca_u(1),ca_yes(),ca_yes(),ca_yes()))
+}
+
+example "TC182 struct_values missing provider" {
+ assert(¬sv_link(ca_u(0),ca_yes(),ca_yes(),ca_yes()))
+}
+
+example "TC182 struct_values duplicate provider" {
+ assert(¬sv_link(ca_u(2),ca_yes(),ca_yes(),ca_yes()))
+}
+
+example "TC182 struct_values fixture excluded" {
+ assert(¬sv_link(ca_u(1),ca_no(),ca_yes(),ca_yes()))
+}
+
+example "TC182 struct_values wrong signature" {
+ assert(¬sv_link(ca_u(1),ca_yes(),ca_no(),ca_yes()))
+}
+
+example "TC182 struct_values missing dependency" {
+ assert(¬sv_link(ca_u(1),ca_yes(),ca_yes(),ca_no()))
+}

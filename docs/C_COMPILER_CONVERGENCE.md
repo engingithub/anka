@@ -167,6 +167,13 @@ Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
 
+[TC182](TC182-regex-providers.md) adds protected flat struct values
+to Stage3 and ABI2. Both compile unchanged GNU dynarray finalize.
+The laptop verified the exact CC2 fixed point and 28 cases on each path.
+The native audit matched 33 of 37 protected-index regex imports and
+checked 103 compatible references per C32 selection. Case folding and
+three gettext imports still block linking.
+
 [TC181](TC181-postfix-chain.md) supports chained postfix updates and
 preserves qualified pointer cells during initialization and aggregate
 copying. Laptop acceptance verified the exact CC2 fixed point and 30 cases
