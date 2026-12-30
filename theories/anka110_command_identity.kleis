@@ -1,0 +1,465 @@
+import "anka110_command_identity_core.kleis"
+
+example "TC195 command_identity cell 0 0 0" {
+ assert(cmd_cell(cf_u(0),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity match 0 0 0" {
+ assert(¬cmd_match(cf_u(0),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity dispatch 0 0 0 0" {
+ assert(cmd_dispatch(cf_u(0),cf_no(),cf_no(),cf_no())=cf_u(0))
+}
+
+example "TC195 command_identity dispatch 0 0 0 1" {
+ assert(cmd_dispatch(cf_u(0),cf_no(),cf_no(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 0 0 1" {
+ assert(cmd_cell(cf_u(0),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity match 0 0 1" {
+ assert(¬cmd_match(cf_u(0),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity dispatch 0 0 1 0" {
+ assert(cmd_dispatch(cf_u(0),cf_no(),cf_yes(),cf_no())=cf_u(0))
+}
+
+example "TC195 command_identity dispatch 0 0 1 1" {
+ assert(cmd_dispatch(cf_u(0),cf_no(),cf_yes(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 0 1 0" {
+ assert(cmd_cell(cf_u(0),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity match 0 1 0" {
+ assert(¬cmd_match(cf_u(0),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity dispatch 0 1 0 0" {
+ assert(cmd_dispatch(cf_u(0),cf_yes(),cf_no(),cf_no())=cf_u(0))
+}
+
+example "TC195 command_identity dispatch 0 1 0 1" {
+ assert(cmd_dispatch(cf_u(0),cf_yes(),cf_no(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 0 1 1" {
+ assert(cmd_cell(cf_u(0),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity match 0 1 1" {
+ assert(¬cmd_match(cf_u(0),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity dispatch 0 1 1 0" {
+ assert(cmd_dispatch(cf_u(0),cf_yes(),cf_yes(),cf_no())=cf_u(0))
+}
+
+example "TC195 command_identity dispatch 0 1 1 1" {
+ assert(cmd_dispatch(cf_u(0),cf_yes(),cf_yes(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 1 0 0" {
+ assert(¬cmd_cell(cf_u(1),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity match 1 0 0" {
+ assert(¬cmd_match(cf_u(1),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity dispatch 1 0 0 0" {
+ assert(cmd_dispatch(cf_u(1),cf_no(),cf_no(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 1 0 0 1" {
+ assert(cmd_dispatch(cf_u(1),cf_no(),cf_no(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 1 0 1" {
+ assert(¬cmd_cell(cf_u(1),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity match 1 0 1" {
+ assert(¬cmd_match(cf_u(1),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity dispatch 1 0 1 0" {
+ assert(cmd_dispatch(cf_u(1),cf_no(),cf_yes(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 1 0 1 1" {
+ assert(cmd_dispatch(cf_u(1),cf_no(),cf_yes(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 1 1 0" {
+ assert(¬cmd_cell(cf_u(1),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity match 1 1 0" {
+ assert(¬cmd_match(cf_u(1),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity dispatch 1 1 0 0" {
+ assert(cmd_dispatch(cf_u(1),cf_yes(),cf_no(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 1 1 0 1" {
+ assert(cmd_dispatch(cf_u(1),cf_yes(),cf_no(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 1 1 1" {
+ assert(cmd_cell(cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity match 1 1 1" {
+ assert(cmd_match(cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity dispatch 1 1 1 0" {
+ assert(cmd_dispatch(cf_u(1),cf_yes(),cf_yes(),cf_no())=cf_u(1))
+}
+
+example "TC195 command_identity dispatch 1 1 1 1" {
+ assert(cmd_dispatch(cf_u(1),cf_yes(),cf_yes(),cf_yes())=cf_u(4))
+}
+
+example "TC195 command_identity cell 2 0 0" {
+ assert(¬cmd_cell(cf_u(2),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity match 2 0 0" {
+ assert(¬cmd_match(cf_u(2),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity dispatch 2 0 0 0" {
+ assert(cmd_dispatch(cf_u(2),cf_no(),cf_no(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 2 0 0 1" {
+ assert(cmd_dispatch(cf_u(2),cf_no(),cf_no(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 2 0 1" {
+ assert(¬cmd_cell(cf_u(2),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity match 2 0 1" {
+ assert(¬cmd_match(cf_u(2),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity dispatch 2 0 1 0" {
+ assert(cmd_dispatch(cf_u(2),cf_no(),cf_yes(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 2 0 1 1" {
+ assert(cmd_dispatch(cf_u(2),cf_no(),cf_yes(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 2 1 0" {
+ assert(¬cmd_cell(cf_u(2),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity match 2 1 0" {
+ assert(¬cmd_match(cf_u(2),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity dispatch 2 1 0 0" {
+ assert(cmd_dispatch(cf_u(2),cf_yes(),cf_no(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 2 1 0 1" {
+ assert(cmd_dispatch(cf_u(2),cf_yes(),cf_no(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 2 1 1" {
+ assert(cmd_cell(cf_u(2),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity match 2 1 1" {
+ assert(¬cmd_match(cf_u(2),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity dispatch 2 1 1 0" {
+ assert(cmd_dispatch(cf_u(2),cf_yes(),cf_yes(),cf_no())=cf_u(2))
+}
+
+example "TC195 command_identity dispatch 2 1 1 1" {
+ assert(cmd_dispatch(cf_u(2),cf_yes(),cf_yes(),cf_yes())=cf_u(2))
+}
+
+example "TC195 command_identity cell 3 0 0" {
+ assert(¬cmd_cell(cf_u(3),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity match 3 0 0" {
+ assert(¬cmd_match(cf_u(3),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity dispatch 3 0 0 0" {
+ assert(cmd_dispatch(cf_u(3),cf_no(),cf_no(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 3 0 0 1" {
+ assert(cmd_dispatch(cf_u(3),cf_no(),cf_no(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 3 0 1" {
+ assert(¬cmd_cell(cf_u(3),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity match 3 0 1" {
+ assert(¬cmd_match(cf_u(3),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity dispatch 3 0 1 0" {
+ assert(cmd_dispatch(cf_u(3),cf_no(),cf_yes(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 3 0 1 1" {
+ assert(cmd_dispatch(cf_u(3),cf_no(),cf_yes(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 3 1 0" {
+ assert(¬cmd_cell(cf_u(3),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity match 3 1 0" {
+ assert(¬cmd_match(cf_u(3),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity dispatch 3 1 0 0" {
+ assert(cmd_dispatch(cf_u(3),cf_yes(),cf_no(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 3 1 0 1" {
+ assert(cmd_dispatch(cf_u(3),cf_yes(),cf_no(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 3 1 1" {
+ assert(¬cmd_cell(cf_u(3),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity match 3 1 1" {
+ assert(¬cmd_match(cf_u(3),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity dispatch 3 1 1 0" {
+ assert(cmd_dispatch(cf_u(3),cf_yes(),cf_yes(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 3 1 1 1" {
+ assert(cmd_dispatch(cf_u(3),cf_yes(),cf_yes(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 4 0 0" {
+ assert(¬cmd_cell(cf_u(4),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity match 4 0 0" {
+ assert(¬cmd_match(cf_u(4),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity dispatch 4 0 0 0" {
+ assert(cmd_dispatch(cf_u(4),cf_no(),cf_no(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 4 0 0 1" {
+ assert(cmd_dispatch(cf_u(4),cf_no(),cf_no(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 4 0 1" {
+ assert(¬cmd_cell(cf_u(4),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity match 4 0 1" {
+ assert(¬cmd_match(cf_u(4),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity dispatch 4 0 1 0" {
+ assert(cmd_dispatch(cf_u(4),cf_no(),cf_yes(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 4 0 1 1" {
+ assert(cmd_dispatch(cf_u(4),cf_no(),cf_yes(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 4 1 0" {
+ assert(¬cmd_cell(cf_u(4),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity match 4 1 0" {
+ assert(¬cmd_match(cf_u(4),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity dispatch 4 1 0 0" {
+ assert(cmd_dispatch(cf_u(4),cf_yes(),cf_no(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 4 1 0 1" {
+ assert(cmd_dispatch(cf_u(4),cf_yes(),cf_no(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity cell 4 1 1" {
+ assert(¬cmd_cell(cf_u(4),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity match 4 1 1" {
+ assert(¬cmd_match(cf_u(4),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity dispatch 4 1 1 0" {
+ assert(cmd_dispatch(cf_u(4),cf_yes(),cf_yes(),cf_no())=cf_u(3))
+}
+
+example "TC195 command_identity dispatch 4 1 1 1" {
+ assert(cmd_dispatch(cf_u(4),cf_yes(),cf_yes(),cf_yes())=cf_u(3))
+}
+
+example "TC195 command_identity equal 0 0 0 0" {
+ assert(¬cmd_equal(cf_u(0),cf_u(0),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity equal 0 0 0 1" {
+ assert(¬cmd_equal(cf_u(0),cf_u(0),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity equal 0 0 1 0" {
+ assert(¬cmd_equal(cf_u(0),cf_u(0),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity equal 0 0 1 1" {
+ assert(cmd_equal(cf_u(0),cf_u(0),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity equal 0 1 0 0" {
+ assert(¬cmd_equal(cf_u(0),cf_u(1),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity equal 0 1 0 1" {
+ assert(¬cmd_equal(cf_u(0),cf_u(1),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity equal 0 1 1 0" {
+ assert(¬cmd_equal(cf_u(0),cf_u(1),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity equal 0 1 1 1" {
+ assert(¬cmd_equal(cf_u(0),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity equal 0 2 0 0" {
+ assert(¬cmd_equal(cf_u(0),cf_u(2),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity equal 0 2 0 1" {
+ assert(¬cmd_equal(cf_u(0),cf_u(2),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity equal 0 2 1 0" {
+ assert(¬cmd_equal(cf_u(0),cf_u(2),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity equal 0 2 1 1" {
+ assert(¬cmd_equal(cf_u(0),cf_u(2),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity equal 1 0 0 0" {
+ assert(¬cmd_equal(cf_u(1),cf_u(0),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity equal 1 0 0 1" {
+ assert(¬cmd_equal(cf_u(1),cf_u(0),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity equal 1 0 1 0" {
+ assert(¬cmd_equal(cf_u(1),cf_u(0),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity equal 1 0 1 1" {
+ assert(¬cmd_equal(cf_u(1),cf_u(0),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity equal 1 1 0 0" {
+ assert(¬cmd_equal(cf_u(1),cf_u(1),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity equal 1 1 0 1" {
+ assert(¬cmd_equal(cf_u(1),cf_u(1),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity equal 1 1 1 0" {
+ assert(¬cmd_equal(cf_u(1),cf_u(1),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity equal 1 1 1 1" {
+ assert(cmd_equal(cf_u(1),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity equal 1 2 0 0" {
+ assert(¬cmd_equal(cf_u(1),cf_u(2),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity equal 1 2 0 1" {
+ assert(¬cmd_equal(cf_u(1),cf_u(2),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity equal 1 2 1 0" {
+ assert(¬cmd_equal(cf_u(1),cf_u(2),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity equal 1 2 1 1" {
+ assert(¬cmd_equal(cf_u(1),cf_u(2),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity equal 2 0 0 0" {
+ assert(¬cmd_equal(cf_u(2),cf_u(0),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity equal 2 0 0 1" {
+ assert(¬cmd_equal(cf_u(2),cf_u(0),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity equal 2 0 1 0" {
+ assert(¬cmd_equal(cf_u(2),cf_u(0),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity equal 2 0 1 1" {
+ assert(¬cmd_equal(cf_u(2),cf_u(0),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity equal 2 1 0 0" {
+ assert(¬cmd_equal(cf_u(2),cf_u(1),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity equal 2 1 0 1" {
+ assert(¬cmd_equal(cf_u(2),cf_u(1),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity equal 2 1 1 0" {
+ assert(¬cmd_equal(cf_u(2),cf_u(1),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity equal 2 1 1 1" {
+ assert(¬cmd_equal(cf_u(2),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC195 command_identity equal 2 2 0 0" {
+ assert(¬cmd_equal(cf_u(2),cf_u(2),cf_no(),cf_no()))
+}
+
+example "TC195 command_identity equal 2 2 0 1" {
+ assert(¬cmd_equal(cf_u(2),cf_u(2),cf_no(),cf_yes()))
+}
+
+example "TC195 command_identity equal 2 2 1 0" {
+ assert(¬cmd_equal(cf_u(2),cf_u(2),cf_yes(),cf_no()))
+}
+
+example "TC195 command_identity equal 2 2 1 1" {
+ assert(cmd_equal(cf_u(2),cf_u(2),cf_yes(),cf_yes()))
+}

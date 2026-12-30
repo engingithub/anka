@@ -1,0 +1,1095 @@
+{
+  "archive": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+  "casts": [
+    {
+      "active": true,
+      "expression": "(functionptrtype)implant",
+      "site": "src/browser.c:636"
+    },
+    {
+      "active": true,
+      "expression": "(functionptrtype)implant",
+      "site": "src/help.c:494"
+    },
+    {
+      "active": true,
+      "expression": "(functionptrtype)implant",
+      "site": "src/nano.c:1666"
+    },
+    {
+      "active": true,
+      "expression": "(functionptrtype)implant",
+      "site": "src/prompt.c:547"
+    },
+    {
+      "active": true,
+      "expression": "(functionptrtype)implant",
+      "site": "src/rcfile.c:810"
+    },
+    {
+      "active": true,
+      "expression": "(functionptrtype)implant",
+      "site": "src/rcfile.c:845"
+    }
+  ],
+  "comparisons": [
+    {
+      "active": true,
+      "expression": "function == do_help",
+      "site": "src/browser.c:493"
+    },
+    {
+      "active": true,
+      "expression": "function == full_refresh",
+      "site": "src/browser.c:495"
+    },
+    {
+      "active": true,
+      "expression": "function == do_toggle",
+      "site": "src/browser.c:500"
+    },
+    {
+      "active": true,
+      "expression": "function == do_search_backward",
+      "site": "src/browser.c:505"
+    },
+    {
+      "active": true,
+      "expression": "function == do_search_forward",
+      "site": "src/browser.c:507"
+    },
+    {
+      "active": true,
+      "expression": "function == do_findprevious",
+      "site": "src/browser.c:509"
+    },
+    {
+      "active": true,
+      "expression": "function == do_findnext",
+      "site": "src/browser.c:511"
+    },
+    {
+      "active": true,
+      "expression": "function == do_left",
+      "site": "src/browser.c:513"
+    },
+    {
+      "active": true,
+      "expression": "function == do_right",
+      "site": "src/browser.c:516"
+    },
+    {
+      "active": true,
+      "expression": "function == to_prev_word",
+      "site": "src/browser.c:519"
+    },
+    {
+      "active": true,
+      "expression": "function == to_next_word",
+      "site": "src/browser.c:521"
+    },
+    {
+      "active": true,
+      "expression": "function == do_up",
+      "site": "src/browser.c:525"
+    },
+    {
+      "active": true,
+      "expression": "function == do_down",
+      "site": "src/browser.c:528"
+    },
+    {
+      "active": true,
+      "expression": "function == to_prev_block",
+      "site": "src/browser.c:531"
+    },
+    {
+      "active": true,
+      "expression": "function == to_next_block",
+      "site": "src/browser.c:534"
+    },
+    {
+      "active": true,
+      "expression": "function == do_page_up",
+      "site": "src/browser.c:541"
+    },
+    {
+      "active": true,
+      "expression": "function == do_page_down",
+      "site": "src/browser.c:548"
+    },
+    {
+      "active": true,
+      "expression": "function == to_first_file",
+      "site": "src/browser.c:556"
+    },
+    {
+      "active": true,
+      "expression": "function == to_last_file",
+      "site": "src/browser.c:556"
+    },
+    {
+      "active": true,
+      "expression": "function == goto_dir",
+      "site": "src/browser.c:558"
+    },
+    {
+      "active": true,
+      "expression": "function == do_enter",
+      "site": "src/browser.c:596"
+    },
+    {
+      "active": true,
+      "expression": "function == (functionptrtype)implant",
+      "site": "src/browser.c:636"
+    },
+    {
+      "active": true,
+      "expression": "function == do_exit",
+      "site": "src/browser.c:647"
+    },
+    {
+      "active": true,
+      "expression": "function == flip_newbuffer",
+      "site": "src/files.c:1227"
+    },
+    {
+      "active": true,
+      "expression": "function == flip_convert",
+      "site": "src/files.c:1237"
+    },
+    {
+      "active": true,
+      "expression": "function == flip_execute",
+      "site": "src/files.c:1241"
+    },
+    {
+      "active": true,
+      "expression": "function == flip_pipe",
+      "site": "src/files.c:1245"
+    },
+    {
+      "active": true,
+      "expression": "function == to_files",
+      "site": "src/files.c:1252"
+    },
+    {
+      "active": true,
+      "expression": "function == discard_buffer",
+      "site": "src/files.c:2109"
+    },
+    {
+      "active": true,
+      "expression": "function == to_files",
+      "site": "src/files.c:2118"
+    },
+    {
+      "active": true,
+      "expression": "function == dos_format",
+      "site": "src/files.c:2129"
+    },
+    {
+      "active": true,
+      "expression": "function == back_it_up",
+      "site": "src/files.c:2132"
+    },
+    {
+      "active": true,
+      "expression": "function == prepend_it",
+      "site": "src/files.c:2135"
+    },
+    {
+      "active": true,
+      "expression": "function == append_it",
+      "site": "src/files.c:2135"
+    },
+    {
+      "active": true,
+      "expression": "function == prepend_it",
+      "site": "src/files.c:2136"
+    },
+    {
+      "active": true,
+      "expression": "function == do_help",
+      "site": "src/files.c:2145"
+    },
+    {
+      "active": true,
+      "expression": "sc->func == function",
+      "site": "src/global.c:477"
+    },
+    {
+      "active": true,
+      "expression": "s->func == do_toggle",
+      "site": "src/help.c:242"
+    },
+    {
+      "active": true,
+      "expression": "s->func == f->func",
+      "site": "src/help.c:270"
+    },
+    {
+      "active": true,
+      "expression": "function == do_left",
+      "site": "src/help.c:478"
+    },
+    {
+      "active": true,
+      "expression": "function == do_right",
+      "site": "src/help.c:478"
+    },
+    {
+      "active": true,
+      "expression": "function == do_up",
+      "site": "src/help.c:479"
+    },
+    {
+      "active": true,
+      "expression": "function == do_down",
+      "site": "src/help.c:479"
+    },
+    {
+      "active": true,
+      "expression": "function == do_up",
+      "site": "src/help.c:481"
+    },
+    {
+      "active": true,
+      "expression": "function == do_scroll_up",
+      "site": "src/help.c:481"
+    },
+    {
+      "active": true,
+      "expression": "function == do_down",
+      "site": "src/help.c:483"
+    },
+    {
+      "active": true,
+      "expression": "function == do_scroll_down",
+      "site": "src/help.c:483"
+    },
+    {
+      "active": true,
+      "expression": "function == do_page_up",
+      "site": "src/help.c:486"
+    },
+    {
+      "active": true,
+      "expression": "function == do_page_down",
+      "site": "src/help.c:486"
+    },
+    {
+      "active": true,
+      "expression": "function == to_first_line",
+      "site": "src/help.c:487"
+    },
+    {
+      "active": true,
+      "expression": "function == to_last_line",
+      "site": "src/help.c:487"
+    },
+    {
+      "active": true,
+      "expression": "function == do_search_backward",
+      "site": "src/help.c:489"
+    },
+    {
+      "active": true,
+      "expression": "function == do_search_forward",
+      "site": "src/help.c:489"
+    },
+    {
+      "active": true,
+      "expression": "function == do_findprevious",
+      "site": "src/help.c:490"
+    },
+    {
+      "active": true,
+      "expression": "function == do_findnext",
+      "site": "src/help.c:490"
+    },
+    {
+      "active": true,
+      "expression": "function == (functionptrtype)implant",
+      "site": "src/help.c:494"
+    },
+    {
+      "active": true,
+      "expression": "function == full_refresh",
+      "site": "src/help.c:510"
+    },
+    {
+      "active": true,
+      "expression": "function == do_exit",
+      "site": "src/help.c:512"
+    },
+    {
+      "active": true,
+      "expression": "func == do_left",
+      "site": "src/nano.c:1383"
+    },
+    {
+      "active": true,
+      "expression": "func == do_right",
+      "site": "src/nano.c:1383"
+    },
+    {
+      "active": true,
+      "expression": "func == do_up",
+      "site": "src/nano.c:1384"
+    },
+    {
+      "active": true,
+      "expression": "func == do_down",
+      "site": "src/nano.c:1384"
+    },
+    {
+      "active": true,
+      "expression": "func == do_home",
+      "site": "src/nano.c:1385"
+    },
+    {
+      "active": true,
+      "expression": "func == do_end",
+      "site": "src/nano.c:1385"
+    },
+    {
+      "active": true,
+      "expression": "func == to_prev_word",
+      "site": "src/nano.c:1386"
+    },
+    {
+      "active": true,
+      "expression": "func == to_next_word",
+      "site": "src/nano.c:1386"
+    },
+    {
+      "active": true,
+      "expression": "func == to_para_begin",
+      "site": "src/nano.c:1388"
+    },
+    {
+      "active": true,
+      "expression": "func == to_para_end",
+      "site": "src/nano.c:1388"
+    },
+    {
+      "active": true,
+      "expression": "func == to_prev_block",
+      "site": "src/nano.c:1390"
+    },
+    {
+      "active": true,
+      "expression": "func == to_next_block",
+      "site": "src/nano.c:1390"
+    },
+    {
+      "active": true,
+      "expression": "func == do_page_up",
+      "site": "src/nano.c:1391"
+    },
+    {
+      "active": true,
+      "expression": "func == do_page_down",
+      "site": "src/nano.c:1391"
+    },
+    {
+      "active": true,
+      "expression": "func == to_first_line",
+      "site": "src/nano.c:1392"
+    },
+    {
+      "active": true,
+      "expression": "func == to_last_line",
+      "site": "src/nano.c:1392"
+    },
+    {
+      "active": true,
+      "expression": "f == do_savefile",
+      "site": "src/nano.c:1398"
+    },
+    {
+      "active": true,
+      "expression": "f == do_writeout",
+      "site": "src/nano.c:1398"
+    },
+    {
+      "active": true,
+      "expression": "f == do_enter",
+      "site": "src/nano.c:1398"
+    },
+    {
+      "active": true,
+      "expression": "f == do_tab",
+      "site": "src/nano.c:1398"
+    },
+    {
+      "active": true,
+      "expression": "f == do_delete",
+      "site": "src/nano.c:1399"
+    },
+    {
+      "active": true,
+      "expression": "f == do_backspace",
+      "site": "src/nano.c:1399"
+    },
+    {
+      "active": true,
+      "expression": "f == cut_text",
+      "site": "src/nano.c:1399"
+    },
+    {
+      "active": true,
+      "expression": "f == paste_text",
+      "site": "src/nano.c:1399"
+    },
+    {
+      "active": true,
+      "expression": "f == chop_previous_word",
+      "site": "src/nano.c:1401"
+    },
+    {
+      "active": true,
+      "expression": "f == chop_next_word",
+      "site": "src/nano.c:1401"
+    },
+    {
+      "active": true,
+      "expression": "f == zap_text",
+      "site": "src/nano.c:1402"
+    },
+    {
+      "active": true,
+      "expression": "f == cut_till_eof",
+      "site": "src/nano.c:1402"
+    },
+    {
+      "active": true,
+      "expression": "f == do_execute",
+      "site": "src/nano.c:1402"
+    },
+    {
+      "active": true,
+      "expression": "f == do_indent",
+      "site": "src/nano.c:1403"
+    },
+    {
+      "active": true,
+      "expression": "f == do_unindent",
+      "site": "src/nano.c:1403"
+    },
+    {
+      "active": true,
+      "expression": "f == do_justify",
+      "site": "src/nano.c:1406"
+    },
+    {
+      "active": true,
+      "expression": "f == do_full_justify",
+      "site": "src/nano.c:1406"
+    },
+    {
+      "active": true,
+      "expression": "f == do_comment",
+      "site": "src/nano.c:1409"
+    },
+    {
+      "active": true,
+      "expression": "f == do_spell",
+      "site": "src/nano.c:1412"
+    },
+    {
+      "active": true,
+      "expression": "f == do_formatter",
+      "site": "src/nano.c:1415"
+    },
+    {
+      "active": true,
+      "expression": "f == complete_a_word",
+      "site": "src/nano.c:1418"
+    },
+    {
+      "active": true,
+      "expression": "f == do_replace",
+      "site": "src/nano.c:1420"
+    },
+    {
+      "active": true,
+      "expression": "f == do_verbatim_input",
+      "site": "src/nano.c:1420"
+    },
+    {
+      "active": true,
+      "expression": "function != do_cycle",
+      "site": "src/nano.c:1643"
+    },
+    {
+      "active": true,
+      "expression": "function == (functionptrtype)implant",
+      "site": "src/nano.c:1666"
+    },
+    {
+      "active": true,
+      "expression": "function == do_toggle",
+      "site": "src/nano.c:1672"
+    },
+    {
+      "active": true,
+      "expression": "function != cut_text",
+      "site": "src/nano.c:1681"
+    },
+    {
+      "active": true,
+      "expression": "function != copy_text",
+      "site": "src/nano.c:1681"
+    },
+    {
+      "active": true,
+      "expression": "function != zap_text",
+      "site": "src/nano.c:1683"
+    },
+    {
+      "active": true,
+      "expression": "function != record_macro",
+      "site": "src/nano.c:1683"
+    },
+    {
+      "active": true,
+      "expression": "function != run_macro",
+      "site": "src/nano.c:1683"
+    },
+    {
+      "active": true,
+      "expression": "function != complete_a_word",
+      "site": "src/nano.c:1689"
+    },
+    {
+      "active": true,
+      "expression": "function == do_left",
+      "site": "src/prompt.c:289"
+    },
+    {
+      "active": true,
+      "expression": "function == do_right",
+      "site": "src/prompt.c:291"
+    },
+    {
+      "active": true,
+      "expression": "function == to_prev_word",
+      "site": "src/prompt.c:294"
+    },
+    {
+      "active": true,
+      "expression": "function == to_next_word",
+      "site": "src/prompt.c:296"
+    },
+    {
+      "active": true,
+      "expression": "function == do_home",
+      "site": "src/prompt.c:299"
+    },
+    {
+      "active": true,
+      "expression": "function == do_end",
+      "site": "src/prompt.c:301"
+    },
+    {
+      "active": true,
+      "expression": "function == do_verbatim_input",
+      "site": "src/prompt.c:306"
+    },
+    {
+      "active": true,
+      "expression": "function == do_delete",
+      "site": "src/prompt.c:307"
+    },
+    {
+      "active": true,
+      "expression": "function == do_backspace",
+      "site": "src/prompt.c:307"
+    },
+    {
+      "active": true,
+      "expression": "function == cut_text",
+      "site": "src/prompt.c:308"
+    },
+    {
+      "active": true,
+      "expression": "function == paste_text",
+      "site": "src/prompt.c:308"
+    },
+    {
+      "active": true,
+      "expression": "function == do_verbatim_input",
+      "site": "src/prompt.c:310"
+    },
+    {
+      "active": true,
+      "expression": "function == do_delete",
+      "site": "src/prompt.c:312"
+    },
+    {
+      "active": true,
+      "expression": "function == do_backspace",
+      "site": "src/prompt.c:314"
+    },
+    {
+      "active": true,
+      "expression": "function == cut_text",
+      "site": "src/prompt.c:316"
+    },
+    {
+      "active": true,
+      "expression": "function == copy_text",
+      "site": "src/prompt.c:319"
+    },
+    {
+      "active": true,
+      "expression": "function == paste_text",
+      "site": "src/prompt.c:321"
+    },
+    {
+      "active": true,
+      "expression": "function != do_nothing",
+      "site": "src/prompt.c:476"
+    },
+    {
+      "active": true,
+      "expression": "function == do_cancel",
+      "site": "src/prompt.c:482"
+    },
+    {
+      "active": true,
+      "expression": "function == do_enter",
+      "site": "src/prompt.c:482"
+    },
+    {
+      "active": true,
+      "expression": "function == do_tab",
+      "site": "src/prompt.c:486"
+    },
+    {
+      "active": true,
+      "expression": "function == get_older_item",
+      "site": "src/prompt.c:504"
+    },
+    {
+      "active": true,
+      "expression": "function == get_newer_item",
+      "site": "src/prompt.c:519"
+    },
+    {
+      "active": true,
+      "expression": "function == do_help",
+      "site": "src/prompt.c:534"
+    },
+    {
+      "active": true,
+      "expression": "function == full_refresh",
+      "site": "src/prompt.c:534"
+    },
+    {
+      "active": true,
+      "expression": "function == do_toggle",
+      "site": "src/prompt.c:537"
+    },
+    {
+      "active": true,
+      "expression": "function == do_nothing",
+      "site": "src/prompt.c:543"
+    },
+    {
+      "active": true,
+      "expression": "function == (functionptrtype)implant",
+      "site": "src/prompt.c:547"
+    },
+    {
+      "active": true,
+      "expression": "function == do_tab",
+      "site": "src/prompt.c:565"
+    },
+    {
+      "active": true,
+      "expression": "function == do_enter",
+      "site": "src/prompt.c:571"
+    },
+    {
+      "active": true,
+      "expression": "function == do_cancel",
+      "site": "src/prompt.c:629"
+    },
+    {
+      "active": true,
+      "expression": "function == do_enter",
+      "site": "src/prompt.c:629"
+    },
+    {
+      "active": true,
+      "expression": "function == to_first_file",
+      "site": "src/prompt.c:631"
+    },
+    {
+      "active": true,
+      "expression": "function == to_last_file",
+      "site": "src/prompt.c:631"
+    },
+    {
+      "active": true,
+      "expression": "function == to_first_line",
+      "site": "src/prompt.c:633"
+    },
+    {
+      "active": true,
+      "expression": "function == to_last_line",
+      "site": "src/prompt.c:633"
+    },
+    {
+      "active": true,
+      "expression": "function == do_cancel",
+      "site": "src/prompt.c:637"
+    },
+    {
+      "active": true,
+      "expression": "function == do_enter",
+      "site": "src/prompt.c:639"
+    },
+    {
+      "active": true,
+      "expression": "function == do_cancel",
+      "site": "src/prompt.c:769"
+    },
+    {
+      "active": true,
+      "expression": "function == full_refresh",
+      "site": "src/prompt.c:771"
+    },
+    {
+      "active": true,
+      "expression": "function == do_toggle",
+      "site": "src/prompt.c:774"
+    },
+    {
+      "active": true,
+      "expression": "func == do_left",
+      "site": "src/rcfile.c:729"
+    },
+    {
+      "active": true,
+      "expression": "func == do_right",
+      "site": "src/rcfile.c:729"
+    },
+    {
+      "active": true,
+      "expression": "func == do_home",
+      "site": "src/rcfile.c:730"
+    },
+    {
+      "active": true,
+      "expression": "func == do_end",
+      "site": "src/rcfile.c:730"
+    },
+    {
+      "active": true,
+      "expression": "func == to_prev_word",
+      "site": "src/rcfile.c:732"
+    },
+    {
+      "active": true,
+      "expression": "func == to_next_word",
+      "site": "src/rcfile.c:732"
+    },
+    {
+      "active": true,
+      "expression": "func == do_delete",
+      "site": "src/rcfile.c:734"
+    },
+    {
+      "active": true,
+      "expression": "func == do_backspace",
+      "site": "src/rcfile.c:734"
+    },
+    {
+      "active": true,
+      "expression": "func == cut_text",
+      "site": "src/rcfile.c:735"
+    },
+    {
+      "active": true,
+      "expression": "func == paste_text",
+      "site": "src/rcfile.c:735"
+    },
+    {
+      "active": true,
+      "expression": "func == do_tab",
+      "site": "src/rcfile.c:736"
+    },
+    {
+      "active": true,
+      "expression": "func == do_enter",
+      "site": "src/rcfile.c:736"
+    },
+    {
+      "active": true,
+      "expression": "func == do_verbatim_input",
+      "site": "src/rcfile.c:736"
+    },
+    {
+      "active": true,
+      "expression": "newsc->func == do_toggle",
+      "site": "src/rcfile.c:838"
+    },
+    {
+      "active": true,
+      "expression": "newsc->func == do_toggle",
+      "site": "src/rcfile.c:840"
+    },
+    {
+      "active": true,
+      "expression": "newsc->func == full_refresh",
+      "site": "src/rcfile.c:843"
+    },
+    {
+      "active": true,
+      "expression": "newsc->func == (functionptrtype)implant",
+      "site": "src/rcfile.c:845"
+    },
+    {
+      "active": true,
+      "expression": "f->func == newsc->func",
+      "site": "src/rcfile.c:850"
+    },
+    {
+      "active": true,
+      "expression": "f->func == vitals[v]",
+      "site": "src/rcfile.c:1363"
+    },
+    {
+      "active": true,
+      "expression": "function == case_sens_void",
+      "site": "src/search.c:144"
+    },
+    {
+      "active": true,
+      "expression": "function == backwards_void",
+      "site": "src/search.c:146"
+    },
+    {
+      "active": true,
+      "expression": "function == regexp_void",
+      "site": "src/search.c:148"
+    },
+    {
+      "active": true,
+      "expression": "function == flip_replace",
+      "site": "src/search.c:150"
+    },
+    {
+      "active": true,
+      "expression": "function == flip_goto",
+      "site": "src/search.c:156"
+    },
+    {
+      "active": true,
+      "expression": "func_from_key(input) == do_cancel",
+      "site": "src/search.c:287"
+    },
+    {
+      "active": true,
+      "expression": "func_from_key(response) == flip_goto",
+      "site": "src/search.c:785"
+    },
+    {
+      "active": false,
+      "expression": "function == do_cancel",
+      "site": "src/text.c:2909"
+    },
+    {
+      "active": false,
+      "expression": "function == do_enter",
+      "site": "src/text.c:2909"
+    },
+    {
+      "active": false,
+      "expression": "function == do_help",
+      "site": "src/text.c:2912"
+    },
+    {
+      "active": false,
+      "expression": "function == do_page_up",
+      "site": "src/text.c:2915"
+    },
+    {
+      "active": false,
+      "expression": "function == to_prev_block",
+      "site": "src/text.c:2915"
+    },
+    {
+      "active": false,
+      "expression": "function == do_page_down",
+      "site": "src/text.c:2925"
+    },
+    {
+      "active": false,
+      "expression": "function == to_next_block",
+      "site": "src/text.c:2925"
+    }
+  ],
+  "config": "cb7fc99dddd4c6770b8d11a849ce26cce396a0119c556e29d70361f1f78c8b1e",
+  "direct_calls": [
+    {
+      "active": true,
+      "expression": "implant(first_sc_for(MBROWSER, function)->expansion);",
+      "site": "src/browser.c:637"
+    },
+    {
+      "active": true,
+      "expression": "implant(first_sc_for(MHELP, function)->expansion);",
+      "site": "src/help.c:495"
+    },
+    {
+      "active": true,
+      "expression": "implant(shortcut->expansion);",
+      "site": "src/nano.c:1667"
+    },
+    {
+      "active": true,
+      "expression": "implant(shortcut->expansion);",
+      "site": "src/prompt.c:548"
+    }
+  ],
+  "indirect_calls": [
+    {
+      "active": true,
+      "expression": "function();",
+      "site": "src/browser.c:557"
+    },
+    {
+      "active": true,
+      "expression": "function();",
+      "site": "src/help.c:480"
+    },
+    {
+      "active": true,
+      "expression": "function();",
+      "site": "src/help.c:488"
+    },
+    {
+      "active": true,
+      "expression": "function();",
+      "site": "src/help.c:491"
+    },
+    {
+      "active": true,
+      "expression": "function();",
+      "site": "src/nano.c:1705"
+    },
+    {
+      "active": true,
+      "expression": "function();",
+      "site": "src/prompt.c:535"
+    },
+    {
+      "active": true,
+      "expression": "function();",
+      "site": "src/prompt.c:558"
+    }
+  ],
+  "members": {
+    "src/browser.c": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b",
+    "src/chars.c": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730",
+    "src/color.c": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a",
+    "src/cut.c": "995700e56931087015afc65c533b24037cc422808a035c2e5118a3fb3e200c13",
+    "src/definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+    "src/files.c": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd",
+    "src/global.c": "198bd507cbc8bc4374be4219d39cb1261c881cfee7652872981311bc40b12b74",
+    "src/help.c": "08e21020bc2bf876cf4caad08af69c948700de0f1c57f0f09649a0b782cbfe67",
+    "src/history.c": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5",
+    "src/move.c": "8a884cd3449a05d51b4b30df4c3ebff154c8d3075cf3ff5ec9cb17791048cd6a",
+    "src/nano.c": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783",
+    "src/prompt.c": "734674c4706a2047f66d92084748b3ca8e0613eaf08d1682bbaac86cad90f26d",
+    "src/prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+    "src/rcfile.c": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18",
+    "src/search.c": "30df8520afea9c4a084904fe8cd76031a74f3e7c281ab4873f169b6b58d00535",
+    "src/text.c": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38",
+    "src/utils.c": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55",
+    "src/winio.c": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8"
+  },
+  "null_commands": [
+    {
+      "active": true,
+      "expression": "return NULL;",
+      "site": "src/prompt.c:449"
+    },
+    {
+      "active": true,
+      "expression": "function = NULL;",
+      "site": "src/prompt.c:468"
+    },
+    {
+      "active": true,
+      "expression": "functionptrtype function = NULL;",
+      "site": "src/prompt.c:594"
+    }
+  ],
+  "switches": {
+    "ANKA_NANO_CONFIGURATION_AUDIT": "1",
+    "A_ITALIC": "1024",
+    "F_GETFL": "1",
+    "F_SETFL": "2",
+    "HAVE_CONFIG_H": "1",
+    "KEY_EOL": "269",
+    "KEY_RESIZE": "276",
+    "KEY_SDOWN": "281",
+    "KEY_SEND": "282",
+    "KEY_SF": "283",
+    "KEY_SHOME": "284",
+    "KEY_SNEXT": "287",
+    "KEY_SPREVIOUS": "288",
+    "KEY_SR": "289",
+    "KEY_SUP": "292",
+    "NCURSES_MOUSE_VERSION": "2",
+    "SIGINT": "1",
+    "SIGTERM": "3",
+    "SIGWINCH": "2",
+    "SIG_BLOCK": "1",
+    "SIG_SETMASK": "3",
+    "SIG_UNBLOCK": "2"
+  },
+  "truth_tests": [
+    {
+      "active": true,
+      "expression": "!function",
+      "site": "src/nano.c:1610"
+    },
+    {
+      "active": true,
+      "expression": "function",
+      "site": "src/nano.c:1636"
+    },
+    {
+      "active": true,
+      "expression": "!function",
+      "site": "src/nano.c:1647"
+    },
+    {
+      "active": true,
+      "expression": "!function",
+      "site": "src/prompt.c:261"
+    },
+    {
+      "active": true,
+      "expression": "function",
+      "site": "src/prompt.c:279"
+    },
+    {
+      "active": true,
+      "expression": "function",
+      "site": "src/prompt.c:476"
+    },
+    {
+      "active": true,
+      "expression": "function",
+      "site": "src/prompt.c:550"
+    }
+  ]
+}

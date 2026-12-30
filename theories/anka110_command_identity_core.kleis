@@ -1,0 +1,17 @@
+// TC195. Identities 0 absent, 1 string marker, 2 ordinary, 3 typed implant.
+// A valid command cell can hold only a null or a verified void(void) entry.
+import "anka110_compiler_foundations_core.kleis"
+
+define cmd_cell(id : BitVec64, live : Bool, exact : Bool) =
+ id=cf_u(0) ∨ ((id=cf_u(1) ∨ id=cf_u(2)) ∧ live ∧ exact)
+define cmd_match(id : BitVec64, live : Bool, exact : Bool) =
+ cmd_cell(id,live,exact) ∧ id=cf_u(1)
+// 0 skip, 1 direct typed expansion, 2 normal indirect call,
+// 3 protection refusal, 4 generic entry into the marker aborts.
+define cmd_dispatch(id : BitVec64, live : Bool, exact : Bool, generic : Bool) =
+ if ¬cmd_cell(id,live,exact) then cf_u(3)
+ else if id=cf_u(0) then (if generic then cf_u(3) else cf_u(0))
+ else if id=cf_u(2) then cf_u(2)
+ else if generic then cf_u(4) else cf_u(1)
+define cmd_equal(a : BitVec64, b : BitVec64, validA : Bool, validB : Bool) =
+ validA ∧ validB ∧ a=b

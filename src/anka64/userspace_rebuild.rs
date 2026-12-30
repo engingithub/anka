@@ -579,6 +579,9 @@ mod callback_storage_tests;
 mod callable_conditional_tests;
 
 #[cfg(test)]
+mod command_identity_tests;
+
+#[cfg(test)]
 mod postfix_chain_tests;
 
 #[cfg(test)]

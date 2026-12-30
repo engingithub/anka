@@ -7,6 +7,12 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC195 diagnostic checkpoint.** [Command identity](TC195-command-identity.md)
+clears all six incompatible implant casts in the pinned port. Both compilers
+emit matching prompt.c objects and reach the unresolved LOCALEDIR in nano.c
+at line 1870. A diagnostic definition advances both to the flags_cmdline
+array bound at line 2208. Both machines share these source gaps.
+
 **TC194 diagnostic checkpoint.** [Conditional function pointers](TC194-callable-conditional.md)
 clear nano.c line 1607 in the TC193 port on both compiler paths. The next
 stop is the incompatible implant function cast at line 1666. The stock
