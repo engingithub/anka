@@ -167,11 +167,18 @@ Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
 
+[TC181](TC181-postfix-chain.md) supports chained postfix updates and
+preserves qualified pointer cells during initialization and aggregate
+copying. Laptop acceptance verified the exact CC2 fixed point and 30 cases
+per compiler path. Both native paths compiled the complete protected-index
+regex unit to identical 5,519,296-byte AOMs. The linker probe identified
+37 imports to resolve before execution.
+
 [TC180](TC180-callback-storage.md) allows implicit conversions between
 `void *` and pointers to callback storage while retaining the restriction
 on direct callback conversions. Z3 verified 20 assertions and disproved
 all 20 negations. The laptop verified the exact CC2 fixed point and all
-24 cases on both Stage3 and ABI2. The protected-index variant now reaches
+24 cases on both Stage3 and ABI2. At TC180 the protected-index variant reached
 `lib/regexec.c:2011` on both paths. Stock GNU stops at `lib/regcomp.c:2614`.
 
 [TC179](TC179-regex-index.md) passes a protected snapshot of the GNU

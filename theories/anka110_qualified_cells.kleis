@@ -1,0 +1,40 @@
+import "anka110_qualified_cells_core.kleis"
+define qc_t() = QCLeaf(QCData,ca_yes())
+define qc_null() = CANull(ca_u(1))
+define qc_init(v : CAValue) = qc_write(qc_t(),ca_yes(),v,qc_null(),ca_yes(),ca_yes(),ca_yes())
+example "TC181 qualified_cells resolve before classifying" {
+ assert(∀ k : QCType . qc_kind(QCLeaf(k,ca_yes()))=qc_kind(QCLeaf(k,ca_no())))
+}
+example "TC181 qualified_cells keep complete data authority" {
+ assert(∀ v : CAValue . ca_value_kind(v)=ca_u(1) → qc_init(v)=v)
+}
+example "TC181 qualified_cells no scalar mint" {
+ assert(∀ x : BitVec64 . qc_init(CAPlain(x))=qc_null())
+}
+example "TC181 qualified_cells code remains separate" {
+ assert(∀ v : CAValue . ca_value_kind(v)=ca_u(2) → qc_init(v)=qc_null())
+}
+example "TC181 qualified_cells const blocks reassignment" {
+ assert(∀ v : CAValue . qc_write(qc_t(),ca_no(),v,qc_null(),ca_yes(),ca_yes(),ca_yes())=qc_null())
+}
+example "TC181 qualified_cells deny missing permission" {
+ assert(∀ v : CAValue . qc_write(qc_t(),ca_yes(),v,qc_null(),ca_yes(),ca_no(),ca_yes())=qc_null())
+}
+example "TC181 qualified_cells deny missing authentication" {
+ assert(∀ v : CAValue . qc_write(qc_t(),ca_yes(),v,qc_null(),ca_yes(),ca_yes(),ca_no())=qc_null())
+}
+example "TC181 qualified_cells one row per pair" {
+ assert(∀ n : BitVec64 . qc_rows(qc_t(),n)=n)
+}
+example "TC181 qualified_cells second complete row" {
+ assert(qc_row(qc_t(),ca_u(2),ca_u(1),ca_u(32)))
+}
+example "TC181 qualified_cells no partial row" {
+ assert(¬qc_row(qc_t(),ca_u(2),ca_u(1),ca_u(31)))
+}
+example "TC181 qualified_cells no extra row" {
+ assert(¬qc_row(qc_t(),ca_u(2),ca_u(2),ca_u(64)))
+}
+example "TC181 qualified_cells scalar stays scalar" {
+ assert(¬qc_pair(QCLeaf(QCScalar,ca_yes())))
+}

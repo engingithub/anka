@@ -38,9 +38,11 @@ return syscall(0,0,0,0);
 int step(int *n){*n=*n+1;return *n;}
 "#;
 
+// TC168 permits ordering compatible object pointers in protected mode.
+// The shared rejection list must also be invalid on that path.
 pub(crate) const INVALID: &[&[u8]] = &[
-    b"int main(){int a[2];return &a[1]>&a[0];}\n",
-    b"int main(){int a[2];return &a[1]>=&a[0];}\n",
+    b"int main(){int a[2];char b[2];return &a[1]>&b[0];}\n",
+    b"int main(){int a[2];char b[2];return &a[1]>=&b[0];}\n",
     b"int main(){int *p=0;return p>0;}\n",
     b"int main(){int *p=0;return 0>=p;}\n",
     b"int main(){int *p=0;return 1||(p>0);}\n",

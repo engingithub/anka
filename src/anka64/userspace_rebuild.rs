@@ -575,3 +575,6 @@ mod regex_index_tests;
 
 #[cfg(test)]
 mod callback_storage_tests;
+
+#[cfg(test)]
+mod postfix_chain_tests;

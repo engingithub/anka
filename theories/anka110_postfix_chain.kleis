@@ -1,0 +1,100 @@
+import "anka110_postfix_chain_core.kleis"
+define px_r() = PORealm(cf_u(5),bvconst(7,32),cf_u(64),cf_u(2),cf_u(2),cf_yes(),cf_u(4096))
+define px_a() = POProof(cf_yes(),cf_yes())
+define px_x(p : ℕ) = CADataValue(cf_u(5),bvconst(7,32),cf_u(p),cf_u(16),cf_u(48),cf_u(0))
+define px_run(x : CAValue,down : Bool) = px_step(px_r(),px_a(),x,cf_u(16),down,cf_yes(),cf_yes())
+define px_inc(p : ℕ) = px_run(px_x(p),cf_no())
+define px_dec(p : ℕ) = px_run(px_x(p),cf_yes())
+define px_load(t : PXStep) = px_read(px_r(),px_a(),t,cf_u(8),cf_yes())
+
+example "TC181 postfix_chain original value and single increment" {
+ assert(px_inc(16)=PXPair(px_x(16),px_x(32)))
+}
+
+example "TC181 postfix_chain original value and single decrement" {
+ assert(px_dec(32)=PXPair(px_x(32),px_x(16)))
+}
+
+example "TC181 postfix_chain one past stored" {
+ assert(px_inc(32)=PXPair(px_x(32),px_x(48)))
+}
+
+example "TC181 postfix_chain read saved last element" {
+ assert(px_load(px_inc(32)))
+}
+
+example "TC181 postfix_chain step back from one past" {
+ assert(px_dec(48)=PXPair(px_x(48),px_x(32)))
+}
+
+example "TC181 postfix_chain one past saved read faults" {
+ assert(¬px_load(px_dec(48)))
+}
+
+example "TC181 postfix_chain no below view" {
+ assert(px_dec(16)=PXFault)
+}
+
+example "TC181 postfix_chain no past endpoint" {
+ assert(px_inc(48)=PXFault)
+}
+
+example "TC181 postfix_chain no view widening" {
+ assert(¬px_read(px_r(),px_a(),px_inc(32),cf_u(17),cf_yes()))
+}
+
+example "TC181 postfix_chain read permission" {
+ assert(¬px_read(px_r(),px_a(),px_inc(16),cf_u(8),cf_no()))
+}
+
+example "TC181 postfix_chain cell permission" {
+ assert(px_step(px_r(),px_a(),px_x(16),cf_u(16),cf_no(),cf_yes(),cf_no())=PXFault)
+}
+
+example "TC181 postfix_chain nonlvalue update forbidden" {
+ assert(px_step(px_r(),px_a(),px_x(16),cf_u(16),cf_no(),cf_no(),cf_yes())=PXReject)
+}
+
+example "TC181 postfix_chain incomplete object" {
+ assert(px_step(px_r(),px_a(),px_x(16),cf_u(0),cf_no(),cf_yes(),cf_yes())=PXReject)
+}
+
+example "TC181 postfix_chain null" {
+ assert(px_run(CANull(cf_u(1)),cf_no())=PXFault)
+}
+
+example "TC181 postfix_chain integer" {
+ assert(∀ b : BitVec64 . px_run(CAPlain(b),cf_no())=PXFault)
+}
+
+example "TC181 postfix_chain foreign allocation" {
+ assert(px_run(CADataValue(cf_u(6),bvconst(7,32),cf_u(16),cf_u(16),cf_u(48),cf_u(0)),cf_no())=PXFault)
+}
+
+example "TC181 postfix_chain stale generation" {
+ assert(px_run(CADataValue(cf_u(5),bvconst(6,32),cf_u(16),cf_u(16),cf_u(48),cf_u(0)),cf_no())=PXFault)
+}
+
+example "TC181 postfix_chain expired before read" {
+ assert(¬px_read(PORealm(cf_u(5),bvconst(7,32),cf_u(64),cf_u(2),cf_u(2),cf_no(),cf_u(4096)),px_a(),px_inc(16),cf_u(8),cf_yes()))
+}
+
+example "TC181 postfix_chain unauthenticated" {
+ assert(px_step(px_r(),POProof(cf_no(),cf_yes()),px_x(16),cf_u(16),cf_no(),cf_yes(),cf_yes())=PXFault)
+}
+
+example "TC181 postfix_chain stale union guard" {
+ assert(px_step(px_r(),POProof(cf_yes(),cf_no()),CADataValue(cf_u(5),bvconst(7,32),cf_u(16),cf_u(16),cf_u(48),cf_u(3)),cf_u(16),cf_no(),cf_yes(),cf_yes())=PXFault)
+}
+
+example "TC181 postfix_chain relocation invariant" {
+ assert(∀ b : BitVec64 . ∀ x : CAValue . ∀ d : Bool . px_step(po_move(px_r(),b),px_a(),x,cf_u(16),d,cf_yes(),cf_yes())=px_run(x,d))
+}
+
+example "TC181 postfix_chain preserve exact view" {
+ assert(∀ x : CAValue . ∀ d : Bool . po_view(px_shift(x,cf_u(16),d))=po_view(x))
+}
+
+example "TC181 postfix_chain no read after failed update" {
+ assert(¬px_load(PXFault))
+}

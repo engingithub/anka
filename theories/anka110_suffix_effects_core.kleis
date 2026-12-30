@@ -1,0 +1,7 @@
+// TC181. Track the scalar pointer cell read to compute a suffix base.
+// Identity refers to the source variable. A computed member is a distinct
+// lvalue. A postfix result has no source lvalue, but retains its effects.
+import "anka110_control_updates_core.kleis"
+define px_effects(updated : BitVec64,base : BitVec64,sequenced : Bool) =
+ sequenced ∨ cfu_unsequenced_ok((updated=base) ∧ (base≠cf_u(0)),
+ cf_yes(),cf_no(),cf_yes(),cf_yes())

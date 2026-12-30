@@ -1,7 +1,7 @@
 """Check the opt-in GNU port independently of the unmodified stock gate."""
 import json
 from pathlib import Path
-import runpy
+from test_anka110_goto_runtime import frames
 import sys
 from anka_preprocessing_native import Engine
 from anka_regex_audit import ROOT, Compilers, limits, make_bundle, sha
@@ -62,6 +62,41 @@ def type_record_boundary(cc, data, rows):
     return dict(selected=selected, probes=probes)
 
 
+def output_boundary(cc, data, rows):
+    # Full emission grows from the front while retained scratch grows
+    # from the tail. The native wrapper selects page-aligned capacities.
+    selected = cc.selected['compiler_output_bytes']
+    probes = []
+    try:
+        for path, ref in rows.items():
+            r = ref['resources']
+            occupied = selected - r['scratch_tail_final_offset'] + r['output_front_final_bytes']
+            exact = (occupied + 4095) & ~4095
+            require(4096 < exact <= selected, (path, occupied, selected))
+            for capacity in (exact, exact - 4096):
+                cc.selected['compiler_output_bytes'] = capacity
+                row = cc.compile(data)[path]
+                require(row['cursor'] == len(data), (path, capacity, row))
+                if capacity == exact:
+                    require(row['status'] == 0 and row['artifact_sha256'] == ref['artifact_sha256'],
+                            (path, capacity, row))
+                else:
+                    require(not row['emitted'] and not row['artifact_bytes'], row)
+                    if path == 'stage3':
+                        counters = row['resources']
+                        require(row['status'] == 8 and counters['output_front_final_bytes'] ==
+                                counters['scratch_tail_final_offset'], row)
+                    else:
+                        require(row['category'] == 'resource' and row['capacity_request_role'] == 3
+                                and row['requested_capacity'] > capacity, row)
+                probes.append(dict(path=path, capacity=capacity, status=row['status'],
+                                   requested=row.get('requested_capacity')))
+    finally:
+        cc.selected['compiler_output_bytes'] = selected
+    print('GNU output capacity in bytes', selected, probes)
+    return dict(selected=selected, probes=probes)
+
+
 def check(pp, cc, out):
     recipe, files = pinned(cc.selected)
     port, receipt = protected_index_sources(files, recipe)
@@ -82,18 +117,16 @@ def check(pp, cc, out):
     r = pp.run(inputs.pop(unit), inputs.items(), root=unit, bindings=edges, predefines=pre)
     require(not r.status and sha(r.output) == 'e4c4e9e87c86f024f48be53ee660b42f0437dad9efde4372b8ec4579750f5881'
             and b'uintptr_t' not in r.output, ('ported input', r.status, sha(r.output)))
-    _, rows = compile_pair(cc, r.output, 'ported regex', regex=True)
-    runpy.run_path(str(ROOT/'scripts/audit-anka110-regex.py'))['compiler_sites'](
-        rows, r, {**members, '@predefines': pre})
-    result = dict(source=receipt, effective=sha(r.output), callback_aom=sha(image), paths=rows)
+    module, rows = compile_pair(cc, r.output, 'protected-index regex')
+    require(all(row['cursor'] == len(r.output) for row in rows.values()), rows)
+    count = sum(1 for _ in frames(module))
+    require(count > 0, 'empty protected frame directory')
+    print('Full protected-index unit', len(r.output), 'bytes, frames', count)
+    result = dict(source=receipt, effective=sha(r.output), callback_aom=sha(image), paths=rows,
+                  frames=count, regex_aom=sha(module), source_bytes=len(r.output))
     result['type_records'] = type_record_boundary(cc, r.output, rows)
+    result['output_bytes'] = output_boundary(cc, r.output, rows)
     (out/'protected-index.json').write_text(json.dumps(result, indent=2)+'\n')
-    for path, row in rows.items():
-        origin = row['origin'] or {}
-        print(path, row['status'], row['cursor'], origin)
-        if row['status']:
-            require((row['status'], row['cursor'], origin.get('member'), origin.get('physical_line'))
-                    == (4, 855449, 'lib/regexec.c', 2011), row)
 
 
 if __name__ == '__main__':

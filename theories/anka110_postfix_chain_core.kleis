@@ -1,0 +1,21 @@
+// TC181. A postfix step returns the original protected value and stores
+// the stepped pair. A later suffix consumes the value, never its source cell.
+import "anka110_pointer_order_core.kleis"
+data PXStep = PXReject | PXFault | PXPair(saved : CAValue,stored : CAValue)
+define px_shift(x : CAValue,k : BitVec64,down : Bool) = match x {
+ CADataValue(s,g,p,l,h,u) => CADataValue(s,g,if down then bvsub(p,k) else bvadd(p,k),l,h,u)
+ | _ => x }
+// modifiable is the static lvalue judgment. cell covers runtime read and
+// write authority on the pointer cell, independent of pointee permission.
+// k is the positive, target-representable sizeof of the complete pointee.
+define px_step(r : PORealm,a : POProof,x : CAValue,k : BitVec64,down : Bool,modifiable : Bool,cell : Bool) =
+ if ¬modifiable ∨ k=cf_u(0) then PXReject
+ else if ¬cell ∨ ¬po_valid(r,x,a) then PXFault
+ else if (if down then bvult(po_pos(x),k) else bvult(bvadd(po_pos(x),k),po_pos(x))) then PXFault
+ else if po_valid(r,px_shift(x,k,down),a) then PXPair(x,px_shift(x,k,down)) else PXFault
+// A read at offset zero models the first member or [0]. This judgment
+// is separate from the earlier update. A later fault cannot undo that store.
+define px_read(r : PORealm,a : POProof,t : PXStep,w : BitVec64,readable : Bool) =
+ match t { PXPair(x,y) => match r { PORealm(s,g,n,d,c,v,b) =>
+ readable ∧ w≠cf_u(0) ∧ po_valid(r,x,a) ∧ ca_data_live(x,s,g,n,w,v,cf_yes()) }
+ | _ => cf_no() }

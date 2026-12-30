@@ -138,6 +138,13 @@ verified the exact CC2 fixed point and all 24 cases on both Stage3 and
 ABI2. Run `bash scripts/check-anka110-callback-storage-runtime.sh --all`
 from the repository root for focused acceptance.
 
+[TC181](../../../docs/TC181-postfix-chain.md) accepts `p++->more` and
+`p--[0]` using the original protected pointer value. Both compilers
+preserve qualified pointer cells and reject unsequenced pointer updates
+and reads. The laptop verified the exact CC2 fixed point and all 30 cases
+on both paths. The separate GNU probe compiled the full protected-index
+unit to byte-identical AOMs.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
 declaration and initializer forms, broader standard headers,

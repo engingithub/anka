@@ -1457,13 +1457,13 @@ field=qsgfield(d,j);
 if((*(field+32)&(1<<31))!=0){qbfrow(field,offset+i*size+*(field+24),rec);}else{qsgshape(*(field+16)|((*(field+32))<<32),offset+i*size+*(field+24),rec);}j=j+1;
 }i=i+1;}
 }else{
-n=1;if(65536<=d){n=e;}
+n=1;if(q18(d)==1){n=e;}
 while((i<n)&(*49176==0)){
 if(qsglimit(3)<=*49432){q3(13);return 0;}
 if(rec!=0){
 at=rec+24+*49432*24;*at=offset+i*size;
-*(at+8)=size*e;if(65536<=d){*(at+8)=16;}
-*(at+16)=65536<=d;
+*(at+8)=size*e;if(q18(d)==1){*(at+8)=16;}
+*(at+16)=q18(d)==1;
 }
 *49432=*49432+1;i=i+1;
 }
@@ -1918,11 +1918,12 @@ else{q3(4);return 0;}}}}}}}
 }
 }
 }
-while(((*49184==5)|(*49184==13)|(*49184==39)|(*49184==40))&(*49176==0)){
-identity=0;known=0;
-if(*49184==5){o=qvalue(o|(ref<<33));if(qctype(o)==0){q3(12);return 0;}t=qcfsave(o);o=qcall(o,0-1,t);ref=0;}else{
+while(((*49184==5)|(*49184==13)|(*49184==39)|(*49184==40)|(*49184==86)|(*49184==87))&(*49176==0)){
+if((*49184==86)|(*49184==87)){j=*49184;q14();o=qcfupdate(o|(ref<<33)|(arraycount<<34)|(identity<<48),21+(j==87),1);identity=0;ref=0;arraycount=0;known=0;nz=0;}else{
+known=0;nz=0;
+if(*49184==5){o=qvalue(o|(ref<<33)|(identity<<48));identity=0;if(qctype(o)==0){q3(12);return 0;}t=qcfsave(o);o=qcall(o,0-1,t);ref=0;}else{
 if(*49184!=13){at=qsgmember(o|(ref<<33)|(arraycount<<34)|(identity<<48));identity=((at>>48)&65535);o=at&((1<<32)-1);ref=(((at>>33)&1))&1;arraycount=(at>>34)&16383;}else{
-o=qvalue(o|(ref<<33)|(arraycount<<34)|(identity<<48));arraycount=0;
+o=qvalue(o|(ref<<33)|(arraycount<<34)|(identity<<48));identity=0;arraycount=0;
 if(*49176!=0){return 0;}
 if((qtint(o)==0)&(q18(o)==0)){q3(9);return 0;}
 if(2<=*68480){s=q60(o,1);q61(4,o,s);}
@@ -1952,7 +1953,7 @@ q14();o=dt;ref=1;nz=0;
 }
 }
 }
-if((*49184==86)|(*49184==87)){j=*49184;q14();o=qcfupdate(o|(ref<<33)|(arraycount<<34)|(identity<<48),21+(j==87),1);ref=0;arraycount=0;known=0;nz=0;}
+}
 while(*49176==0){
 u=*49184;
 z=qtprec(u);
@@ -2058,7 +2059,7 @@ qtconvert(d);
 int temp=q60(d,1);
 q61(4,d,temp);q37(offset);q35(q33(10,12,4,0));q62(6,q17(3),slot);
 q35(q33(39,6,6,12));q62(4,d,temp);
-if(65536<=d){q35(q32(41,4,6,0));}
+if(q18(d)==1){q35(q32(41,4,6,0));}
 else{q35(q33(43,4,6,0)+qtwidth(d));}
 return 0;
 }

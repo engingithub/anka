@@ -1,0 +1,13 @@
+import "anka110_suffix_effects_core.kleis"
+example "TC181 suffix_effects reject conflicting pointer base" {
+ assert(∀ i : BitVec64 . i≠cf_u(0) → ¬px_effects(i,i,cf_no()))
+}
+example "TC181 suffix_effects allow separate pointer bases" {
+ assert(∀ i : BitVec64 . ∀ j : BitVec64 . i≠j → px_effects(i,j,cf_no()))
+}
+example "TC181 suffix_effects sequence boundary" {
+ assert(∀ i : BitVec64 . px_effects(i,i,cf_yes()))
+}
+example "TC181 suffix_effects saved value is not another cell read" {
+ assert(∀ i : BitVec64 . px_effects(i,cf_u(0),cf_no()))
+}

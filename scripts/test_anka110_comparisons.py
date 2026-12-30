@@ -65,6 +65,11 @@ class Comparisons(unittest.TestCase):
             for typ in (0,3,100,65537,65538):
                 for left,right in ((typ,1),(1,typ),(typ,typ)):
                     self.stage.reset()
+                    # TC168 lowers compatible object pairs to the checked service.
+                    if left==right and typ in (65537,65538):
+                        self.assertEqual(lib.abi_qbinary(None,left|(op<<32),right),1)
+                        self.assertEqual(lib.tc_get(49176),0)
+                        continue
                     self.assertEqual(lib.abi_qbinary(None,left|(op<<32)|(1<<40),right|(1<<32)),0)
                     self.assertEqual(lib.tc_get(49176),9)
 
@@ -95,12 +100,21 @@ class Comparisons(unittest.TestCase):
                        'int main(){return 3>>=2;}','int main(){return 3>>>2;}']:
             self.reject(source)
 
-    def test_relational_pointer_and_skipped_ill_typed_operands_reject(self):
+    def test_relational_pointer_profiles_and_skipped_ill_typed_operands(self):
         for op in ('>','>='):
-            for expr in ['p'+op+'p','p'+op+'0','0'+op+'p','1||(p'+op+'0)','0&&(p'+op+'0)']:
+            for expr in ['p'+op+'0','0'+op+'p','1||(p'+op+'0)','0&&(p'+op+'0)']:
                 self.reject('int main(){int *p=0;return '+expr+';}')
-            self.reject('int main(){int a[2];return &a[1]'+op+'&a[0];}')
-            self.reject('int main(){int a[1];return a'+op+'a;}')
+            for source in ('int main(){int *p=0;return p'+op+'p;}',
+                           'int main(){int a[2];return &a[1]'+op+'&a[0];}',
+                           'int main(){int a[1];return a'+op+'a;}'):
+                # A null pointer pair compiles and faults at execution.
+                error, code = self.compile(source,'raw')
+                self.assertNotEqual(error,0,source)
+                self.assertEqual(code,b'')
+                for profile in ('protected','abi2'):
+                    error, code = self.compile(source,profile)
+                    self.assertEqual(error,0,(profile,source))
+                    self.assertTrue(code)
 
     def test_comparison_is_rvalue_and_does_not_invent_null_literal(self):
         for source in ['int main(){int x=1;(x>0)=2;return x;}',

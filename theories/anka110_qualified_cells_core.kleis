@@ -1,0 +1,17 @@
+// TC181. Classify an initializer and its aggregate copy descriptor by
+// the resolved leaf type. Top-level qualifiers constrain assignment,
+// but a writable initialization destination may receive a protected pair.
+import "anka110_calls_storage_core.kleis"
+data QCType = QCScalar | QCData | QCCode
+data QCLeaf = QCLeaf(resolved : QCType,constant : Bool)
+define qc_kind(t : QCLeaf) = match t { QCLeaf(k,c) => match k {
+ QCScalar => ca_u(0) | QCData => ca_u(1) | QCCode => ca_u(2) } }
+define qc_pair(t : QCLeaf) = qc_kind(t)≠ca_u(0)
+define qc_rows(t : QCLeaf,n : BitVec64) = if qc_pair(t) then n else ca_u(1)
+define qc_offset(i : BitVec64) = bvmul(i,ca_u(16))
+// Prevalidated contiguous layout. Every pointer has its own complete row.
+define qc_row(t : QCLeaf,n : BitVec64,i : BitVec64,extent : BitVec64) =
+ qc_pair(t) ∧ bvult(i,qc_rows(t,n)) ∧ bvule(n,bvlshr(extent,ca_u(4))) ∧
+ cf_span(qc_offset(i),ca_u(16),extent)
+define qc_write(t : QCLeaf,init : Bool,v : CAValue,old : CAValue,readable : Bool,writable : Bool,auth : Bool) =
+ match t { QCLeaf(k,c) => ca_typed_copy(v,old,qc_kind(t),readable,writable ∧ (init ∨ ¬c),auth) }
