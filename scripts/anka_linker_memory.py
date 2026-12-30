@@ -59,8 +59,9 @@ def parse(text):
     return profiles
 
 
-def selected():
-    path = Path(os.environ.get('ANKA_LINKER_MEMORY_CONFIG', str(ROOT / 'config/linker-memory.conf')))
+def selected(*, large=False):
+    default = 'linker-memory-large.conf' if large else 'linker-memory.conf'
+    path = Path(os.environ.get('ANKA_LINKER_MEMORY_CONFIG', str(ROOT / 'config'/default)))
     with path.open('rb') as stream:
         return parse(stream.read(8193).decode('utf-8'))
 

@@ -50,9 +50,9 @@ def gettext_probes(pp):
     return rows
 
 
-def build(pp, cc, report, folding, native_gettext=False):
+def build(pp, cc, report, folding, native_gettext=False, *, regex_sources=protected_index_sources):
     recipe, files = pinned(cc.selected)
-    variant, receipt = protected_index_sources(files, recipe)
+    variant, receipt = regex_sources(files, recipe)
     report['variant'] = receipt
     images = {}
 
@@ -123,8 +123,12 @@ def build(pp, cc, report, folding, native_gettext=False):
         path = 'userspace/lib/gettext.c'
         raw = (ROOT/path).read_bytes()
         add('gettext', path, raw, gettext_preprocess(pp, raw))
-    require(sha(images['regex']) == '14cc620d2fc5c299724324b18beaf10df5bde96d36853054756664d457243eac',
-            'review protected-index import contract')
+    expected_regex = {
+        'protected-index': '14cc620d2fc5c299724324b18beaf10df5bde96d36853054756664d457243eac',
+        'protected-index-initialized-token': 'b151e4dfd88c76ff7605b60fba75aea427372bc48c104b81cbf268b2d752c0d0',
+    }
+    require(sha(images['regex']) == expected_regex.get(receipt['variant']),
+            ('review regex import contract', receipt['variant']))
     libs = ('errno ctype string locale multibyte uchar btowc c32_class c32_lookup '
             'c32_apply c32_name c32_case wctype').split()
     paths = [ROOT/'userspace/lib'/(k+'.c') for k in libs]

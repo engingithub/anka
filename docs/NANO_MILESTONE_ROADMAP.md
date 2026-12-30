@@ -11,6 +11,12 @@ Use independent C tests to identify gaps and compare both compiler paths.
 Keep the external baseline outside the nano acceptance criteria. Prioritize
 a language gap for nano when the pinned GNU workload demonstrates it.
 
+**TC185 protected GNU regex passed.** The [laptop acceptance record](ACCEPTANCE.md#tc185-protected-gnu-regex)
+covers the guest link, two protected runs and exact consumer compilation
+through both guest compiler paths. Next, check the pinned nano translation
+units against the current target headers and record the first remaining
+build failure on each path.
+
 **TC157 inline functions (2026-12-24)**
 
 The [formal gate](INLINE_FUNCTIONS.md) and [full laptop regression](INLINE_FUNCTIONS_RUNTIME.md)

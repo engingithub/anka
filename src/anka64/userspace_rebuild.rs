@@ -587,3 +587,6 @@ mod case_folding_tests;
 
 #[cfg(test)]
 mod gettext_tests;
+
+#[cfg(test)]
+mod regex_execution_tests;

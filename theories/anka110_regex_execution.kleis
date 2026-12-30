@@ -1,0 +1,305 @@
+import "anka110_regex_execution_core.kleis"
+
+example "TC185 regex_execution target layout 2097152" {
+ assert(¬rx_layout(cf_u(6085336),cf_u(8192),cf_u(2097152)))
+}
+
+example "TC185 regex_execution target layout 6094847" {
+ assert(¬rx_layout(cf_u(6085336),cf_u(8192),cf_u(6094847)))
+}
+
+example "TC185 regex_execution target layout 6094848" {
+ assert(rx_layout(cf_u(6085336),cf_u(8192),cf_u(6094848)))
+}
+
+example "TC185 regex_execution target output 6085336" {
+ assert(rx_room(cf_u(0),cf_u(6085336),cf_u(6085336)))
+}
+
+example "TC185 regex_execution target output 6085335" {
+ assert(¬rx_room(cf_u(0),cf_u(6085336),cf_u(6085335)))
+}
+
+example "TC185 regex_execution gnu layout 2097152" {
+ assert(¬rx_layout(cf_u(6086432),cf_u(8192),cf_u(2097152)))
+}
+
+example "TC185 regex_execution gnu layout 6094847" {
+ assert(¬rx_layout(cf_u(6086432),cf_u(8192),cf_u(6094847)))
+}
+
+example "TC185 regex_execution gnu layout 6094848" {
+ assert(rx_layout(cf_u(6086432),cf_u(8192),cf_u(6094848)))
+}
+
+example "TC185 regex_execution gnu output 6086432" {
+ assert(rx_room(cf_u(0),cf_u(6086432),cf_u(6086432)))
+}
+
+example "TC185 regex_execution gnu output 6086431" {
+ assert(¬rx_room(cf_u(0),cf_u(6086432),cf_u(6086431)))
+}
+
+example "TC185 regex_execution round overflow" {
+ assert(¬rx_layout(cf_max(),cf_u(8192),cf_max()))
+}
+
+example "TC185 regex_execution tail overflow" {
+ assert(¬rx_layout(cf_u(1),cf_max(),cf_max()))
+}
+
+example "TC185 regex_execution empty" {
+ assert(¬rx_layout(cf_u(0),cf_u(8192),cf_max()))
+}
+
+example "TC185 regex_execution short transport" {
+ assert(¬rx_room(cf_u(21100608),cf_u(7033536),cf_u(7340032)))
+}
+
+example "TC185 regex_execution profile" {
+ assert(¬rx_admit(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution modules" {
+ assert(¬rx_admit(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution imports" {
+ assert(¬rx_admit(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution entry" {
+ assert(¬rx_admit(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution relocation" {
+ assert(¬rx_admit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution equality" {
+ assert(¬rx_admit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution sealing" {
+ assert(¬rx_admit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution permissions" {
+ assert(¬rx_admit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC185 regex_execution authority" {
+ assert(¬rx_admit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC185 regex_execution accepted" {
+ assert(rx_admit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution one release" {
+ assert(rx_free(cf_u(0),cf_no()))
+}
+
+example "TC185 regex_execution no double release" {
+ assert(¬rx_free(cf_u(0),cf_yes()))
+}
+
+example "TC185 regex_execution no release after failed compile" {
+ assert(¬rx_free(cf_u(1),cf_no()))
+}
+
+example "TC185 regex_execution compile" {
+ assert(¬rx_pass(cf_u(1),cf_u(0),cf_u(1),cf_u(2),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution execute" {
+ assert(¬rx_pass(cf_u(0),cf_u(1),cf_u(1),cf_u(2),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution start" {
+ assert(¬rx_pass(cf_u(0),cf_u(0),cf_u(0),cf_u(2),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution end" {
+ assert(¬rx_pass(cf_u(0),cf_u(0),cf_u(1),cf_u(3),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution leak" {
+ assert(¬rx_pass(cf_u(0),cf_u(0),cf_u(1),cf_u(2),cf_u(0),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution expired" {
+ assert(¬rx_pass(cf_u(0),cf_u(0),cf_u(1),cf_u(2),cf_u(1),cf_no(),cf_yes()))
+}
+
+example "TC185 regex_execution fault" {
+ assert(¬rx_pass(cf_u(0),cf_u(0),cf_u(1),cf_u(2),cf_u(1),cf_yes(),cf_no()))
+}
+
+example "TC185 regex_execution success" {
+ assert(rx_pass(cf_u(0),cf_u(0),cf_u(1),cf_u(2),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution extra release" {
+ assert(¬rx_pass(cf_u(0),cf_u(0),cf_u(1),cf_u(2),cf_u(2),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution regular" {
+ assert(rx_select(cf_no(),cf_no(),cf_u(1),cf_u(8),cf_u(2))=cf_u(1))
+}
+
+example "TC185 regex_execution large" {
+ assert(rx_select(cf_yes(),cf_no(),cf_u(1),cf_u(8),cf_u(2))=cf_u(8))
+}
+
+example "TC185 regex_execution override" {
+ assert(rx_select(cf_yes(),cf_yes(),cf_u(1),cf_u(8),cf_u(2))=cf_u(2))
+}
+
+example "TC185 regex_execution standard override" {
+ assert(rx_select(cf_no(),cf_yes(),cf_u(1),cf_u(8),cf_u(2))=cf_u(2))
+}
+
+example "TC185 regex_execution new placement" {
+ assert(rx_transport(cf_u(10485760),cf_u(12582912),cf_u(50331648),cf_u(67108864),cf_u(30318592),cf_u(8396800)))
+}
+
+example "TC185 regex_execution heap overlap" {
+ assert(¬rx_transport(cf_u(10485760),cf_u(65536),cf_u(50331648),cf_u(67108864),cf_u(30318592),cf_u(8396800)))
+}
+
+example "TC185 regex_execution physical refusal" {
+ assert(¬rx_transport(cf_u(10485760),cf_u(12582912),cf_u(50331648),cf_u(50331648),cf_u(30318592),cf_u(8396800)))
+}
+
+example "TC185 regex_execution publication exact" {
+ assert(rx_transport(cf_u(10485760),cf_u(12582912),cf_u(50331648),cf_u(67108864),cf_u(41934848),cf_u(8396800)))
+}
+
+example "TC185 regex_execution publication short" {
+ assert(¬rx_transport(cf_u(10485760),cf_u(12582912),cf_u(50331648),cf_u(67108864),cf_u(41934849),cf_u(8396800)))
+}
+
+example "TC185 regex_execution regex former" {
+ assert(rx_check(cf_u(1445707),cf_u(590260),cf_u(1000000),cf_yes())=RxCapacity)
+}
+
+example "TC185 regex_execution regex exact" {
+ assert(rx_check(cf_u(1445707),cf_u(590260),cf_u(2035967),cf_yes())=RxAccepted)
+}
+
+example "TC185 regex_execution regex one short" {
+ assert(rx_check(cf_u(1445707),cf_u(590260),cf_u(2035966),cf_yes())=RxCapacity)
+}
+
+example "TC185 regex_execution regex default" {
+ assert(rx_check(cf_u(1445707),cf_u(590260),cf_u(4000000),cf_yes())=RxAccepted)
+}
+
+example "TC185 regex_execution regex invalid" {
+ assert(rx_check(cf_u(1445707),cf_u(590260),cf_u(4000000),cf_no())=RxMalformed)
+}
+
+example "TC185 regex_execution linked former" {
+ assert(rx_check(cf_u(1471829),cf_u(627560),cf_u(1000000),cf_yes())=RxCapacity)
+}
+
+example "TC185 regex_execution linked exact" {
+ assert(rx_check(cf_u(1471829),cf_u(627560),cf_u(2099389),cf_yes())=RxAccepted)
+}
+
+example "TC185 regex_execution linked one short" {
+ assert(rx_check(cf_u(1471829),cf_u(627560),cf_u(2099388),cf_yes())=RxCapacity)
+}
+
+example "TC185 regex_execution linked default" {
+ assert(rx_check(cf_u(1471829),cf_u(627560),cf_u(4000000),cf_yes())=RxAccepted)
+}
+
+example "TC185 regex_execution linked invalid" {
+ assert(rx_check(cf_u(1471829),cf_u(627560),cf_u(4000000),cf_no())=RxMalformed)
+}
+
+example "TC185 regex_execution overflow" {
+ assert(rx_check(cf_max(),cf_u(1),cf_max(),cf_yes())=RxCapacity)
+}
+
+example "TC185 regex_execution comparison refusal" {
+ assert(rx_check(cf_u(1001328),cf_u(0),cf_u(1000000),cf_yes())=RxCapacity)
+}
+
+example "TC185 regex_execution observation 0" {
+ assert(rx_trace(cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution observation 1" {
+ assert(¬rx_trace(cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC185 regex_execution observation 2" {
+ assert(¬rx_trace(cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC185 regex_execution observation 3" {
+ assert(¬rx_trace(cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution observation 4" {
+ assert(rx_trap_site(cf_u(4100),cf_u(4096),cf_u(4)))
+}
+
+example "TC185 regex_execution observation 5" {
+ assert(¬rx_trap_site(cf_u(4092),cf_u(4096),cf_u(8)))
+}
+
+example "TC185 regex_execution observation 6" {
+ assert(¬rx_trap_site(cf_u(4096),cf_u(4096),cf_u(8)))
+}
+
+example "TC185 regex_execution observation 7" {
+ assert(¬rx_trap_site(cf_u(4101),cf_u(4096),cf_u(8)))
+}
+
+example "TC185 regex_execution observation 8" {
+ assert(¬rx_trap_site(cf_u(4108),cf_u(4096),cf_u(8)))
+}
+
+example "TC185 regex_execution parser token 0" {
+ assert(¬rx_token_copy(cf_u(0),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution parser token 1" {
+ assert(rx_token_copy(cf_u(32767),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution parser token 2" {
+ assert(rx_token_copy(cf_u(8191),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution parser token 3" {
+ assert(¬rx_token_copy(cf_u(8190),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution parser token 4" {
+ assert(¬rx_token_copy(cf_u(7167),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution parser token 5" {
+ assert(¬rx_token_copy(cf_u(6143),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution parser token 6" {
+ assert(¬rx_token_copy(cf_u(4095),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution parser token 7" {
+ assert(¬rx_token_copy(cf_u(32767),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC185 regex_execution parser token 8" {
+ assert(¬rx_token_copy(cf_u(32767),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC185 regex_execution parser token 9" {
+ assert(¬rx_token_copy(cf_u(32767),cf_yes(),cf_yes(),cf_no()))
+}

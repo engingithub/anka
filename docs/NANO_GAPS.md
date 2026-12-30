@@ -7,6 +7,12 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC185 closed the protected literal-match probe.** The [accepted run](ACCEPTANCE.md#tc185-protected-gnu-regex)
+used native adapters to generate the regex and provider modules. Building
+those modules in the guest, exercising nano’s own search code and checking
+broader regex behavior remain open. Track the Anka source variant separately
+from the unmodified upstream sources.
+
 **TC157 inline functions (2026-12-24)**
 
 The [focused laptop run](INLINE_FUNCTIONS_RUNTIME.md) passed the isolated

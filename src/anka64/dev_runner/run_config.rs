@@ -90,7 +90,7 @@ mod tests {
         let text=format!("{PROFILE}\nvirtual_limit=4194304\nchild_stack_size=262144\nsupervisor_stack_size=32768\n");
         let p=DevelopmentRunConfig::parse(&text).unwrap();
         assert_eq!(p.child_stack_size,262144);assert_eq!(p.virtual_limit,4194304);
-        for bad in ["child_stack_size=0","child_stack_size=4097","child_stack_size=2097152","virtual_limit=0","supervisor_stack_size=1"] {
+        for bad in ["child_stack_size=0","child_stack_size=4097","child_stack_size=16777216","virtual_limit=0","supervisor_stack_size=1"] {
             assert!(DevelopmentRunConfig::parse(&format!("{PROFILE}\n{bad}\n")).is_err());
         }
     }

@@ -98,7 +98,9 @@ fn c4_consumer_link_requires_execution_authority_and_refunds_stage() {
 fn c4_consumer_actual_guest_links_kernel_publication_with_capacity_parity() {
     // Transport fixture publishes a valid AOM; guest ankald is real. This is
     // not a replacement for the real CC2 lineage/list acceptance witness.
-    let mut k=machine_with_owner_limit(48*1024*1024);
+    // Both profiles must fit the fixture's host quota, including transient RAM.
+    let mut k=crate::anka64::os::compiler_retry::tests::machine_with_limits(
+        128*1024*1024,256*1024*1024);
     let linker=&crate::anka64::ankald_tests::ankald_image().bytes;
     let owner=k.compiler_candidate_custodian().unwrap();
     let object=k.fabric.alloc_object("consumer-linker",linker.len() as u64,ObjectKind::Memory);
@@ -116,8 +118,7 @@ fn c4_consumer_actual_guest_links_kernel_publication_with_capacity_parity() {
             let staging=charge(input.kernel);
             let output=input.link(Some(&authority)).unwrap();
             assert!(output.inputs.transport_reservation.is_none());
-            let image_limit=match profile {ApplicationLinkProfile::Standard=>1024*1024,
-                ApplicationLinkProfile::Large=>2*1024*1024};
+            let image_limit=profile.module_limit();
             assert_eq!(charge(output.inputs.kernel),staging+image_limit,
                 "machine is destroyed/refunded; exact linked bytes remain charged");
             assert_eq!(output.image(),&expected);assert_eq!(output.profile(),profile);

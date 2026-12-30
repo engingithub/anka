@@ -1,5 +1,5 @@
 //! TC144 immutable signatures and call-site contracts. No integer is callable authority.
-use super::compiler_adapter::interfaces::{TypeEvidence,TypeLimits,TypeWork,REF_BYTES};
+use super::compiler_adapter::interfaces::{TypeError,TypeEvidence,TypeLimits,TypeWork,REF_BYTES};
 use super::compiler_run_config::CompilerRunConfig;
 use super::pointer_frames::{FrameError,FrameManifest};
 
@@ -60,11 +60,20 @@ pub(crate) struct CallSite {
 pub(crate) struct CallModule {
     pub base:u64,pub length:u64,pub entries:Vec<(u64,usize)>,pub sites:Vec<CallSite>,pub types:Vec<u8>,
 }
+// Exhaustion while traversing a signature is the same resource refusal as
+// exhaustion while scanning code. Invalid type evidence still fails closed.
+fn type_failure(error: TypeError) -> FrameError {
+    match error {
+        TypeError::Work => FrameError::Capacity,
+        _ => FrameError::Manifest,
+    }
+}
+
 impl CallModule {
     pub fn evidence<'a>(&'a self,work:&mut TypeWork)->Result<TypeEvidence<'a>,FrameError>{
         TypeEvidence::parse(&self.types,TypeLimits{bytes:self.types.len() as u64,
             declarations:self.types.len() as u64/112,fields:self.types.len() as u64/176,
-            functions:self.types.len() as u64/944},work).map_err(|_|FrameError::Manifest)
+            functions:self.types.len() as u64/944},work).map_err(type_failure)
     }
 }
 #[derive(Clone,Debug,Default)]
@@ -144,6 +153,13 @@ impl CallMetadata {
             .find(|site|module.base.checked_add(site.pc)==Some(pc)).map(|site|(m,site)))
     }
     pub fn validate(&self,code:&[u8],frames:&[FrameManifest],policy:CompilerRunConfig,imports:&std::collections::BTreeSet<u64>)->Result<(),FrameError>{
+        self.validate_counted(code, frames, policy, imports).map(|_| ())
+    }
+
+    // Return the actual work charged by this validator, never a guest estimate.
+    pub(crate) fn validate_counted(&self, code: &[u8], frames: &[FrameManifest],
+        policy: CompilerRunConfig, imports: &std::collections::BTreeSet<u64>)
+        -> Result<u64, FrameError> {
         use super::desc::Sem;
         let mut work=TypeWork::new(policy.call_validation_steps as u64);
         let mut entries=std::collections::BTreeSet::new();let mut sites=std::collections::BTreeSet::new();let mut previous=0;let mut arities=std::collections::BTreeMap::new();let mut byte_sites=0usize;
@@ -154,7 +170,7 @@ impl CallMetadata {
             for &(local,index) in &module.entries{
                 let pc=module.base.checked_add(local).ok_or(FrameError::Geometry)?;
                 if local>=module.length||!entries.insert(pc)||!frames.iter().any(|f|f.entry==pc){return Err(FrameError::Manifest);}
-                let (signature,_)=types.function_signature(index,&mut work).map_err(|_|FrameError::Manifest)?;
+                let (signature,_)=types.function_signature(index,&mut work).map_err(type_failure)?;
                 arities.insert(pc,signature.len()-1);
                 if signature.len()-1>policy.call_arguments{return Err(FrameError::Capacity);}
             }
@@ -166,7 +182,7 @@ impl CallMetadata {
                 let insn=super::isa::decode(u32::from_le_bytes(code.get(pc as usize..pc as usize+4).ok_or(FrameError::Geometry)?.try_into().unwrap()));
                 if site.kind==0{
                     if !matches!(insn.desc.semantics,Sem::Call|Sem::PointerCall){return Err(FrameError::Manifest);}
-                    let (signature,variadic)=types.callable_signature(&site.expected,&mut work).map_err(|_|FrameError::Manifest)?;
+                    let (signature,variadic)=types.callable_signature(&site.expected,&mut work).map_err(type_failure)?;
                     if signature.iter().any(|r| matches!(word(r,0), Ok(16..=21))) {
                         if variadic || insn.desc.semantics!=Sem::Call || signature.len()>9 {return Err(FrameError::Manifest);}
                         let tags=signature.iter().map(|r| Ok(word(r,0)?+1000*word(r,8)?)).collect::<Result<Vec<_>,FrameError>>()?;
@@ -175,11 +191,11 @@ impl CallMetadata {
                     let fixed=signature.len()-1;
                     if site.arguments.len()<fixed||(!variadic&&site.arguments.len()!=fixed){return Err(FrameError::Manifest);}
                     for (a,b) in site.arguments.iter().zip(&signature[1..]){
-                        if !types.same_reference(a,&types,b,&mut work).map_err(|_|FrameError::Manifest)?{return Err(FrameError::Manifest);}
+                        if !types.same_reference(a,&types,b,&mut work).map_err(type_failure)?{return Err(FrameError::Manifest);}
                     }
                     // Every tail entry must be a promoted integer or an explicitly typed pointer.
                     for a in &site.arguments[fixed..]{
-                        types.same_reference(a,&types,a,&mut work).map_err(|_|FrameError::Manifest)?;let kind=word(a,0)?;if !pointer_type(a)&&!matches!(kind,1|10..=14){return Err(FrameError::Manifest);}
+                        types.same_reference(a,&types,a,&mut work).map_err(type_failure)?;let kind=word(a,0)?;if !pointer_type(a)&&!matches!(kind,1|10..=14){return Err(FrameError::Manifest);}
                     }
                     let layout=ArgumentLayout::new(&site.arguments,fixed,policy)?;
                     match (site.packet_local,layout.packet_bytes){
@@ -190,7 +206,7 @@ impl CallMetadata {
                     }
                 }else if site.kind==1{
                     if insn.desc.semantics!=Sem::PointerVa||insn.raw&0x3fff!=1||!site.arguments.is_empty()||site.packet_local.is_some(){return Err(FrameError::Manifest);}
-                    types.same_reference(&site.expected,&types,&site.expected,&mut work).map_err(|_|FrameError::Manifest)?;
+                    types.same_reference(&site.expected,&types,&site.expected,&mut work).map_err(type_failure)?;
                     if !pointer_type(&site.expected)&&!matches!(word(&site.expected,0)?,1|10..=14){return Err(FrameError::Manifest);}
                 }else if matches!(site.kind,BYTE_READ_SITE|BYTE_WRITE_SITE){
                     // Descriptor requests a stricter access, never grants authority.
@@ -223,7 +239,7 @@ impl CallMetadata {
                 _=>{},
             }
         }
-        Ok(())
+        Ok(policy.call_validation_steps as u64 - work.remaining())
     }
 }
 

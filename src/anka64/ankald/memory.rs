@@ -4,6 +4,7 @@ use crate::anka64::placement::page_ceil;
 use std::io::Read;
 
 const DEFAULT_POLICY: &str = include_str!("../../../config/linker-memory.conf");
+const LARGE_POLICY: &str = include_str!("../../../config/linker-memory-large.conf");
 const FIELDS: [&str; 5] = ["ram_bytes", "virtual_bytes", "placement_base", "placement_bytes", "stack_bytes"];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -28,8 +29,8 @@ impl LinkerMemory {
         Self::parse(DEFAULT_POLICY).expect("checked-in linker memory policy")[usize::from(producer)]
     }
 
-    pub(crate) fn application_from_environment() -> Result<Self, AnkaldError> {
-        Self::selected(false)
+    pub(crate) fn application_from_environment(profile: ApplicationLinkProfile) -> Result<Self, AnkaldError> {
+        Self::for_profile(profile.internal())
     }
 
     pub(crate) fn producer_from_environment() -> Result<Self, AnkaldError> {
@@ -37,7 +38,14 @@ impl LinkerMemory {
     }
 
     pub(super) fn selected(producer: bool) -> Result<Self, AnkaldError> {
+        Self::for_profile(if producer { LinkProfile::CompilerAbi2 } else { LinkProfile::Application })
+    }
+
+    // Explicit selections are authoritative, including a smaller pool.
+    pub(super) fn for_profile(profile: LinkProfile) -> Result<Self, AnkaldError> {
+        let producer = profile == LinkProfile::CompilerAbi2;
         let text = match std::env::var_os("ANKA_LINKER_MEMORY_CONFIG") {
+            None if profile == LinkProfile::LargeApplication => LARGE_POLICY.to_owned(),
             None => DEFAULT_POLICY.to_owned(),
             Some(path) => {
                 // Bound configuration input, not executable resource policy.

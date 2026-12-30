@@ -1,0 +1,52 @@
+// TC185. Trusted observations of admission and execution of the literal "a"
+// on "ba". No inference of guest success from a native link alone.
+import "anka110_compiler_foundations_core.kleis"
+
+define rx_room(used : BitVec64,need : BitVec64,cap : BitVec64) =
+ bvule(used,cap) ∧ bvule(need,bvsub(cap,used))
+define rx_page(n : BitVec64) =
+ bvand(bvadd(n,cf_u(4095)),bvnot(cf_u(4095)))
+// Tail includes the page-rounded stack with static backing and a trap page.
+define rx_layout(image : BitVec64,tail : BitVec64,cap : BitVec64) =
+ image≠cf_u(0) ∧ rx_room(image,cf_u(4095),cf_max()) ∧
+ bvule(cf_u(8192),tail) ∧ rx_room(rx_page(image),tail,cap)
+define rx_admit(large : Bool,modules : Bool,imports : Bool,entry : Bool,
+                reloc : Bool,same : Bool,sealed : Bool,rights : Bool,authority : Bool) =
+ large ∧ modules ∧ imports ∧ entry ∧ reloc ∧ same ∧ sealed ∧ rights ∧ authority
+// The caller owns the match array. Only successful regcomp permits regfree.
+// A failed regexec still needs cleanup but never authorizes reading offsets.
+define rx_free(compiled : BitVec64,freed : Bool) = compiled=cf_u(0) ∧ ¬freed
+define rx_pass(compiled : BitVec64,executed : BitVec64,lo : BitVec64,hi : BitVec64,
+               releases : BitVec64,live : Bool,clean : Bool) =
+ compiled=cf_u(0) ∧ executed=cf_u(0) ∧ releases=cf_u(1) ∧ live ∧ clean ∧
+ lo=cf_u(1) ∧ hi=cf_u(2)
+
+// Only trusted profile selection chooses the default. An explicit override
+// must remain exact, including when insufficient.
+define rx_select(large : Bool,explicit : Bool,small : BitVec64,big : BitVec64,chosen : BitVec64) =
+ if explicit then chosen else if large then big else small
+define rx_transport(heap_end : BitVec64,base : BitVec64,pool : BitVec64,
+                    ram : BitVec64,placed : BitVec64,publish : BitVec64) =
+ bvule(heap_end,base) ∧ rx_room(base,pool,ram) ∧ rx_room(placed,publish,pool)
+
+// R2. Type parsing and structural comparisons consume the same checked
+// allowance as the final instruction walk. Neither refusal admits a module.
+data RxCheck = RxCapacity | RxMalformed | RxAccepted
+define rx_check(types : BitVec64,scan : BitVec64,cap : BitVec64,wellformed : Bool) =
+ if bvult(cap,types) then RxCapacity
+ else if ¬wellformed then RxMalformed
+ else if bvult(bvsub(cap,types),scan) then RxCapacity else RxAccepted
+
+// R3. Read-only observation before retirement. A syscall resume address
+// points one instruction beyond the trap, possibly exactly at code end.
+define rx_trace(enabled : Bool,running : Bool,fault : Bool) = enabled ∧ running ∧ fault
+define rx_trap_site(resume : BitVec64,base : BitVec64,size : BitVec64) =
+ bvule(base,resume) ∧ bvule(cf_u(4),bvsub(resume,base)) ∧
+ bvule(bvsub(resume,base),size) ∧ bvand(bvsub(resume,base),cf_u(3))=cf_u(0)
+
+// R4. The mask records initialization, independent of the values stored.
+// peek_token sets mb_partial and word_char. Copy observes every declared
+// bit, including flags that create_token_tree later overwrites.
+define rx_scanned(initial : BitVec64) = bvor(initial,cf_u(24576))
+define rx_token_copy(initial : BitVec64,active : Bool,typed : Bool,authorized : Bool) =
+ active ∧ typed ∧ authorized ∧ bvand(rx_scanned(initial),cf_u(32767))=cf_u(32767)

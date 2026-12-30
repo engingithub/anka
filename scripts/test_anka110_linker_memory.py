@@ -39,14 +39,34 @@ class LinkerMemoryChecks(unittest.TestCase):
         geometry(p, int(run['bootstrap_output_bytes']), [int(run['producer_output_bytes'])])
         self.assertEqual(geometry(p, 8, [1, 7])['placed_bytes'], 5 * 4096)
 
+    def test_large_default_and_explicit_small_selection(self):
+        with patch.dict(os.environ):
+            os.environ.pop('ANKA_LINKER_MEMORY_CONFIG', None)
+            standard = selected()
+            large = selected(large=True)
+            self.assertEqual(standard['producer'], large['producer'])
+            memory = large['application']
+            self.assertGreaterEqual(memory['placement_base'], 0x800000 + 0x200000)
+            inputs = [5519296, 7033536 - 5519296]
+            result = geometry(memory, 2097152, inputs, publication_limit=8388608)
+            for key, name in [('placement_bytes', 'placement_peak_bytes'), ('virtual_bytes', 'virtual_end')]:
+                exact = dict(memory, **{key: result[name]})
+                geometry(exact, 2097152, inputs, publication_limit=8388608)
+                with self.assertRaises(ValueError):
+                    geometry(dict(exact, **{key: exact[key]-4096}), 2097152, inputs, publication_limit=8388608)
+            os.environ['ANKA_LINKER_MEMORY_CONFIG'] = str(ROOT/'config/linker-memory.conf')
+            self.assertEqual(selected(large=True), standard)
+            with self.assertRaises(ValueError):
+                geometry(selected(large=True)['application'], 2097152, inputs, publication_limit=8388608)
+
     def test_malformed_missing_overflowed_and_incompatible_profiles_fail(self):
         changes = [('version=1', 'version=2'), ('producer_stack_bytes=16384', ''),
                    ('producer_stack_bytes=16384', 'producer_stack_bytes=0'),
                    ('producer_stack_bytes=16384', 'producer_stack_bytes=16385'),
                    ('producer_stack_bytes=16384', 'producer_stack_bytes=-1'),
                    ('producer_stack_bytes=16384', 'producer_stack_bytes=18446744073709551616'),
-                   ('producer_virtual_bytes=33554432', 'producer_virtual_bytes=131072'),
-                   ('producer_ram_bytes=33554432', 'producer_ram_bytes=8388608')]
+                   ('producer_virtual_bytes=67108864', 'producer_virtual_bytes=131072'),
+                   ('producer_ram_bytes=67108864', 'producer_ram_bytes=8388608')]
         for old, new in changes:
             with self.subTest(new=new), self.assertRaises(ValueError):
                 parse(TEXT.replace(old, new))
@@ -60,13 +80,13 @@ class LinkerMemoryChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'linker.conf'
             with patch.dict(os.environ, ANKA_LINKER_MEMORY_CONFIG=str(path)):
-                path.write_text(TEXT.replace('producer_placement_bytes=25165824', 'producer_placement_bytes=7340032'))
+                path.write_text(TEXT.replace('producer_placement_bytes=58720256', 'producer_placement_bytes=7340032'))
                 with self.assertRaisesRegex(ValueError, 'placement_bytes'):
                     geometry(selected()['producer'], 157480, [1922536])
-                path.write_text(TEXT.replace('producer_ram_bytes=33554432', 'producer_ram_bytes=50331648')
-                               .replace('producer_placement_bytes=25165824', 'producer_placement_bytes=33554432'))
+                path.write_text(TEXT.replace('producer_ram_bytes=67108864', 'producer_ram_bytes=83886080')
+                               .replace('producer_placement_bytes=58720256', 'producer_placement_bytes=67108864'))
                 larger = selected()['producer']
-                self.assertEqual(larger['ram_bytes'], 50331648)
+                self.assertEqual(larger['ram_bytes'], 83886080)
                 geometry(larger, 157480, [1922536])
 
 

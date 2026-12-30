@@ -652,6 +652,53 @@ impl Anka64Core {
         self.captured_pointer(start).ok().flatten().map(|pointer|pointer.words())
     }
 
+    // On trap the live PC belongs to the supervisor. Only associate the
+    // saved frames with a syscall after the normal context checks succeed.
+    #[cfg(test)]
+    pub(crate) fn diagnostic_regex_fault(&self) {
+        let mut state = self.pointer_frames.as_ref();
+        let mut site = Some(self.pc);
+        eprintln!("TC185 fault pc={:#x} events={}", self.pc, self.event_frames.len());
+        if let Some((words, kinds)) = self.protected_syscall_image() {
+            let saved = self.saved_event_contexts.last().unwrap();
+            state = saved.image.as_ref().and_then(|image| image.frames.as_ref());
+            let resume = saved.header.return_pc;
+            site = resume.checked_sub(4);
+            // Report only scalar operation fields and tag presence, never
+            // pointer encodings, guest memory, or the full register image.
+            let id = kinds[0].is_none().then_some(words[0]);
+            let op = match id {
+                Some(super::os::SYS_AGGREGATE | super::os::SYS_STRING_STATE) => Some(words[1]),
+                Some(super::os::SYS_BYTE_CHECK) if kinds[2].is_none() => Some(words[4]),
+                _ => None,
+            };
+            eprintln!("TC185 syscall id={id:?} op={op:?} resume={resume:#x} tags={:?}",
+                kinds.map(|k| k.is_some()));
+        }
+        let Some(s) = state else {
+            eprintln!("TC185 fault no active protected frame state");
+            return;
+        };
+        let offset = site.and_then(|pc| pc.checked_sub(s.code_base))
+            .filter(|n| n % 4 == 0).and_then(|n| usize::try_from(n).ok());
+        if let Some((at, bytes)) = offset.and_then(|at| {
+            s.program.code.get(at..at.checked_add(4)?).map(|bytes| (at, bytes))
+        }) {
+            eprintln!("TC185 fault site={at:#x} base={:#x} instruction={:#010x}",
+                s.code_base, u32::from_le_bytes(bytes.try_into().unwrap()));
+        } else {
+            eprintln!("TC185 fault site unavailable base={:#x}", s.code_base);
+        }
+        eprintln!("TC185 fault depth={} stack=[{:#x},{:#x}) cursor={:#x}",
+            s.active.len(), s.stack_low, s.stack_high, s.cursor);
+        for frame in s.active.iter().rev() {
+            if let Some(m) = s.program.frames.get(frame.manifest) {
+                eprintln!("TC185 frame entry={:#x} return={:#x} locals={}",
+                    m.entry, frame.return_lr, frame.locals.len());
+            }
+        }
+    }
+
     #[cfg(test)]
     pub(crate) fn diagnostic_compiler_frames(&self) {
         let (frames,locals)=self.diagnostic_frame_usage();

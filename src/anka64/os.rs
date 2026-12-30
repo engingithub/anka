@@ -2033,10 +2033,18 @@ impl Kernel {
 
     /// Transition a process to Zombie with a definitive ProcessResult.
     /// Then depth-first terminate any orphaned descendants.
+    #[cfg_attr(test, track_caller)]
     pub(crate) fn finish_process(&mut self, slot: usize, result: ProcessResult) {
         // Terminal result is immutable; a late completion cannot finish a
         // zombie again or act on a reclaimed process.
         if self.processes[slot].state != ProcessState::Running{return;}
+        #[cfg(test)]
+        if result == ProcessResult::ProtectionFault
+            && std::env::var_os("ANKA_TC185_TRACE").as_deref() == Some(std::ffi::OsStr::new("1"))
+        {
+            eprintln!("TC185 fault origin={} slot={slot}", std::panic::Location::caller());
+            self.processes[slot].core.diagnostic_regex_fault();
+        }
         // Observe before heap closure/frame retirement, which erase the fault
         // context. Test-only, restricted to admitted compiler failures.
         #[cfg(test)]

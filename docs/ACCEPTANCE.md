@@ -9,6 +9,29 @@ artifacts, selected limits, bridge status, terminal transcript, reopened
 file contents, rejection cases and cleanup. Report hosted MCPUR and
 bridged QEMU results separately. Both delivery results remain open here.
 
+## TC185 protected GNU regex
+
+The developer reported that both `--probe` and `--all` passed on the laptop
+with [R5](../scripts/check-anka110-regex-execution-runtime.sh). The pinned
+[Anka variant](../third_party/gnu-regex/token-port.json) builds on the TC179
+index port and initializes the parser token before its first aggregate copy.
+
+- Native Stage3 and ABI2 adapters emitted identical regex AOMs. The target
+  provider audit resolved 37 of 37 imports and checked 118 ABI edges.
+- Guest ankald linked 36 modules. The complete linked bytes matched the native
+  reference. Both protected launches of the [consumer](../scripts/fixtures/regex-execution/consumer.c)
+  exited 42 with empty output. Each compiled `a`, matched `ba` at `[1, 2)`
+  and called `regfree`.
+- The CC2 fixed point passed. Guest Stage3 and the ABI2 compiler service each
+  reproduced the complete 23,592-byte consumer AOM from the expanded source.
+
+The [regex profile](pp136-workspace/regex-structures.conf) selects 16,384
+tracked objects and 32,768 application slots. The largest frame requires
+10,229 registrations. The conservative nested check includes a conditional
+bitset helper and totals 19,498 locals. The ordinary structures profile is
+unchanged. This gate covers one literal match. Full guest compilation of the
+library and interactive nano acceptance remain open.
+
 ## Prior acceptance records
 
 **TC157 laptop acceptance (2026-12-24)**

@@ -89,7 +89,7 @@ pub struct DevelopmentRunConfig {
 impl Default for DevelopmentRunConfig {
     fn default() -> Self {
         Self {
-            virtual_limit: 0x20_0000,
+            virtual_limit: 0x100_0000,
             supervisor_stack_size: 0x4000,
             child_stack_size: 0x4000,
             quantum: 50_000,

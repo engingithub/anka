@@ -161,8 +161,7 @@ impl<'k> CompilerPublishedModules<'k> {
         -> Result<CompilerLinkedOutput<'k>,CompilerLinkError>
     {
         execution.ok_or(CompilerLinkError::Authority)?;
-        let limit=match self.profile {ApplicationLinkProfile::Standard=>1024*1024,
-            ApplicationLinkProfile::Large=>2*1024*1024};
+        let limit=self.profile.module_limit();
         let account=self.kernel.fabric.scoped_pointers.heap_account(self.owner)
             .ok_or(CompilerLinkError::Binding)?;
         self.image_reservation=Some(self.kernel.fabric.scoped_pointers.reserve_host_storage(
@@ -170,7 +169,7 @@ impl<'k> CompilerPublishedModules<'k> {
         for &epoch in &self.epochs {self.kernel.recheck_link_publication(epoch)?;}
         // Pin the same selected machine geometry across quote, reservation and
         // execution; rereading an operator file must not increase uncharged RAM.
-        let memory=ankald::LinkerMemory::application_from_environment().map_err(CompilerLinkError::Link)?;
+        let memory=ankald::LinkerMemory::application_from_environment(self.profile).map_err(CompilerLinkError::Link)?;
         let transport=ankald::linker_storage_charge(&self.linker,&self.modules,self.profile,memory)
             .map_err(CompilerLinkError::Link)?;
         self.transport_reservation=Some(self.kernel.fabric.scoped_pointers.reserve_transient_host_storage(

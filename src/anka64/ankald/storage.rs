@@ -40,8 +40,10 @@ mod tests {
             assert!(storage_charge(tool,n,total,s,memory).is_err());
         }
         let standard=storage_charge(131072,1,0x700000,s,memory).unwrap();
-        assert_eq!(standard,0x1000000+4*1024*1024+17*65536+2*(144+16+64)+2*1024*1024);
-        assert_eq!(storage_charge(131072,1,0x700000,ApplicationLinkProfile::Large,memory).unwrap(),standard+2*1024*1024);
+        let base=memory.ram_bytes+4*1024*1024+17*65536+2*(144+16+64);
+        assert_eq!(standard,base+2*s.module_limit());
+        let large=ApplicationLinkProfile::Large;
+        assert_eq!(storage_charge(131072,1,0x700000,large,memory).unwrap(),base+2*large.module_limit());
         assert!(storage_charge(1,4096,0x700000,s,memory).unwrap()>standard);
     }
 

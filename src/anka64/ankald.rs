@@ -261,7 +261,7 @@ fn run_ankald_process_profile(linker_image:&[u8], inputs:&[&[u8]], entry_name:&s
 
 fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_name:&str,
     application_heap:bool, profile:LinkProfile, bounded:bool, config:CompilerRunConfig)->Result<AnkaldOutput,AnkaldError> {
-    let memory = LinkerMemory::selected(profile == LinkProfile::CompilerAbi2)?;
+    let memory = LinkerMemory::for_profile(profile)?;
     run_ankald_process_with_memory(linker_image, inputs, entry_name, application_heap, profile, bounded, config, memory)
 }
 

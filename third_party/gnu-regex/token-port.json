@@ -1,0 +1,10 @@
+{
+  "package": "gnu-regex",
+  "variant": "protected-index-initialized-token",
+  "revision": 1,
+  "member": "lib/regcomp.c",
+  "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+  "parent_variant": "protected-index",
+  "parent_sha256": "ed969d16b7a73fe43cea638ab8b1663e8743a8de2fa12812b742ea81206e0bf2",
+  "ported_sha256": "25af67c46cb735be11d6932a0dbbf3e77cb55e5dc08dcb45aa2d868d2ecbeecf"
+}
