@@ -167,6 +167,12 @@ Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
 
+[TC175](TC175-abort.md) implements protected direct `abort()` calls.
+Both compilers passed 43 native cases and advanced the GNU regex probe to
+`__btowc (ch)` at `lib/regcomp.c` line 892. The 34 Kleis checks passed.
+The laptop passed `--all`, verifying the exact CC2 fixed point and all
+43 cases on both Stage3 and ABI2.
+
 [TC174](TC174-sizeof-strings.md) folds ordinary string literal sizes in
 integer constant expressions. Both paths passed the 49 native cases and
 advanced the GNU regex probe to `abort ()` at `lib/regcomp.c` line 528.

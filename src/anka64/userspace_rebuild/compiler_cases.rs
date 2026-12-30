@@ -4,7 +4,7 @@ use crate::anka64::compiler_adapter::producer::PreparedProducer;
 use crate::anka64::os::{ProcessResult, compiler_retry::service::RebuildService};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(super) enum Outcome { Exit, Fault, PreprocessReject(u64), CompileReject, LinkReject }
+pub(super) enum Outcome { Exit, Abort, Fault, PreprocessReject(u64), CompileReject, LinkReject }
 use self::Outcome::*;
 
 pub(super) type Case = (&'static str, Outcome, &'static [&'static [u8]]);
@@ -36,6 +36,7 @@ pub(super) fn preflight(cases: &[Case], bundle: Bundle) {
 fn expected(outcome: Outcome) -> ProcessResult {
     match outcome {
         Exit => ProcessResult::Exited(42),
+        Abort => ProcessResult::Aborted,
         Fault => ProcessResult::ProtectionFault,
         _ => panic!("unexpected admission for {outcome:?}"),
     }

@@ -1,0 +1,22 @@
+// TC175. Evidence is supplied by the parser and the protected trap gate.
+// clean covers zero R1..R5 and untagged R0..R5. saved includes owner identity.
+import "anka110_compiler_foundations_core.kleis"
+define ab_yes() = cf_u(0)=cf_u(0)
+define ab_no() = cf_u(0)=cf_u(1)
+define ab_decl(application : Bool,external : Bool,plainVoid : Bool,arity : BitVec64,prototype : Bool) =
+ application ∧ external ∧ plainVoid ∧ arity=cf_u(0) ∧ prototype
+define ab_source(application : Bool,direct : Bool,arity : BitVec64,discard : Bool) =
+ application ∧ direct ∧ arity=cf_u(0) ∧ discard
+// Six immediate writes and one trap. The emitter checks available code bytes.
+define ab_room(used : BitVec64,limit : BitVec64) =
+ bvule(used,limit) ∧ bvule(cf_u(28),bvsub(limit,used))
+data ABState = ABRunning | ABExited | ABFault | ABForced | ABAborted
+define ab_step(prior : ABState,reached : Bool,application : Bool,saved : Bool,clean : Bool,number : BitVec64) =
+ if prior=ABRunning ∧ reached ∧ number=cf_u(41) then
+   if application ∧ saved ∧ clean then ABAborted else ABFault
+ else prior
+// Other selectors are left to their own dispatch rules.
+define ab_live(state : ABState) = state=ABRunning
+define ab_wait(state : ABState) =
+ if state=ABAborted then cf_u(4) else if state=ABForced then cf_u(3)
+ else if state=ABFault then cf_u(2) else if state=ABExited then cf_u(0) else cf_max()

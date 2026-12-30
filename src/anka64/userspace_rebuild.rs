@@ -557,3 +557,6 @@ mod braced_string_tests;
 
 #[cfg(test)]
 mod sizeof_string_tests;
+
+#[cfg(test)]
+mod abort_tests;

@@ -30,6 +30,10 @@ fixed-point and regression acceptance under
 operations use [target header/compiler intrinsics](../../docs/CHECKED_INTEGER_RUNTIME.md),
 not a separate C library routine.
 
+The target `stdlib.h` declares [TC175](../../docs/TC175-abort.md)
+`void abort(void);` as a direct protected intrinsic. It terminates the
+calling process without invoking a signal handler or flushing stdio.
+
 Allocation uses protected heap services. The target `stdlib.h` declares
 `malloc(int bytes)`, `free(void *)` and the [TC162 replacement
 intrinsic](../../docs/TC162-runtime.md) with an unsigned long byte count.

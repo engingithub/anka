@@ -100,6 +100,13 @@ ABI2 now needs at least 257 bootstrap function entries. The laptop
 verified the exact CC2 fixed point and all 49 TC174 cases on Stage3
 and ABI2 with `--guest-only`.
 
+[TC175](../../../docs/TC175-abort.md) lowers direct `abort()` calls to
+protected SYS_ABORT (41). The terminal result is `Aborted`, with WAIT
+tag 4 and detail 0. A standalone call terminates its control-flow path.
+Code space and parser work use the selected compiler-run policy.
+Laptop acceptance verified the exact CC2 fixed point and all 43 cases
+on both Stage3 and ABI2.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
 declaration and initializer forms, broader standard headers,

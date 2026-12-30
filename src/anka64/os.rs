@@ -85,6 +85,8 @@ pub const SYS_NATIVE_EVENT:u64=38; // NE147 scalar native event/control multiple
 /// Protected replacement and Rust layout allocation. Neither is a scalar syscall.
 pub const SYS_REALLOC:u64=39;
 pub const SYS_ALLOC_LAYOUT:u64=40;
+/// Protected, zero-argument, non-returning self-termination.
+pub const SYS_ABORT: u64 = 41;
 pub const SYS_MALLOC: u64 = 21;
 pub const SYS_FREE: u64 = 22;
 pub const SYS_READ_BYTES: u64 = 20; // protected R2/R3 destination, R4 capacity
@@ -202,6 +204,8 @@ pub enum ProcessResult {
     ProtectionFault,
     /// Non-cooperative termination through an exact native control grant.
     Forced,
+    /// Voluntary abnormal termination via the protected abort intrinsic.
+    Aborted,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -225,13 +229,26 @@ pub struct OwnedResources {
 // Result encoding (Rule 28: one authoritative encoder per ABI)
 // ───────────────────────────────────────────────────────────────────
 
+// Called only with the verified saved image of the issuing protected process.
+// R0..R5 form three pairs. No argument or pointer authority is accepted.
+fn abort_result(words: &[u64; 16], kinds: &[Option<super::scoped_pointers::ScopedPointer>; 6]) -> ProcessResult {
+    if words[0] == SYS_ABORT && words[1..6].iter().all(|&word| word == 0)
+        && kinds[..3].iter().all(Option::is_none)
+    {
+        ProcessResult::Aborted
+    } else {
+        ProcessResult::ProtectionFault
+    }
+}
+
 /// Structured two-register WAIT ABI.
-///   R0 = tag:  0 = Exited, 1 = SupervisorFault, 2 = ProtectionFault, 3 = Forced, MAX = invalid
+///   R0 = tag:  0 = Exited, 1 = SupervisorFault, 2 = ProtectionFault, 3 = Forced, 4 = Aborted, MAX = invalid
 ///   R1 = detail: exit code for Exited, 0 otherwise
 /// Used by SYS_WAIT (lifecycle path) and wake_waiters (lifecycle path).
 fn encode_wait_result(result: &ProcessResult) -> (u64, u64) {
     match result {
         ProcessResult::Forced => (3, 0),
+        ProcessResult::Aborted => (4, 0),
         ProcessResult::Exited(code) => (0, *code),
         ProcessResult::SupervisorFault => (1, 0),
         ProcessResult::ProtectionFault => (2, 0),
@@ -248,7 +265,7 @@ fn encode_wait_invalid() -> (u64, u64) {
 fn encode_exec_result(result: &ProcessResult) -> u64 {
     match result {
         ProcessResult::Exited(code) => *code,
-        ProcessResult::SupervisorFault | ProcessResult::ProtectionFault | ProcessResult::Forced => 0xDEAD,
+        ProcessResult::SupervisorFault | ProcessResult::ProtectionFault | ProcessResult::Forced | ProcessResult::Aborted => 0xDEAD,
     }
 }
 
@@ -2885,6 +2902,7 @@ impl Kernel {
                 self.finish_process(idx, ProcessResult::ProtectionFault); return;
             };
             match words[R0 as usize] {
+                SYS_ABORT => self.finish_process(idx, abort_result(&words, &kinds)),
                 SYS_EXIT if kinds[0].is_none() => {
                     self.finish_process(idx, ProcessResult::Exited(words[R1 as usize]));
                 }
@@ -5764,6 +5782,41 @@ pub(crate) fn emit_spawn_default(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tc175_abort_wait_and_register_contract() {
+        let mut words = [0; 16];
+        let kinds = [None; 6];
+        words[0] = SYS_ABORT;
+        words[6] = 42;
+        let result = abort_result(&words, &kinds);
+        assert_eq!(result, ProcessResult::Aborted);
+        assert_eq!(encode_wait_result(&result), (4, 0));
+        assert_eq!(encode_exec_result(&result), 0xDEAD);
+        assert_eq!(encode_wait_result(&ProcessResult::Exited(4)), (0, 4));
+        assert_eq!(encode_wait_result(&ProcessResult::Forced), (3, 0));
+        assert_eq!(encode_wait_result(&ProcessResult::ProtectionFault), (2, 0));
+        // Exercise a real saved trap with a pointer in the R2/R3 lane.
+        let (mut kernel, _) = typed_io_fixture(0, 0, SYS_ABORT);
+        let (_, tagged) = kernel.processes[0].core.protected_syscall_image().unwrap();
+        assert!(tagged[1].is_some());
+        for pair in 0..3 {
+            let mut contaminated = kinds;
+            contaminated[pair] = tagged[1];
+            assert_eq!(abort_result(&words, &contaminated), ProcessResult::ProtectionFault);
+        }
+        kernel.handle_syscall(0);
+        assert_eq!(kernel.processes[0].result, Some(ProcessResult::ProtectionFault));
+        kernel.finish_process(0, ProcessResult::Aborted);
+        assert_eq!(kernel.processes[0].result, Some(ProcessResult::ProtectionFault));
+        assert_eq!(kernel.byte_output, [90]);
+        for reg in 0..6 {
+            let mut dirty = words;
+            dirty[reg] ^= 1;
+            assert_eq!(abort_result(&dirty, &kinds), ProcessResult::ProtectionFault);
+        }
+    }
+
     use super::super::core::StepResult;
     use super::super::fabric::Fabric;
     #[allow(unused_imports)]

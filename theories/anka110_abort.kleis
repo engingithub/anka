@@ -1,0 +1,137 @@
+import "anka110_abort_core.kleis"
+
+example "TC175 abort decl accepted" {
+ assert(ab_decl(ab_yes(),ab_yes(),ab_yes(),cf_u(0),ab_yes()))
+}
+
+example "TC175 abort decl refusal 0" {
+ assert(¬ab_decl(ab_no(),ab_yes(),ab_yes(),cf_u(0),ab_yes()))
+}
+
+example "TC175 abort decl refusal 1" {
+ assert(¬ab_decl(ab_yes(),ab_no(),ab_yes(),cf_u(0),ab_yes()))
+}
+
+example "TC175 abort decl refusal 2" {
+ assert(¬ab_decl(ab_yes(),ab_yes(),ab_no(),cf_u(0),ab_yes()))
+}
+
+example "TC175 abort decl refusal 3" {
+ assert(¬ab_decl(ab_yes(),ab_yes(),ab_yes(),cf_u(1),ab_yes()))
+}
+
+example "TC175 abort decl refusal 4" {
+ assert(¬ab_decl(ab_yes(),ab_yes(),ab_yes(),cf_u(0),ab_no()))
+}
+
+example "TC175 abort source accepted" {
+ assert(ab_source(ab_yes(),ab_yes(),cf_u(0),ab_yes()))
+}
+
+example "TC175 abort source refusal 0" {
+ assert(¬ab_source(ab_no(),ab_yes(),cf_u(0),ab_yes()))
+}
+
+example "TC175 abort source refusal 1" {
+ assert(¬ab_source(ab_yes(),ab_no(),cf_u(0),ab_yes()))
+}
+
+example "TC175 abort source refusal 2" {
+ assert(¬ab_source(ab_yes(),ab_yes(),cf_u(1),ab_yes()))
+}
+
+example "TC175 abort source refusal 3" {
+ assert(¬ab_source(ab_yes(),ab_yes(),cf_u(0),ab_no()))
+}
+
+example "TC175 abort capacity 0" {
+ assert(ab_room(cf_u(0),cf_u(28)))
+}
+
+example "TC175 abort capacity 1" {
+ assert(¬ab_room(cf_u(0),cf_u(27)))
+}
+
+example "TC175 abort capacity 2" {
+ assert(ab_room(cf_u(8),cf_u(36)))
+}
+
+example "TC175 abort capacity 3" {
+ assert(¬ab_room(cf_u(8),cf_u(35)))
+}
+
+example "TC175 abort capacity 4" {
+ assert(¬ab_room(cf_u(29),cf_u(28)))
+}
+
+example "TC175 abort capacity 5" {
+ assert(¬ab_room(cf_max(),cf_max()))
+}
+
+example "TC175 abort capacity 6" {
+ assert(¬ab_room(cf_max(),cf_u(1)))
+}
+
+example "TC175 abort terminal" {
+ assert(ab_step(ABRunning,ab_yes(),ab_yes(),ab_yes(),ab_yes(),cf_u(41))=ABAborted)
+}
+
+example "TC175 abort no continuation" {
+ assert(¬ab_live(ab_step(ABRunning,ab_yes(),ab_yes(),ab_yes(),ab_yes(),cf_u(41))))
+}
+
+example "TC175 abort wait result" {
+ assert(ab_wait(ab_step(ABRunning,ab_yes(),ab_yes(),ab_yes(),ab_yes(),cf_u(41)))=cf_u(4))
+}
+
+example "TC175 abort skipped" {
+ assert(ab_step(ABRunning,ab_no(),ab_yes(),ab_yes(),ab_yes(),cf_u(41))=ABRunning)
+}
+
+example "TC175 abort other selector" {
+ assert(ab_step(ABRunning,ab_yes(),ab_yes(),ab_yes(),ab_yes(),cf_u(0))=ABRunning)
+}
+
+example "TC175 abort invalid evidence 0" {
+ assert(ab_step(ABRunning,ab_yes(),ab_no(),ab_yes(),ab_yes(),cf_u(41))=ABFault)
+}
+
+example "TC175 abort invalid evidence 1" {
+ assert(ab_step(ABRunning,ab_yes(),ab_yes(),ab_no(),ab_yes(),cf_u(41))=ABFault)
+}
+
+example "TC175 abort invalid evidence 2" {
+ assert(ab_step(ABRunning,ab_yes(),ab_yes(),ab_yes(),ab_no(),cf_u(41))=ABFault)
+}
+
+example "TC175 abort preserve ABAborted" {
+ assert(ab_step(ABAborted,ab_yes(),ab_yes(),ab_yes(),ab_yes(),cf_u(41))=ABAborted)
+}
+
+example "TC175 abort tag ABAborted" {
+ assert(ab_wait(ABAborted)=cf_u(4))
+}
+
+example "TC175 abort preserve ABExited" {
+ assert(ab_step(ABExited,ab_yes(),ab_yes(),ab_yes(),ab_yes(),cf_u(41))=ABExited)
+}
+
+example "TC175 abort tag ABExited" {
+ assert(ab_wait(ABExited)=cf_u(0))
+}
+
+example "TC175 abort preserve ABForced" {
+ assert(ab_step(ABForced,ab_yes(),ab_yes(),ab_yes(),ab_yes(),cf_u(41))=ABForced)
+}
+
+example "TC175 abort tag ABForced" {
+ assert(ab_wait(ABForced)=cf_u(3))
+}
+
+example "TC175 abort preserve ABFault" {
+ assert(ab_step(ABFault,ab_yes(),ab_yes(),ab_yes(),ab_yes(),cf_u(41))=ABFault)
+}
+
+example "TC175 abort tag ABFault" {
+ assert(ab_wait(ABFault)=cf_u(2))
+}

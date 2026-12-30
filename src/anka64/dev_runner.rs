@@ -897,6 +897,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
         1 => ProcessResult::SupervisorFault,
         2 => ProcessResult::ProtectionFault,
         3 => ProcessResult::Forced,
+        4 if wait_detail == 0 => ProcessResult::Aborted,
         u64::MAX => {
             kernel.reclaim_process(0);
             scrub_kernel_dynamic_region(&mut kernel, kernel_phys_base);

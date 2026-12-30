@@ -235,10 +235,16 @@ def gnu(pp, cc, ld, live, *, tc165=False, tc166=False):
             # TC171 adds one declaration in each of three stdlib.h expansions.
             # Keep the original GNU pin as a second check. Compile the full input.
             decl = b'void *calloc(unsigned long count, unsigned long size);\n'
-            require(sha(r.output) == 'f2d7185f25c56fa328cc20d7155d94ca10d7d1690a1b0e2e9b8c4367fde3d5d1'
+            # TC175 extends the same header. Compare historical bytes only
+            # after compilation, preserving every original input pin.
+            abort_decl = b'void abort(void);\n'
+            previous = r.output.replace(abort_decl, b'')
+            require(sha(r.output) == 'b45708eb2eeafa80ba030aef66509a91be11e3b6ce4a92a82130913b5ce9f7e3'
+                    and r.output.count(decl + abort_decl) == 3
+                    and sha(previous) == 'f2d7185f25c56fa328cc20d7155d94ca10d7d1690a1b0e2e9b8c4367fde3d5d1'
                     and r.output.count(decl) == 3
-                    and sha(r.output.replace(decl, b'')) == '52396358322971102a34699ceb0c7e4cf6f01943dc790fca8c497c93379ef707',
-                    'TC171 input drift, review stock-regex.json')
+                    and sha(previous.replace(decl, b'')) == '52396358322971102a34699ceb0c7e4cf6f01943dc790fca8c497c93379ef707',
+                    'TC175 input drift, review stock-regex.json')
             jump = re.search(rb'\bgoto\s+offsets_needed\s*;', r.output)
             label = re.search(rb'\boffsets_needed\s*:', r.output)
             require(jump and label and call.end() < jump.start() < jump.end() <= label.start(),
