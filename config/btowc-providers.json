@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "symbols": {
+    "btowc": "userspace/lib/btowc.c",
+    "btoc32": "userspace/lib/btowc.c"
+  },
+  "exclude": [
+    "lib/btowc.c",
+    "lib/btoc32.c"
+  ],
+  "sha256": "e5c1683164c7399629b9480a0eaf579450fca0d6ae2fe3476223e5b2b4f2f61b"
+}

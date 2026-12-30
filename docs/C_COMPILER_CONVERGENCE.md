@@ -167,6 +167,11 @@ Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
 
+[TC176](TC176-btowc.md) supplies protected `btowc` and the `btoc32`
+interface selected by GNU regex. All 38 Kleis checks and 36 native cases
+passed. Both paths advanced to `lib/regcomp.c` line 1238. The laptop
+verified the exact CC2 fixed point and all 36 cases on both Stage3 and ABI2.
+
 [TC175](TC175-abort.md) implements protected direct `abort()` calls.
 Both compilers passed 43 native cases and advanced the GNU regex probe to
 `__btowc (ch)` at `lib/regcomp.c` line 892. The 34 Kleis checks passed.

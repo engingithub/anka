@@ -1,0 +1,16 @@
+// TC176. The argument is the entire target int, before any byte narrowing.
+// C and POSIX have the same single-byte domain. Start UTF-8 afresh per call.
+import "anka110_multibyte_state_core.kleis"
+define bw_weof() = cf_max()
+define bw_utf(c : BitVec64) =
+ if sl_source_complete(sl_raw_utf(sl_utf_initial(),c)) then mx_first(c) else bw_weof()
+define bw_convert(c : BitVec64, utf8 : Bool) =
+ if utf8 then bw_utf(c) else if mx_c_byte(c) then c else bw_weof()
+// Proposed scalar implementation for the installed profiles only.
+define bw_scalar(c : BitVec64) =
+ if bvult(c,cf_u(128)) then c else bw_weof()
+define bw_c32(c : BitVec64, utf8 : Bool) =
+ let w = bw_convert(c,utf8) in if mx_scalar_valid(w) then w else bw_weof()
+// Static signature evidence from protected C call admission, not guest claims.
+define bw_call(arity : BitVec64,integer : Bool,signature : Bool) =
+ arity=cf_u(1) ∧ integer ∧ signature

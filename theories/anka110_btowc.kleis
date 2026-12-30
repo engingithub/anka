@@ -1,0 +1,153 @@
+import "anka110_btowc_core.kleis"
+
+example "TC176 btowc UTF8 refinement" {
+ assert(∀ x : BitVec64 . bw_utf(x)=bw_scalar(x))
+}
+
+example "TC176 btowc C and POSIX refinement" {
+ assert(∀ x : BitVec64 . bw_convert(x,cf_no())=bw_scalar(x))
+}
+
+example "TC176 btowc profile agreement" {
+ assert(∀ x : BitVec64 . bw_convert(x,cf_yes())=bw_convert(x,cf_no()))
+}
+
+example "TC176 btowc c32 agreement" {
+ assert(∀ x : BitVec64 . ∀ u : Bool . bw_c32(x,u)=bw_convert(x,u))
+}
+
+example "TC176 btowc ASCII identity" {
+ assert(∀ x : BitVec64 . bvuge(x,cf_u(128)) ∨ bw_scalar(x)=x)
+}
+
+example "TC176 btowc no truncation" {
+ assert(∀ x : BitVec64 . bvult(x,cf_u(128)) ∨ bw_scalar(x)=bw_weof())
+}
+
+example "TC176 btowc one integer" {
+ assert(bw_call(cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC176 btowc zero arguments" {
+ assert(¬bw_call(cf_u(0),cf_yes(),cf_yes()))
+}
+
+example "TC176 btowc extra argument" {
+ assert(¬bw_call(cf_u(2),cf_yes(),cf_yes()))
+}
+
+example "TC176 btowc pointer argument" {
+ assert(¬bw_call(cf_u(1),cf_no(),cf_yes()))
+}
+
+example "TC176 btowc signature mismatch" {
+ assert(¬bw_call(cf_u(1),cf_yes(),cf_no()))
+}
+
+example "TC176 btowc input 0" {
+ assert(bw_utf(cf_u(0))=cf_u(0))
+}
+
+example "TC176 btowc input 1" {
+ assert(bw_utf(cf_u(1))=cf_u(1))
+}
+
+example "TC176 btowc input 9" {
+ assert(bw_utf(cf_u(9))=cf_u(9))
+}
+
+example "TC176 btowc input 32" {
+ assert(bw_utf(cf_u(32))=cf_u(32))
+}
+
+example "TC176 btowc input 65" {
+ assert(bw_utf(cf_u(65))=cf_u(65))
+}
+
+example "TC176 btowc input 126" {
+ assert(bw_utf(cf_u(126))=cf_u(126))
+}
+
+example "TC176 btowc input 127" {
+ assert(bw_utf(cf_u(127))=cf_u(127))
+}
+
+example "TC176 btowc input 128" {
+ assert(bw_utf(cf_u(128))=bw_weof())
+}
+
+example "TC176 btowc input 159" {
+ assert(bw_utf(cf_u(159))=bw_weof())
+}
+
+example "TC176 btowc input 191" {
+ assert(bw_utf(cf_u(191))=bw_weof())
+}
+
+example "TC176 btowc input 192" {
+ assert(bw_utf(cf_u(192))=bw_weof())
+}
+
+example "TC176 btowc input 193" {
+ assert(bw_utf(cf_u(193))=bw_weof())
+}
+
+example "TC176 btowc input 194" {
+ assert(bw_utf(cf_u(194))=bw_weof())
+}
+
+example "TC176 btowc input 223" {
+ assert(bw_utf(cf_u(223))=bw_weof())
+}
+
+example "TC176 btowc input 224" {
+ assert(bw_utf(cf_u(224))=bw_weof())
+}
+
+example "TC176 btowc input 237" {
+ assert(bw_utf(cf_u(237))=bw_weof())
+}
+
+example "TC176 btowc input 239" {
+ assert(bw_utf(cf_u(239))=bw_weof())
+}
+
+example "TC176 btowc input 240" {
+ assert(bw_utf(cf_u(240))=bw_weof())
+}
+
+example "TC176 btowc input 244" {
+ assert(bw_utf(cf_u(244))=bw_weof())
+}
+
+example "TC176 btowc input 245" {
+ assert(bw_utf(cf_u(245))=bw_weof())
+}
+
+example "TC176 btowc input 255" {
+ assert(bw_utf(cf_u(255))=bw_weof())
+}
+
+example "TC176 btowc input 256" {
+ assert(bw_utf(cf_u(256))=bw_weof())
+}
+
+example "TC176 btowc input 321" {
+ assert(bw_utf(cf_u(321))=bw_weof())
+}
+
+example "TC176 btowc input 65536" {
+ assert(bw_utf(cf_u(65536))=bw_weof())
+}
+
+example "TC176 btowc EOF" {
+ assert(bw_utf(cf_max())=bw_weof())
+}
+
+example "TC176 btowc negative two" {
+ assert(bw_utf(bvnot(cf_u(1)))=bw_weof())
+}
+
+example "TC176 btowc high bit" {
+ assert(bw_utf(bvshl(cf_u(1),cf_u(63)))=bw_weof())
+}

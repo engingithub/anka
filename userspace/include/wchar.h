@@ -2,6 +2,7 @@
 #define ANKA_WCHAR_H
 #include <stddef.h>
 #include <anka/locale_types.h>
+wint_t btowc(int c);
 int mbsinit(const mbstate_t *state);
 size_t mbrtowc(wchar_t *out,const char *src,size_t n,mbstate_t *state);
 size_t mbrlen(const char *src,size_t n,mbstate_t *state);

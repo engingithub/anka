@@ -156,7 +156,7 @@ def generate(*,selected=None,compiler_images=None,bindings=(),mode='diagnostic')
                       'scripts/anka_target_headers.py','config/nano-target.json','config/preprocessing.conf','userspace/lib/unicode/profile.json','config/locale.conf'))
     # TC164. Include the implementation and mapping inputs in the receipt.
     # A HAVE_UCHAR_H fact alone makes no claims about provider availability.
-    providers.update(('config/c32case-providers.json','userspace/lib/c32_case.c','userspace/include/wctype.h',
+    providers.update(('config/btowc-providers.json','userspace/lib/btowc.c','config/c32case-providers.json','userspace/lib/c32_case.c','userspace/include/wctype.h',
                       'userspace/lib/ctype.c','userspace/lib/locale.c',
                       'userspace/lib/unicode/toupper.c','userspace/lib/unicode/tolower.c',
                       'userspace/lib/unicode/manifest.json','third_party/gnu-unicode/build.json'))

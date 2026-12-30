@@ -13,6 +13,7 @@ from anka_preprocessing_native import Engine
 from anka_regex_audit import Compilers, ROOT, limits, make_bundle, read_archive, sha
 from anka_target_headers import generate
 from anka_uchar_header import C32_CASE, select_case_sources, verify
+from anka_uchar_header import BTOWC_PROVIDER, select_btowc_sources
 from anka_uchar_native import pp_run
 from anka_unicode_identity import render as unicode_identity
 from test_anka110_c32_runtime import compile_pair, module, require
@@ -201,6 +202,10 @@ def gnu(pp, cc, ld, live, *, tc165=False, tc166=False):
     require(all(units.count(k) == 1 for k in GNU_CASE), 'GNU conversion inputs')
     plan = select_case_sources(name for name in units if name in GNU_CASE)
     require(plan == [WRAPPER], 'selection')
+    require(units.count('lib/btoc32.c') == 1, 'expected upstream btoc32')
+    byte_plan = select_btowc_sources(units)
+    require(byte_plan.count(BTOWC_PROVIDER) == 1 and 'lib/btoc32.c' not in byte_plan
+            and 'lib/btowc.c' not in byte_plan, 'TC176 conversion selection')
     defs = b'#define ANKA_REGEX_CONFIGURATION_AUDIT 1\n#define HAVE_CONFIG_H 1\n'
     helpers = []
     for unit in ('lib/c32_get_type_test.c', 'lib/c32_apply_type_test.c', 'lib/regex.c'):
@@ -229,7 +234,8 @@ def gnu(pp, cc, ld, live, *, tc165=False, tc166=False):
             require(re.search(rb'\bwint_t\s+'+name.encode()+rb'\s*\(', r.output[:call.start()]),
                     (name, 'missing before first call'))
         record('stock-regex.json', dict(effective=sha(r.output), call=call.span(), paths=rows,
-                                      selected=WRAPPER, excluded=GNU_CASE))
+                                      selected=WRAPPER, excluded=GNU_CASE,
+                                      byte_provider=BTOWC_PROVIDER))
         if tc165 or tc166:
             # Same pinned translation unit. No edits to skip the GNU jump.
             # TC171 adds one declaration in each of three stdlib.h expansions.
@@ -238,13 +244,23 @@ def gnu(pp, cc, ld, live, *, tc165=False, tc166=False):
             # TC175 extends the same header. Compare historical bytes only
             # after compilation, preserving every original input pin.
             abort_decl = b'void abort(void);\n'
-            previous = r.output.replace(abort_decl, b'')
-            require(sha(r.output) == 'b45708eb2eeafa80ba030aef66509a91be11e3b6ce4a92a82130913b5ce9f7e3'
+            # TC176. Only normalize a copy for historical hashes after compiling.
+            wide = b'wint_t btowc(int c);\n'
+            c32 = b'wint_t btoc32(int c);\n'
+            use = re.search(rb'\bbtoc32\s*\(\s*ch\s*\)', r.output)
+            require(use and r.output.count(wide) == r.output.count(c32) == 1
+                    and r.output.index(c32) < use.start()
+                    and all(row['cursor'] >= use.end() for row in rows.values()),
+                    'TC176 stock byte conversion call did not compile')
+            prior = r.output.replace(wide, b'').replace(c32, b'')
+            previous = prior.replace(abort_decl, b'')
+            require(sha(r.output) == '3d53d8139cc7da3ee3641b191786d4e8bde2b7b4df84c77d4b6b623197f590e7'
+                    and sha(prior) == 'b45708eb2eeafa80ba030aef66509a91be11e3b6ce4a92a82130913b5ce9f7e3'
                     and r.output.count(decl + abort_decl) == 3
                     and sha(previous) == 'f2d7185f25c56fa328cc20d7155d94ca10d7d1690a1b0e2e9b8c4367fde3d5d1'
                     and r.output.count(decl) == 3
                     and sha(previous.replace(decl, b'')) == '52396358322971102a34699ceb0c7e4cf6f01943dc790fca8c497c93379ef707',
-                    'TC175 input drift, review stock-regex.json')
+                    'TC176 input drift, review stock-regex.json')
             jump = re.search(rb'\bgoto\s+offsets_needed\s*;', r.output)
             label = re.search(rb'\boffsets_needed\s*:', r.output)
             require(jump and label and call.end() < jump.start() < jump.end() <= label.start(),
@@ -276,10 +292,11 @@ def gnu(pp, cc, ld, live, *, tc165=False, tc166=False):
     # consumer has no dependency on the standalone TC163 dispatch helpers.
     consumer = (b'#include <uchar.h>\nint main(void){c32_type_test_t f=c32_get_type_test("alpha");'
                 b'if(!c32_apply_type_test(c32toupper(97),f))return 1;'
+                b'if(btoc32(65)!=btowc(65)||btoc32(128)!=WEOF)return 3;'
                 b'if(c32tolower(65)!=97)return 2;return 42;}\n')
     provider = (ROOT/plan[0]).read_bytes()
     require(provider == live[1], 'GNU and guest case provider mismatch')
-    support = [consumer, (ROOT/'userspace/lib/string.c').read_bytes(),
+    support = [consumer, (ROOT/BTOWC_PROVIDER).read_bytes(), (ROOT/'userspace/lib/string.c').read_bytes(),
                (ROOT/'userspace/lib/c32_class.c').read_bytes(), provider, *live[2:]]
     objects = [module(pp, cc, src, f'GNU support {i}') for i, src in enumerate(support)]
     link(ld, objects+helpers, 'GNU helpers with Anka converters')

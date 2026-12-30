@@ -25,6 +25,7 @@ int c32isupper(wint_t wc);
 int c32isxdigit(wint_t wc);
 c32_type_test_t c32_get_type_test(const char *name);
 int c32_apply_type_test(wint_t wc,c32_type_test_t property);
+wint_t btoc32(int c);
 /* TC164. Single-character case conversion in the current LC_CTYPE. */
 wint_t c32toupper(wint_t wc);
 wint_t c32tolower(wint_t wc);

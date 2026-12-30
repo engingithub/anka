@@ -6,7 +6,7 @@ API=(
  ('mbrtoc32','char32_t *out,const char *src,size_t n,mbstate_t *state'),
  ('c32rtomb','char *out,char32_t value,mbstate_t *state'),
 )
-PROVIDER_SHA256={'stddef.h': '33e28c0be89786057503b7557710428ff06897393152f9f5174a222d93d99354', 'anka/locale_types.h': 'a2704190f0480aed289c8af5fb63a5001b5c1bed2db1c553e5d546e42eb469a0', 'wchar.h': '9973c616927fdb8332b18491851e4e47b158b1b748444b8dc152a84239ca0cdb', 'stdint.h': 'f1688d305ade9cc062987734f57f598475dd7413ed1f4cfd193cecd0034fdac9'}
+PROVIDER_SHA256={'stddef.h': '33e28c0be89786057503b7557710428ff06897393152f9f5174a222d93d99354', 'anka/locale_types.h': 'a2704190f0480aed289c8af5fb63a5001b5c1bed2db1c553e5d546e42eb469a0', 'wchar.h': 'd1b7f56e24bef6454500a33526ab3290b470d6d89c982faf67f6e554864a170a', 'stdint.h': 'f1688d305ade9cc062987734f57f598475dd7413ed1f4cfd193cecd0034fdac9'}
 C32_CLASSES=('alnum','alpha','blank','cntrl','digit','graph','lower','print','punct','space','upper','xdigit')
 C32_CASE=('c32toupper','c32tolower')
 def render():
@@ -21,6 +21,7 @@ def render():
     lines.extend('int c32is'+name+'(wint_t wc);' for name in C32_CLASSES)
     lines.extend(['c32_type_test_t c32_get_type_test(const char *name);',
                   'int c32_apply_type_test(wint_t wc,c32_type_test_t property);'])
+    lines.append('wint_t btoc32(int c);')
     lines.append('/* TC164. Single-character case conversion in the current LC_CTYPE. */')
     lines.extend('wint_t '+name+'(wint_t wc);' for name in C32_CASE)
     return ('\n'.join(lines+['#endif',''])).encode()
@@ -60,3 +61,25 @@ def select_case_sources(units, root=ROOT):
     if wrapper not in selected:
         selected.append(wrapper)
     return selected
+
+
+BTOWC_PROVIDER = 'userspace/lib/btowc.c'
+BTOWC_UPSTREAM = ('lib/btowc.c', 'lib/btoc32.c')
+
+
+def select_btowc_sources(units, root=ROOT):
+    """Choose exactly one protected provider for the two byte conversions."""
+    import json
+    units = list(units)
+    spec = json.loads((root/'config/btowc-providers.json').read_bytes())
+    if spec != {'schema': 1, 'symbols': dict.fromkeys(('btowc', 'btoc32'), BTOWC_PROVIDER),
+                'exclude': list(BTOWC_UPSTREAM),
+                'sha256': hashlib.sha256((root/BTOWC_PROVIDER).read_bytes()).hexdigest()}:
+        raise ValueError('unreviewed byte conversion provider')
+    if len(set(units)) != len(units) or (
+            BTOWC_PROVIDER in units and set(units).intersection(BTOWC_UPSTREAM)):
+        raise ValueError('conflicting byte conversion providers')
+    plan = [u for u in units if u not in BTOWC_UPSTREAM]
+    if BTOWC_PROVIDER not in plan:
+        plan.append(BTOWC_PROVIDER)
+    return plan

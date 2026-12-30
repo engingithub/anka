@@ -10,6 +10,7 @@ interfaces against Anka64's native protected facilities, not against host libc.
 | --- | --- |
 | [string.c](string.c) | Protected string and byte operations |
 | [ctype.c](ctype.c), [wctype.c](wctype.c), [locale.c](locale.c), [multibyte.c](multibyte.c), [unicode](unicode) | Character classes, selected locale and multibyte interfaces, generated Unicode tables |
+| [btowc.c](btowc.c) | [TC176 protected btowc and gnulib btoc32](../../docs/TC176-btowc.md) |
 | [c32_case.c](c32_case.c) | [TC164 protected C32 single-character case conversion](../../docs/TC164-runtime.md) |
 | [c32_class.c](c32_class.c), [c32_lookup.c](c32_lookup.c), [c32_name.c](c32_name.c), [c32_apply.c](c32_apply.c) | [TC163 protected C32 callbacks and provider selection](../../docs/TC163-runtime.md) |
 | [uchar.c](uchar.c) | TC154 C32 restartable conversion over TC142; [native and both protected guest paths accepted](../../docs/UCHAR_ACCEPTANCE.md) |
