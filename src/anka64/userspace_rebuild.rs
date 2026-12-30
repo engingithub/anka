@@ -584,3 +584,6 @@ mod struct_values_tests;
 
 #[cfg(test)]
 mod case_folding_tests;
+
+#[cfg(test)]
+mod gettext_tests;

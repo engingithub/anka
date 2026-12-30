@@ -1,0 +1,177 @@
+import "anka110_gettext_core.kleis"
+
+example "TC184 gettext untrusted input" {
+ assert(¬gt_admit(NIMo(NILittle,cf_u(0),cf_u(100),cf_u(2),cf_u(28),cf_u(44),cf_u(3),cf_u(60)),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC184 gettext geometry failure" {
+ assert(¬gt_admit(NIMo(NILittle,cf_u(0),cf_u(100),cf_u(2),cf_u(28),cf_u(44),cf_u(3),cf_u(60)),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC184 gettext unsupported charset" {
+ assert(¬gt_admit(NIMo(NILittle,cf_u(0),cf_u(100),cf_u(2),cf_u(28),cf_u(44),cf_u(3),cf_u(60)),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC184 gettext duplicate or unordered" {
+ assert(¬gt_admit(NIMo(NILittle,cf_u(0),cf_u(100),cf_u(2),cf_u(28),cf_u(44),cf_u(3),cf_u(60)),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC184 gettext unsupported rule" {
+ assert(¬gt_admit(NIMo(NILittle,cf_u(0),cf_u(100),cf_u(2),cf_u(28),cf_u(44),cf_u(3),cf_u(60)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC184 gettext resource refusal" {
+ assert(¬gt_admit(NIMo(NILittle,cf_u(0),cf_u(100),cf_u(2),cf_u(28),cf_u(44),cf_u(3),cf_u(60)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC184 gettext admitted" {
+ assert(gt_admit(NIMo(NILittle,cf_u(0),cf_u(100),cf_u(2),cf_u(28),cf_u(44),cf_u(3),cf_u(60)),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC184 gettext big endian" {
+ assert(ni_mo_ready(NIMo(NIBig,cf_u(0),cf_u(100),cf_u(2),cf_u(28),cf_u(44),cf_u(3),cf_u(60)),cf_yes(),cf_yes()))
+}
+
+example "TC184 gettext revision refused" {
+ assert(¬ni_mo_ready(NIMo(NILittle,cf_u(1),cf_u(100),cf_u(2),cf_u(28),cf_u(44),cf_u(3),cf_u(60)),cf_yes(),cf_yes()))
+}
+
+example "TC184 gettext table overflow" {
+ assert(¬ni_table(cf_u(4294967295),cf_u(28),cf_u(8),cf_u(512)))
+}
+
+example "TC184 gettext missing terminator" {
+ assert(¬ni_string_desc(cf_u(4),cf_u(96),cf_u(100),cf_yes(),cf_yes()))
+}
+
+example "TC184 gettext hash range" {
+ assert(¬ni_hash_index(cf_u(3),cf_u(2)))
+}
+
+example "TC184 gettext C messages" {
+ assert(¬gt_match(cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC184 gettext other domain" {
+ assert(¬gt_match(cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC184 gettext other language" {
+ assert(¬gt_match(cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC184 gettext other context" {
+ assert(¬gt_match(cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC184 gettext matched" {
+ assert(gt_match(cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC184 gettext atomic refusal" {
+ assert(∀ x : BitVec64 . gt_change(x,cf_u(9),cf_no(),cf_yes())=x)
+}
+
+example "TC184 gettext select known" {
+ assert(gt_change(cf_u(1),cf_u(2),cf_yes(),cf_yes())=cf_u(2))
+}
+
+example "TC184 gettext binary search progress" {
+ assert(∀ a : BitVec64 . ∀ b : BitVec64 . bvult(a,b) → (bvule(a,gt_mid(a,b)) ∧ bvult(gt_mid(a,b),b)))
+}
+
+example "TC184 gettext work exact" {
+ assert(gt_room(cf_u(9),cf_u(1),cf_u(10)))
+}
+
+example "TC184 gettext work exhausted" {
+ assert(¬gt_room(cf_u(10),cf_u(1),cf_u(10)))
+}
+
+example "TC184 gettext no wrap" {
+ assert(¬gt_room(cf_max(),cf_u(1),cf_max()))
+}
+
+example "TC184 gettext one 10" {
+ assert(gt_one(cf_u(10))=cf_u(0))
+}
+
+example "TC184 gettext two 0" {
+ assert(gt_two(cf_u(0))=cf_u(1))
+}
+
+example "TC184 gettext two 1" {
+ assert(gt_two(cf_u(1))=cf_u(0))
+}
+
+example "TC184 gettext fr 0" {
+ assert(gt_fr(cf_u(0))=cf_u(0))
+}
+
+example "TC184 gettext fr 2" {
+ assert(gt_fr(cf_u(2))=cf_u(1))
+}
+
+example "TC184 gettext ru 11" {
+ assert(gt_three(cf_u(11),cf_no())=cf_u(2))
+}
+
+example "TC184 gettext ru 21" {
+ assert(gt_three(cf_u(21),cf_no())=cf_u(0))
+}
+
+example "TC184 gettext ru 22" {
+ assert(gt_three(cf_u(22),cf_no())=cf_u(1))
+}
+
+example "TC184 gettext ru 114" {
+ assert(gt_three(cf_u(114),cf_no())=cf_u(2))
+}
+
+example "TC184 gettext pl 21" {
+ assert(gt_three(cf_u(21),cf_yes())=cf_u(2))
+}
+
+example "TC184 gettext pl 2" {
+ assert(gt_three(cf_u(2),cf_yes())=cf_u(1))
+}
+
+example "TC184 gettext pl 1" {
+ assert(gt_three(cf_u(1),cf_yes())=cf_u(0))
+}
+
+example "TC184 gettext full unsigned count" {
+ assert(gt_two(cf_max())=cf_u(1))
+}
+
+example "TC184 gettext all form indices bounded" {
+ assert(∀ n : BitVec64 . bvult(gt_three(n,cf_no()),cf_u(3)))
+}
+
+example "TC184 gettext translated" {
+ assert(gt_lookup(cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_u(1),cf_u(2),cf_yes())=NITranslated(cf_u(1)))
+}
+
+example "TC184 gettext bad plural input" {
+ assert(gt_lookup(cf_u(2),cf_yes(),cf_no(),cf_yes(),cf_u(1),cf_u(2),cf_yes())=NIRefused)
+}
+
+example "TC184 gettext writable refused" {
+ assert(gt_lookup(cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_u(1),cf_u(2),cf_no())=NIOriginalSecond)
+}
+
+example "TC184 gettext index refused" {
+ assert(gt_lookup(cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_u(2),cf_u(2),cf_yes())=NIOriginalSecond)
+}
+
+example "TC184 gettext missing plural" {
+ assert(ni_fallback(cf_yes(),cf_u(0))=NIOriginalSecond)
+}
+
+example "TC184 gettext missing singular" {
+ assert(ni_fallback(cf_yes(),cf_u(1))=NIOriginalFirst)
+}
+
+example "TC184 gettext other category" {
+ assert(¬ni_category_ready(NIDCgettext,cf_u(0)))
+}

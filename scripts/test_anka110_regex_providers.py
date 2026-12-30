@@ -50,7 +50,7 @@ def gettext_probes(pp):
     return rows
 
 
-def build(pp, cc, report, folding):
+def build(pp, cc, report, folding, native_gettext=False):
     recipe, files = pinned(cc.selected)
     variant, receipt = protected_index_sources(files, recipe)
     report['variant'] = receipt
@@ -111,6 +111,18 @@ def build(pp, cc, report, folding):
                          (b'<= CASE_FOLDED_BUFSIZE', b'> CASE_FOLDED_BUFSIZE')]:
             require(raw.count(old) == 1, old)
             reject(cc, preprocess(raw.replace(old, new)).output, old.decode(), {13})
+    if native_gettext:
+        from anka_gettext_catalog import generate
+        from test_anka110_gettext import preprocess as gettext_preprocess
+        require(folding, 'native gettext audit requires the folding selection')
+        path = 'po/tr.gmo'
+        data = files[path]
+        source, report['linked_catalogs'] = generate([('nano', data)])
+        add('catalogs', path, data, pp.run(source))
+        require(data in images['catalogs'], 'MO bytes changed during compilation')
+        path = 'userspace/lib/gettext.c'
+        raw = (ROOT/path).read_bytes()
+        add('gettext', path, raw, gettext_preprocess(pp, raw))
     require(sha(images['regex']) == '14cc620d2fc5c299724324b18beaf10df5bde96d36853054756664d457243eac',
             'review protected-index import contract')
     libs = ('errno ctype string locale multibyte uchar btowc c32_class c32_lookup '
@@ -150,6 +162,10 @@ def audit(ld, images, profile, excluded):
                               offset=at, group_status=0 if dest else 4))
     folded = 'folding' in images
     expected = OPEN - {'case_folded_counterparts'} if folded else OPEN
+    native = 'gettext' in images
+    if native:
+        require(all(definitions[name] == ['gettext'] for name in expected), 'gettext ABI')
+        expected = set()
     if folded:
         require(definitions['case_folded_counterparts'] == ['folding'] and
                 set(imports['folding']) == {'btoc32', 'c32toupper', 'c32tolower', '__anka_mb_cur_max'},
@@ -165,27 +181,33 @@ def audit(ld, images, profile, excluded):
     group = lib.anka_link_checkgroup
     group.argtypes = [ctypes.c_int64, ctypes.c_int64]
     group.restype = ctypes.c_int64
+    links = []
     for order in (queue, queue[::-1]):
         status, _, _, output = ld.link([images[k] for k in order]+[main], 3)
-        require(status == 4 and not output, (profile, status))
+        if native:
+            require(status == 0 and output, (profile, status, len(output)))
+            links.append(dict(bytes=len(output), sha256=sha(output)))
+            print(profile, 'regex linked with native gettext', len(output), sha(output))
+        else:
+            require(status == 4 and not output, (profile, status))
         directory = lib.get(131080)
         for edge in edges:
             i = order.index(edge['owner'])
             actual = group(i, lib.get(directory+16*i)+edge['offset'])
             require(actual == edge['group_status'] and lib.get(131200) > 0, (edge, actual))
-    require(len(edges)-len(missing) == (108 if folded else 103), 'review provider closure')
+    require(len(edges)-len(missing) == (118 if native else 108 if folded else 103), 'review provider closure')
     print(profile, len(queue)-1, f'provider modules, {37-len(expected)}/37 imports,',
           len(edges)-len(missing), 'compatible edges in both orders, open', sorted(expected))
-    return dict(providers=queue[1:], linked_provider_sha256=sha(linked), edges=edges)
+    return dict(regex_links=links, providers=queue[1:], linked_provider_sha256=sha(linked), edges=edges)
 
 
-def run(output, folding=False):
+def run(output, folding=False, native_gettext=False):
     pp = Engine()
     report = dict(modules={}, profiles={})
     try:
         cc = Compilers(limits())
         try:
-            images = build(pp, cc, report, folding)
+            images = build(pp, cc, report, folding, native_gettext)
             report['gettext'] = gettext_probes(pp)
             EntryChecks.setUpClass()
             ld = EntryChecks('test_output_capacity_and_unresolved_import_fail_before_output')
@@ -211,5 +233,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('output', type=Path)
     parser.add_argument('--case-folding', action='store_true')
+    parser.add_argument('--native-gettext', action='store_true')
     args = parser.parse_args()
-    run(args.output, args.case_folding)
+    run(args.output, args.case_folding, args.native_gettext)

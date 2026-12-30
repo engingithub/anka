@@ -167,6 +167,13 @@ Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
 
+[TC184](TC184-gettext.md) adds a native libc gettext provider for linked
+UTF-8 GNU MO catalogs. Both compiler paths passed seven laptop cases and
+the exact CC2 fixed point. With TC183 folding and the native provider,
+the protected-index regex unit links in both orders with either C32
+selection. All 37 imports resolve and 118 references match per selection.
+Execution of GNU regex in the guest remains open.
+
 [TC183](TC183-case-folding.md) adds file-scope functions returning
 pointers to complete arrays. Both compiler paths passed 29 laptop cases
 and the exact CC2 fixed point. The opt-in GNU folding provider brings the

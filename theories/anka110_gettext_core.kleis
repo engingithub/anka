@@ -1,0 +1,24 @@
+// TC184 linked resources. Admission is a build decision on identified bytes.
+// A linked resource is never a file handle or an FM150 binding.
+import "anka110_nls_lookup_core.kleis"
+define gt_admit(m : NIMo,pinned : Bool,geometry : Bool,utf : Bool,sorted : Bool,forms : Bool,room : Bool) =
+ ni_mo_ready(m,geometry,pinned) ∧ utf ∧ sorted ∧ forms ∧ room
+define gt_match(messages : Bool,domain : Bool,language : Bool,exact : Bool) =
+ messages ∧ domain ∧ language ∧ exact
+define gt_change(old : BitVec64,next : BitVec64,found : Bool,checked : Bool) =
+ if found ∧ checked then next else old
+define gt_mid(lo : BitVec64,hi : BitVec64) = bvadd(lo,bvudiv(bvsub(hi,lo),cf_u(2)))
+define gt_room(used : BitVec64,cost : BitVec64,cap : BitVec64) =
+ bvule(used,cap) ∧ bvule(cost,bvsub(cap,used))
+// Single form, Germanic, French, East Slavic, Polish.
+define gt_one(n : BitVec64) = cf_u(0)
+define gt_two(n : BitVec64) = if n=cf_u(1) then cf_u(0) else cf_u(1)
+define gt_fr(n : BitVec64) = if bvule(n,cf_u(1)) then cf_u(0) else cf_u(1)
+define gt_three(n : BitVec64,polish : Bool) =
+ let a=bvurem(n,cf_u(10)) in let b=bvurem(n,cf_u(100)) in
+ if (if polish then n=cf_u(1) else a=cf_u(1) ∧ b≠cf_u(11)) then cf_u(0)
+ else if bvule(cf_u(2),a) ∧ bvule(a,cf_u(4)) ∧ (bvult(b,cf_u(12)) ∨ bvult(cf_u(14),b)) then cf_u(1)
+ else cf_u(2)
+define gt_lookup(n : BitVec64,valid : Bool,second : Bool,active : Bool,form : BitVec64,forms : BitVec64,ro : Bool) =
+ ni_lookup(NIDcngettext,cf_u(5),n,valid,second,cf_yes(),NIHitFound,active,
+ NIHit(form,forms,cf_yes(),cf_yes()),ro)

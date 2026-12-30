@@ -159,6 +159,15 @@ The laptop verified 29 cases per path and the exact CC2 fixed point with
 `--gnu` mode selects the pinned folding-only variant and matches 34 of
 37 direct regex imports. Full upstream localeinfo still stops at `mbszero`.
 
+[TC184](../../../docs/TC184-gettext.md) links validated MO catalogs with
+the native libc gettext provider. The laptop passed seven cases per path
+and the exact CC2 fixed point with
+`bash scripts/check-anka110-gettext-runtime.sh --all`. The separate
+`--gnu` audit selects both case folding and native gettext. It resolves
+all 37 protected-index regex imports with either C32 provider selection.
+The guest cases exercise gettext with small catalogs. The full regex
+unit was checked through linking only.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
 declaration and initializer forms, broader standard headers,

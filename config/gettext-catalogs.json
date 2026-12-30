@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "catalogs": 32,
+  "input_bytes": 2097152,
+  "records": 65536,
+  "decoded_bytes": 4194304,
+  "source_bytes": 8388608
+}
