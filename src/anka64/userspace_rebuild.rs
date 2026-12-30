@@ -563,3 +563,6 @@ mod abort_tests;
 
 #[cfg(test)]
 mod btowc_tests;
+
+#[cfg(test)]
+mod loop_termination_tests;

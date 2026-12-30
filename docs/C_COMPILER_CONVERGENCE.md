@@ -167,6 +167,12 @@ Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
 
+[TC177](TC177-loop-termination.md) recognizes omitted-test for loops
+without a break targeting the loop. Both compilers passed the 51 native
+cases and advanced past GNU postorder and preorder to FALLTHROUGH at
+lib/regcomp.c line 2054. All 46 Kleis checks passed. The laptop verified
+the exact CC2 fixed point and all 51 cases on both Stage3 and ABI2.
+
 [TC176](TC176-btowc.md) supplies protected `btowc` and the `btoc32`
 interface selected by GNU regex. All 38 Kleis checks and 36 native cases
 passed. Both paths advanced to `lib/regcomp.c` line 1238. The laptop

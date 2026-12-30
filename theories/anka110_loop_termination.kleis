@@ -1,0 +1,187 @@
+import "anka110_loop_termination_core.kleis"
+define lt_outer() = CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(0)),CFLabel(cf_id(1),cf_u(2),cf_u(1)))
+define lt_inner() = CFLabel(cf_id(1),cf_u(3),cf_u(1))
+
+example "TC177 loop_termination no new normal exit" {
+ assert(∀ p : CFPhase . ∀ e : CFEvent . lt_safe(p,e))
+}
+
+example "TC177 loop_termination omitted condition" {
+ assert(∀ t : Bool . cf_for_test(cf_no(),t)=CFTrue)
+}
+
+example "TC177 loop_termination present false" {
+ assert(cf_loop_next(CFFor,CFTest,cf_for_test(cf_yes(),cf_no()))=CFDone)
+}
+
+example "TC177 loop_termination switch break local" {
+ assert(cf_break_target(cf_enter_switch(lt_outer(),lt_inner()))=lt_inner())
+}
+
+example "TC177 loop_termination switch continue outer" {
+ assert(cf_continue_target(cf_enter_switch(lt_outer(),lt_inner()))=cf_continue_target(lt_outer()))
+}
+
+example "TC177 loop_termination nested loop break local" {
+ assert(cf_break_target(cf_enter_loop(lt_outer(),lt_inner(),CFNoTarget))≠cf_break_target(lt_outer()))
+}
+
+example "TC177 loop_termination inner target distinct" {
+ assert(lt_inner()≠cf_break_target(lt_outer()))
+}
+
+example "TC177 loop_termination loop criterion" {
+ assert(∀ k : CFLoop . ∀ t : Bool . ∀ b : Bool . (lt_loop(k,t,b)=lt_closed())=(k=CFFor ∧ ¬t ∧ ¬b))
+}
+
+example "TC177 loop_termination for omitted" {
+ assert(lt_loop(CFFor,cf_no(),cf_no())=lt_closed())
+}
+
+example "TC177 loop_termination for test present" {
+ assert(lt_loop(CFFor,cf_yes(),cf_no())=lt_open())
+}
+
+example "TC177 loop_termination own break" {
+ assert(lt_loop(CFFor,cf_no(),cf_yes())=lt_open())
+}
+
+example "TC177 loop_termination while conservative" {
+ assert(lt_loop(CFWhile,cf_no(),cf_no())=lt_open())
+}
+
+example "TC177 loop_termination do conservative" {
+ assert(lt_loop(CFDo,cf_no(),cf_no())=lt_open())
+}
+
+example "TC177 loop_termination barrier strips loop" {
+ assert(lt_barrier(lt_closed())=lt_open())
+}
+
+example "TC177 loop_termination barrier preserves previous" {
+ assert(lt_barrier(lt_prior())=lt_prior())
+}
+
+example "TC177 loop_termination nonvoid open" {
+ assert(¬lt_accept(lt_open(),cf_no(),cf_no()))
+}
+
+example "TC177 loop_termination void open" {
+ assert(lt_accept(lt_open(),cf_yes(),cf_yes()))
+}
+
+example "TC177 loop_termination goto barrier" {
+ assert(¬lt_accept(lt_closed(),cf_yes(),cf_no()))
+}
+
+example "TC177 loop_termination ordinary return with goto" {
+ assert(lt_accept(lt_prior(),cf_yes(),cf_no()))
+}
+
+example "TC177 loop_termination postorder" {
+ assert(lt_accept(lt_loop(CFFor,cf_no(),cf_no()),cf_no(),cf_no()))
+}
+
+example "TC177 loop_termination Init Normal" {
+ assert(lt_next(CFInit,CFNormal)=CFTest)
+}
+
+example "TC177 loop_termination Test False" {
+ assert(lt_next(CFTest,CFFalse)=CFBody)
+}
+
+example "TC177 loop_termination Body Normal" {
+ assert(lt_next(CFBody,CFNormal)=CFStep)
+}
+
+example "TC177 loop_termination Body Continue" {
+ assert(lt_next(CFBody,CFContinue)=CFStep)
+}
+
+example "TC177 loop_termination Step Normal" {
+ assert(lt_next(CFStep,CFNormal)=CFTest)
+}
+
+example "TC177 loop_termination Body Return" {
+ assert(lt_next(CFBody,CFReturn)=CFReturned)
+}
+
+example "TC177 loop_termination Body Fault" {
+ assert(lt_next(CFBody,CFFault)=CFFaulted)
+}
+
+example "TC177 loop_termination Body Break" {
+ assert(lt_next(CFBody,CFBreak)=CFDone)
+}
+
+example "TC177 loop_termination seq open open" {
+ assert(lt_seq(lt_open(),lt_open())=lt_open())
+}
+
+example "TC177 loop_termination arms open open" {
+ assert(lt_arms(lt_open(),lt_open())=lt_open())
+}
+
+example "TC177 loop_termination seq open closed" {
+ assert(lt_seq(lt_open(),lt_closed())=lt_closed())
+}
+
+example "TC177 loop_termination arms open closed" {
+ assert(lt_arms(lt_open(),lt_closed())=lt_open())
+}
+
+example "TC177 loop_termination seq open prior" {
+ assert(lt_seq(lt_open(),lt_prior())=lt_prior())
+}
+
+example "TC177 loop_termination arms open prior" {
+ assert(lt_arms(lt_open(),lt_prior())=lt_open())
+}
+
+example "TC177 loop_termination seq closed open" {
+ assert(lt_seq(lt_closed(),lt_open())=lt_closed())
+}
+
+example "TC177 loop_termination arms closed open" {
+ assert(lt_arms(lt_closed(),lt_open())=lt_open())
+}
+
+example "TC177 loop_termination seq closed closed" {
+ assert(lt_seq(lt_closed(),lt_closed())=lt_closed())
+}
+
+example "TC177 loop_termination arms closed closed" {
+ assert(lt_arms(lt_closed(),lt_closed())=lt_closed())
+}
+
+example "TC177 loop_termination seq closed prior" {
+ assert(lt_seq(lt_closed(),lt_prior())=lt_prior())
+}
+
+example "TC177 loop_termination arms closed prior" {
+ assert(lt_arms(lt_closed(),lt_prior())=lt_closed())
+}
+
+example "TC177 loop_termination seq prior open" {
+ assert(lt_seq(lt_prior(),lt_open())=lt_prior())
+}
+
+example "TC177 loop_termination arms prior open" {
+ assert(lt_arms(lt_prior(),lt_open())=lt_open())
+}
+
+example "TC177 loop_termination seq prior closed" {
+ assert(lt_seq(lt_prior(),lt_closed())=lt_prior())
+}
+
+example "TC177 loop_termination arms prior closed" {
+ assert(lt_arms(lt_prior(),lt_closed())=lt_closed())
+}
+
+example "TC177 loop_termination seq prior prior" {
+ assert(lt_seq(lt_prior(),lt_prior())=lt_prior())
+}
+
+example "TC177 loop_termination arms prior prior" {
+ assert(lt_arms(lt_prior(),lt_prior())=lt_prior())
+}

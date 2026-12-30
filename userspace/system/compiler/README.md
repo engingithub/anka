@@ -112,6 +112,13 @@ for `btowc` and `btoc32` in Stage3 and ABI2. Link `userspace/lib/btowc.c`
 once. Both symbols can be used as function pointers. Laptop acceptance
 verified the exact CC2 fixed point and all 36 cases on both paths.
 
+[TC177](../../../docs/TC177-loop-termination.md) lets a non-void function
+end with a for loop whose condition is omitted and which has no break
+targeting it. Both paths reuse the existing control-flow budgets. Switch
+dispatch and goto edges conservatively restrict the new inference.
+Laptop acceptance verified the exact CC2 fixed point and all 51 cases
+on both Stage3 and ABI2.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
 declaration and initializer forms, broader standard headers,

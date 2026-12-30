@@ -1,0 +1,22 @@
+// TC177. Statement evidence for the existing non-void source check.
+// Bit 0 permits the new structured-loop rule. Bit 1 records acceptance
+// independent of that rule. This does not assert that a loop terminates.
+import "anka110_control_loops_core.kleis"
+define lt_open() = cf_u(0)
+define lt_closed() = cf_u(1)
+define lt_prior() = cf_u(3)
+define lt_valid(x : BitVec64) = x=lt_open() ∨ x=lt_closed() ∨ x=lt_prior()
+define lt_loop(k : CFLoop,test_present : Bool,own_break : Bool) =
+ if k=CFFor ∧ ¬test_present ∧ ¬own_break then lt_closed() else lt_open()
+define lt_seq(x : BitVec64,y : BitVec64) = bvor(x,y)
+define lt_arms(x : BitVec64,y : BitVec64) = bvand(x,y)
+// External entry to a switch arm or a named jump may bypass a loop.
+define lt_barrier(x : BitVec64) = if x=lt_prior() then lt_prior() else lt_open()
+define lt_accept(x : BitVec64,jumps : Bool,is_void : Bool) =
+ is_void ∨ (if jumps then lt_barrier(x) else x)≠lt_open()
+// The only normal exits in the TC138 step relation are a false test
+// or a break targeting this loop. Inner jumps have already been consumed.
+define lt_next(p : CFPhase,e : CFEvent) =
+ cf_loop_next(CFFor,p,if p=CFTest then cf_for_test(cf_no(),cf_no()) else e)
+define lt_safe(p : CFPhase,e : CFEvent) =
+ p=CFDone ∨ (p=CFBody ∧ e=CFBreak) ∨ lt_next(p,e)≠CFDone
