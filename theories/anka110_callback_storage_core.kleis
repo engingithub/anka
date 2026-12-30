@@ -1,0 +1,18 @@
+// TC180. Model the void-pointer arm of implicit compatibility only.
+// The outer pointer has already been removed. A nonzero residual
+// pointer depth always denotes an object, even with a function base.
+// Qualifiers describe the immediate pointee, not the ultimate base.
+import "anka110_calls_storage_core.kleis"
+data CSBase = CSVoid | CSFunction | CSObject
+data CSPointee = CSPointee(base : CSBase,depth : BitVec64,quals : BitVec64)
+define cs_void(t : CSPointee) = match t { CSPointee(b,d,q) => b=CSVoid ∧ d=ca_u(0) }
+define cs_data(t : CSPointee) = match t { CSPointee(b,d,q) => b≠CSFunction ∨ d≠ca_u(0) }
+define cs_qual(t : CSPointee) = match t { CSPointee(b,d,q) => q }
+define cs_convert(dst : CSPointee,src : CSPointee) =
+ (cs_void(dst) ∨ cs_void(src)) ∧ cs_data(dst) ∧ cs_data(src) ∧
+ bvand(cs_qual(dst),cs_qual(src))=cs_qual(src)
+// Pure retyping, no dereference or validation of a heap request.
+// Existing TC162 replacement and TC144 indirect call checks remain separate.
+data CSResult = CSReject | CSKeep(value : CAValue)
+define cs_view(dst : CSPointee,src : CSPointee,v : CAValue) =
+ if cs_convert(dst,src) ∧ ca_value_kind(v)=ca_u(1) then CSKeep(v) else CSReject

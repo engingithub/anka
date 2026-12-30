@@ -1190,7 +1190,7 @@ to=q19(bh);from=q19(ae);tq=qtqual(to);fq=qtqual(from);
 if((fq&tq)!=fq){return 0;}
 to=qtbare(to);from=qtbare(from);
 if(qacompat(to,from)==1){return 1;}
-if(((to==3)|(from==3))&(qctype(to)==0)&(qctype(from)==0)){return 1;}return 0;
+if(((to==3)|(from==3))&(qctype(bh)==0)&(qctype(ae)==0)){return 1;}return 0;
 }
 if((q18(bh)==1)&(qtint(ae)==1)&(*49368==1)){if(2<=*68480){q35(q32(22,5,0,0));}return 1;}return 0;
 }

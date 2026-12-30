@@ -572,3 +572,6 @@ mod fallthrough_tests;
 
 #[cfg(test)]
 mod regex_index_tests;
+
+#[cfg(test)]
+mod callback_storage_tests;

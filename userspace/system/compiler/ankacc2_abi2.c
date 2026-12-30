@@ -1462,7 +1462,7 @@ if(nl==18){if((q0(cx,ns+11)==115)&(q0(cx,ns+12)==116)&(q0(cx,ns+13)==114)&(q0(cx
 return 0;}
 int q42(int **cx, int bh , int ae ) { int to = 0 ; int from = 0 ; int tq = 0 ; int fq = 0 ; if ( ( qtint(cx, bh ) == 1 ) & ( qtint(cx, ae ) == 1 ) ) { return 1 ; } bh = qtbare(cx, bh ) ; ae = qtbare(cx, ae ) ;
 if(bh==5){if(q18(cx,ae)==1){return qbooltruth(cx,ae);}}
- if ( bh == ae ) { return 1 ; } if ( ( q18(cx, bh ) == 1 ) & ( q18(cx, ae ) == 1 ) ) { to = q19(cx, bh ) ; from = q19(cx, ae ) ; tq = qtqual(cx, to ) ; fq = qtqual(cx, from ) ; if ( ( fq & tq ) != fq ) { return 0 ; } to = qtbare(cx, to ) ; from = qtbare(cx, from ) ; if ( qacompat(cx, to , from ) == 1 ) { return 1 ; } if ( ( ( to == 3 ) | ( from == 3 ) ) & ( qctype(cx, to ) == 0 ) & ( qctype(cx, from ) == 0 ) ) { return 1 ; } return 0 ; } if ( ( q18(cx, bh ) == 1 ) & ( qtint(cx, ae ) == 1 ) & ( (*qptr(cx,49368)) == 1 ) ) { q35(cx,q32(22,5,0,0));return 1 ; } return 0 ; }
+ if ( bh == ae ) { return 1 ; } if ( ( q18(cx, bh ) == 1 ) & ( q18(cx, ae ) == 1 ) ) { to = q19(cx, bh ) ; from = q19(cx, ae ) ; tq = qtqual(cx, to ) ; fq = qtqual(cx, from ) ; if ( ( fq & tq ) != fq ) { return 0 ; } to = qtbare(cx, to ) ; from = qtbare(cx, from ) ; if ( qacompat(cx, to , from ) == 1 ) { return 1 ; } if ( ( ( to == 3 ) | ( from == 3 ) ) & ( qctype(cx, bh ) == 0 ) & ( qctype(cx, ae ) == 0 ) ) { return 1 ; } return 0 ; } if ( ( q18(cx, bh ) == 1 ) & ( qtint(cx, ae ) == 1 ) & ( (*qptr(cx,49368)) == 1 ) ) { q35(cx,q32(22,5,0,0));return 1 ; } return 0 ; }
 int q43(int **cx,int g,int d){
 int m=0;
 int e=0;

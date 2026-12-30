@@ -131,6 +131,13 @@ data pointers. The opt-in source port leaves integer-pointer conversions
 unsupported. The laptop verified the exact CC2 fixed point and all
 31 cases on both Stage3 and ABI2.
 
+[TC180](../../../docs/TC180-callback-storage.md) lets a pointer to a
+callback cell pass through `void *`, including the first argument to
+`realloc`. A function pointer itself remains ineligible. The laptop
+verified the exact CC2 fixed point and all 24 cases on both Stage3 and
+ABI2. Run `bash scripts/check-anka110-callback-storage-runtime.sh --all`
+from the repository root for focused acceptance.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
 declaration and initializer forms, broader standard headers,

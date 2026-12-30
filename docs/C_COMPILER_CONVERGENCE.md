@@ -167,10 +167,17 @@ Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
 
+[TC180](TC180-callback-storage.md) allows implicit conversions between
+`void *` and pointers to callback storage while retaining the restriction
+on direct callback conversions. Z3 verified 20 assertions and disproved
+all 20 negations. The laptop verified the exact CC2 fixed point and all
+24 cases on both Stage3 and ABI2. The protected-index variant now reaches
+`lib/regexec.c:2011` on both paths. Stock GNU stops at `lib/regcomp.c:2614`.
+
 [TC179](TC179-regex-index.md) passes a protected snapshot of the GNU
 subexpression index through the existing callback ABI. All 23 Kleis
-checks and 31 native cases passed. Stock GNU stops on line 2614 and
-the optional port reaches line 3510. Laptop acceptance verified the
+checks and 31 native cases passed. At TC179, stock GNU stopped on line 2614 and
+the optional port reached line 3510. Laptop acceptance verified the
 exact CC2 fixed point and all 31 cases on both Stage3 and ABI2.
 
 [TC178](TC178-fallthrough.md) supplies gnulib's portable FALLTHROUGH

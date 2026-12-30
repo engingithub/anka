@@ -1,0 +1,85 @@
+import "anka110_callback_storage_core.kleis"
+define cs_v() = CSPointee(CSVoid,ca_u(0),ca_u(0))
+define cs_fn() = CSPointee(CSFunction,ca_u(0),ca_u(0))
+define cs_slot() = CSPointee(CSFunction,ca_u(1),ca_u(0))
+define cs_cell() = CADataValue(ca_u(7),bvconst(2,32),ca_u(0),ca_u(0),ca_u(16),ca_u(0))
+
+example "TC180 callback_storage callback storage to void" {
+ assert(cs_convert(cs_v(),cs_slot()))
+}
+
+example "TC180 callback_storage void to callback storage" {
+ assert(cs_convert(cs_slot(),cs_v()))
+}
+
+example "TC180 callback_storage deeper storage" {
+ assert(∀ d : BitVec64 . cs_convert(cs_v(),CSPointee(CSFunction,d,ca_u(0)))=(d≠ca_u(0)))
+}
+
+example "TC180 callback_storage function to void forbidden" {
+ assert(¬cs_convert(cs_v(),cs_fn()))
+}
+
+example "TC180 callback_storage void to function forbidden" {
+ assert(¬cs_convert(cs_fn(),cs_v()))
+}
+
+example "TC180 callback_storage ordinary object" {
+ assert(cs_convert(cs_v(),CSPointee(CSObject,ca_u(0),ca_u(0))))
+}
+
+example "TC180 callback_storage void double pointer is not generic" {
+ assert(¬cs_convert(CSPointee(CSVoid,ca_u(1),ca_u(0)),cs_slot()))
+}
+
+example "TC180 callback_storage no unrelated conversion" {
+ assert(¬cs_convert(cs_slot(),CSPointee(CSObject,ca_u(0),ca_u(0))))
+}
+
+example "TC180 callback_storage no const drop" {
+ assert(¬cs_convert(cs_v(),CSPointee(CSFunction,ca_u(1),ca_u(1))))
+}
+
+example "TC180 callback_storage add const" {
+ assert(cs_convert(CSPointee(CSVoid,ca_u(0),ca_u(1)),cs_slot()))
+}
+
+example "TC180 callback_storage retain qualifiers" {
+ assert(∀ q : BitVec64 . cs_convert(CSPointee(CSFunction,ca_u(1),q),CSPointee(CSVoid,ca_u(0),q)))
+}
+
+example "TC180 callback_storage preserve protected pair" {
+ assert(∀ v : CAValue . ca_value_kind(v)=ca_u(1) → cs_view(cs_v(),cs_slot(),v)=CSKeep(v))
+}
+
+example "TC180 callback_storage restore protected pair" {
+ assert(∀ v : CAValue . ca_value_kind(v)=ca_u(1) → cs_view(cs_slot(),cs_v(),v)=CSKeep(v))
+}
+
+example "TC180 callback_storage null remains data null" {
+ assert(cs_view(cs_slot(),cs_v(),CANull(ca_u(1)))=CSKeep(CANull(ca_u(1))))
+}
+
+example "TC180 callback_storage no code authority" {
+ assert(∀ v : CAValue . ca_value_kind(v)=ca_u(2) → cs_view(cs_v(),cs_slot(),v)=CSReject)
+}
+
+example "TC180 callback_storage no integer authority" {
+ assert(∀ i : BitVec64 . cs_view(cs_slot(),cs_v(),CAPlain(i))=CSReject)
+}
+
+example "TC180 callback_storage no stale access" {
+ assert(¬ca_data_live(cs_cell(),ca_u(7),bvconst(3,32),ca_u(32),ca_u(16),ca_yes(),ca_yes()))
+}
+
+example "TC180 callback_storage no widened view" {
+ assert(¬ca_data_live(cs_cell(),ca_u(7),bvconst(2,32),ca_u(32),ca_u(17),ca_yes(),ca_yes()))
+}
+
+example "TC180 callback_storage live cell" {
+ assert(ca_data_live(cs_cell(),ca_u(7),bvconst(2,32),ca_u(32),ca_u(16),ca_yes(),ca_yes()))
+}
+
+example "TC180 callback_storage no expired access" {
+ assert(¬ca_data_live(cs_cell(),ca_u(7),bvconst(2,32),ca_u(32),ca_u(16),ca_no(),ca_yes()))
+}
