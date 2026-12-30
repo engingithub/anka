@@ -1,0 +1,806 @@
+{
+  "archive": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+  "calls": {
+    "getopt_long": [
+      "src/nano.c:1881"
+    ]
+  },
+  "config": "cb7fc99dddd4c6770b8d11a849ce26cce396a0119c556e29d70361f1f78c8b1e",
+  "data": {
+    "argc": [
+      "src/nano.c:1725",
+      "src/nano.c:1881",
+      "src/nano.c:2517",
+      "src/nano.c:2523"
+    ],
+    "argv": [
+      "src/nano.c:1725",
+      "src/nano.c:1878",
+      "src/nano.c:1881",
+      "src/nano.c:2151",
+      "src/nano.c:2523",
+      "src/nano.c:2527",
+      "src/nano.c:2528",
+      "src/nano.c:2535",
+      "src/nano.c:2539",
+      "src/nano.c:2539",
+      "src/nano.c:2540",
+      "src/nano.c:2541",
+      "src/nano.c:2542",
+      "src/nano.c:2551",
+      "src/nano.c:2553",
+      "src/nano.c:2560",
+      "src/nano.c:2567"
+    ],
+    "long_options": [
+      "src/nano.c:1744",
+      "src/nano.c:1882"
+    ],
+    "optarg": [
+      "src/nano.c:1892",
+      "src/nano.c:1925",
+      "src/nano.c:1926",
+      "src/nano.c:1960",
+      "src/nano.c:1971",
+      "src/nano.c:1972",
+      "src/nano.c:1989",
+      "src/nano.c:1994",
+      "src/nano.c:2023",
+      "src/nano.c:2062",
+      "src/nano.c:2075",
+      "src/nano.c:2076",
+      "src/nano.c:2087"
+    ],
+    "optind": [
+      "src/nano.c:2517",
+      "src/nano.c:2523",
+      "src/nano.c:2523",
+      "src/nano.c:2527",
+      "src/nano.c:2528",
+      "src/nano.c:2535",
+      "src/nano.c:2539",
+      "src/nano.c:2539",
+      "src/nano.c:2540",
+      "src/nano.c:2541",
+      "src/nano.c:2542",
+      "src/nano.c:2546",
+      "src/nano.c:2551",
+      "src/nano.c:2553",
+      "src/nano.c:2560",
+      "src/nano.c:2561",
+      "src/nano.c:2567"
+    ]
+  },
+  "disabled": [
+    {
+      "line": 1838,
+      "name": "magic",
+      "required": false,
+      "value": "!"
+    }
+  ],
+  "guards": {
+    "src/color.c:181": "#ifdef HAVE_LIBMAGIC",
+    "src/cut.c:729": "#if defined(ENABLE_WRAPPING) || !defined(NANO_TINY)",
+    "src/cut.c:765": "#ifdef ENABLE_WRAPPING",
+    "src/definitions.h:299": "#ifdef ENABLE_WRAPPING",
+    "src/definitions.h:572": "#ifdef ENABLE_WRAPPING",
+    "src/definitions.h:95": "#if defined(ENABLE_WRAPPING) || defined(ENABLE_JUSTIFY)",
+    "src/files.c:84": "#ifdef ENABLE_WRAPPING",
+    "src/global.c:129": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/global.c:1500": "#ifdef ENABLE_WRAPPING",
+    "src/nano.c:105": "#ifdef ENABLE_WRAPPING",
+    "src/nano.c:1536": "#ifdef ENABLE_WRAPPING",
+    "src/nano.c:1732": "#if defined(ENABLED_WRAPORJUSTIFY) && defined(ENABLE_NANORC)",
+    "src/nano.c:1736": "#ifdef ENABLE_WRAPPING",
+    "src/nano.c:1754": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/nano.c:1766": "#ifdef ENABLE_WRAPPING",
+    "src/nano.c:1788": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/nano.c:1796": "#ifdef ENABLE_WRAPPING",
+    "src/nano.c:1837": "#ifdef HAVE_LIBMAGIC",
+    "src/nano.c:1940": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/nano.c:2005": "#ifdef ENABLE_WRAPPING",
+    "src/nano.c:2073": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/nano.c:2101": "#ifdef ENABLE_WRAPPING",
+    "src/nano.c:2122": "#ifdef HAVE_LIBMAGIC",
+    "src/nano.c:2188": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/nano.c:2229": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/nano.c:2277": "#ifdef ENABLE_WRAPPING",
+    "src/nano.c:438": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/nano.c:536": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/nano.c:575": "#ifdef ENABLE_WRAPPING",
+    "src/nano.c:613": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/nano.c:627": "#ifdef ENABLE_WRAPPING",
+    "src/nano.c:637": "#ifdef HAVE_LIBMAGIC",
+    "src/nano.c:688": "#ifdef HAVE_LIBMAGIC",
+    "src/nano.c:715": "#ifdef ENABLE_WRAPPING",
+    "src/nano.c:743": "#ifndef HAVE_LIBMAGIC",
+    "src/nano.c:773": "#ifndef ENABLE_WRAPPING",
+    "src/prototypes.h:525": "#ifdef ENABLE_WRAPPING",
+    "src/prototypes.h:528": "#if defined(ENABLE_HELP) || defined(ENABLED_WRAPORJUSTIFY)",
+    "src/prototypes.h:531": "#if !defined(NANO_TINY) || defined(ENABLED_WRAPORJUSTIFY)",
+    "src/prototypes.h:94": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/rcfile.c:1480": "#ifdef HAVE_LIBMAGIC",
+    "src/rcfile.c:1614": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/rcfile.c:46": "#ifdef ENABLE_WRAPPING",
+    "src/rcfile.c:476": "#ifdef ENABLE_WRAPPING",
+    "src/rcfile.c:51": "#ifdef ENABLED_WRAPORJUSTIFY",
+    "src/rcfile.c:60": "#ifdef HAVE_LIBMAGIC",
+    "src/rcfile.c:72": "#ifdef ENABLE_WRAPPING",
+    "src/text.c:1032": "#ifdef ENABLE_WRAPPING",
+    "src/text.c:1182": "#ifdef ENABLE_WRAPPING",
+    "src/text.c:1233": "#ifdef ENABLE_WRAPPING",
+    "src/text.c:1392": "#if defined(ENABLE_HELP) || defined(ENABLED_WRAPORJUSTIFY)",
+    "src/text.c:1457": "#if !defined(NANO_TINY) || defined(ENABLED_WRAPORJUSTIFY)",
+    "src/text.c:3130": "#ifdef ENABLE_WRAPPING",
+    "src/text.c:3244": "#ifdef ENABLE_WRAPPING",
+    "src/text.c:3251": "#ifdef ENABLE_WRAPPING",
+    "src/text.c:575": "#ifdef ENABLE_WRAPPING",
+    "src/text.c:752": "#ifdef ENABLE_WRAPPING",
+    "src/text.c:976": "#ifdef ENABLE_WRAPPING"
+  },
+  "handlers": [
+    {
+      "line": 1885,
+      "value": "A"
+    },
+    {
+      "line": 1888,
+      "value": "B"
+    },
+    {
+      "line": 1891,
+      "value": "C"
+    },
+    {
+      "line": 1895,
+      "value": "D"
+    },
+    {
+      "line": 1899,
+      "value": "E"
+    },
+    {
+      "line": 1904,
+      "value": "F"
+    },
+    {
+      "line": 1909,
+      "value": "G"
+    },
+    {
+      "line": 1914,
+      "value": "H"
+    },
+    {
+      "line": 1919,
+      "value": "I"
+    },
+    {
+      "line": 1924,
+      "value": "J"
+    },
+    {
+      "line": 1932,
+      "value": "K"
+    },
+    {
+      "line": 1936,
+      "value": "L"
+    },
+    {
+      "line": 1941,
+      "value": "M"
+    },
+    {
+      "line": 1946,
+      "value": "N"
+    },
+    {
+      "line": 1949,
+      "value": "O"
+    },
+    {
+      "line": 1954,
+      "value": "P"
+    },
+    {
+      "line": 1959,
+      "value": "Q"
+    },
+    {
+      "line": 1963,
+      "value": "R"
+    },
+    {
+      "line": 1967,
+      "value": "S"
+    },
+    {
+      "line": 1970,
+      "value": "T"
+    },
+    {
+      "line": 1978,
+      "value": "U"
+    },
+    {
+      "line": 1981,
+      "value": "V"
+    },
+    {
+      "line": 1985,
+      "value": "W"
+    },
+    {
+      "line": 1988,
+      "value": "X"
+    },
+    {
+      "line": 1993,
+      "value": "Y"
+    },
+    {
+      "line": 1998,
+      "value": "Z"
+    },
+    {
+      "line": 2001,
+      "value": "a"
+    },
+    {
+      "line": 2006,
+      "value": "b"
+    },
+    {
+      "line": 2010,
+      "value": "c"
+    },
+    {
+      "line": 2013,
+      "value": "d"
+    },
+    {
+      "line": 2017,
+      "value": "e"
+    },
+    {
+      "line": 2022,
+      "value": "f"
+    },
+    {
+      "line": 2027,
+      "value": "g"
+    },
+    {
+      "line": 2031,
+      "value": "h"
+    },
+    {
+      "line": 2035,
+      "value": "i"
+    },
+    {
+      "line": 2038,
+      "value": "j"
+    },
+    {
+      "line": 2041,
+      "value": "k"
+    },
+    {
+      "line": 2046,
+      "value": "l"
+    },
+    {
+      "line": 2051,
+      "value": "m"
+    },
+    {
+      "line": 2056,
+      "value": "n"
+    },
+    {
+      "line": 2061,
+      "value": "o"
+    },
+    {
+      "line": 2065,
+      "value": "p"
+    },
+    {
+      "line": 2069,
+      "value": "q"
+    },
+    {
+      "line": 2074,
+      "value": "r"
+    },
+    {
+      "line": 2086,
+      "value": "s"
+    },
+    {
+      "line": 2090,
+      "value": "t"
+    },
+    {
+      "line": 2094,
+      "value": "u"
+    },
+    {
+      "line": 2098,
+      "value": "v"
+    },
+    {
+      "line": 2102,
+      "value": "w"
+    },
+    {
+      "line": 2106,
+      "value": "x"
+    },
+    {
+      "line": 2110,
+      "value": "y"
+    },
+    {
+      "line": 2115,
+      "value": "z"
+    },
+    {
+      "line": 2128,
+      "value": 204
+    },
+    {
+      "line": 2131,
+      "value": "@"
+    },
+    {
+      "line": 2134,
+      "value": "%"
+    },
+    {
+      "line": 2137,
+      "value": "_"
+    },
+    {
+      "line": 2140,
+      "value": "0"
+    },
+    {
+      "line": 2144,
+      "value": "/"
+    },
+    {
+      "line": 2147,
+      "value": "1"
+    }
+  ],
+  "header_sites": [
+    "src/nano.c:28"
+  ],
+  "inactive": {
+    "argc": [
+      "src/nano.c:2654"
+    ],
+    "optind": [
+      "src/nano.c:2654"
+    ]
+  },
+  "long": [
+    {
+      "line": 1745,
+      "name": "boldtext",
+      "required": false,
+      "value": "D"
+    },
+    {
+      "line": 1747,
+      "name": "multibuffer",
+      "required": false,
+      "value": "F"
+    },
+    {
+      "line": 1748,
+      "name": "newbuffer",
+      "required": false,
+      "value": "F"
+    },
+    {
+      "line": 1751,
+      "name": "ignorercfiles",
+      "required": false,
+      "value": "I"
+    },
+    {
+      "line": 1753,
+      "name": "rawsequences",
+      "required": false,
+      "value": "K"
+    },
+    {
+      "line": 1755,
+      "name": "trimblanks",
+      "required": false,
+      "value": "M"
+    },
+    {
+      "line": 1758,
+      "name": "quotestr",
+      "required": true,
+      "value": "Q"
+    },
+    {
+      "line": 1760,
+      "name": "restricted",
+      "required": false,
+      "value": "R"
+    },
+    {
+      "line": 1761,
+      "name": "quickblank",
+      "required": false,
+      "value": "U"
+    },
+    {
+      "line": 1762,
+      "name": "version",
+      "required": false,
+      "value": "V"
+    },
+    {
+      "line": 1764,
+      "name": "syntax",
+      "required": true,
+      "value": "Y"
+    },
+    {
+      "line": 1767,
+      "name": "breaklonglines",
+      "required": false,
+      "value": "b"
+    },
+    {
+      "line": 1769,
+      "name": "constantshow",
+      "required": false,
+      "value": "c"
+    },
+    {
+      "line": 1770,
+      "name": "rebinddelete",
+      "required": false,
+      "value": "d"
+    },
+    {
+      "line": 1772,
+      "name": "rcfile",
+      "required": true,
+      "value": "f"
+    },
+    {
+      "line": 1775,
+      "name": "showcursor",
+      "required": false,
+      "value": "g"
+    },
+    {
+      "line": 1777,
+      "name": "help",
+      "required": false,
+      "value": "h"
+    },
+    {
+      "line": 1779,
+      "name": "linenumbers",
+      "required": false,
+      "value": "l"
+    },
+    {
+      "line": 1782,
+      "name": "mouse",
+      "required": false,
+      "value": "m"
+    },
+    {
+      "line": 1785,
+      "name": "operatingdir",
+      "required": true,
+      "value": "o"
+    },
+    {
+      "line": 1787,
+      "name": "preserve",
+      "required": false,
+      "value": "p"
+    },
+    {
+      "line": 1789,
+      "name": "fill",
+      "required": true,
+      "value": "r"
+    },
+    {
+      "line": 1792,
+      "name": "speller",
+      "required": true,
+      "value": "s"
+    },
+    {
+      "line": 1794,
+      "name": "saveonexit",
+      "required": false,
+      "value": "t"
+    },
+    {
+      "line": 1795,
+      "name": "view",
+      "required": false,
+      "value": "v"
+    },
+    {
+      "line": 1797,
+      "name": "nowrap",
+      "required": false,
+      "value": "w"
+    },
+    {
+      "line": 1799,
+      "name": "nohelp",
+      "required": false,
+      "value": "x"
+    },
+    {
+      "line": 1801,
+      "name": "listsyntaxes",
+      "required": false,
+      "value": "z"
+    },
+    {
+      "line": 1803,
+      "name": "modernbindings",
+      "required": false,
+      "value": "/"
+    },
+    {
+      "line": 1805,
+      "name": "smarthome",
+      "required": false,
+      "value": "A"
+    },
+    {
+      "line": 1806,
+      "name": "backup",
+      "required": false,
+      "value": "B"
+    },
+    {
+      "line": 1807,
+      "name": "backupdir",
+      "required": true,
+      "value": "C"
+    },
+    {
+      "line": 1808,
+      "name": "tabstospaces",
+      "required": false,
+      "value": "E"
+    },
+    {
+      "line": 1809,
+      "name": "locking",
+      "required": false,
+      "value": "G"
+    },
+    {
+      "line": 1810,
+      "name": "historylog",
+      "required": false,
+      "value": "H"
+    },
+    {
+      "line": 1811,
+      "name": "guidestripe",
+      "required": true,
+      "value": "J"
+    },
+    {
+      "line": 1812,
+      "name": "nonewlines",
+      "required": false,
+      "value": "L"
+    },
+    {
+      "line": 1813,
+      "name": "noconvert",
+      "required": false,
+      "value": "N"
+    },
+    {
+      "line": 1814,
+      "name": "bookstyle",
+      "required": false,
+      "value": "O"
+    },
+    {
+      "line": 1815,
+      "name": "positionlog",
+      "required": false,
+      "value": "P"
+    },
+    {
+      "line": 1816,
+      "name": "softwrap",
+      "required": false,
+      "value": "S"
+    },
+    {
+      "line": 1817,
+      "name": "tabsize",
+      "required": true,
+      "value": "T"
+    },
+    {
+      "line": 1818,
+      "name": "wordbounds",
+      "required": false,
+      "value": "W"
+    },
+    {
+      "line": 1819,
+      "name": "wordchars",
+      "required": true,
+      "value": "X"
+    },
+    {
+      "line": 1820,
+      "name": "zap",
+      "required": false,
+      "value": "Z"
+    },
+    {
+      "line": 1821,
+      "name": "atblanks",
+      "required": false,
+      "value": "a"
+    },
+    {
+      "line": 1822,
+      "name": "emptyline",
+      "required": false,
+      "value": "e"
+    },
+    {
+      "line": 1823,
+      "name": "autoindent",
+      "required": false,
+      "value": "i"
+    },
+    {
+      "line": 1824,
+      "name": "jumpyscrolling",
+      "required": false,
+      "value": "j"
+    },
+    {
+      "line": 1825,
+      "name": "cutfromcursor",
+      "required": false,
+      "value": "k"
+    },
+    {
+      "line": 1826,
+      "name": "noread",
+      "required": false,
+      "value": "n"
+    },
+    {
+      "line": 1827,
+      "name": "indicator",
+      "required": false,
+      "value": "q"
+    },
+    {
+      "line": 1828,
+      "name": "unix",
+      "required": false,
+      "value": "u"
+    },
+    {
+      "line": 1829,
+      "name": "afterends",
+      "required": false,
+      "value": "y"
+    },
+    {
+      "line": 1830,
+      "name": "whitespacedisplay",
+      "required": false,
+      "value": 204
+    },
+    {
+      "line": 1831,
+      "name": "colonparsing",
+      "required": false,
+      "value": "@"
+    },
+    {
+      "line": 1832,
+      "name": "stateflags",
+      "required": false,
+      "value": "%"
+    },
+    {
+      "line": 1833,
+      "name": "minibar",
+      "required": false,
+      "value": "_"
+    },
+    {
+      "line": 1834,
+      "name": "zero",
+      "required": false,
+      "value": "0"
+    },
+    {
+      "line": 1835,
+      "name": "solosidescroll",
+      "required": false,
+      "value": "1"
+    }
+  ],
+  "members": {
+    "src/browser.c": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b",
+    "src/chars.c": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730",
+    "src/color.c": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a",
+    "src/cut.c": "995700e56931087015afc65c533b24037cc422808a035c2e5118a3fb3e200c13",
+    "src/definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+    "src/files.c": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd",
+    "src/global.c": "198bd507cbc8bc4374be4219d39cb1261c881cfee7652872981311bc40b12b74",
+    "src/help.c": "08e21020bc2bf876cf4caad08af69c948700de0f1c57f0f09649a0b782cbfe67",
+    "src/history.c": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5",
+    "src/move.c": "8a884cd3449a05d51b4b30df4c3ebff154c8d3075cf3ff5ec9cb17791048cd6a",
+    "src/nano.c": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783",
+    "src/prompt.c": "734674c4706a2047f66d92084748b3ca8e0613eaf08d1682bbaac86cad90f26d",
+    "src/prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+    "src/rcfile.c": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18",
+    "src/search.c": "30df8520afea9c4a084904fe8cd76031a74f3e7c281ab4873f169b6b58d00535",
+    "src/text.c": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38",
+    "src/utils.c": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55",
+    "src/winio.c": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8"
+  },
+  "required": [
+    "C",
+    "J",
+    "Q",
+    "T",
+    "X",
+    "Y",
+    "f",
+    "o",
+    "r",
+    "s"
+  ],
+  "short": "ABC:DEFGHIJ:KLMNOPQ:RST:UVWX:Y:Zabcdef:ghijklmno:pqr:s:tuvwxyz!@%_01/",
+  "switches": {
+    "ANKA_NANO_CONFIGURATION_AUDIT": "1",
+    "A_ITALIC": "1024",
+    "HAVE_CONFIG_H": "1",
+    "KEY_EOL": "269",
+    "KEY_RESIZE": "276",
+    "KEY_SDOWN": "281",
+    "KEY_SEND": "282",
+    "KEY_SF": "283",
+    "KEY_SHOME": "284",
+    "KEY_SNEXT": "287",
+    "KEY_SPREVIOUS": "288",
+    "KEY_SR": "289",
+    "KEY_SUP": "292",
+    "NCURSES_MOUSE_VERSION": "2",
+    "SIGWINCH": "2"
+  },
+  "unhandled_short": [
+    "!"
+  ]
+}

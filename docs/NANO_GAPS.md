@@ -7,6 +7,12 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC188 diagnostic checkpoint.** [Option parsing](TC188-getopt.md) clears
+getopt.h. Twelve units now reach both compilers. The first nano.c stop is
+exit(final_status) at line 263. The same build gaps affect both machines.
+The reference probe uses a dedicated input grant. Interactive argument
+delivery alongside stdin on both machines remains open.
+
 **TC187 diagnostic checkpoint.** The [descriptor subset](TC187-fd.md)
 moves all five first refusals at fcntl.h and unistd.h past those headers.
 Eleven units reach both compilers. Three produce matching objects. The

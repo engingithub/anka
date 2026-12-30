@@ -1446,7 +1446,7 @@ if(u==1){j=0;while(j<n){k=j+1;while(k<n){prefix=qucis(d,j|(k<<16));if(0<prefix){
 int quview(int d,int member){int slot=q60(q17(3),1);int rec=0;q61(4,q17(3),slot);rec=qsgdesc(d,1);if((*(49176))!=0){return 0;}qlemit(rec);q35(q33(38,6,4,0));q62(2,q17(3),slot);q37(member);q35(q32(22,5,0,0));q35(q32(22,1,0,6));q35(q32(22,0,0,33));q35(57<<26);q35(q33(38,4,0,0));return 0;}
 
 int qsgshape(int packed,int offset,int rec){
-int d=packed&((1<<32)-1);int e=(packed>>32)&((1<<30)-1);
+int d=qtbare(packed&((1<<32)-1));int e=(packed>>32)&((1<<30)-1);
 int i=0;int j=0;int n=0;int field=0;int size=q24(d);int at=0;
 *49448=*49448+1;
 if((qsglimit(4)<*49448)|(size<=0)|(e<=0)|(qsglimit(2)<e)){q3(13);return 0;}
@@ -2065,7 +2065,7 @@ if(q18(d)==1){q35(q32(41,4,6,0));}
 else{q35(q33(43,4,6,0)+qtwidth(d));}
 return 0;
 }
-int qsginit(int slot,int packed,int offset){int d=packed&((1<<32)-1);
+int qsginit(int slot,int packed,int offset){int d=qtbare(packed&((1<<32)-1));
 int e=packed>>32;
 int index=0;
 int count=0;

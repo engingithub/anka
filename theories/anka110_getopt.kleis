@@ -1,0 +1,185 @@
+import "anka110_getopt_core.kleis"
+
+example "TC188 getopt exact" {
+ assert(go_vector(cf_yes(),cf_yes(),cf_yes(),cf_u(13),cf_u(14)))
+}
+
+example "TC188 getopt short" {
+ assert(¬go_vector(cf_yes(),cf_yes(),cf_yes(),cf_u(13),cf_u(13)))
+}
+
+example "TC188 getopt grant" {
+ assert(¬go_vector(cf_no(),cf_yes(),cf_yes(),cf_u(1),cf_u(2)))
+}
+
+example "TC188 getopt no program" {
+ assert(¬go_vector(cf_yes(),cf_no(),cf_yes(),cf_u(1),cf_u(2)))
+}
+
+example "TC188 getopt missing NUL" {
+ assert(¬go_vector(cf_yes(),cf_yes(),cf_no(),cf_u(2),cf_u(3)))
+}
+
+example "TC188 getopt empty" {
+ assert(¬go_vector(cf_yes(),cf_yes(),cf_yes(),cf_u(0),cf_u(2)))
+}
+
+example "TC188 getopt signed overflow" {
+ assert(¬go_vector(cf_yes(),cf_yes(),cf_yes(),cf_u(1),cf_u(9223372036854775808)))
+}
+
+example "TC188 getopt span 0" {
+ assert(go_span(cf_u(1),cf_u(3),cf_u(5),cf_u(5)))
+}
+
+example "TC188 getopt span 1" {
+ assert(go_span(cf_u(1),cf_u(1),cf_u(1),cf_u(1)))
+}
+
+example "TC188 getopt span 2" {
+ assert(¬go_span(cf_u(0),cf_u(1),cf_u(1),cf_u(2)))
+}
+
+example "TC188 getopt span 3" {
+ assert(¬go_span(cf_u(2),cf_u(1),cf_u(2),cf_u(3)))
+}
+
+example "TC188 getopt span 4" {
+ assert(¬go_span(cf_u(1),cf_u(3),cf_u(2),cf_u(3)))
+}
+
+example "TC188 getopt span 5" {
+ assert(¬go_span(cf_u(1),cf_u(2),cf_u(4),cf_u(3)))
+}
+
+example "TC188 getopt rotate 0" {
+ assert(go_rotate(cf_u(0),cf_u(1),cf_u(4),cf_u(6))=cf_u(0))
+}
+
+example "TC188 getopt rotate 1" {
+ assert(go_rotate(cf_u(1),cf_u(1),cf_u(4),cf_u(6))=cf_u(3))
+}
+
+example "TC188 getopt rotate 2" {
+ assert(go_rotate(cf_u(2),cf_u(1),cf_u(4),cf_u(6))=cf_u(4))
+}
+
+example "TC188 getopt rotate 3" {
+ assert(go_rotate(cf_u(3),cf_u(1),cf_u(4),cf_u(6))=cf_u(5))
+}
+
+example "TC188 getopt rotate 4" {
+ assert(go_rotate(cf_u(4),cf_u(1),cf_u(4),cf_u(6))=cf_u(1))
+}
+
+example "TC188 getopt rotate 5" {
+ assert(go_rotate(cf_u(5),cf_u(1),cf_u(4),cf_u(6))=cf_u(2))
+}
+
+example "TC188 getopt rotate 6" {
+ assert(go_rotate(cf_u(6),cf_u(1),cf_u(4),cf_u(6))=cf_u(6))
+}
+
+example "TC188 getopt exact beats prefix" {
+ assert(go_match(cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC188 getopt unique" {
+ assert(go_match(cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC188 getopt ambiguous" {
+ assert(¬go_match(cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC188 getopt unknown" {
+ assert(¬go_match(cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC188 getopt empty name" {
+ assert(¬go_match(cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC188 getopt value 0 False False" {
+ assert(go_value(cf_u(0),cf_no(),cf_no())=cf_u(0))
+}
+
+example "TC188 getopt value 0 False True" {
+ assert(go_value(cf_u(0),cf_no(),cf_yes())=cf_u(0))
+}
+
+example "TC188 getopt value 0 True False" {
+ assert(go_value(cf_u(0),cf_yes(),cf_no())=cf_u(3))
+}
+
+example "TC188 getopt value 0 True True" {
+ assert(go_value(cf_u(0),cf_yes(),cf_yes())=cf_u(3))
+}
+
+example "TC188 getopt value 1 False False" {
+ assert(go_value(cf_u(1),cf_no(),cf_no())=cf_u(3))
+}
+
+example "TC188 getopt value 1 False True" {
+ assert(go_value(cf_u(1),cf_no(),cf_yes())=cf_u(2))
+}
+
+example "TC188 getopt value 1 True False" {
+ assert(go_value(cf_u(1),cf_yes(),cf_no())=cf_u(1))
+}
+
+example "TC188 getopt value 1 True True" {
+ assert(go_value(cf_u(1),cf_yes(),cf_yes())=cf_u(1))
+}
+
+example "TC188 getopt value 2 False False" {
+ assert(go_value(cf_u(2),cf_no(),cf_no())=cf_u(0))
+}
+
+example "TC188 getopt value 2 False True" {
+ assert(go_value(cf_u(2),cf_no(),cf_yes())=cf_u(0))
+}
+
+example "TC188 getopt value 2 True False" {
+ assert(go_value(cf_u(2),cf_yes(),cf_no())=cf_u(1))
+}
+
+example "TC188 getopt value 2 True True" {
+ assert(go_value(cf_u(2),cf_yes(),cf_yes())=cf_u(1))
+}
+
+example "TC188 getopt value 3 False False" {
+ assert(go_value(cf_u(3),cf_no(),cf_no())=cf_u(3))
+}
+
+example "TC188 getopt value 3 False True" {
+ assert(go_value(cf_u(3),cf_no(),cf_yes())=cf_u(3))
+}
+
+example "TC188 getopt value 3 True False" {
+ assert(go_value(cf_u(3),cf_yes(),cf_no())=cf_u(3))
+}
+
+example "TC188 getopt value 3 True True" {
+ assert(go_value(cf_u(3),cf_yes(),cf_yes())=cf_u(3))
+}
+
+example "TC188 getopt delimiter" {
+ assert(go_end(cf_u(8),cf_u(11),cf_u(12))=cf_u(9))
+}
+
+example "TC188 getopt no options" {
+ assert(go_end(cf_u(1),cf_u(4),cf_u(4))=cf_u(1))
+}
+
+example "TC188 getopt long only" {
+ assert(go_result(cf_yes(),cf_no(),cf_u(204))=cf_u(204))
+}
+
+example "TC188 getopt flag write" {
+ assert(go_result(cf_yes(),cf_yes(),cf_u(9))=cf_u(0))
+}
+
+example "TC188 getopt unknown result" {
+ assert(go_result(cf_no(),cf_no(),cf_u(204))=cf_u(63))
+}

@@ -73,6 +73,7 @@
     "HAVE_STDINT_H": "userspace/include/stdint.h",
     "HAVE_LIBINTL_H": "userspace/include/libintl.h",
     "HAVE_UCHAR_H": "userspace/include/uchar.h",
+    "HAVE_GETOPT_H": "userspace/include/getopt.h",
     "HAVE_FCNTL_H": "userspace/include/fcntl.h",
     "HAVE_UNISTD_H": "userspace/include/unistd.h",
     "HAVE_CURSES_H": "userspace/include/curses.h"

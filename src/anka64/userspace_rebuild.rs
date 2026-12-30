@@ -596,3 +596,6 @@ mod curses_tests;
 
 #[cfg(test)]
 mod fd_tests;
+
+#[cfg(test)]
+mod getopt_tests;

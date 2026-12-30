@@ -1,0 +1,24 @@
+// TC188. The caller owns both spans. A pointer vector is built in the
+// process after byte framing, capacity and input authority are checked.
+import "anka110_compiler_foundations_core.kleis"
+
+define go_vector(grant : Bool, program : Bool, terminated : Bool, count : BitVec64, slots : BitVec64) =
+ grant ∧ program ∧ terminated ∧ count≠cf_u(0) ∧ bvult(count,slots) ∧ bvult(slots,cf_u(9223372036854775808))
+define go_span(first : BitVec64, last : BitVec64, cursor : BitVec64, argc : BitVec64) =
+ bvule(cf_u(1),first) ∧ bvule(first,last) ∧ bvule(last,cursor) ∧ bvule(cursor,argc)
+define go_rotate(pos : BitVec64, first : BitVec64, last : BitVec64, cursor : BitVec64) =
+ if bvult(pos,first) ∨ bvule(cursor,pos) then pos
+ else if bvult(pos,last) then bvadd(pos,bvsub(cursor,last))
+ else bvadd(first,bvsub(pos,last))
+define go_match(nonempty : Bool, exact : Bool, prefix : Bool, conflicting : Bool) =
+ nonempty ∧ (exact ∨ (prefix ∧ ¬conflicting))
+// Argument source codes: none, attached, following, error.
+define go_value(kind : BitVec64, attached : Bool, following : Bool) =
+ if bvult(cf_u(2),kind) then cf_u(3)
+ else if attached then (if kind=cf_u(0) then cf_u(3) else cf_u(1))
+ else if kind=cf_u(1) then (if following then cf_u(2) else cf_u(3))
+ else cf_u(0)
+define go_end(first : BitVec64, last : BitVec64, cursor : BitVec64) =
+ bvadd(first,bvsub(cursor,last))
+define go_result(accepted : Bool, flag : Bool, value : BitVec64) =
+ if accepted then (if flag then cf_u(0) else value) else cf_u(63)
