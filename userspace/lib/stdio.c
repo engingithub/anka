@@ -10,6 +10,7 @@ struct si_stream {
     size_t capacity; size_t dirty; size_t pushed; size_t window;
     unsigned long request; unsigned long pending; unsigned long revision;
     int read; int write; int phase; int eof; int error;
+    int descriptor; int flags; int attached; int append;
     int started; int mode; int external; int closed; int locks;
 };
 struct si_stream *si_streams=0;
@@ -61,6 +62,7 @@ FILE *fdopen(void *handle,const char *mode){
     s->handle=handle;s->scope=anka_file_ref(0,0);s->lease=lease;s->buffer=buffer;s->push=back;
     s->capacity=cap;s->dirty=0;s->pushed=0;s->window=window;s->request=0;s->pending=0;s->revision=0;
     s->read=rights&1;s->write=(rights&2)!=0;s->phase=0;s->eof=0;s->error=0;
+    s->descriptor=0;s->flags=0;s->attached=0;s->append=0;
     s->started=0;s->mode=_IOFBF;s->external=0;s->closed=0;s->locks=0;s->next=si_streams;
     token=anka_stdio_ref(s,0,1,sizeof(struct si_stream));
     if(token==0){free(buffer);free(back);free(s);anka_stdio_io(lease,0,6,0);errno=ENOMEM;return 0;}
@@ -84,6 +86,12 @@ int si_flush_work(struct si_stream *s,size_t *work){
     while(s->dirty!=0){
         n=s->dirty;if(n>s->window)n=s->window;
         if((s->dirty>*work)||(si_span(s->buffer,s->dirty,1)<0))return si_error(s,E2BIG);*work-=s->dirty;
+        /* The pinned extent and the current-head check on publication
+           prevent a stale appender from overwriting another writer. */
+        if(s->append){
+            int end=anka_file_io(22,s->handle,0,2);
+            if(end<0 || anka_file_io(23,s->handle,0,end)<0)return si_error(s,EIO);
+        }
         revision=anka_file_io(22,s->handle,0,3);if(revision<0)return si_error(s,EINVAL);s->revision=revision;
         snapshot=0;lease=0;
         if(s->external){
@@ -234,3 +242,32 @@ int ftrylockfile(FILE *stream){struct si_stream *s=si_lookup(stream);if(s==0)ret
     if(s->locks>=si_limit(SI_LOCKS))return si_error(s,E2BIG);s->locks++;return 0;}
 void flockfile(FILE *stream){ftrylockfile(stream);return;}
 void funlockfile(FILE *stream){struct si_stream *s=si_lookup(stream);if(s==0)return;if(s->locks==0){si_error(s,EINVAL);return;}s->locks--;return;}
+
+// TC187. Descriptor state shares the stream lifetime. A closed token
+// disappears even if an unresolved publication still retains its lease.
+static struct si_stream *si_number(int number){
+    struct si_stream *s=si_streams;
+    if(number<3)return 0;
+    while(s!=0){
+        if(!s->closed && s->descriptor==number)return s;
+        s=s->next;
+    }
+    return 0;
+}
+int si_register_fd(FILE *file,int number,int flags,int append){
+    struct si_stream *s=si_lookup(file);
+    if(s==0 || number<3 || s->descriptor!=0 || si_number(number)!=0)return si_fail(EINVAL);
+    s->descriptor=number;s->flags=flags;s->append=append;
+    return 0;
+}
+int si_flags(int number){
+    struct si_stream *s=si_number(number);
+    if(s==0)return si_fail(EINVAL);
+    return s->flags;
+}
+FILE *si_descriptor(int number,int attach){
+    struct si_stream *s=si_number(number);
+    if(s==0 || s->attached){errno=EINVAL;return 0;}
+    if(attach)s->attached=1;
+    return s->token;
+}

@@ -203,3 +203,54 @@ fn tc145_stream_query_and_seek_authenticate_snapshot_and_preserve_failed_positio
     e.deny_at=e.calls+1;assert_eq!(s.stream_info(&h,actor(1),1,&mut e),Err(Error::Authority));
     e=Permit::all();s.close(&h,actor(1)).unwrap();assert_eq!(s.stream_info(&h,actor(1),1,&mut e),Err(Error::Authority));
 }
+
+#[test]
+fn tc187_truncate_keeps_pins_and_requires_current_writable_head(){
+    let (_f,mut s,mut e,h)=seeded();
+    let r=s.open_file("note.txt",READ,actor(2),&mut e).unwrap();
+    let stale=s.open_file("note.txt",WRITE,actor(3),&mut e).unwrap();
+    assert_eq!(s.truncate(&r,actor(2),3,&mut e),Err(Error::Authority));
+    e.rights=READ;
+    assert_eq!(s.truncate(&h,actor(1),3,&mut e),Err(Error::Authority));
+    e.rights=READ|WRITE|LOOKUP|CREATE;
+    s.seek(&h,actor(1),4,&mut e).unwrap();
+    assert_eq!(s.truncate(&h,actor(1),3,&mut e).unwrap().length,0);
+    assert_eq!(s.truncate(&stale,actor(3),4,&mut e),Err(Error::Conflict));
+    s.write(&h,actor(1),4,3,b"x",&mut e).unwrap();
+    assert_eq!(read(&mut s,&h,actor(1),&mut e),b"x");
+    assert_eq!(read(&mut s,&r,actor(2),&mut e),b"abcdef");
+}
+
+#[test]
+fn tc187_truncate_recovers_exact_publication(){
+    for (cut,published) in [(Cut::Reserved,false),(Cut::PayloadSynced,false),
+                             (Cut::PublishRenamed,true),(Cut::PublishDurable,true)]{
+        let (f,mut s,mut e,h)=seeded();
+        s.cut=Some(cut);
+        assert_eq!(s.truncate(&h,actor(1),3,&mut e),Err(Error::CommitUncertain));
+        drop(s);
+        let mut s=Store::open_existing(&f.0,ns(),profile()).unwrap();
+        assert_eq!(s.outcome(3,actor(1),&mut e).unwrap().committed,published);
+        let h=s.open_file("note.txt",READ,actor(1),&mut e).unwrap();
+        assert_eq!(read(&mut s,&h,actor(1),&mut e),if published {Vec::new()} else {b"abcdef".to_vec()});
+    }
+}
+
+#[test]
+fn tc187_truncate_distinct_catalog_tag(){
+    let (_f,mut s,mut e,h)=seeded();
+    let ordinary=codec::encode(&s.state).unwrap();
+    assert_eq!(codec::decode(&ordinary,ns(),profile()).unwrap(),s.state);
+    s.truncate(&h,actor(1),3,&mut e).unwrap();
+    let mut b=codec::encode(&s.state).unwrap();
+    assert_eq!(codec::decode(&b,ns(),profile()).unwrap(),s.state);
+    // Even with a correct checksum, a legacy write with zero count
+    // cannot be interpreted as an empty successor.
+    let start=8+34*8;
+    assert_eq!(&b[start..start+8],&2u64.to_le_bytes());
+    b[start..start+8].copy_from_slice(&1u64.to_le_bytes());
+    let end=b.len()-8;
+    let crc=checksum(&b[..end]);
+    b[end..].copy_from_slice(&crc.to_le_bytes());
+    assert_eq!(codec::decode(&b,ns(),profile()),Err(Error::CorruptRecord));
+}

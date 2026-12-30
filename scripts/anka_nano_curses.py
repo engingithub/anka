@@ -31,7 +31,7 @@ TOKEN = re.compile(r"\b[A-Za-z_]\w*\b")
 LITERAL = re.compile(r"""'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*" """ .strip())
 
 
-def inventory(recipe, files):
+def project(recipe, files, functions, data, local, prefixes, guard, extra, erased=()):
     profile = load_profile(ROOT/'config/nano-target.json')
     units = [u['file'] for u in recipe['nano_header_probe_units']]
     require(len(units) == len(set(units)) == 16, 'nano unit selection')
@@ -53,24 +53,45 @@ def inventory(recipe, files):
                 continue
             if directive:
                 if re.match(r'\s*#\s*(if|elif)', raw) and re.search(
-                        r'CURSES|KEY_|A_ITALIC|HAVE_(TERM_H|USE_DEFAULT_COLORS|DEFINE_KEY|SET_ESCDELAY)', raw):
+                        guard, raw):
                     guards[f'{path}:{line}'] = raw.strip()
                 lines.append(raw)
                 if not re.match(r'\s*#\s*define\b', raw):
                     continue
+            if erased and directive:
+                continue
             clean = LITERAL.sub(' ', raw)
             for t in TOKEN.finditer(clean):
                 k = t.group()
-                if k in LOCAL:
+                if k in local:
                     continue
-                if k in FUNCTIONS and not clean[t.end():].lstrip().startswith('('):
+                if k in functions and not clean[t.end():].lstrip().startswith('('):
                     continue
-                if k in FUNCTIONS or k in DATA or k.startswith(('COLOR_', 'KEY_', 'BUTTON', 'ACS_', 'A_')):
+                if k in functions or k in data or k.startswith(prefixes):
                     if continued:
                         raise ValueError((path, line, 'review continued definition'))
                     marker = 'tc186site%d' % len(markers)
                     markers[marker] = (k, path, line)
-                    lines.append(marker)
+                    # Keep earlier calls on the same line (e.g. fflush
+                    # before fsync) when a local macro erases its arguments.
+                    suppress = None
+                    for function in erased:
+                        for call in re.finditer(r'\b'+function+r'\s*\(',clean):
+                            if call.start()>t.start():
+                                break
+                            depth=0
+                            for pos in range(call.end()-1,len(clean)):
+                                depth+=(clean[pos]=='(')-(clean[pos]==')')
+                                if depth==0:
+                                    break
+                            if depth:
+                                raise ValueError((path,line,'review multiline macro'))
+                            if t.start()<=pos:
+                                suppress=erased[function]
+                    if suppress:
+                        lines.extend(['#ifndef '+suppress, marker, '#endif'])
+                    else:
+                        lines.append(marker)
         projected[path] = ('\n'.join(lines)+'\n').encode()
     active = set()
     engine = Engine()
@@ -82,6 +103,7 @@ def inventory(recipe, files):
                 if key in OPTIONAL + ['NCURSES_MOUSE_VERSION', 'SIGWINCH']:
                     switches[key] = value
         require(switches.get('NCURSES_MOUSE_VERSION') == '2', 'mouse support disabled')
+        switches.update(extra)
         facts = ''.join('#define %s %s\n' % item for item in switches.items()).encode()
         for path in units:
             r = engine.run(header(profile)+projected[path], [(p, projected[p]) for p in names[:2]], root=path,
@@ -94,14 +116,20 @@ def inventory(recipe, files):
         engine.close()
     sites = {k: defaultdict(list) for k in ('calls', 'data', 'inactive')}
     for m, (k, path, line) in markers.items():
-        group = 'inactive' if m not in active else ('calls' if k in FUNCTIONS else 'data')
+        group = 'inactive' if m not in active else ('calls' if k in functions else 'data')
         sites[group][k].append('%s:%d' % (path, line))
+    return dict(sites, guards=guards, archive=profile['archive_sha256'], config=sha(header(profile)),
+                members={p:sha(files[p]) for p in names}, switches=switches)
+
+
+def inventory(recipe, files):
+    sites = project(recipe, files, FUNCTIONS, DATA, LOCAL, ('COLOR_', 'KEY_', 'BUTTON', 'ACS_', 'A_'),
+                    r'CURSES|KEY_|A_ITALIC|HAVE_(TERM_H|USE_DEFAULT_COLORS|DEFINE_KEY|SET_ESCDELAY)', {})
     require(len(sites['calls']) == 44 and sum(map(len, sites['calls'].values())) == 276,
             'review nano curses calls')
     require(len(sites['data']) == 67 and sum(map(len, sites['data'].values())) == 1025,
             'review nano curses constants and types')
-    return dict(sites, guards=guards, archive=profile['archive_sha256'], config=sha(header(profile)),
-                members={p:sha(files[p]) for p in names}, switches=switches)
+    return sites
 
 
 def function_boundary(files, recipe, selected, result):

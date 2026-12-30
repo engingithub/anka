@@ -1,0 +1,24 @@
+// TC187. Numbers carry no file authority. The stream, file and directory
+// service provide the current-owner and rights observations.
+import "anka110_compiler_foundations_core.kleis"
+
+define fd_live(n : BitVec64, id : BitVec64, closed : Bool, owner : Bool) =
+ owner ∧ ¬closed ∧ bvule(cf_u(3),n) ∧ bvult(n,cf_u(9223372036854775808)) ∧ n=id
+define fd_next(last : BitVec64) =
+ bvule(cf_u(2),last) ∧ bvult(last,cf_u(9223372036854775807))
+define fd_mode(flags : BitVec64, mode : BitVec64) =
+ bvule(flags,cf_u(63)) ∧ bvule(mode,cf_u(511)) ∧ bvand(flags,cf_u(3))≠cf_u(3) ∧
+ bvand(flags,cf_u(12))≠cf_u(8) ∧ bvand(flags,cf_u(48))≠cf_u(48) ∧
+ (bvand(flags,cf_u(3))≠cf_u(0) ∨ bvand(flags,cf_u(52))=cf_u(0))
+define fd_attach(live : Bool, taken : Bool, flags : BitVec64, want : BitVec64) =
+ live ∧ ¬taken ∧ bvand(flags,cf_u(35))=want
+define fd_create(missing : Bool, allow : Bool, exclusive : Bool, stable : Bool) =
+ stable ∧ (if missing then allow else ¬exclusive)
+define fd_trim(write : Bool, current : Bool, busy : Bool, armed : Bool, uncertain : Bool, grant : Bool) =
+ write ∧ current ∧ ¬busy ∧ ¬armed ∧ ¬uncertain ∧ grant
+define fd_extent(old : BitVec64, published : Bool) =
+ if published then cf_u(0) else old
+define fd_append(pinned : BitVec64, current : BitVec64, length : BitVec64, offset : BitVec64) =
+ pinned=current ∧ length=offset
+define fd_reconnect(session : Bool, private : Bool, target : BitVec64, accepted : Bool) =
+ session ∧ private ∧ target=cf_u(0) ∧ accepted

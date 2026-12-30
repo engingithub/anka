@@ -56,5 +56,5 @@ int anka_fstat(void *handle,struct stat *out);
 int mkdir(const char *path,mode_t mode);
 /* Explicitly unsupported mutation; no kernel operation. */
 int chmod(const char *path,mode_t mode);
-/* No fchown/fchmod/futimens integer-descriptor ABI is selected. */
+/* The descriptor subset reports ENOTSUP for time mutation. */
 #endif

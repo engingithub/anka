@@ -7,6 +7,14 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC187 diagnostic checkpoint.** The [descriptor subset](TC187-fd.md)
+moves all five first refusals at fcntl.h and unistd.h past those headers.
+Eleven units reach both compilers. Three produce matching objects. The
+remaining first header refusals are getopt.h (nano.c), libgen.h (files.c),
+time.h (search.c and text.c) and glob.h (rcfile.c). The source and library
+gaps apply to both machines. MCPUR2 protected execution, standalone QEMU
+service support and terminal integration require separate evidence.
+
 **TC185 closed the protected literal-match probe.** The [accepted run](ACCEPTANCE.md#tc185-protected-gnu-regex)
 used native adapters to generate the regex and provider modules. Building
 those modules in the guest, exercising nano’s own search code and checking

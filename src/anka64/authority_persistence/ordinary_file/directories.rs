@@ -351,6 +351,10 @@ impl Store{
     pub(crate) fn file_next_request(&self,h:&FileHandle)->Result<u64,Error>{self.files[self.file_index(h.id)?].1.next_request()}
     pub(crate) fn file_unsubmitted(&self,h:&FileHandle,request:u64)->bool{self.file_index(h.id).is_ok_and(|i|self.files[i].1.unsubmitted(request))}
     pub(crate) fn read_view(&self,h:&FileHandle,a:Actor,n:usize)->Result<(usize,u64),Error>{self.files[self.file_index(h.id)?].1.read_view(&h.inner,a,n)}
+    pub(crate) fn truncate_file(&mut self,h:&FileHandle,a:Actor,request:u64,e:&mut impl Evidence)->Result<super::Outcome,Error>{
+        let i=self.file_index(h.id)?;
+        self.files[i].1.truncate(&h.inner,a,request,&mut FileEvidence(e))
+    }
     pub(crate) fn write_file(&mut self,h:&FileHandle,a:Actor,bytes:&[u8],e:&mut impl Evidence)->Result<super::Outcome,Error>{
         let i=self.file_index(h.id)?;let f=&mut self.files[i].1;let request=f.next_request()?;let expected=f.head_revision()?;
         f.write(&h.inner,a,request,expected,bytes,&mut FileEvidence(e))

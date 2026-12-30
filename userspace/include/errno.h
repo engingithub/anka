@@ -13,6 +13,9 @@
 #define EIO 10
 #define EAGAIN 11
 #define EOVERFLOW 12
+#define EBADF 13
+#define EEXIST 14
+#define ENOTTY 15
 int *__anka_errno_location(void);
 #define errno (*__anka_errno_location())
 #endif

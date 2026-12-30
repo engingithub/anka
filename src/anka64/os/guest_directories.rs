@@ -223,11 +223,18 @@ impl Kernel{
             s.slots[i].save=Some(fm::View::expected(&s.buffer[..count])?);
             return Ok(())
         }
-        if matches!(w[1],4|5){
+        // TC187. Truncate requires a live writable file, no byte lane
+        // and no armed checked-save or outstanding uncertain mutation.
+        if matches!(w[1],4|5|27){
+            let truncate=w[1]==27;
+            if truncate {
+                if k[2].is_some() || w[4..7]!=[0;3] {return Err(Error::InvalidRequest)}
+                if s.slots[i].save.is_some() || s.uncertain.is_some(){return Err(Error::Conflict)}
+            }
             let Resource::File(h)=&s.slots[i].resource else{return Err(Error::Authority)};
             let read=w[1]==4;
             if !read{if let Some((_,request))=s.file_uncertain{s.reply=Reply{status:7,effect:2,request,..Reply::empty()};return Err(Error::CommitUncertain)}}
-            let(n,revision)=if read{s.binding.store.read_view(h,s.actor,count)?}else{if count==0{return Err(Error::InvalidRequest)}(count,0)};
+            let(n,revision)=if truncate{(0,0)}else if read{s.binding.store.read_view(h,s.actor,count)?}else{if count==0{return Err(Error::InvalidRequest)}(count,0)};
             self.directory_buffer(idx,s,w,k,n,read,!read)?;
             let Resource::File(h)=&s.slots[i].resource else{return Err(Error::Authority)};
             if read{
@@ -240,7 +247,9 @@ impl Kernel{
                 // cannot silently degrade to an unchecked write. Success
                 // consumes it; a fresh expectation is required for a new save.
                 let save=s.slots[i].save;
-                let result=if let Some(expected)=save{
+                let result=if truncate{
+                    s.binding.store.truncate_file(h,s.actor,request,&mut s.binding.evidence)
+                }else if let Some(expected)=save{
                     s.binding.store.write_file_expected(h,s.actor,expected,&s.buffer[..n],&mut s.binding.evidence)
                 }else{s.binding.store.write_file(h,s.actor,&s.buffer[..n],&mut s.binding.evidence)};
                 match result{

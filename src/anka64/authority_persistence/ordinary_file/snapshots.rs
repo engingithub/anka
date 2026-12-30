@@ -43,7 +43,7 @@ impl Profile {
 pub(crate) struct Actor {pub caller:Caller,pub executor:u64,pub execution:u64}
 impl Actor {fn valid(self)->bool {self.caller.valid() && self.executor!=0 && self.execution!=0}}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
-pub(crate) enum Action {Create,Open,Read,Write,Seek,Outcome}
+pub(crate) enum Action {Create,Open,Read,Write,Seek,Outcome,Truncate}
 #[derive(Clone,Copy,Debug)]
 pub(crate) struct Scope<'a> {
     pub namespace:Namespace,pub actor:Actor,pub session:u64,pub action:Action,pub name:&'a str,
@@ -239,10 +239,28 @@ impl Store {
         #[cfg(test)] self.checkpoint(Cut::PayloadSynced)?;
         drop(target);let crc=self.payload_checksum(request,length)?;self.publish(crc,Some(h.slot),e)
     }
+    /// Publish an empty successor. Old pins and their payloads survive.
+    /// Zero-byte writes remain invalid. Truncation has distinct evidence.
+    pub(crate) fn truncate(&mut self,h:&Handle,a:Actor,request:u64,e:&mut impl Evidence)->Result<Outcome,Error> {
+        let o=self.access(h,a,WRITE)?;
+        let old=self.version(o.version)?;
+        if self.busy(h.slot) || old.id!=self.state.head {return Err(Error::Conflict)}
+        let revision=old.revision.checked_add(1).ok_or(Error::Exhausted)?;
+        self.authorize(a,Action::Truncate,WRITE,Some(old),request,0,0,e)?;
+        self.verify(old)?;
+        self.reserve(Mutation{request,actor:a,expected:old.revision,offset:0,count:0,committed:false},
+            Version{id:request,revision,length:0,crc:0,phase:2},None)?;
+        let f=self.new_payload(request)?;
+        file_barrier(&f)?;
+        dir_barrier(&self.dir)?;
+        #[cfg(test)] self.checkpoint(Cut::PayloadSynced)?;
+        self.publish(0,Some(h.slot),e)
+    }
     fn publish(&mut self,crc:u64,slot:Option<usize>,e:&mut impl Evidence)->Result<Outcome,Error> {
         let mut m=self.state.pending.ok_or(Error::CorruptRecord)?;
         let old=if m.expected==0 {None} else {Some(self.version(self.state.head)?)};
-        let (action,rights)=if m.expected==0 {(Action::Create,CREATE)} else {(Action::Write,WRITE)};
+        let (action,rights)=if m.expected==0 {(Action::Create,CREATE)}
+            else if m.count==0 {(Action::Truncate,WRITE)} else {(Action::Write,WRITE)};
         self.authorize(m.actor,action,rights,old,m.request,m.offset,m.count,e)?;
         let mut n=self.state.clone();let v=n.versions.iter_mut().find(|v|v.id==m.request).ok_or(Error::CorruptRecord)?;
         v.crc=crc;v.phase=1;n.head=m.request;m.committed=true;n.last=Some(m);n.pending=None;

@@ -30,9 +30,9 @@ impl State {
         for m in [s.last,s.pending].into_iter().flatten() {
             if m.request==0 || m.request>s.high || !m.actor.valid() || m.expected==u64::MAX
                 || (m.expected==0 && (m.offset!=0 || m.count!=0))
-                || (m.expected!=0 && (m.count==0 || m.count>p.window as u64)) {return false}
+                || (m.expected!=0 && ((m.count==0 && m.offset!=0) || m.count>p.window as u64)) {return false}
             if m.committed {
-                if head.is_none_or(|v|v.id!=m.request || m.expected.checked_add(1)!=Some(v.revision)) {return false}
+                if head.is_none_or(|v|v.id!=m.request || m.expected.checked_add(1)!=Some(v.revision) || (m.count==0 && v.length!=0)) {return false}
             } else if head.map_or(0,|v|v.revision)!=m.expected {return false}
         }
         if let Some(m)=s.pending {
@@ -40,7 +40,7 @@ impl State {
             let Some(v)=s.versions.iter().find(|v|v.id==m.request) else {return false};
             let old_length=head.map_or(0,|v|v.length);
             if v.phase!=2 || v.revision!=m.expected+1 || m.offset>old_length
-                || m.offset.checked_add(m.count).is_none_or(|end|v.length!=old_length.max(end)) {return false}
+                || m.offset.checked_add(m.count).is_none_or(|end|v.length!=(if m.count==0 {0} else {old_length.max(end)})) {return false}
         } else if candidate!=0 || s.high!=s.last.map_or(0,|m|m.request) {return false}
         if s.head!=0 && s.last.is_none() {return false}
         if s.high==0 && (!s.versions.is_empty() || s.head!=0 || s.last.is_some() || s.pending.is_some()) {return false}
@@ -50,10 +50,13 @@ impl State {
 fn put(b:&mut[u8],word:usize,n:u64){let start=8+word*8;b[start..start+8].copy_from_slice(&n.to_le_bytes());}
 fn get(b:&[u8],word:usize)->u64{let start=8+word*8;u64::from_le_bytes(b[start..start+8].try_into().unwrap())}
 fn mutation(b:&mut[u8],start:usize,m:Option<Mutation>){if let Some(m)=m {
-    for (i,n) in [1,m.request,m.actor.caller.owner,m.actor.caller.incarnation,m.actor.executor,m.actor.execution,m.expected,m.offset,m.count,u64::from(m.committed)].into_iter().enumerate(){put(b,start+i,n);}
+    // Tag 2 is an explicit truncate. Canonical re-encoding rejects a
+    // malformed legacy tag 1 with expected != 0 and count == 0.
+    let tag=if m.expected!=0 && m.count==0 {2} else {1};
+    for (i,n) in [tag,m.request,m.actor.caller.owner,m.actor.caller.incarnation,m.actor.executor,m.actor.execution,m.expected,m.offset,m.count,u64::from(m.committed)].into_iter().enumerate(){put(b,start+i,n);}
 }}
 fn read_mutation(b:&[u8],start:usize)->Result<Option<Mutation>,Error>{
-    match get(b,start){0=>Ok(None),1=>{
+    match get(b,start){0=>Ok(None),1|2=>{
         let committed=match get(b,start+9){0=>false,1=>true,_=>return Err(Error::CorruptRecord)};
         Ok(Some(Mutation{request:get(b,start+1),actor:Actor{caller:Caller{owner:get(b,start+2),incarnation:get(b,start+3)},executor:get(b,start+4),execution:get(b,start+5)},expected:get(b,start+6),offset:get(b,start+7),count:get(b,start+8),committed}))
     },_=>Err(Error::CorruptRecord)}

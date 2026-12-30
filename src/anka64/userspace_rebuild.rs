@@ -593,3 +593,6 @@ mod regex_execution_tests;
 
 #[cfg(test)]
 mod curses_tests;
+
+#[cfg(test)]
+mod fd_tests;
