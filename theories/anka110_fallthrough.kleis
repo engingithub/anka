@@ -1,0 +1,65 @@
+import "anka110_fallthrough_core.kleis"
+
+example "TC178 fallthrough local selection" {
+ assert(∀ b : FTBinding . ft_select(cf_no(),b)=b)
+}
+
+example "TC178 fallthrough stable selection" {
+ assert(∀ b : FTBinding . ∀ a : Bool . ft_select(a,ft_select(a,b))=ft_select(a,b))
+}
+
+example "TC178 fallthrough audit FTAbsent" {
+ assert(ft_select(cf_yes(),FTAbsent)=FTPortable)
+}
+
+example "TC178 fallthrough audit FTExternal" {
+ assert(ft_select(cf_yes(),FTExternal)=FTExternal)
+}
+
+example "TC178 fallthrough audit FTPortable" {
+ assert(ft_select(cf_yes(),FTPortable)=FTPortable)
+}
+
+example "TC178 fallthrough use Statement" {
+ assert(∀ s : VDState . ft_eval(s,VDStatement,cf_yes())=VDDone(CAVoid,cf_no(),cf_no(),s))
+}
+
+example "TC178 fallthrough use CommaLeft" {
+ assert(∀ s : VDState . ft_eval(s,VDCommaLeft,cf_yes())=VDDone(CAVoid,cf_no(),cf_no(),s))
+}
+
+example "TC178 fallthrough use BothVoidArms" {
+ assert(∀ s : VDState . ft_eval(s,VDBothVoidArms,cf_yes())=VDDone(CAVoid,cf_no(),cf_no(),s))
+}
+
+example "TC178 fallthrough use Cast" {
+ assert(∀ s : VDState . ft_eval(s,VDCast,cf_yes())=VDDone(CAVoid,cf_no(),cf_no(),s))
+}
+
+example "TC178 fallthrough use Value" {
+ assert(∀ s : VDState . ft_eval(s,VDValue,cf_yes())=VDInvalid)
+}
+
+example "TC178 fallthrough use Condition" {
+ assert(∀ s : VDState . ft_eval(s,VDCondition,cf_yes())=VDInvalid)
+}
+
+example "TC178 fallthrough use Address" {
+ assert(∀ s : VDState . ft_eval(s,VDAddress,cf_yes())=VDInvalid)
+}
+
+example "TC178 fallthrough use Size" {
+ assert(∀ s : VDState . ft_eval(s,VDSize,cf_yes())=VDInvalid)
+}
+
+example "TC178 fallthrough resource refusal" {
+ assert(∀ s : VDState . ∀ u : VDUse . ft_eval(s,u,cf_no())=VDLimit)
+}
+
+example "TC178 fallthrough successor yes" {
+ assert(∀ s : VDState . ∀ next : BitVec64 . ∀ pc : BitVec64 . ft_step(s,cf_yes(),next,pc)=next)
+}
+
+example "TC178 fallthrough successor no" {
+ assert(∀ s : VDState . ∀ next : BitVec64 . ∀ pc : BitVec64 . ft_step(s,cf_no(),next,pc)=pc)
+}

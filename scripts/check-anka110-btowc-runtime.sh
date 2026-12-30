@@ -50,7 +50,7 @@ record = json.loads(path.read_text())
 for name in ('stage3', 'abi2'):
     row = record['paths'][name]
     origin = row['origin'] or {}
-    if row['status'] and (row['status'], row['cursor'], origin.get('member'), origin.get('physical_line')) != (9, 671331, 'lib/regcomp.c', 2054):
+    if row['status'] and (row['status'], row['cursor'], origin.get('member'), origin.get('physical_line')) != (9, 688480, 'lib/regcomp.c', 2614):
         raise SystemExit(f'{name} GNU regex diagnostic changed: {origin}')
     print(name, 'GNU regex cursor', row['cursor'], 'status', row['status'], origin)
 PY

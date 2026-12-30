@@ -1,0 +1,12 @@
+// TC178. Gnulib's portable fallback under the partial diagnostic config.
+// An existing definition belongs to its provider. No implicit language alias.
+import "anka110_void_discard_core.kleis"
+data FTBinding = FTAbsent | FTExternal | FTPortable
+define ft_select(audit : Bool, supplied : FTBinding) =
+ if audit ∧ supplied=FTAbsent then FTPortable else supplied
+// Only the portable expansion is evaluated here. A literal zero has no
+// effects. The continuation is the lexical successor, not a switch exit.
+define ft_eval(s : VDState, use : VDUse, room : Bool) =
+ if room then vd_use(VDDone(CAInteger(TDInt),cf_no(),cf_yes(),s),use) else VDLimit
+define ft_step(s : VDState, room : Bool, next : BitVec64, pc : BitVec64) =
+ if ft_eval(s,VDStatement,room)=VDDone(CAVoid,cf_no(),cf_no(),s) then next else pc

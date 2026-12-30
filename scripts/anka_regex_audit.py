@@ -178,7 +178,7 @@ def diagnostic_config():
 #define HAVE_STRING_H 1
 #define HAVE_STRINGS_H 1
 #define HAVE_DIRENT_H 1
-'''
+''' + (ROOT / 'config/gnulib-fallthrough.h').read_bytes()
 
 
 def selected_port_sources(files, recipe, pin, root=ROOT):

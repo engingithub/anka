@@ -167,6 +167,12 @@ Laptop acceptance verified the exact CC2 fixed point and all 34 cases
 on both protected compiler paths.
 Bootstrap capacity is operator-selected with a default of 512 functions.
 
+[TC178](TC178-fallthrough.md) supplies gnulib's portable FALLTHROUGH
+fallback through the partial regex configuration. Both compilers passed
+35 native cases and advanced to uintptr_t at lib/regcomp.c line 2614.
+All 16 Kleis checks passed. Laptop acceptance verified the exact CC2
+fixed point and all 35 cases on both Stage3 and ABI2.
+
 [TC177](TC177-loop-termination.md) recognizes omitted-test for loops
 without a break targeting the loop. Both compilers passed the 51 native
 cases and advanced past GNU postorder and preorder to FALLTHROUGH at

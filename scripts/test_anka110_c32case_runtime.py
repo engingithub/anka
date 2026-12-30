@@ -252,9 +252,24 @@ def gnu(pp, cc, ld, live, *, tc165=False, tc166=False):
                     and r.output.index(c32) < use.start()
                     and all(row['cursor'] >= use.end() for row in rows.values()),
                     'TC176 stock byte conversion call did not compile')
-            prior = r.output.replace(wide, b'').replace(c32, b'')
+            # TC178. Independently preprocess the historical configuration
+            # after compiling the real input. Keep every earlier source pin.
+            fragment = (ROOT/'config/gnulib-fallthrough.h').read_bytes()
+            cfg = members['@anka/config.h']
+            require(fragment and cfg.endswith(fragment), 'TC178 configuration fragment')
+            old, bindings, _ = make_bundle(files, unit, recipe, config=cfg[:-len(fragment)])
+            baseline = pp.run(old.pop(unit), old.items(), root=unit, bindings=bindings, predefines=defs)
+            marker = b'_GL_ATTRIBUTE_FALLTHROUGH'
+            expected = baseline.output.replace(marker, b'( ( void ) 0 )')
+            def lines(data):
+                return [line for line in data.splitlines() if line.strip()]
+            require(not baseline.status and baseline.output.count(marker) == 6
+                    and marker not in r.output and lines(expected) == lines(r.output)
+                    and sha(r.output) == '5141f834a43cc106561112f117c43a180f161606cb40dee1df05203820df138a',
+                    'TC178 unexpected change to stock GNU input')
+            prior = baseline.output.replace(wide, b'').replace(c32, b'')
             previous = prior.replace(abort_decl, b'')
-            require(sha(r.output) == '3d53d8139cc7da3ee3641b191786d4e8bde2b7b4df84c77d4b6b623197f590e7'
+            require(sha(baseline.output) == '3d53d8139cc7da3ee3641b191786d4e8bde2b7b4df84c77d4b6b623197f590e7'
                     and sha(prior) == 'b45708eb2eeafa80ba030aef66509a91be11e3b6ce4a92a82130913b5ce9f7e3'
                     and r.output.count(decl + abort_decl) == 3
                     and sha(previous) == 'f2d7185f25c56fa328cc20d7155d94ca10d7d1690a1b0e2e9b8c4367fde3d5d1'

@@ -566,3 +566,6 @@ mod btowc_tests;
 
 #[cfg(test)]
 mod loop_termination_tests;
+
+#[cfg(test)]
+mod fallthrough_tests;

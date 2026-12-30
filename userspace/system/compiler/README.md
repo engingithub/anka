@@ -119,6 +119,12 @@ dispatch and goto edges conservatively restrict the new inference.
 Laptop acceptance verified the exact CC2 fixed point and all 51 cases
 on both Stage3 and ABI2.
 
+[TC178](../../../docs/TC178-fallthrough.md) selects the guarded gnulib
+fallback in the shared diagnostic config.h. Stage3 and ABI2 compile
+the resulting `((void) 0)` using TC167. Ordinary source still needs
+its own declarations or macros. The laptop verified the exact CC2
+fixed point and all 35 cases on both Stage3 and ABI2.
+
 Remaining ordinary gaps include aggregate returns, unnamed aggregate
 arguments in variadic calls, floating point, additional
 declaration and initializer forms, broader standard headers,
