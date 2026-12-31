@@ -9,3 +9,5 @@ void exit(int status);
 char *getenv(const char *name);
 /* Anka subset: only an immutable NAME=VALUE literal may be retained. */
 int putenv(char *assignment);
+long strtol(const char *text, char **endptr, int base);
+int atoi(const char *text);

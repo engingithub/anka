@@ -619,6 +619,9 @@ mod getpid_tests;
 mod strerror_tests;
 
 #[cfg(test)]
+mod strtol_tests;
+
+#[cfg(test)]
 mod getenv_tests;
 #[cfg(test)]
 mod nano_signals_tests;

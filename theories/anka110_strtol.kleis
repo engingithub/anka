@@ -1,0 +1,297 @@
+import "anka110_strtol_core.kleis"
+
+example "TC201 strtol base 0" {
+ assert(¬num_base(cf_u(0)))
+}
+
+example "TC201 strtol base 1" {
+ assert(¬num_base(cf_u(1)))
+}
+
+example "TC201 strtol base 2" {
+ assert(num_base(cf_u(2)))
+}
+
+example "TC201 strtol base 8" {
+ assert(num_base(cf_u(8)))
+}
+
+example "TC201 strtol base 10" {
+ assert(num_base(cf_u(10)))
+}
+
+example "TC201 strtol base 16" {
+ assert(num_base(cf_u(16)))
+}
+
+example "TC201 strtol base 36" {
+ assert(num_base(cf_u(36)))
+}
+
+example "TC201 strtol base 37" {
+ assert(¬num_base(cf_u(37)))
+}
+
+example "TC201 strtol base 18446744073709551615" {
+ assert(¬num_base(cf_u(18446744073709551615)))
+}
+
+example "TC201 strtol boundary False 2 -1" {
+ assert(num_fits(cf_u(4611686018427387903),cf_u(0),cf_u(2),cf_no()))
+}
+
+example "TC201 strtol boundary False 2 0" {
+ assert(num_fits(cf_u(4611686018427387903),cf_u(1),cf_u(2),cf_no()))
+}
+
+example "TC201 strtol boundary False 2 1" {
+ assert(¬num_fits(cf_u(4611686018427387904),cf_u(0),cf_u(2),cf_no()))
+}
+
+example "TC201 strtol invalid digit False 2" {
+ assert(¬num_fits(cf_u(0),cf_u(2),cf_u(2),cf_no()))
+}
+
+example "TC201 strtol boundary False 8 -1" {
+ assert(num_fits(cf_u(1152921504606846975),cf_u(6),cf_u(8),cf_no()))
+}
+
+example "TC201 strtol boundary False 8 0" {
+ assert(num_fits(cf_u(1152921504606846975),cf_u(7),cf_u(8),cf_no()))
+}
+
+example "TC201 strtol boundary False 8 1" {
+ assert(¬num_fits(cf_u(1152921504606846976),cf_u(0),cf_u(8),cf_no()))
+}
+
+example "TC201 strtol invalid digit False 8" {
+ assert(¬num_fits(cf_u(0),cf_u(8),cf_u(8),cf_no()))
+}
+
+example "TC201 strtol boundary False 10 -1" {
+ assert(num_fits(cf_u(922337203685477580),cf_u(6),cf_u(10),cf_no()))
+}
+
+example "TC201 strtol boundary False 10 0" {
+ assert(num_fits(cf_u(922337203685477580),cf_u(7),cf_u(10),cf_no()))
+}
+
+example "TC201 strtol boundary False 10 1" {
+ assert(¬num_fits(cf_u(922337203685477580),cf_u(8),cf_u(10),cf_no()))
+}
+
+example "TC201 strtol invalid digit False 10" {
+ assert(¬num_fits(cf_u(0),cf_u(10),cf_u(10),cf_no()))
+}
+
+example "TC201 strtol boundary False 16 -1" {
+ assert(num_fits(cf_u(576460752303423487),cf_u(14),cf_u(16),cf_no()))
+}
+
+example "TC201 strtol boundary False 16 0" {
+ assert(num_fits(cf_u(576460752303423487),cf_u(15),cf_u(16),cf_no()))
+}
+
+example "TC201 strtol boundary False 16 1" {
+ assert(¬num_fits(cf_u(576460752303423488),cf_u(0),cf_u(16),cf_no()))
+}
+
+example "TC201 strtol invalid digit False 16" {
+ assert(¬num_fits(cf_u(0),cf_u(16),cf_u(16),cf_no()))
+}
+
+example "TC201 strtol boundary False 36 -1" {
+ assert(num_fits(cf_u(256204778801521550),cf_u(6),cf_u(36),cf_no()))
+}
+
+example "TC201 strtol boundary False 36 0" {
+ assert(num_fits(cf_u(256204778801521550),cf_u(7),cf_u(36),cf_no()))
+}
+
+example "TC201 strtol boundary False 36 1" {
+ assert(¬num_fits(cf_u(256204778801521550),cf_u(8),cf_u(36),cf_no()))
+}
+
+example "TC201 strtol invalid digit False 36" {
+ assert(¬num_fits(cf_u(0),cf_u(36),cf_u(36),cf_no()))
+}
+
+example "TC201 strtol result False False" {
+ assert(num_result(cf_u(42),cf_no(),cf_no())=cf_u(42))
+}
+
+example "TC201 strtol result False True" {
+ assert(num_result(cf_u(42),cf_no(),cf_yes())=cf_u(9223372036854775807))
+}
+
+example "TC201 strtol boundary True 2 -1" {
+ assert(num_fits(cf_u(4611686018427387903),cf_u(1),cf_u(2),cf_yes()))
+}
+
+example "TC201 strtol boundary True 2 0" {
+ assert(num_fits(cf_u(4611686018427387904),cf_u(0),cf_u(2),cf_yes()))
+}
+
+example "TC201 strtol boundary True 2 1" {
+ assert(¬num_fits(cf_u(4611686018427387904),cf_u(1),cf_u(2),cf_yes()))
+}
+
+example "TC201 strtol invalid digit True 2" {
+ assert(¬num_fits(cf_u(0),cf_u(2),cf_u(2),cf_yes()))
+}
+
+example "TC201 strtol boundary True 8 -1" {
+ assert(num_fits(cf_u(1152921504606846975),cf_u(7),cf_u(8),cf_yes()))
+}
+
+example "TC201 strtol boundary True 8 0" {
+ assert(num_fits(cf_u(1152921504606846976),cf_u(0),cf_u(8),cf_yes()))
+}
+
+example "TC201 strtol boundary True 8 1" {
+ assert(¬num_fits(cf_u(1152921504606846976),cf_u(1),cf_u(8),cf_yes()))
+}
+
+example "TC201 strtol invalid digit True 8" {
+ assert(¬num_fits(cf_u(0),cf_u(8),cf_u(8),cf_yes()))
+}
+
+example "TC201 strtol boundary True 10 -1" {
+ assert(num_fits(cf_u(922337203685477580),cf_u(7),cf_u(10),cf_yes()))
+}
+
+example "TC201 strtol boundary True 10 0" {
+ assert(num_fits(cf_u(922337203685477580),cf_u(8),cf_u(10),cf_yes()))
+}
+
+example "TC201 strtol boundary True 10 1" {
+ assert(¬num_fits(cf_u(922337203685477580),cf_u(9),cf_u(10),cf_yes()))
+}
+
+example "TC201 strtol invalid digit True 10" {
+ assert(¬num_fits(cf_u(0),cf_u(10),cf_u(10),cf_yes()))
+}
+
+example "TC201 strtol boundary True 16 -1" {
+ assert(num_fits(cf_u(576460752303423487),cf_u(15),cf_u(16),cf_yes()))
+}
+
+example "TC201 strtol boundary True 16 0" {
+ assert(num_fits(cf_u(576460752303423488),cf_u(0),cf_u(16),cf_yes()))
+}
+
+example "TC201 strtol boundary True 16 1" {
+ assert(¬num_fits(cf_u(576460752303423488),cf_u(1),cf_u(16),cf_yes()))
+}
+
+example "TC201 strtol invalid digit True 16" {
+ assert(¬num_fits(cf_u(0),cf_u(16),cf_u(16),cf_yes()))
+}
+
+example "TC201 strtol boundary True 36 -1" {
+ assert(num_fits(cf_u(256204778801521550),cf_u(7),cf_u(36),cf_yes()))
+}
+
+example "TC201 strtol boundary True 36 0" {
+ assert(num_fits(cf_u(256204778801521550),cf_u(8),cf_u(36),cf_yes()))
+}
+
+example "TC201 strtol boundary True 36 1" {
+ assert(¬num_fits(cf_u(256204778801521550),cf_u(9),cf_u(36),cf_yes()))
+}
+
+example "TC201 strtol invalid digit True 36" {
+ assert(¬num_fits(cf_u(0),cf_u(36),cf_u(36),cf_yes()))
+}
+
+example "TC201 strtol result True False" {
+ assert(num_result(cf_u(42),cf_yes(),cf_no())=cf_u(18446744073709551574))
+}
+
+example "TC201 strtol result True True" {
+ assert(num_result(cf_u(42),cf_yes(),cf_yes())=cf_u(9223372036854775808))
+}
+
+example "TC201 strtol errno True False" {
+ assert(num_errno(cf_u(7),cf_yes(),cf_no())=cf_u(7))
+}
+
+example "TC201 strtol errno True True" {
+ assert(num_errno(cf_u(7),cf_yes(),cf_yes())=cf_u(3))
+}
+
+example "TC201 strtol errno False False" {
+ assert(num_errno(cf_u(7),cf_no(),cf_no())=cf_u(4))
+}
+
+example "TC201 strtol end False" {
+ assert(num_end(cf_u(4),cf_u(19),cf_no())=cf_u(4))
+}
+
+example "TC201 strtol end True" {
+ assert(num_end(cf_u(4),cf_u(19),cf_yes())=cf_u(19))
+}
+
+example "TC201 strtol publish 0" {
+ assert(num_publish(cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC201 strtol publish 1" {
+ assert(num_publish(cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC201 strtol publish 2" {
+ assert(num_publish(cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC201 strtol publish 3" {
+ assert(num_publish(cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC201 strtol publish 4" {
+ assert(num_publish(cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC201 strtol publish 5" {
+ assert(num_publish(cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC201 strtol publish 6" {
+ assert(num_publish(cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC201 strtol publish 7" {
+ assert(num_publish(cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC201 strtol publish 8" {
+ assert(¬num_publish(cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC201 strtol publish 9" {
+ assert(¬num_publish(cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC201 strtol publish 10" {
+ assert(¬num_publish(cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC201 strtol publish 11" {
+ assert(¬num_publish(cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC201 strtol publish 12" {
+ assert(¬num_publish(cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC201 strtol publish 13" {
+ assert(¬num_publish(cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC201 strtol publish 14" {
+ assert(¬num_publish(cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC201 strtol publish 15" {
+ assert(num_publish(cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}

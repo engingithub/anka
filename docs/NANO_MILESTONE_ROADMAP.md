@@ -9,7 +9,8 @@ earlier checkpoints. They do not establish delivery on either target.
 **Compiler milestone.** TC198 produced byte-identical nano.c objects
 through both protected guest compilers. The [TC199 inventory](TC199-nano-inventory.md)
 tracks the remaining units and missing providers. [TC200](TC200-regex-abi.md)
-clears all 12 regex ABI conflicts in the native graph.
+clears all 12 regex ABI conflicts in the native graph. [TC201](TC201-strtol.md)
+brings the direct editor build to eight of sixteen translation units.
 
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.

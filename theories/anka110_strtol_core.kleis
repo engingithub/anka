@@ -1,0 +1,19 @@
+// TC201. Scalar step contracts for the 64-bit Anka integer model.
+import "anka110_compiler_foundations_core.kleis"
+
+define num_base(b : BitVec64) = bvule(cf_u(2),b) ∧ bvule(b,cf_u(36))
+define num_limit(neg : Bool) =
+ if neg then cf_u(9223372036854775808) else cf_u(9223372036854775807)
+define num_fits(v : BitVec64, d : BitVec64, b : BitVec64, neg : Bool) =
+ num_base(b) ∧ bvult(d,b) ∧
+ (bvult(v,bvudiv(num_limit(neg),b)) ∨
+ (v=bvudiv(num_limit(neg),b) ∧ bvule(d,bvurem(num_limit(neg),b))))
+define num_result(v : BitVec64, neg : Bool, overflow : Bool) =
+ if overflow then (if neg then bvsub(cf_u(0),num_limit(neg)) else num_limit(neg))
+ else (if neg then bvsub(cf_u(0),v) else v)
+define num_errno(old : BitVec64, valid : Bool, overflow : Bool) =
+ if ¬valid then cf_u(4) else (if overflow then cf_u(3) else old)
+define num_end(start : BitVec64, cursor : BitVec64, anydigit : Bool) =
+ if anydigit then cursor else start
+define num_publish(requested : Bool, writable : Bool, same_object : Bool, in_bounds : Bool) =
+ ¬requested ∨ (writable ∧ same_object ∧ in_bounds)

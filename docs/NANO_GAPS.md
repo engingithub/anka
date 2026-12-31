@@ -7,6 +7,11 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC201 native checkpoint.** [Integer conversions](TC201-strtol.md)
+bring global.c and utils.c into the direct build on the shared path for
+both machines. Eight editor units compile directly. The projection has
+14 missing provider symbols and zero ABI conflicts.
+
 **TC200 native checkpoint.** The [shared regex ABI](TC200-regex-abi.md)
 clears all 12 conflicts. Both compilers accept the original GNU folding
 checks. The projected graph still has 21 references to 16 absent symbols.

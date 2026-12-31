@@ -16,7 +16,7 @@ def run():
     code = subprocess.check_output(cc+['-E','-P','-nostdinc','-Iuserspace/include','-x','c','-'],
                                    input=unit,cwd=ROOT,text=True)
     # Prefix the target interface before introducing any host declarations.
-    code = re.sub(r'\b(main|getenv|putenv|malloc|free|realloc|calloc|abort|exit|__anka_errno_location)\b',
+    code = re.sub(r'\b(main|strtol|atoi|getenv|putenv|malloc|free|realloc|calloc|abort|exit|__anka_errno_location)\b',
                   r'tc_\1',code)
     code = re.sub(r'\bint\b','int64_t',code)
     harness = (ROOT/'scripts/fixtures/getenv/host.c').read_text()

@@ -204,12 +204,15 @@ def inventory(out):
     images, records = build()
     editors = {k:v for k,v in records.items() if v['kind']=='editor'}
     ready = sorted(Path(k).stem for k,v in editors.items() if v['mode']=='target')
-    require(ready=='color cut help move nano prompt'.split(),ready)
+    require(ready=='color cut global help move nano prompt utils'.split(),ready)
     require(editors['src/nano.c']['runs']['stage3']['artifact_sha256']==
-            'a89f74f31f80169ae3b32c5e74e7c2522de78c91982dda3e9e4f3932e4b3ce2b','TC200 nano main changed')
+            '7a06aea8027de5144aee577e0fd2eaecb7bba8b451aa6a6dd75390f37d312d96','TC201 nano main changed')
     strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
     edges = graph(images,records,4)
     dump(out/'inventory.json',dict(modules=records,edges=edges,target_only=strict))
+    numeric = {(e['owner'],e['symbol']) for e in edges
+               if e['provider']=='userspace/lib/strtol.c' and e['group_status']==0}
+    require(numeric=={('src/global.c','atoi'),('src/history.c','atoi'),('src/utils.c','strtol')},numeric)
     regex = [e for e in edges if e['provider']=='lib/regex.c']
     require(len(regex)==12 and all(e['group_status']==0 for e in regex),regex)
     require(all(e['group_status'] in (0,4) for e in strict+edges),'ABI mismatch')
@@ -229,7 +232,7 @@ def inventory(out):
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='4da110eec5947579eea153b299753205e6df99e4fc497c14cc969602afbacd3a',
+    require(summary['digest']=='3887f58269e1d9b03467a32ac71ae7cc842adf6bcf6463b3c5aff588cdfb9df7',
             'review changed TC199 edges in inventory.json')
     results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))

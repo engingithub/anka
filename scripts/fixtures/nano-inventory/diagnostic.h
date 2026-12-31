@@ -3,9 +3,7 @@ void qsort(void *base,size_t n,size_t size,int (*cmp)(const void *,const void *)
 char *realpath(const char *,char *);
 int strncasecmp(const char *,const char *,size_t);
 char *strcasestr(const char *,const char *);
-int atoi(const char *);
 ssize_t getline(char **,size_t *,FILE *);
-long strtol(const char *,char **,int);
 int wctomb(char *,wchar_t);
 extern WINDOW *curscr;
 char *dirname(char *);

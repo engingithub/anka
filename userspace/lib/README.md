@@ -8,6 +8,7 @@ interfaces against Anka64's native protected facilities, not against host libc.
 
 | Source | Scope |
 | --- | --- |
+| [strtol.c](strtol.c) | [TC201 protected integer conversions](../../docs/TC201-strtol.md) |
 | [getenv.c](getenv.c) | [TC192 protected process environment and literal putenv](../../docs/TC192-getenv.md) |
 | [strerror.c](strerror.c) | [TC191 protected error messages](../../docs/TC191-strerror.md) |
 | [getpid.c](getpid.c) | [TC190 protected process identity](../../docs/TC190-getpid.md) |
