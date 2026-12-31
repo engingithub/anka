@@ -577,6 +577,8 @@ mod regex_index_tests;
 mod callback_storage_tests;
 #[cfg(test)]
 mod callable_conditional_tests;
+#[cfg(test)]
+mod array_bounds_tests;
 
 #[cfg(test)]
 mod command_identity_tests;

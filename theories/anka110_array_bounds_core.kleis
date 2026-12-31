@@ -1,0 +1,14 @@
+// TC197. Fixed complete array layout. Unit and total are byte counts.
+// The compiler must establish these inputs before discarding temporary state.
+import "anka110_compiler_foundations_core.kleis"
+
+define ab197_extent(count : BitVec64, unit : BitVec64, limit : BitVec64) =
+ if unit=cf_u(0) ∨ bvugt(count,bvudiv(limit,unit)) then cf_u(0)
+ else bvmul(count,unit)
+
+define ab197_ratio(total : BitVec64, unit : BitVec64, complete : Bool, addressable : Bool) =
+ if complete ∧ addressable ∧ unit≠cf_u(0) then bvudiv(total,unit)
+ else cf_u(0)
+
+define ab197_admit(bound : BitVec64, width : BitVec64, maxCount : BitVec64, budget : BitVec64) =
+ bvule(bound,maxCount) ∧ ab197_extent(bound,width,budget)≠cf_u(0)

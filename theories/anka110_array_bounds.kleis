@@ -1,0 +1,193 @@
+import "anka110_array_bounds_core.kleis"
+
+example "TC197 array_bounds ratio 1 1" {
+ assert(ab197_ratio(ab197_extent(cf_u(1),cf_u(1),cf_u(1)),cf_u(1),cf_yes(),cf_yes())=cf_u(1))
+}
+
+example "TC197 array_bounds incomplete 1 1" {
+ assert(ab197_ratio(ab197_extent(cf_u(1),cf_u(1),cf_u(1)),cf_u(1),cf_no(),cf_yes())=cf_u(0))
+}
+
+example "TC197 array_bounds bitfield 1 1" {
+ assert(ab197_ratio(ab197_extent(cf_u(1),cf_u(1),cf_u(1)),cf_u(1),cf_yes(),cf_no())=cf_u(0))
+}
+
+example "TC197 array_bounds exact 1 1" {
+ assert(ab197_admit(cf_u(1),cf_u(1),cf_u(1),cf_u(1)))
+}
+
+example "TC197 array_bounds short 1 1" {
+ assert(¬ab197_admit(cf_u(1),cf_u(1),cf_u(1),cf_u(0)))
+}
+
+example "TC197 array_bounds count 1 1" {
+ assert(¬ab197_admit(cf_u(1),cf_u(1),cf_u(0),cf_u(1)))
+}
+
+example "TC197 array_bounds ratio 3 16" {
+ assert(ab197_ratio(ab197_extent(cf_u(3),cf_u(16),cf_u(48)),cf_u(16),cf_yes(),cf_yes())=cf_u(3))
+}
+
+example "TC197 array_bounds incomplete 3 16" {
+ assert(ab197_ratio(ab197_extent(cf_u(3),cf_u(16),cf_u(48)),cf_u(16),cf_no(),cf_yes())=cf_u(0))
+}
+
+example "TC197 array_bounds bitfield 3 16" {
+ assert(ab197_ratio(ab197_extent(cf_u(3),cf_u(16),cf_u(48)),cf_u(16),cf_yes(),cf_no())=cf_u(0))
+}
+
+example "TC197 array_bounds exact 3 16" {
+ assert(ab197_admit(cf_u(3),cf_u(16),cf_u(3),cf_u(48)))
+}
+
+example "TC197 array_bounds short 3 16" {
+ assert(¬ab197_admit(cf_u(3),cf_u(16),cf_u(3),cf_u(47)))
+}
+
+example "TC197 array_bounds count 3 16" {
+ assert(¬ab197_admit(cf_u(3),cf_u(16),cf_u(2),cf_u(48)))
+}
+
+example "TC197 array_bounds ratio 4 8" {
+ assert(ab197_ratio(ab197_extent(cf_u(4),cf_u(8),cf_u(32)),cf_u(8),cf_yes(),cf_yes())=cf_u(4))
+}
+
+example "TC197 array_bounds incomplete 4 8" {
+ assert(ab197_ratio(ab197_extent(cf_u(4),cf_u(8),cf_u(32)),cf_u(8),cf_no(),cf_yes())=cf_u(0))
+}
+
+example "TC197 array_bounds bitfield 4 8" {
+ assert(ab197_ratio(ab197_extent(cf_u(4),cf_u(8),cf_u(32)),cf_u(8),cf_yes(),cf_no())=cf_u(0))
+}
+
+example "TC197 array_bounds exact 4 8" {
+ assert(ab197_admit(cf_u(4),cf_u(8),cf_u(4),cf_u(32)))
+}
+
+example "TC197 array_bounds short 4 8" {
+ assert(¬ab197_admit(cf_u(4),cf_u(8),cf_u(4),cf_u(31)))
+}
+
+example "TC197 array_bounds count 4 8" {
+ assert(¬ab197_admit(cf_u(4),cf_u(8),cf_u(3),cf_u(32)))
+}
+
+example "TC197 array_bounds ratio 7 1" {
+ assert(ab197_ratio(ab197_extent(cf_u(7),cf_u(1),cf_u(7)),cf_u(1),cf_yes(),cf_yes())=cf_u(7))
+}
+
+example "TC197 array_bounds incomplete 7 1" {
+ assert(ab197_ratio(ab197_extent(cf_u(7),cf_u(1),cf_u(7)),cf_u(1),cf_no(),cf_yes())=cf_u(0))
+}
+
+example "TC197 array_bounds bitfield 7 1" {
+ assert(ab197_ratio(ab197_extent(cf_u(7),cf_u(1),cf_u(7)),cf_u(1),cf_yes(),cf_no())=cf_u(0))
+}
+
+example "TC197 array_bounds exact 7 1" {
+ assert(ab197_admit(cf_u(7),cf_u(1),cf_u(7),cf_u(7)))
+}
+
+example "TC197 array_bounds short 7 1" {
+ assert(¬ab197_admit(cf_u(7),cf_u(1),cf_u(7),cf_u(6)))
+}
+
+example "TC197 array_bounds count 7 1" {
+ assert(¬ab197_admit(cf_u(7),cf_u(1),cf_u(6),cf_u(7)))
+}
+
+example "TC197 array_bounds ratio 8 2" {
+ assert(ab197_ratio(ab197_extent(cf_u(8),cf_u(2),cf_u(16)),cf_u(2),cf_yes(),cf_yes())=cf_u(8))
+}
+
+example "TC197 array_bounds incomplete 8 2" {
+ assert(ab197_ratio(ab197_extent(cf_u(8),cf_u(2),cf_u(16)),cf_u(2),cf_no(),cf_yes())=cf_u(0))
+}
+
+example "TC197 array_bounds bitfield 8 2" {
+ assert(ab197_ratio(ab197_extent(cf_u(8),cf_u(2),cf_u(16)),cf_u(2),cf_yes(),cf_no())=cf_u(0))
+}
+
+example "TC197 array_bounds exact 8 2" {
+ assert(ab197_admit(cf_u(8),cf_u(2),cf_u(8),cf_u(16)))
+}
+
+example "TC197 array_bounds short 8 2" {
+ assert(¬ab197_admit(cf_u(8),cf_u(2),cf_u(8),cf_u(15)))
+}
+
+example "TC197 array_bounds count 8 2" {
+ assert(¬ab197_admit(cf_u(8),cf_u(2),cf_u(7),cf_u(16)))
+}
+
+example "TC197 array_bounds ratio 16 16" {
+ assert(ab197_ratio(ab197_extent(cf_u(16),cf_u(16),cf_u(256)),cf_u(16),cf_yes(),cf_yes())=cf_u(16))
+}
+
+example "TC197 array_bounds incomplete 16 16" {
+ assert(ab197_ratio(ab197_extent(cf_u(16),cf_u(16),cf_u(256)),cf_u(16),cf_no(),cf_yes())=cf_u(0))
+}
+
+example "TC197 array_bounds bitfield 16 16" {
+ assert(ab197_ratio(ab197_extent(cf_u(16),cf_u(16),cf_u(256)),cf_u(16),cf_yes(),cf_no())=cf_u(0))
+}
+
+example "TC197 array_bounds exact 16 16" {
+ assert(ab197_admit(cf_u(16),cf_u(16),cf_u(16),cf_u(256)))
+}
+
+example "TC197 array_bounds short 16 16" {
+ assert(¬ab197_admit(cf_u(16),cf_u(16),cf_u(16),cf_u(255)))
+}
+
+example "TC197 array_bounds count 16 16" {
+ assert(¬ab197_admit(cf_u(16),cf_u(16),cf_u(15),cf_u(256)))
+}
+
+example "TC197 array_bounds ratio 32 8" {
+ assert(ab197_ratio(ab197_extent(cf_u(32),cf_u(8),cf_u(256)),cf_u(8),cf_yes(),cf_yes())=cf_u(32))
+}
+
+example "TC197 array_bounds incomplete 32 8" {
+ assert(ab197_ratio(ab197_extent(cf_u(32),cf_u(8),cf_u(256)),cf_u(8),cf_no(),cf_yes())=cf_u(0))
+}
+
+example "TC197 array_bounds bitfield 32 8" {
+ assert(ab197_ratio(ab197_extent(cf_u(32),cf_u(8),cf_u(256)),cf_u(8),cf_yes(),cf_no())=cf_u(0))
+}
+
+example "TC197 array_bounds exact 32 8" {
+ assert(ab197_admit(cf_u(32),cf_u(8),cf_u(32),cf_u(256)))
+}
+
+example "TC197 array_bounds short 32 8" {
+ assert(¬ab197_admit(cf_u(32),cf_u(8),cf_u(32),cf_u(255)))
+}
+
+example "TC197 array_bounds count 32 8" {
+ assert(¬ab197_admit(cf_u(32),cf_u(8),cf_u(31),cf_u(256)))
+}
+
+example "TC197 array_bounds ratio 256 1" {
+ assert(ab197_ratio(ab197_extent(cf_u(256),cf_u(1),cf_u(256)),cf_u(1),cf_yes(),cf_yes())=cf_u(256))
+}
+
+example "TC197 array_bounds incomplete 256 1" {
+ assert(ab197_ratio(ab197_extent(cf_u(256),cf_u(1),cf_u(256)),cf_u(1),cf_no(),cf_yes())=cf_u(0))
+}
+
+example "TC197 array_bounds bitfield 256 1" {
+ assert(ab197_ratio(ab197_extent(cf_u(256),cf_u(1),cf_u(256)),cf_u(1),cf_yes(),cf_no())=cf_u(0))
+}
+
+example "TC197 array_bounds exact 256 1" {
+ assert(ab197_admit(cf_u(256),cf_u(1),cf_u(256),cf_u(256)))
+}
+
+example "TC197 array_bounds short 256 1" {
+ assert(¬ab197_admit(cf_u(256),cf_u(1),cf_u(256),cf_u(255)))
+}
+
+example "TC197 array_bounds count 256 1" {
+ assert(¬ab197_admit(cf_u(256),cf_u(1),cf_u(255),cf_u(256)))
+}

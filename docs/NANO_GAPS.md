@@ -7,6 +7,11 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC197 diagnostic checkpoint.** Both producers now fold the
+[sizeof array bounds](TC197-array-bounds.md) for both machines. On the
+cumulative command port, help.c emits matching objects and nano.c reaches
+the unresolved NANO_REG_EXTENDED configuration at line 2351.
+
 **TC196 diagnostic checkpoint.** The [linked catalog namespace](TC196-nano-catalog.md)
 resolves LOCALEDIR for both machines. The TC195 port reaches the
 flags_cmdline array bound at nano.c line 2208 in both compilers. Dynamic
