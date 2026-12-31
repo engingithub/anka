@@ -59,6 +59,11 @@ All 1,726 projected imports resolve with zero ABI conflicts. Eleven of
 sixteen editor units compile directly. Profile 3 rejects nano's two-argument
 main. Interactive acceptance remains open on both machines.
 
+[TC213](TC213-arguments.md) adds protected two-argument main and a one-shot
+argument grant. The native diagnostic link succeeds with all 1,728 imports
+resolved. Eleven of sixteen editor units build directly. Guest editor
+execution and interactive acceptance remain open.
+
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.
 Keep the external baseline outside the nano acceptance criteria. Prioritize

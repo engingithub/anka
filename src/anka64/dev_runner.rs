@@ -14,6 +14,7 @@
 //! is never inherited by the child.  Ingress authority, placement, and execution
 //! authority therefore remain distinct.
 
+pub use super::os::arguments::ArgumentAuthority;
 pub use super::os::clock::ClockAuthority;
 pub use super::os::screen::{ScreenAuthority, ScreenReceiver};
 mod socket_stream;
@@ -135,6 +136,7 @@ pub enum DevelopmentRunError {
     EnvironmentProvisionRejected,
     InputTooLarge,
     InputProvisionRejected,
+    ArgumentProvisionRejected,
     SocketProvisionRejected,
     StoredAdmissionRejected,
     HeapServiceUnavailable,
@@ -163,6 +165,7 @@ const MOVI_MAX: u64 = 0x1_FFFF;
 
 #[derive(Debug)]
 struct PreparedRun {
+    arguments: Option<ArgumentAuthority>,
     screen: Option<ScreenAuthority>,
     clock: Option<ClockAuthority>,
     #[cfg(feature = "qemu-kernel")]
@@ -352,11 +355,27 @@ pub(crate) fn run_accounted_c_application_with_screen(
     config:DevelopmentRunConfig,input:&[u8],clock:Option<ClockAuthority>,
     screen:Option<ScreenAuthority>)->Result<DevelopmentRunReport,DevelopmentRunError> {
     input_authority.ok_or(DevelopmentRunError::DeveloperInputAuthorityRequired)?;
-    if input.len()>super::os::application_run::INPUT_BYTES {return Err(DevelopmentRunError::InputTooLarge);}
-    let mut prepared=prepare_run(registry,authority,fabric,placement,"rebuilt-application",config)?;
-    prepared.clock=clock;
-    prepared.screen=screen;
-    execute_prepared_run(fabric,placement,prepared,config,Some(input),true,true)
+    run_accounted_c_application_with_arguments(registry, authority, fabric, placement,
+        config, input_authority.map(|grant| (grant, input)), clock, screen, None)
+}
+
+/// TC213. Argument startup never borrows the application input stream.
+pub(crate) fn run_accounted_c_application_with_arguments(
+    registry: &DevelopmentArtifactRegistry, authority: &DeveloperExecutionAuthority,
+    fabric: &mut Fabric, placement: &mut PhysicalPlacementManager,
+    config: DevelopmentRunConfig, stdin: Option<(&DeveloperInputAuthority, &[u8])>,
+    clock: Option<ClockAuthority>, screen: Option<ScreenAuthority>,
+    arguments: Option<ArgumentAuthority>,
+) -> Result<DevelopmentRunReport, DevelopmentRunError> {
+    let input = stdin.map(|(_, bytes)| bytes);
+    if input.is_some_and(|bytes| bytes.len() > super::os::application_run::INPUT_BYTES) {
+        return Err(DevelopmentRunError::InputTooLarge);
+    }
+    let mut prepared = prepare_run(registry, authority, fabric, placement, "rebuilt-application", config)?;
+    prepared.clock = clock;
+    prepared.screen = screen;
+    prepared.arguments = arguments;
+    execute_prepared_run(fabric, placement, prepared, config, input, true, true)
 }
 
 /// Bounded ordered transport; takes its own socket authority and never attaches
@@ -669,6 +688,7 @@ fn prepare_run_geometry(registry:&DevelopmentArtifactRegistry,fabric:&mut Fabric
     };
 
     Ok(PreparedRun {
+        arguments: None,
         screen: None,
         clock: None,
         #[cfg(feature = "qemu-kernel")]
@@ -742,6 +762,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
         return Err(DevelopmentRunError::SocketProvisionRejected);
     }
     let PreparedRun {
+        arguments,
         screen,
         clock,
         #[cfg(feature = "qemu-kernel")]
@@ -826,7 +847,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
     }
     let mut input_rounds=0usize;
     let mut bridge=stream.map(socket_stream::Bridge::new);
-    if input.is_some() || bridge.is_some() || outbound || gated || files.is_some() || environment.is_some() || clock.is_some() || screen.is_some() {
+    if input.is_some() || bridge.is_some() || outbound || gated || files.is_some() || environment.is_some() || clock.is_some() || screen.is_some() || arguments.is_some() {
         // One-instruction rounds until ordinary SYS_SPAWN publishes the child.
         // The scheduler captures its process range before running the parent;
         // a newly created child cannot execute in its birth round.
@@ -879,7 +900,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
         } else if gated { true } else {target.is_some_and(|key|match (&mut bridge,input) {
             (Some(b),None)=>b.attach(&mut kernel,key).is_ok(),
             (None,Some(bytes))=>kernel.provision_process_input(key,bytes).is_ok(),
-            (None,None) if clock.is_some() || screen.is_some()=>true,
+            (None,None) if clock.is_some() || screen.is_some() || arguments.is_some()=>true,
             _=>false,
         })};
         // Clock authority is independent of input and filesystem custody.
@@ -893,14 +914,22 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
             if !ready { kernel.finish_process(key.slot, ProcessResult::ProtectionFault); }
             ready
         }));
-        if !attached {
+        let arguments_failed = attached && arguments.is_some_and(|grant| {
+            !target.is_some_and(|key| {
+                let ready = kernel.bind_arguments(key, grant).is_ok();
+                if !ready { kernel.finish_process(key.slot, ProcessResult::ProtectionFault); }
+                ready
+            })
+        });
+        if !attached || arguments_failed {
             kernel.finish_process(0, ProcessResult::ProtectionFault);
             kernel.reclaim_process(0);
             scrub_kernel_dynamic_region(&mut kernel, kernel_phys_base);
             teardown_sealed_transient(&mut kernel.fabric, placement, control_obj);
             teardown_sealed_transient(&mut kernel.fabric, placement, supervisor_obj);
             *fabric = kernel.into_fabric();
-            return Err(if gated {DevelopmentRunError::StoredAdmissionRejected}
+            return Err(if arguments_failed {DevelopmentRunError::ArgumentProvisionRejected}
+                else if gated {DevelopmentRunError::StoredAdmissionRejected}
                 else if bridge.is_some() || outbound {DevelopmentRunError::SocketProvisionRejected}
                 else if environment.is_some() {DevelopmentRunError::EnvironmentProvisionRejected}
                 else{DevelopmentRunError::InputProvisionRejected});

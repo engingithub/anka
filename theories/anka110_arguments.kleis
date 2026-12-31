@@ -1,0 +1,97 @@
+import "anka110_arguments_core.kleis"
+
+example "TC213 arguments live owner" {
+    assert(av_owner(cf_yes(),cf_yes(),cf_u(2),cf_u(2),cf_u(4),cf_u(4)))
+}
+
+example "TC213 arguments missing grant" {
+    assert(¬av_owner(cf_no(),cf_yes(),cf_u(2),cf_u(2),cf_u(4),cf_u(4)))
+}
+
+example "TC213 arguments retired" {
+    assert(¬av_owner(cf_yes(),cf_no(),cf_u(2),cf_u(2),cf_u(4),cf_u(4)))
+}
+
+example "TC213 arguments wrong slot" {
+    assert(¬av_owner(cf_yes(),cf_yes(),cf_u(2),cf_u(3),cf_u(4),cf_u(4)))
+}
+
+example "TC213 arguments stale generation" {
+    assert(¬av_owner(cf_yes(),cf_yes(),cf_u(2),cf_u(2),cf_u(4),cf_u(5)))
+}
+
+example "TC213 arguments exact budgets" {
+    assert(av_budget(cf_u(5),cf_u(17),cf_u(5),cf_u(17),cf_yes()))
+}
+
+example "TC213 arguments empty vector" {
+    assert(¬av_budget(cf_u(0),cf_u(2),cf_u(1),cf_u(2),cf_yes()))
+}
+
+example "TC213 arguments empty program" {
+    assert(¬av_budget(cf_u(1),cf_u(1),cf_u(1),cf_u(1),cf_yes()))
+}
+
+example "TC213 arguments embedded NUL" {
+    assert(¬av_budget(cf_u(2),cf_u(5),cf_u(2),cf_u(5),cf_no()))
+}
+
+example "TC213 arguments count over" {
+    assert(¬av_budget(cf_u(5),cf_u(17),cf_u(4),cf_u(17),cf_yes()))
+}
+
+example "TC213 arguments bytes over" {
+    assert(¬av_budget(cf_u(5),cf_u(17),cf_u(5),cf_u(16),cf_yes()))
+}
+
+example "TC213 arguments length overflow" {
+    assert(¬av_budget(cf_u(1),cf_max(),cf_u(1),cf_max(),cf_yes()))
+}
+
+example "TC213 arguments count" {
+    assert(av_read(cf_yes(),cf_yes(),cf_u(1),cf_u(1),cf_u(0),cf_u(0),cf_u(0)))
+}
+
+example "TC213 arguments length" {
+    assert(av_read(cf_yes(),cf_yes(),cf_u(2),cf_u(2),cf_u(0),cf_u(0),cf_u(0)))
+}
+
+example "TC213 arguments next byte" {
+    assert(av_read(cf_yes(),cf_yes(),cf_u(3),cf_u(3),cf_u(4),cf_u(4),cf_u(0)))
+}
+
+example "TC213 arguments tagged pair" {
+    assert(¬av_read(cf_yes(),cf_no(),cf_u(3),cf_u(3),cf_u(4),cf_u(4),cf_u(0)))
+}
+
+example "TC213 arguments replay" {
+    assert(¬av_read(cf_yes(),cf_yes(),cf_u(3),cf_u(3),cf_u(4),cf_u(3),cf_u(0)))
+}
+
+example "TC213 arguments reserved" {
+    assert(¬av_read(cf_yes(),cf_yes(),cf_u(1),cf_u(1),cf_u(0),cf_u(0),cf_u(1)))
+}
+
+example "TC213 arguments spent" {
+    assert(¬av_read(cf_yes(),cf_yes(),cf_u(4),cf_u(1),cf_u(0),cf_u(0),cf_u(0)))
+}
+
+example "TC213 arguments dispatch" {
+    assert(av_call(cf_yes(),cf_yes(),cf_yes(),cf_u(5),cf_u(5)))
+}
+
+example "TC213 arguments allocation refused" {
+    assert(¬av_call(cf_no(),cf_yes(),cf_yes(),cf_u(5),cf_u(5)))
+}
+
+example "TC213 arguments short transfer" {
+    assert(¬av_call(cf_yes(),cf_no(),cf_yes(),cf_u(5),cf_u(5)))
+}
+
+example "TC213 arguments no sentinel" {
+    assert(¬av_call(cf_yes(),cf_yes(),cf_no(),cf_u(5),cf_u(5)))
+}
+
+example "TC213 arguments wrong count" {
+    assert(¬av_call(cf_yes(),cf_yes(),cf_yes(),cf_u(4),cf_u(5)))
+}

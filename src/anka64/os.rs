@@ -22,6 +22,7 @@ use super::state::*;
 pub(crate) mod typed_socket;
 pub(crate) mod guest_files;
 pub mod clock;
+pub mod arguments;
 pub mod screen;
 mod strings;
 mod structures;
@@ -95,6 +96,8 @@ pub const SYS_GETPID: u64 = 42;
 pub const SYS_TIME: u64 = 43;
 /// TC212 scalar screen transaction. No viewer or input rights.
 pub const SYS_SCREEN: u64 = 44;
+/// TC213 one-shot argument stream, separate from standard input.
+pub const SYS_ARGUMENTS: u64 = 45;
 pub const SYS_MALLOC: u64 = 21;
 pub const SYS_FREE: u64 = 22;
 pub const SYS_READ_BYTES: u64 = 20; // protected R2/R3 destination, R4 capacity
@@ -1135,6 +1138,7 @@ pub struct Kernel {
     guest_directories: Option<guest_directories::Service>,
     environment: Option<(super::scoped_pointers::heap::AllocationOwner, super::scoped_pointers::ScopedPointer)>,
     locale_instances:Vec<locales::Instance>,
+    arguments: Option<arguments::Binding>,
     screen: Option<screen::Binding>,
     stdio_instances:Vec<stdio::Instance>,
     application_entry_binding: Option<application_entry::ApplicationEntry>,
@@ -1202,6 +1206,7 @@ impl Kernel {
             guest_directories: None,
             environment: None,
             locale_instances:Vec::new(),
+            arguments: None,
             screen: None,
             stdio_instances:Vec::new(),
             application_entry_binding: None,
@@ -2001,6 +2006,7 @@ impl Kernel {
         // A native operation may still own external custody. Do not recycle
         // either participant until the exact service settles it.
         if !self.native_reap_ready(key){return;}
+        self.retire_arguments(slot);
         self.retire_screen(slot);
         self.processes[slot].clock = None;
         self.native_on_death(key);
@@ -2059,6 +2065,7 @@ impl Kernel {
         // Terminal result is immutable; a late completion cannot finish a
         // zombie again or act on a reclaimed process.
         if self.processes[slot].state != ProcessState::Running{return;}
+        self.retire_arguments(slot);
         self.retire_screen(slot);
         self.processes[slot].clock = None;
         #[cfg(test)]
@@ -2934,6 +2941,11 @@ impl Kernel {
                 self.finish_process(idx, ProcessResult::ProtectionFault); return;
             };
             match words[R0 as usize] {
+                SYS_ARGUMENTS if kinds[..2].iter().all(Option::is_none) => {
+                    let result = self.argument_request(idx, words[1], words[2], words[3]);
+                    self.processes[idx].core.write_syscall_result(R0 as usize, result);
+                    self.resume_from_trap(idx);
+                }
                 SYS_SCREEN if kinds[..2].iter().all(Option::is_none) => {
                     let result = self.screen_request(idx, words[1], words[2], words[3]);
                     self.processes[idx].core.write_syscall_result(R0 as usize, result);
@@ -5829,6 +5841,38 @@ pub(crate) fn emit_spawn_default(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tc213_arguments_owner_and_retirement() {
+        let (mut kernel, _) = typed_io_fixture(0, 0, SYS_ARGUMENTS);
+        let key = ProcessKey { slot: 0, generation: kernel.processes[0].generation };
+        let grant = || arguments::ArgumentAuthority::provision(&[b"x"], 1, 2).unwrap();
+        assert_eq!(kernel.argument_request(0, 1, 0, 0), u64::MAX);
+        assert!(kernel.bind_arguments(ProcessKey { generation: key.generation ^ 1, ..key }, grant()).is_err());
+        kernel.bind_arguments(key, grant()).unwrap();
+        assert!(kernel.bind_arguments(key, grant()).is_err());
+        assert_eq!(kernel.argument_request(0, 1, 0, 0), 1);
+        // The fixture supplies a tagged R2/R3 pair. Fault drops unread data.
+        kernel.handle_syscall(0);
+        assert_eq!(kernel.processes[0].result, Some(ProcessResult::ProtectionFault));
+        assert!(kernel.arguments.is_none());
+        kernel.reclaim_process(0);
+        let (next, _) = typed_io_test_core(&mut kernel.fabric, AgentId(1), 0x40000, 4, 0, 0, SYS_ARGUMENTS);
+        let fresh = kernel.spawn(next);
+        assert_eq!(fresh.slot, key.slot);
+        assert_ne!(fresh.generation, key.generation);
+        assert!(kernel.bind_arguments(key, grant()).is_err());
+        assert_eq!(kernel.argument_request(fresh.slot, 2, 0, 0), u64::MAX);
+        kernel.bind_arguments(fresh, grant()).unwrap();
+        assert_eq!(kernel.argument_request(fresh.slot, 1, 0, 0), 1);
+        assert_eq!(kernel.argument_request(fresh.slot, 2, 0, 0), 2);
+        assert_eq!(kernel.argument_request(fresh.slot, 3, 0, 0), 120);
+        assert_eq!(kernel.argument_request(fresh.slot, 3, 1, 0), 0);
+        assert!(kernel.bind_arguments(fresh, grant()).is_err());
+        kernel.finish_process(fresh.slot, ProcessResult::Exited(0));
+        assert!(kernel.arguments.is_none());
+        kernel.reclaim_process(fresh.slot);
+    }
 
     #[test]
     fn tc212_screen_owner_and_retirement() {

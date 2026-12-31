@@ -7,6 +7,11 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC213 native checkpoint.** [Argument startup](TC213-arguments.md) clears
+the projected entry rejection. The native diagnostic link succeeds.
+Both machines still require direct builds of chars.c, files.c, rcfile.c,
+text.c and winio.c and integration of the argument issuer with launch.
+
 **TC212 native checkpoint.** [Protected curscr](TC212-curscr.md) resolves
 the last missing projected provider. Both machines still need five direct
 editor builds, an admitted argument-bearing entry and a terminal driver

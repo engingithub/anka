@@ -9,6 +9,7 @@ import sys
 from collections import Counter, defaultdict
 from contextlib import closing
 
+from anka_arguments import PREDEFINE, STARTUP, startup_source
 from anka_nano_catalog import sources, pack
 from anka_nano_command_port import port, main_port
 from anka_nano_target import header, load_profile
@@ -88,6 +89,7 @@ def editor(pp, cc, files, images, records):
     profile = load_profile(ROOT/'config/nano-target.json')
     cfg = header(profile)
     pre = ''.join('#define '+k+' '+v+'\n' for k,v in sorted(profile['predefines'].items())).encode()
+    pre += PREDEFINE
     path = Path(os.getenv('ANKA_NANO_SIGNALS_CONFIG', ROOT/'config/nano-signals.conf'))
     policy = [s for s in path.read_text().splitlines() if s and not s.startswith('#')]
     require(len(policy)==1 and re.fullmatch('work_attempts=[1-9][0-9]*',policy[0]), policy)
@@ -123,6 +125,7 @@ def providers(pp, cc, recipe, files, images, records):
         row = records[name] = dict(kind='provider',mode='target')
         images[name] = attempt(cc,result.output,name,row)
         require(images[name], (name,row))
+    add(STARTUP,expand(pp,{STARTUP:startup_source()},STARTUP,dict(include_directories=[]),b''))
     for path in sorted((ROOT/'userspace/lib').rglob('*.c')):
         name = path.relative_to(ROOT).as_posix()
         add(name,expand(pp,{name:path.read_bytes()},name,dict(include_directories=[]),b''))
@@ -174,11 +177,20 @@ def graph(images,records,expected):
     EntryChecks.setUpClass()
     try:
         ld = EntryChecks('test_output_capacity_and_unresolved_import_fail_before_output')
-        status,_,_,binary = ld.link([images[k] for k in order],3)
+        status,entry,code,binary = ld.link([images[k] for k in order],3)
         lib = ld.linker
         require(lib.anka_link_pprofile()>0, 'protected profile refused')
         print('link status',status,'remaining work',lib.get(131200),'imports',len(imports))
-        require(status==expected and not binary, ('review link result', status))
+        require(status==expected, ('review link result', status))
+        if expected==0:
+            require(0<=entry<code<len(binary), 'invalid projection geometry')
+            print('diagnostic link only',len(binary),sha(binary))
+            # Successful emission reuses type-comparison scratch. Reload
+            # pristine inputs and stop before emission for per-edge checks.
+            stop,_,_,empty = ld.link([images[k] for k in order],3,entry=b'none')
+            require(stop==8 and not empty,'diagnostic group pass')
+        else:
+            require(not binary,'unexpected output on failure')
         check = lib.anka_link_checkgroup
         check.argtypes = [ctypes.c_int64,ctypes.c_int64]
         check.restype = ctypes.c_int64
@@ -204,12 +216,14 @@ def inventory(out):
     ready = sorted(Path(k).stem for k,v in editors.items() if v['mode']=='target')
     require(ready=='browser color cut global help history move nano prompt search utils'.split(),ready)
     require(editors['src/nano.c']['runs']['stage3']['artifact_sha256']==
-            'd01d6f50c387f741047d448f0b24b8f669c88feb0683b07bd0305f7839a149a6','TC212 nano main changed')
+            '70cdf547be79e8d23d79b576c1ebdf16916199b9543ef6183644e6d23a6599cc','TC213 nano main changed')
     strict,_ = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
-    edges,status = graph(images,records,8)
+    edges,status = graph(images,records,0)
     entry = images['src/nano.c']
-    at = symbols(entry)['main']
-    require([word(entry,at+i) for i in (72,112,120)]==[1,1,2], 'review nano main signature')
+    at = symbols(entry)['anka_application_main']
+    require([word(entry,at+i) for i in (72,104,112,120,128,136)]==[1,0,1,2,1,2002], 'nano ABI')
+    require([(e['owner'],e['provider'],e['group_status']) for e in edges
+             if e['symbol']=='anka_application_main']==[(STARTUP,'src/nano.c',0)],'startup binding')
     screen = [(e['owner'],e['provider'],e['group_status'],e['diagnostic'])
               for e in edges if e['symbol']=='curscr']
     require(screen==[('src/winio.c','userspace/lib/curses.c',0,True)],screen)
@@ -280,7 +294,7 @@ def inventory(out):
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='c856e94714859426d8cb33a7a3fad570aa0ece17bfc0139c8f3ab865b5b9832b',
+    require(summary['digest']=='c3ed709ea9be5c4fe04323e31b9a4bd6db7a526ae99baded6d7c10435cee92a8',
             'review changed TC199 edges in inventory.json')
     results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))

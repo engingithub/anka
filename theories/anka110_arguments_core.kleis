@@ -1,0 +1,22 @@
+// TC213. Local admission and startup decisions on checked sizes.
+import "anka110_compiler_foundations_core.kleis"
+
+define av_owner(granted : Bool, live : Bool, slot : BitVec64, caller : BitVec64,
+                generation : BitVec64, current : BitVec64) =
+    granted ∧ live ∧ slot=caller ∧ generation=current
+
+define av_budget(argc : BitVec64, bytes : BitVec64, slots : BitVec64,
+                 capacity : BitVec64, validStrings : Bool) =
+    validStrings ∧ bvult(cf_u(0),argc) ∧ bvult(argc,bytes) ∧
+    ¬bvult(slots,argc) ∧ ¬bvult(capacity,bytes) ∧
+    bvult(argc,bvlshr(cf_max(),cf_u(5))) ∧ ¬bvult(bvlshr(cf_max(),cf_u(1)),bytes)
+
+define av_read(owned : Bool, scalar : Bool, phase : BitVec64, op : BitVec64,
+               nextIndex : BitVec64, index : BitVec64, reserved : BitVec64) =
+    owned ∧ scalar ∧ phase=op ∧ reserved=cf_u(0) ∧
+    (((op=cf_u(1) ∨ op=cf_u(2)) ∧ index=cf_u(0)) ∨
+     (op=cf_u(3) ∧ index=nextIndex))
+
+define av_call(allocated : Bool, complete : Bool, sentinel : Bool,
+               decoded : BitVec64, argc : BitVec64) =
+    allocated ∧ complete ∧ sentinel ∧ decoded=argc ∧ bvult(cf_u(0),argc)
