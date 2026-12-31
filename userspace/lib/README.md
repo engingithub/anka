@@ -8,6 +8,7 @@ interfaces against Anka64's native protected facilities, not against host libc.
 
 | Source | Scope |
 | --- | --- |
+| [mbconv.c](mbconv.c) | [TC205 protected mbstowcs and wctomb](../../docs/TC205-multibyte.md) |
 | [libgen.c](libgen.c) | [TC204 protected basename and dirname](../../docs/TC204-libgen.md) |
 | [fd.c](fd.c) | [TC203 protected access checks](../../docs/TC203-access.md) |
 | [stdio.c](stdio.c) | [TC202 protected getline and caller-owned buffers](../../docs/TC202-getline.md) |

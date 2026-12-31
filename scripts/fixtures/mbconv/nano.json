@@ -1,0 +1,160 @@
+{
+  "archive": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+  "calls": {
+    "mbstowcs": [
+      "src/rcfile.c:1577"
+    ],
+    "wctomb": [
+      "src/winio.c:1492"
+    ]
+  },
+  "checked": [
+    "mbstowcs",
+    "wctomb"
+  ],
+  "config": "c28696523e236f0e965ee703de65e0a21c6b3f2a4536482c84bebaeab055fecb",
+  "context": {
+    "src/nano.c": {
+      "1863": "if (setlocale(LC_ALL, \"\") && strcmp(nl_langinfo(CODESET), \"UTF-8\") == 0)",
+      "1864": "using_utf8 = TRUE;"
+    },
+    "src/rcfile.c": {
+      "1379": "void parse_rcfile(FILE *rcstream, bool just_syntax, bool intros_only)",
+      "1385": "while ((length = getline(&buffer, &size, rcstream)) > 0) {",
+      "1406": "ptr = buffer;",
+      "1570": "argument = ptr;",
+      "1571": "if (*argument == '\"')",
+      "1572": "argument++;",
+      "1573": "parse_argument(ptr);",
+      "1575": "#ifdef ENABLE_UTF8",
+      "1577": "if (using_utf8 && mbstowcs(NULL, argument, 0) == (size_t)-1) {",
+      "1578": "jot_error(N_(\"Argument is not a valid multibyte string\"));",
+      "1579": "continue;",
+      "1685": "free(buffer);"
+    },
+    "src/winio.c": {
+      "1387": "#define INVALID_DIGIT  -77",
+      "1411": "outcome = (unicode < 0x110000) ? unicode : INVALID_DIGIT;",
+      "1438": "int *parse_verbatim_kbinput(WINDOW *frame, size_t *count)",
+      "1455": "yield = nmalloc(6 * sizeof(int));",
+      "1457": "#ifdef ENABLE_UTF8",
+      "1459": "if (using_utf8 && isxdigit(keycode)) {",
+      "1460": "long unicode = assemble_unicode(keycode);",
+      "1461": "char multibyte[MB_CUR_MAX];",
+      "1492": "*count = wctomb(multibyte, unicode);",
+      "1494": "if (*count > MAXCHARLEN)",
+      "1495": "*count = 0;",
+      "1498": "for (size_t i = 0; i < *count; i++)",
+      "1499": "yield[i] = (int)multibyte[i];",
+      "1501": "return yield;",
+      "1541": "input = parse_verbatim_kbinput(frame, count);",
+      "1579": "free(input);"
+    }
+  },
+  "data": {},
+  "guards": {
+    "src/chars.c:152": "#ifdef ENABLE_UTF8",
+    "src/chars.c:164": "#ifdef ENABLE_UTF8",
+    "src/chars.c:252": "#ifdef ENABLE_UTF8",
+    "src/chars.c:26": "#ifdef ENABLE_UTF8",
+    "src/chars.c:316": "#ifdef ENABLE_UTF8",
+    "src/chars.c:35": "#ifdef ENABLE_UTF8",
+    "src/chars.c:360": "#ifdef ENABLE_UTF8",
+    "src/chars.c:411": "#ifdef ENABLE_UTF8",
+    "src/chars.c:463": "#ifdef ENABLE_UTF8",
+    "src/chars.c:51": "#ifdef ENABLE_UTF8",
+    "src/chars.c:526": "#ifdef ENABLE_UTF8",
+    "src/chars.c:556": "#ifdef ENABLE_UTF8",
+    "src/chars.c:66": "#ifdef ENABLE_UTF8",
+    "src/chars.c:84": "#ifdef ENABLE_UTF8",
+    "src/chars.c:96": "#ifdef ENABLE_UTF8",
+    "src/cut.c:128": "#ifdef ENABLE_UTF8",
+    "src/definitions.h:133": "#ifdef ENABLE_UTF8",
+    "src/global.c:1386": "#ifdef ENABLE_UTF8",
+    "src/global.c:1416": "#ifdef ENABLE_UTF8",
+    "src/global.c:1439": "#ifdef ENABLE_UTF8",
+    "src/global.c:1525": "#ifdef ENABLE_UTF8",
+    "src/move.c:357": "#ifdef ENABLE_UTF8",
+    "src/move.c:407": "#ifdef ENABLE_UTF8",
+    "src/move.c:416": "#ifdef ENABLE_UTF8",
+    "src/move.c:653": "#ifdef ENABLE_UTF8",
+    "src/move.c:673": "#ifdef ENABLE_UTF8",
+    "src/nano.c:1860": "#ifdef ENABLE_UTF8",
+    "src/nano.c:2383": "#ifdef ENABLE_UTF8",
+    "src/nano.c:2715": "#if defined(ENABLE_UTF8) && !defined(NANO_TINY)",
+    "src/nano.c:32": "#ifdef ENABLE_UTF8",
+    "src/nano.c:784": "#ifdef ENABLE_UTF8",
+    "src/prompt.c:115": "#ifdef ENABLE_UTF8",
+    "src/prompt.c:127": "#ifdef ENABLE_UTF8",
+    "src/prompt.c:153": "#ifdef ENABLE_UTF8",
+    "src/prompt.c:55": "#ifdef ENABLE_UTF8",
+    "src/prompt.c:735": "#ifdef ENABLE_UTF8",
+    "src/prompt.c:87": "#ifdef ENABLE_UTF8",
+    "src/prompt.c:94": "#ifdef ENABLE_UTF8",
+    "src/prototypes.h:220": "#ifdef ENABLE_UTF8",
+    "src/rcfile.c:1575": "#ifdef ENABLE_UTF8",
+    "src/winio.c:1094": "#ifdef ENABLE_UTF8",
+    "src/winio.c:1386": "#ifdef ENABLE_UTF8",
+    "src/winio.c:1457": "#ifdef ENABLE_UTF8",
+    "src/winio.c:1819": "#ifdef ENABLE_UTF8",
+    "src/winio.c:1834": "#ifdef ENABLE_UTF8",
+    "src/winio.c:1893": "#ifdef ENABLE_UTF8",
+    "src/winio.c:1939": "#ifdef ENABLE_UTF8",
+    "src/winio.c:2232": "#ifdef ENABLE_UTF8",
+    "src/winio.c:2241": "#ifdef ENABLE_UTF8",
+    "src/winio.c:2252": "#ifdef ENABLE_UTF8",
+    "src/winio.c:30": "#ifdef ENABLE_UTF8"
+  },
+  "inactive": {},
+  "members": {
+    "src/browser.c": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b",
+    "src/chars.c": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730",
+    "src/color.c": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a",
+    "src/cut.c": "995700e56931087015afc65c533b24037cc422808a035c2e5118a3fb3e200c13",
+    "src/definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+    "src/files.c": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd",
+    "src/global.c": "198bd507cbc8bc4374be4219d39cb1261c881cfee7652872981311bc40b12b74",
+    "src/help.c": "08e21020bc2bf876cf4caad08af69c948700de0f1c57f0f09649a0b782cbfe67",
+    "src/history.c": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5",
+    "src/move.c": "8a884cd3449a05d51b4b30df4c3ebff154c8d3075cf3ff5ec9cb17791048cd6a",
+    "src/nano.c": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783",
+    "src/prompt.c": "734674c4706a2047f66d92084748b3ca8e0613eaf08d1682bbaac86cad90f26d",
+    "src/prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+    "src/rcfile.c": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18",
+    "src/search.c": "30df8520afea9c4a084904fe8cd76031a74f3e7c281ab4873f169b6b58d00535",
+    "src/text.c": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38",
+    "src/utils.c": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55",
+    "src/winio.c": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8"
+  },
+  "switches": {
+    "ANKA_NANO_CONFIGURATION_AUDIT": "1",
+    "A_ITALIC": "1024",
+    "HAVE_CONFIG_H": "1",
+    "KEY_EOL": "269",
+    "KEY_RESIZE": "276",
+    "KEY_SDOWN": "281",
+    "KEY_SEND": "282",
+    "KEY_SF": "283",
+    "KEY_SHOME": "284",
+    "KEY_SNEXT": "287",
+    "KEY_SPREVIOUS": "288",
+    "KEY_SR": "289",
+    "KEY_SUP": "292",
+    "NCURSES_MOUSE_VERSION": "2",
+    "SIGWINCH": "2"
+  },
+  "usage": {
+    "mbstowcs": {
+      "destination": "NULL, count only, limit zero",
+      "failure": "On (size_t)-1 report an invalid argument and continue",
+      "guard": "ENABLE_UTF8 and using_utf8",
+      "source": "Borrowed NUL-terminated argument in the getline buffer"
+    },
+    "wctomb": {
+      "destination": "Automatic char[MB_CUR_MAX], copied into six allocated ints",
+      "failure": "-1 converts to size_t above MAXCHARLEN (4), clearing count before copy",
+      "guard": "ENABLE_UTF8 and using_utf8 and isxdigit(keycode)",
+      "source": "Assembled long unicode, including INVALID_DIGIT (-77)"
+    }
+  }
+}

@@ -6,8 +6,10 @@ supersedes the regex experiment and folding workaround.
 **TC198 was a major self-hosting milestone.** On the reported laptop run,
 both protected guest compiler paths produced the same 1,349,016-byte
 object for the complete ported nano.c. The test took 10,689.91 seconds.
-ABI2 used ten growth retries. TC199 checks the same object digest in
-the [TC198 receipt](TC198-nano-main.md#resource-evidence).
+ABI2 used ten growth retries. The original TC199 run checked the digest in
+the [TC198 receipt](TC198-nano-main.md#resource-evidence). The current
+[TC205 checkpoint](TC205-multibyte.md) pins the paired native object after
+the stdlib declarations changed anonymous type names.
 
 ## What compiles on main 46cdc16
 

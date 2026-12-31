@@ -7,6 +7,11 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC205 native checkpoint.** [Protected multibyte conversion](TC205-multibyte.md)
+resolves mbstowcs in rcfile.c and wctomb in winio.c. Ten projected
+references remain across eight symbols. Both units still use diagnostic
+overlays. The winio.c variable-length array remains a direct build blocker.
+
 **TC204 native checkpoint.** [Protected pathname components](TC204-libgen.md)
 resolve basename and dirname on both targets. The next missing files.c
 header is sys/wait.h. Twelve projected references to ten symbols remain.

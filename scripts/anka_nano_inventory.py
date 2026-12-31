@@ -206,10 +206,21 @@ def inventory(out):
     ready = sorted(Path(k).stem for k,v in editors.items() if v['mode']=='target')
     require(ready=='color cut global help history move nano prompt utils'.split(),ready)
     require(editors['src/nano.c']['runs']['stage3']['artifact_sha256']==
-            'f0aff9bec0036ebd9a7d6c873f3a87fa0ed67bbd01e250b0bbeb1f94f1351f4d','TC202 nano main changed')
+            'c08da015c77e8b5c0630cff8fa35146bf82207ef642475249d1781960d445b50','TC205 nano main changed')
     strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
     edges = graph(images,records,4)
     dump(out/'inventory.json',dict(modules=records,edges=edges,target_only=strict))
+    conversion = 'userspace/lib/mbconv.c'
+    codec = 'userspace/lib/multibyte.c'
+    related = sorted((e['owner'],e['symbol'],e['provider'],e['group_status'])
+                     for e in edges if e['symbol'] in ('mbstowcs','wctomb')
+                     or e['owner']==conversion)
+    require(related==sorted([
+        ('src/rcfile.c','mbstowcs',conversion,0),
+        ('src/winio.c','wctomb',conversion,0),
+        (conversion,'mbsrtowcs',codec,0),
+        (conversion,'wcrtomb',codec,0),
+    ]),related)
     parts = [e for e in edges if e['symbol'] in ('basename','dirname')]
     require(sorted(e['symbol'] for e in parts)==['basename','dirname'] and
             all(e['owner']=='src/files.c' and e['provider']=='userspace/lib/libgen.c'
@@ -243,7 +254,7 @@ def inventory(out):
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='ddae420d5fdbb581f68aaa357b2da0b095513ce41b80aa639a19f8bf4cb94d62',
+    require(summary['digest']=='0ad39c0435df7d4cbfe3967f2d5dff7cb6bb0b827ee26ffe4ab2e47a57fdc0bb',
             'review changed TC199 edges in inventory.json')
     results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))
