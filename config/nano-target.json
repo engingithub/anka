@@ -123,6 +123,7 @@
     "external_tools": "Formatter/linter/speller remain requested. Authorized process launch, pipes, completion and tool artifacts remain unresolved.",
     "libmagic": "Explicitly disabled in the agreed baseline."
   },
+  "regex_defines": {"NANO_REG_EXTENDED": "REG_EXTENDED"},
   "path_configuration": {
     "SYSCONFDIR": null,
     "LOCALEDIR": "anka:/locale",

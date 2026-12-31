@@ -579,6 +579,8 @@ mod callback_storage_tests;
 mod callable_conditional_tests;
 #[cfg(test)]
 mod array_bounds_tests;
+#[cfg(test)]
+mod nano_main_tests;
 
 #[cfg(test)]
 mod command_identity_tests;

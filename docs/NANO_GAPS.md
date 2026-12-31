@@ -7,6 +7,12 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC198 compilation checkpoint.** The [ported nano.c](TC198-nano-main.md)
+now emits identical relocatable objects from both native AnkaCC paths.
+The bundled provider selects REG_EXTENDED and the port explicitly returns
+zero after the editor loop. Protected guest compilation, import resolution,
+argument startup and interactive execution require separate evidence.
+
 **TC197 diagnostic checkpoint.** Both producers now fold the
 [sizeof array bounds](TC197-array-bounds.md) for both machines. On the
 cumulative command port, help.c emits matching objects and nano.c reaches

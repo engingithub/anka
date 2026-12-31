@@ -43,6 +43,27 @@ def port(files, attempts):
     return result
 
 
+def main_port(variant):
+    """TC198. Spell out the implicit result of reaching the end of C main."""
+    name = 'src/nano.c'
+    source = variant[name]
+    tail = b'\t\tprocess_a_keystroke();\n\t}\n}\n'
+    require(source.endswith(tail) and source.count(b'int main(int argc, char **argv)') == 1,
+            'review nano main epilogue')
+    return {**variant, name: source[:-2] + b'\treturn 0;\n}\n'}
+
+
+def main_limits():
+    from anka_regex_audit import value_file
+    selected = limits()
+    # The cumulative nano audit now emits a full module. Preserve explicit
+    # audit overrides, even when their arena is too small.
+    if not any(k in os.environ for k in ('ANKA_REGEX_AUDIT_CONFIG','ANKA_REGEX_AUDIT_COMPILER_OUTPUT_BYTES')):
+        selected['compiler_output_bytes'] = value_file(
+            ROOT/'docs/pp136-workspace/nano-main-compiler-run.conf')['application_output_bytes']
+    return selected
+
+
 def audit(out):
     lock = json.loads((ROOT/'third_party/dependencies.lock.json').read_bytes())
     package = lock['packages']['gnu-regex']
@@ -54,12 +75,12 @@ def audit(out):
     archive = ROOT/'third_party/distfiles'/pin['archive']
     if not archive.exists():
         archive = Path.home()/'Downloads'/pin['archive']
-    selected = limits()
+    selected = main_limits()
     files = read_archive(Path(os.environ.get('ANKA_NANO_ARCHIVE',archive)).expanduser(),pin,selected)
     policy = Path(os.environ.get('ANKA_NANO_SIGNALS_CONFIG',ROOT/'config/nano-signals.conf'))
     settings = [s for s in policy.read_text().splitlines() if s and not s.startswith('#')]
     require(len(settings)==1 and re.fullmatch(r'work_attempts=[1-9][0-9]*',settings[0]),'signal policy')
-    variant = port(files,int(settings[0].split('=')[1]))
+    variant = main_port(port(files,int(settings[0].split('=')[1])))
     profile = load_profile(ROOT/'config/nano-target.json')
     pre = ''.join('#define '+k+' '+v+'\n' for k,v in sorted(profile['predefines'].items())).encode()
     origin = runpy.run_path(str(ROOT/'scripts/audit-anka110-regex.py'))['compiler_sites']
@@ -89,8 +110,8 @@ def audit(out):
                     pos = item.get('origin') or {}
                     print(name,key,item['status'],pos.get('physical_site'))
                     require(item['category']!='resource',name)
-                    if unit=='nano' and item['status']:
-                        require(pos.get('member')==name and pos['physical_line']>1666,'nano identity')
+                    if unit=='nano':
+                        require(item['status']==0 and item['artifact_bytes']>0 and item['at_end_of_input'],item)
                 if unit=='prompt':
                     require(rows['stage3']['status']==0 and rows['stage3']['artifact_bytes']>0,'prompt object')
                 for field in ('status','cursor','artifact_sha256'):

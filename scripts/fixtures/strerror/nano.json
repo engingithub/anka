@@ -259,7 +259,7 @@
     "warn",
     "warnx"
   ],
-  "config": "0f8d406a1b10ecff187d0d25aea9a4a57b809bfd347098f27323900671772357",
+  "config": "113f47671fdd7a62f9fa427d9dbfe9ac8dc0555564f91729c01e21152b7bf0ec",
   "consumers": {
     "src/browser.c:404": "statusline",
     "src/browser.c:617": "statusline",

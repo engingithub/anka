@@ -91,7 +91,9 @@ wrong_tiny_mode
         self.assertIn(b'#define SIZEOF_LONG 8', header(self.profile))
 
     def test_changed_scope_or_unverified_header_is_rejected(self):
-        for group, name, value in [('feature_defines', 'ENABLE_UTF8', '0'),
+        for group, name, value in [('regex_defines','NANO_REG_EXTENDED','REG_EXTENDED | REG_ENHANCED'),
+                                   ('identity_defines','NANO_REG_EXTENDED','1'),
+                                   ('feature_defines', 'ENABLE_UTF8', '0'),
                                    ('available_header_defines', 'HAVE_NCURSES_H', 'userspace/include/ncurses.h')]:
             p = copy.deepcopy(self.profile)
             p[group][name] = value
