@@ -36,6 +36,19 @@ impl Kernel {
                     2 if w[1]==1=>u64::from(core.string_byte(&mut self.fabric,p,None).map_err(|_|())?),
                     3 if w[1]<=255=>{core.string_byte(&mut self.fabric,p,Some(w[1] as u8)).map_err(|_|())?;0},
                     4 if w[1]==16=>{core.string_state_slot(&self.fabric,p).map_err(|_|())?;0},
+                    // TC206. Classify a single readable, writable slot for
+                    // dispatch only. No payload or token crosses this call.
+                    // All subsequent typed and byte accesses reauthenticate.
+                    6 if w[1]==16=>{
+                        let src=core.syscall_read_span(&self.fabric,p,16).map_err(|_|())?;
+                        let dst=core.syscall_write_span(&self.fabric,p,16).map_err(|_|())?;
+                        if src!=dst {return Err(());}
+                        if core.string_span(&self.fabric,p,16,false).is_ok() {0}
+                        else {
+                            core.string_state_slot(&self.fabric,p).map_err(|_|())?;
+                            1
+                        }
+                    },
                     5 if w[1]==0=>{
                         core.string_span(&self.fabric,p,0,false).map_err(|_|())?;
                         u64::from(core.is_literal_start(p))

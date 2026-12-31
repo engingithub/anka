@@ -27,8 +27,11 @@ of ten missing symbols.
 
 [TC205](TC205-multibyte.md) supplies mbstowcs and wctomb using TC142.
 The native projection resolves 1,698 of 1,708 imports with no ABI conflicts.
-Nine of sixteen units build directly. Next investigate qsort and protected
-comparator calls in browser.c and files.c. Eight symbols remain missing.
+Nine of sixteen units build directly. Eight symbols remained missing.
+
+[TC206](TC206-qsort.md) resolves both qsort calls in the native projection.
+The graph has 1,700 compatible imports out of 1,708 and no ABI conflicts.
+Seven symbols remain missing. Browser now reaches realpath.
 
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.

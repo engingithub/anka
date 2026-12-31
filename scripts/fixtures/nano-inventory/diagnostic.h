@@ -1,5 +1,4 @@
 /* TC199 diagnostic declarations only. Never include in a target build. */
-void qsort(void *base,size_t n,size_t size,int (*cmp)(const void *,const void *));
 char *realpath(const char *,char *);
 int strncasecmp(const char *,const char *,size_t);
 char *strcasestr(const char *,const char *);

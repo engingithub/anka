@@ -1,0 +1,14 @@
+// TC206. Local decision checks, with authentication supplied by Fabric.
+import "anka110_compiler_foundations_core.kleis"
+
+define qs_extent(n : BitVec64, w : BitVec64) =
+    bvult(n,cf_u(2)) ∨ (w≠cf_u(0) ∧ bvule(n,bvudiv(cf_u(9223372036854775807),w)))
+define qs_child(i : BitVec64, n : BitVec64, greater : Bool) =
+    let left = bvadd(bvadd(i,i),cf_u(1)) in
+    let right = bvadd(left,cf_u(1)) in
+    if bvuge(i,bvudiv(n,cf_u(2))) then n
+    else if bvult(right,n) ∧ greater then right else left
+// 0 rejection, 1 byte swap, 2 typed pointer swap.
+define qs_path(rw : Bool, plain : Bool, w : BitVec64, typed : Bool) =
+    if ¬rw then cf_u(0) else if plain then cf_u(1)
+    else if w=cf_u(16) ∧ typed then cf_u(2) else cf_u(0)

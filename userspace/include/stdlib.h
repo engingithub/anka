@@ -14,3 +14,5 @@ int atoi(const char *text);
 /* Canonical size_t and wchar_t spellings without extra header dependencies. */
 unsigned long mbstowcs(int *out, const char *src, unsigned long n);
 int wctomb(char *out, int value);
+void qsort(void *base, unsigned long count, unsigned long width,
+           int (*compare)(const void *, const void *));

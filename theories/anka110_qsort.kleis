@@ -1,0 +1,57 @@
+import "anka110_qsort_core.kleis"
+
+example "TC206 qsort empty" {
+    assert(qs_extent(cf_u(0),cf_u(0)))
+}
+
+example "TC206 qsort zero width" {
+    assert(¬qs_extent(cf_u(2),cf_u(0)))
+}
+
+example "TC206 qsort last full slot" {
+    assert(qs_extent(cf_u(576460752303423487),cf_u(16)))
+}
+
+example "TC206 qsort signed overflow" {
+    assert(¬qs_extent(cf_u(576460752303423488),cf_u(16)))
+}
+
+example "TC206 qsort unsigned overflow" {
+    assert(¬qs_extent(cf_max(),cf_u(8)))
+}
+
+example "TC206 qsort only left" {
+    assert(qs_child(cf_u(1),cf_u(4),cf_yes())=cf_u(3))
+}
+
+example "TC206 qsort larger right" {
+    assert(qs_child(cf_u(1),cf_u(5),cf_yes())=cf_u(4))
+}
+
+example "TC206 qsort left wins tie" {
+    assert(qs_child(cf_u(0),cf_u(3),cf_no())=cf_u(1))
+}
+
+example "TC206 qsort leaf sentinel" {
+    assert(qs_child(cf_u(2),cf_u(5),cf_no())=cf_u(5))
+}
+
+example "TC206 qsort read only" {
+    assert(qs_path(cf_no(),cf_yes(),cf_u(1),cf_no())=cf_u(0))
+}
+
+example "TC206 qsort plain sixteen" {
+    assert(qs_path(cf_yes(),cf_yes(),cf_u(16),cf_no())=cf_u(1))
+}
+
+example "TC206 qsort typed slot" {
+    assert(qs_path(cf_yes(),cf_no(),cf_u(16),cf_yes())=cf_u(2))
+}
+
+example "TC206 qsort partial slot" {
+    assert(qs_path(cf_yes(),cf_no(),cf_u(8),cf_yes())=cf_u(0))
+}
+
+example "TC206 qsort stale slot" {
+    assert(qs_path(cf_yes(),cf_no(),cf_u(16),cf_no())=cf_u(0))
+}

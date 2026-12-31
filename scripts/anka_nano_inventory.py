@@ -206,10 +206,14 @@ def inventory(out):
     ready = sorted(Path(k).stem for k,v in editors.items() if v['mode']=='target')
     require(ready=='color cut global help history move nano prompt utils'.split(),ready)
     require(editors['src/nano.c']['runs']['stage3']['artifact_sha256']==
-            'c08da015c77e8b5c0630cff8fa35146bf82207ef642475249d1781960d445b50','TC205 nano main changed')
+            'd5f937e7b91953882222b516a7ee3c426a2cec9ecb321ecdbdb150716559a9a3','TC206 nano main changed')
     strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
     edges = graph(images,records,4)
     dump(out/'inventory.json',dict(modules=records,edges=edges,target_only=strict))
+    sorts = sorted((e['owner'], e['provider'], e['group_status'])
+                   for e in edges if e['symbol']=='qsort')
+    require(sorts==[(owner,'userspace/lib/qsort.c',0)
+                    for owner in ('src/browser.c','src/files.c')],sorts)
     conversion = 'userspace/lib/mbconv.c'
     codec = 'userspace/lib/multibyte.c'
     related = sorted((e['owner'],e['symbol'],e['provider'],e['group_status'])
@@ -254,7 +258,7 @@ def inventory(out):
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='0ad39c0435df7d4cbfe3967f2d5dff7cb6bb0b827ee26ffe4ab2e47a57fdc0bb',
+    require(summary['digest']=='0b96f728aeb721e1ddb2ca8234b0ebe25b4557c0bf3b814dc33d797fdcc642ff',
             'review changed TC199 edges in inventory.json')
     results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))

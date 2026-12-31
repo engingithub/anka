@@ -629,6 +629,8 @@ mod access_tests;
 mod libgen_tests;
 #[cfg(test)]
 mod mbconv_tests;
+#[cfg(test)]
+mod qsort_tests;
 
 #[cfg(test)]
 mod getenv_tests;

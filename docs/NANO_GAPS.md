@@ -7,6 +7,10 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC206 native checkpoint.** [Protected qsort](TC206-qsort.md) resolves
+both projected imports. Browser still needs realpath and files still needs
+sys/wait.h. Nine editor units build directly.
+
 **TC205 native checkpoint.** [Protected multibyte conversion](TC205-multibyte.md)
 resolves mbstowcs in rcfile.c and wctomb in winio.c. Ten projected
 references remain across eight symbols. Both units still use diagnostic
