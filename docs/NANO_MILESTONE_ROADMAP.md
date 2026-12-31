@@ -6,6 +6,10 @@ Keep the pinned GNU builds moving while bringing up the guest kernel,
 terminal and storage on both machines. The dated records below describe
 earlier checkpoints. They do not establish delivery on either target.
 
+**Compiler milestone.** TC198 produced byte-identical nano.c objects
+through both protected guest compilers. The [TC199 inventory](TC199-nano-inventory.md)
+tracks the remaining units, ABI conflicts and missing providers.
+
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.
 Keep the external baseline outside the nano acceptance criteria. Prioritize
