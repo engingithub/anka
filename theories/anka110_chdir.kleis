@@ -1,0 +1,73 @@
+import "anka110_chdir_core.kleis"
+
+example "TC208 chdir absolute" {
+    assert(wd_origin(cf_yes(),cf_u(7),cf_u(9))=cf_u(7))
+}
+
+example "TC208 chdir relative" {
+    assert(wd_origin(cf_no(),cf_u(7),cf_u(9))=cf_u(9))
+}
+
+example "TC208 chdir same parent" {
+    assert(wd_edge(cf_yes(),cf_yes(),cf_yes(),cf_u(7),cf_u(7)))
+}
+
+example "TC208 chdir moved" {
+    assert(¬wd_edge(cf_yes(),cf_yes(),cf_yes(),cf_u(7),cf_u(8)))
+}
+
+example "TC208 chdir removed" {
+    assert(¬wd_edge(cf_no(),cf_yes(),cf_yes(),cf_u(7),cf_u(7)))
+}
+
+example "TC208 chdir search denied" {
+    assert(¬wd_edge(cf_yes(),cf_no(),cf_yes(),cf_u(7),cf_u(7)))
+}
+
+example "TC208 chdir regular file" {
+    assert(¬wd_edge(cf_yes(),cf_yes(),cf_no(),cf_u(7),cf_u(7)))
+}
+
+example "TC208 chdir unsettled" {
+    assert(¬wd_admit(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC208 chdir revision changed" {
+    assert(¬wd_admit(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC208 chdir capacity" {
+    assert(¬wd_admit(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC208 chdir token failure" {
+    assert(¬wd_admit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC208 chdir successful replacement" {
+    assert(wd_commit(cf_u(5),cf_u(9),wd_admit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=cf_u(9))
+}
+
+example "TC208 chdir preserve on rejection" {
+    assert(wd_commit(cf_u(5),cf_u(9),wd_admit(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=cf_u(5))
+}
+
+example "TC208 chdir full slot table" {
+    assert(¬wd_room(cf_no(),cf_u(4),cf_u(4)))
+}
+
+example "TC208 chdir reuse slot" {
+    assert(wd_room(cf_yes(),cf_u(4),cf_u(4)))
+}
+
+example "TC208 chdir short output" {
+    assert(¬wd_prefix(cf_u(5),cf_u(4),cf_yes()))
+}
+
+example "TC208 chdir tagged output" {
+    assert(¬wd_prefix(cf_u(5),cf_u(5),cf_no()))
+}
+
+example "TC208 chdir exact plain output" {
+    assert(wd_prefix(cf_u(5),cf_u(5),cf_yes()))
+}

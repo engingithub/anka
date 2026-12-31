@@ -20,7 +20,7 @@ fn machine()->(Kernel,ProcessKey,Temp,Arc<AtomicBool>){
  let actor=dr::Actor{caller:ordinary_file::Caller{owner:key.slot as u64+1,incarnation:key.generation as u64+1},executor:owner.context,execution:key.generation as u64+1};
  let cap=binding.store.root(dr::ALL,actor,&mut binding.evidence).unwrap();let pointer=k.fabric.scoped_pointers.issue_opaque(owner).unwrap();
  let storage=k.fabric.scoped_pointers.reserve_host_storage(account,65536,k.fabric.scoped_pointers.revision()).unwrap();
- k.guest_directories=Some(Service{owner,actor,binding,slots:vec![Slot::new(pointer,Resource::Scope(Arc::new(cap)))],root:pointer,buffer:vec![0;4096],storage,reply:Reply::empty(),staged:None,target:None,expected:None,staged_path:None,adapter_work:100000,uncertain:None,file_uncertain:None});
+ k.guest_directories=Some(Service{owner,actor,binding,slots:vec![Slot::new(pointer,Resource::Scope(Arc::new(cap)))],root:pointer,cwd:pointer,buffer:vec![0;4096],storage,reply:Reply::empty(),staged:None,target:None,expected:None,staged_path:None,adapter_work:100000,uncertain:None,file_uncertain:None});
  (k,key,tmp,allowed)
 }
 fn trap(k:&mut Kernel,key:ProcessKey,n:u64,op:u64,h:Option<ScopedPointer>,b:Option<ScopedPointer>,count:u64) {
@@ -261,4 +261,131 @@ fn create_file(k:&mut Kernel,key:ProcessKey,root:ScopedPointer,b:ScopedPointer)-
     seed(&mut k,key,b,b"/\0");
     assert_eq!(call(&mut k,key,27,24,Some(root),Some(b),2),fm::BYTES as u64);
     let r=meta_bytes(&mut k,key,b);assert_eq!((meta_word(&r,11),meta_word(&r,14)),(0,0));
+}
+
+#[test]
+fn tc208_cwd_rechecks_evidence_and_retires_only_after_commit() {
+    let (mut k,key,_temp,allowed)=machine();
+    let root=reference(&mut k,key,0,None).unwrap();
+    let b=allocate(&mut k,key,256);
+    seed(&mut k,key,b,b"a\0");
+    mkdir(&mut k,key,root,b);
+    assert_eq!(call(&mut k,key,27,40,Some(root),Some(b),2),0);
+    let cwd=reference(&mut k,key,40,None).unwrap();
+    assert_ne!(cwd,root);
+    assert_eq!(call(&mut k,key,27,3,Some(cwd),None,0),u64::MAX);
+    assert_eq!(call(&mut k,key,27,41,Some(cwd),None,0),3);
+    assert_eq!(call(&mut k,key,27,41,Some(cwd),Some(b),2),u64::MAX);
+    assert_eq!(call(&mut k,key,27,41,Some(cwd),Some(b),3),3);
+    let c=&k.processes[key.slot].core;
+    let mut bytes=[0;3];
+    k.fabric.read_heap_bytes(c.heap_owner().unwrap(),c.agent,b,&mut bytes).unwrap();
+    assert_eq!(&bytes,b"/a\0");
+    allowed.store(false,Ordering::SeqCst);
+    assert!(reference(&mut k,key,40,None).is_none());
+    assert_eq!(call(&mut k,key,27,40,Some(root),Some(b),3),u64::MAX);
+    assert_eq!(k.guest_directories.as_ref().unwrap().cwd,cwd);
+    allowed.store(true,Ordering::SeqCst);
+    assert_eq!(reference(&mut k,key,40,None),Some(cwd));
+    seed(&mut k,key,b,b"/\0");
+    assert_eq!(call(&mut k,key,27,40,Some(root),Some(b),2),0);
+    assert!(k.fabric.scoped_pointers.opaque_owner(cwd).is_none());
+    assert_eq!(reference(&mut k,key,40,None),Some(root));
+    assert_eq!(k.guest_directories.as_ref().unwrap().slots.len(),1);
+}
+
+#[test]
+fn tc208_cwd_follows_identity_across_rename_and_refuses_reparenting() {
+    let (mut k,key,_temp,_allowed)=machine();
+    let root=reference(&mut k,key,0,None).unwrap();
+    let b=allocate(&mut k,key,256);
+    seed(&mut k,key,b,b"b");mkdir(&mut k,key,root,b);
+    seed(&mut k,key,b,b"a\0");mkdir(&mut k,key,root,b);
+    assert_eq!(call(&mut k,key,27,40,Some(root),Some(b),2),0);
+    let cwd=reference(&mut k,key,40,None).unwrap();
+    assert_eq!(reference(&mut k,key,11,Some(root)),Some(root));
+    seed(&mut k,key,b,b"a\0z");
+    assert_eq!(call(&mut k,key,27,19,Some(root),None,0),0);
+    assert_eq!(call(&mut k,key,27,15,Some(root),Some(b),3),0);
+    assert_eq!(call(&mut k,key,27,41,Some(cwd),Some(b),3),3);
+    let c=&k.processes[key.slot].core;
+    let mut bytes=[0;3];
+    k.fabric.read_heap_bytes(c.heap_owner().unwrap(),c.agent,b,&mut bytes).unwrap();
+    assert_eq!(&bytes,b"/z\0");
+    seed(&mut k,key,b,b"b");
+    assert_eq!(call(&mut k,key,27,10,Some(root),Some(b),1),0);
+    let other=reference(&mut k,key,10,Some(root)).unwrap();
+    assert_eq!(reference(&mut k,key,11,Some(other)),Some(other));
+    seed(&mut k,key,b,b"z\0z");
+    assert_eq!(call(&mut k,key,27,19,Some(root),None,0),0);
+    assert_eq!(call(&mut k,key,27,15,Some(root),Some(b),3),0);
+    mkdir(&mut k,key,root,b);
+    assert!(reference(&mut k,key,40,None).is_none());
+    assert_eq!(k.guest_directories.as_ref().unwrap().cwd,cwd);
+    seed(&mut k,key,b,b"/\0");
+    assert_eq!(call(&mut k,key,27,40,Some(root),Some(b),2),0);
+    assert_eq!(reference(&mut k,key,40,None),Some(root));
+}
+
+#[test]
+fn tc208_cwd_quota_and_invalid_buffers_leave_binding_unchanged() {
+    let (mut k,key,_temp,_allowed)=machine();
+    let root=reference(&mut k,key,0,None).unwrap();
+    let b=allocate(&mut k,key,256);
+    seed(&mut k,key,b,b"a\0");mkdir(&mut k,key,root,b);
+    k.guest_directories.as_mut().unwrap().binding.adapters.paths=1;
+    assert_eq!(call(&mut k,key,27,20,Some(root),Some(b),2),0);
+    let held=reference(&mut k,key,20,Some(root)).unwrap();
+    assert_eq!(call(&mut k,key,27,40,Some(root),Some(b),2),u64::MAX);
+    assert_eq!(reference(&mut k,key,40,None),Some(root));
+    assert_eq!(call(&mut k,key,27,3,Some(held),None,0),0);
+    for _ in 0..4 {
+        assert_eq!(call(&mut k,key,27,40,Some(root),Some(b),2),0);
+        assert_eq!(k.guest_directories.as_ref().unwrap().slots.len(),2);
+    }
+    let cwd=reference(&mut k,key,40,None).unwrap();
+    let c=&k.processes[key.slot].core;
+    let owner=c.heap_owner().unwrap();
+    k.fabric.store_heap_pointer_cell(owner,c.agent,b,Some(root)).unwrap();
+    assert_eq!(call(&mut k,key,27,40,Some(root),Some(b),2),u64::MAX);
+    assert_eq!(call(&mut k,key,27,41,Some(cwd),Some(b),3),u64::MAX);
+    let agent=k.processes[key.slot].core.agent;
+    assert_eq!(k.fabric.load_heap_pointer_cell(owner,agent,b).unwrap(),Some(root));
+    seed(&mut k,key,b,b"/\0");
+    k.guest_directories.as_mut().unwrap().adapter_work=0;
+    assert_eq!(call(&mut k,key,27,40,Some(root),Some(b),2),u64::MAX);
+    assert_eq!(k.guest_directories.as_ref().unwrap().cwd,cwd);
+}
+
+#[test]
+fn tc208_cwd_nested_delegation_hides_ancestors_and_siblings() {
+    let (mut k,key,_temp,_allowed)=machine();
+    let root=reference(&mut k,key,0,None).unwrap();
+    let b=allocate(&mut k,key,256);
+    seed(&mut k,key,b,b"x");mkdir(&mut k,key,root,b);
+    seed(&mut k,key,b,b"a");mkdir(&mut k,key,root,b);
+    // As in bind_guest_directories, retain only the supplied subtree.
+    {
+        let s=k.guest_directories.as_mut().unwrap();
+        let Resource::Scope(top)=&s.slots[0].resource else { panic!() };
+        let child=s.binding.store.descend(top,b"a",s.binding.rights,s.actor,&mut s.binding.evidence).unwrap();
+        s.slots[0].resource=Resource::Scope(Arc::new(child));
+    }
+    seed(&mut k,key,b,b"d\0");mkdir(&mut k,key,root,b);
+    assert_eq!(call(&mut k,key,27,40,Some(root),Some(b),2),0);
+    let cwd=reference(&mut k,key,40,None).unwrap();
+    assert_eq!(call(&mut k,key,27,41,Some(cwd),Some(b),3),3);
+    let c=&k.processes[key.slot].core;
+    let mut bytes=[0;3];
+    k.fabric.read_heap_bytes(c.heap_owner().unwrap(),c.agent,b,&mut bytes).unwrap();
+    assert_eq!(&bytes,b"/d\0");
+    for path in [b"../../x\0".as_slice(),b"/x\0"] {
+        seed(&mut k,key,b,path);
+        assert_eq!(call(&mut k,key,27,40,Some(cwd),Some(b),path.len() as u64),0);
+        assert_eq!(k.guest_directories.as_ref().unwrap().reply.eof,1);
+        assert_eq!(reference(&mut k,key,40,None),Some(cwd));
+    }
+    seed(&mut k,key,b,b"../..\0");
+    assert_eq!(call(&mut k,key,27,40,Some(cwd),Some(b),6),0);
+    assert_eq!(reference(&mut k,key,40,None),Some(root));
 }

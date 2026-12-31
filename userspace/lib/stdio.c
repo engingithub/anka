@@ -73,7 +73,7 @@ FILE *anka_fopen_at(void *scope,const char *path,const char *mode){
     h=anka_path_open(scope,path);if(h==0){errno=EINVAL;return 0;}
     s=fdopen(h,mode);if(s==0)anka_file_io(3,h,0,0);return s;
 }
-FILE *fopen(const char *path,const char *mode){return anka_fopen_at(anka_file_ref(0,0),path,mode);}
+FILE *fopen(const char *path,const char *mode){return anka_fopen_at(anka_file_ref(path && path[0]!='/' ? 40 : 0,0),path,mode);}
 int anka_stdio_bind(int number,FILE *stream){
     struct si_stream *s=si_lookup(stream);if(s==0)return -1;
     if((number<0)||(number>2)||((number==0)&&!s->read)||((number!=0)&&!s->write))return si_fail(EINVAL);

@@ -6,7 +6,7 @@ static uint64_t revision=1;
 struct pin { char data[32]; int pos,len,version; };
 static struct pin head;
 static void *tc_anka_file_ref(int64_t op,void *p){
-    if(op==0)return &root;
+    if(op==0||op==40)return &root;
     if(op==10 && p==&root)return &scope;
     if(op!=2 || p!=&scope)return 0;
     struct pin *h=malloc(sizeof(*h));

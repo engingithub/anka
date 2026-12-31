@@ -93,7 +93,7 @@ int anka_stat_at(void *scope,const char *path,struct stat *out) {
     if(anka_metadata_path_at(scope,path,record)!=0)return -1;
     return fm_project(record,out);
 }
-int stat(const char *path,struct stat *out){return anka_stat_at(anka_file_ref(0,0),path,out);}
+int stat(const char *path,struct stat *out){return anka_stat_at(anka_file_ref(path && path[0]!='/' ? 40 : 0,0),path,out);}
 int lstat(const char *path,struct stat *out){return stat(path,out);}
 int anka_fstat(void *handle,struct stat *out) {
     char record[ANKA_METADATA_BYTES];
@@ -109,7 +109,8 @@ int chmod(const char *path,mode_t mode){errno=ENOTSUP;return -1;}
  */
 int mkdir(const char *path,mode_t mode) {
     if(path==0||mode>511){errno=ENOTSUP;return -1;}
-    void *root=anka_file_ref(0,0);
+    void *root=anka_file_ref(path[0]=='/' ? 0 : 40,0);
+    if(!root){errno=EACCES;return -1;}
     int limit=anka_path_limit(root);
     if(limit<1)return fm_error(syscall(28,0,0,0));
     int n=0;

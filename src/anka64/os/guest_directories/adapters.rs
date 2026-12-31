@@ -28,10 +28,10 @@ impl AdapterProfile {
         p.storage_bytes()?;Ok(p)
     }
     pub(super) fn storage_bytes(self)->Result<u64,Error> {
-        // One staging path plus all admitted path registries. Arc clones retain
+        // Staging and a simultaneous candidate plus all admitted path slots. Arc clones retain
         // the same backend capability and pin; they do not grant new rights.
         let chain=self.path_depth.checked_add(1).and_then(|n|n.checked_mul(std::mem::size_of::<Arc<dr::Capability>>())).ok_or(Error::Capacity)?;
-        let bytes=self.paths.checked_add(1).and_then(|n|n.checked_mul(chain.checked_add(std::mem::size_of::<ResolvedPath>())?))
+        let bytes=self.paths.checked_add(2).and_then(|n|n.checked_mul(chain.checked_add(std::mem::size_of::<ResolvedPath>())?))
             .and_then(|n|n.checked_add(self.path_bytes.checked_mul(2)?)).ok_or(Error::Capacity)?;
         u64::try_from(bytes).map_err(|_|Error::Capacity)
     }

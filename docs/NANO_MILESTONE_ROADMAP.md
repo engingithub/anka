@@ -38,6 +38,10 @@ browser.c into the direct build. Ten of sixteen editor units compile
 directly. The native projection resolves 1,702 of 1,708 imports with
 no ABI conflicts.
 
+[TC208](TC208-chdir.md) adds a protected working directory to each
+guest directory binding. The native projection resolves 1,703 of 1,708
+imports. Ten of sixteen editor units build directly.
+
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.
 Keep the external baseline outside the nano acceptance criteria. Prioritize

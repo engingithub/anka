@@ -105,7 +105,11 @@ static int acquire(void *parent,char *name,int n,int flags,void **out){
     return 0;
 }
 static int path_op(const char *path,int flags,void **out){
-    void *root=anka_file_ref(0,0);
+    void *root;
+    if(!path)return si_fail(EINVAL);
+    if(si_span(path,1,0)<0)return -1;
+    root=anka_file_ref(path[0]=='/' ? 0 : 40,0);
+    if(!root)return file_error();
     void *parent=root;
     int limit=anka_path_limit(root);
     int n=0;
@@ -262,16 +266,17 @@ static int path_query(void *root,char *copy,int bytes,int mode){
 
 /* TC203. File I/O operations 32..39 carry the three access bits. Copy
  * literals and caller bytes into a bounded, plain guest transfer buffer. */
-int access(const char *path,int mode){
+static int path_test(const char *path,int mode){
     void *root;
     int limit;
     int n=0;
     int i=0;
     int result;
     char *copy;
-    if(!path || mode<0 || mode>(R_OK|W_OK|X_OK))return si_fail(EINVAL);
-    root=anka_file_ref(0,0);
-    if(!root)return si_fail(EACCES);
+    if(!path)return si_fail(EINVAL);
+    if(si_span(path,1,0)<0)return -1;
+    root=anka_file_ref(path[0]=='/' ? 0 : 40,0);
+    if(!root)return file_error();
     limit=anka_path_limit(root);
     if(limit<1)return file_error();
     while(n<limit){
@@ -288,6 +293,14 @@ int access(const char *path,int mode){
     free(copy);
     return result;
 }
+
+int access(const char *path,int mode){
+    if(mode<0 || mode>(R_OK|W_OK|X_OK))return si_fail(EINVAL);
+    return path_test(path,mode);
+}
+
+/* TC208. Query 40 changes only the calling directory binding. */
+int chdir(const char *path){return path_test(path,8);}
 
 /* TC207. DR132 has exact component names, no links and a delegated
  * root as the initial directory. Keep one spare byte for a leading /.
@@ -321,9 +334,17 @@ char *realpath(const char *path,char *resolved){
     int i=0;
     int len;
     char *buf;
+    int prefix=0;
+    void *anchor;
     if(!path){si_fail(EINVAL);return 0;}
-    root=anka_file_ref(0,0);
-    if(!root){si_fail(EACCES);return 0;}
+    if(si_span(path,1,0)<0)return 0;
+    anchor=anka_file_ref(0,0);
+    if(!anchor){si_fail(EACCES);return 0;}
+    root=anchor;
+    if(path[0]!='/'){
+        root=anka_file_ref(40,0);
+        if(!root){file_error();return 0;}
+    }
     limit=anka_path_limit(root);
     if(limit<1){file_error();return 0;}
     while(n<limit){
@@ -333,12 +354,27 @@ char *realpath(const char *path,char *resolved){
     }
     if(!n){si_fail(ENOENT);return 0;}
     if(n==limit){si_fail(EINVAL);return 0;}
-    if(n>9223372036854775805){si_fail(EOVERFLOW);return 0;}
-    buf=malloc(n+2);
+    /* The prefix includes its NUL. Reuse that byte as a separator.
+     * Only the original argument goes through the metadata resolver. */
+    if(root!=anchor){
+        prefix=anka_file_io(41,root,0,0);
+        if(prefix<0){file_error();return 0;}
+        if(prefix<2 || prefix>limit){si_fail(EIO);return 0;}
+    }
+    if(n>9223372036854775805-prefix){si_fail(EOVERFLOW);return 0;}
+    buf=malloc(prefix+n+2);
     if(!buf){si_fail(ENOMEM);return 0;}
-    while(i<=n){buf[i+1]=path[i];i++;}
-    if(path_query(root,buf+1,n+1,F_OK)<0){free(buf);return 0;}
-    len=canonical_name(buf,n+1);
+    if(prefix){
+        int got=anka_file_io(41,root,buf+1,prefix);
+        if(got!=prefix){
+            if(got<0)file_error();else si_fail(EAGAIN);
+            free(buf);return 0;
+        }
+        buf[prefix]='/';
+    }
+    while(i<=n){buf[prefix+i+1]=path[i];i++;}
+    if(path_query(root,buf+prefix+1,n+1,F_OK)<0){free(buf);return 0;}
+    len=canonical_name(buf,prefix+n+1);
     if(len>=limit){free(buf);si_fail(ERANGE);return 0;}
     if(!resolved)return buf;
     if(si_span(resolved,len+1,1)<0){free(buf);return 0;}

@@ -51,7 +51,7 @@ DIR *anka_opendir_at(void *cwd,const char *path) {
     stream->handle=handle;stream->entry=0;stream->error=0;
     return stream;
 }
-DIR *opendir(const char *path) {return anka_opendir_at(anka_file_ref(0,0),path);}
+DIR *opendir(const char *path) {return anka_opendir_at(anka_file_ref(path && path[0]!='/' ? 40 : 0,0),path);}
 
 /* Decode the established DR132 wire bytes; never cast bytes to a pointer. */
 unsigned long anka_dir_word(char *bytes,int offset) {

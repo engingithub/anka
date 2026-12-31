@@ -34,7 +34,7 @@ static int64_t tc_anka_byte_pair(void *a,const void *b,int64_t an,int64_t bn){
     return x+(uint64_t)an<=y||y+(uint64_t)bn<=x?0:x<=y?1:2;
 }
 static int64_t tc_syscall(int64_t op,int64_t field,int64_t a,int64_t b){(void)a;(void)b;return op==28&&field>=0&&field<6?reply[field]:-1;}
-static void *tc_anka_file_ref(int64_t op,void *p){return op==0?&file_open:p;}
+static void *tc_anka_file_ref(int64_t op,void *p){return (op==0||op==40)?&file_open:p;}
 static int64_t tc_anka_file_io(int64_t op,void *h,void *buffer,int64_t count){
     memset(reply,0,sizeof(reply));if(h!=&file_open||(!file_open&&op!=7)){reply[0]=1;return -1;}
     if(op==22){uint64_t fields[]={3,file_position,file_length,file_revision,file_window};if(count<0||count>4)return -1;return fields[count];}

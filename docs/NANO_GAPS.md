@@ -7,6 +7,10 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC208 native checkpoint.** [Protected chdir](TC208-chdir.md) resolves
+the operating directory call in files.c. The five remaining symbols are
+curscr, glob, globfree, sscanf and time. Files.c still needs sys/wait.h.
+
 **TC207 native checkpoint.** [Protected realpath](TC207-realpath.md)
 brings browser.c into the direct build. Ten editor units compile directly.
 Six symbols remain unresolved. Files.c still needs sys/wait.h.

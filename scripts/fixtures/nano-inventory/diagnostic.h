@@ -3,7 +3,6 @@ int strncasecmp(const char *,const char *,size_t);
 char *strcasestr(const char *,const char *);
 int wctomb(char *,wchar_t);
 extern WINDOW *curscr;
-int chdir(const char *);
 time_t time(time_t *);
 typedef struct {size_t gl_pathc;char **gl_pathv;} glob_t;
 enum { GLOB_ERR=1,GLOB_NOCHECK=2,GLOB_NOMATCH=3 };

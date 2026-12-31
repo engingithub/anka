@@ -210,6 +210,9 @@ def inventory(out):
     strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
     edges = graph(images,records,4)
     dump(out/'inventory.json',dict(modules=records,edges=edges,target_only=strict))
+    cwd = [(e['owner'],e['provider'],e['group_status'],e['diagnostic'])
+           for e in edges if e['symbol']=='chdir']
+    require(cwd==[('src/files.c','userspace/lib/fd.c',0,True)],cwd)
     paths = sorted((e['owner'], e['provider'], e['group_status'], e['diagnostic'])
                    for e in edges if e['symbol']=='realpath')
     require(paths==[('src/browser.c','userspace/lib/fd.c',0,False),
@@ -262,7 +265,7 @@ def inventory(out):
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='af09d41cb2b6abe173432061c694785c2b4a4c2e89b8d2643409d6b892178e79',
+    require(summary['digest']=='128a3b50ae727dbe7060918a822d8e8ebb675d37fd0d76aec58fb1b926d51115',
             'review changed TC199 edges in inventory.json')
     results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))

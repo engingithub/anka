@@ -61,14 +61,14 @@ impl dr::Evidence for Policy{
         (self.metadata_authorize(r)==Verdict::Valid).then_some(fm::TimeEvidence{request:r,field,time:fm::WallTime{seconds:0,nanoseconds:42,source:1,sample:1},verdict:Verdict::Valid})
     }
 }
-struct Namespace{path:std::path::PathBuf,realm:u64}
+pub(super) struct Namespace{path:std::path::PathBuf,realm:u64}
 impl Namespace{
-    fn new()->Self{
+    pub(super) fn new()->Self{
         static NEXT:AtomicU64=AtomicU64::new(1);
         let realm=NEXT.fetch_add(1,Ordering::Relaxed);
         Self{path:std::env::temp_dir().join(format!("anka-fm150-{}-{}",std::process::id(),realm)),realm}
     }
-    fn binding(&self)->Binding{
+    pub(super) fn binding(&self)->Binding{
         let file=fs::Profile::parse(include_str!("../../../config/ordinary-file-snapshots.conf")).unwrap();
         let profile=dr::Profile::parse(include_str!("../../../config/directories.conf"),file).unwrap();
         let store=dr::Store::provision(&self.path,namespace(),profile).unwrap();

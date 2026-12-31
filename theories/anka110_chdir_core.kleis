@@ -1,0 +1,18 @@
+// TC208. One binding, local decisions under current evidence.
+// Object identity abstracts the authorized chain. It is never a guest grant.
+import "anka110_compiler_foundations_core.kleis"
+
+define wd_origin(absolute : Bool, anchor : BitVec64, cwd : BitVec64) =
+    if absolute then anchor else cwd
+define wd_edge(live : Bool, search : Bool, folder : Bool,
+               parent : BitVec64, actual : BitVec64) =
+    live ∧ search ∧ folder ∧ parent=actual
+define wd_admit(chain : Bool, settled : Bool, sameRevision : Bool,
+                room : Bool, issued : Bool) =
+    chain ∧ settled ∧ sameRevision ∧ room ∧ issued
+define wd_commit(old : BitVec64, candidate : BitVec64, accepted : Bool) =
+    if accepted then candidate else old
+define wd_room(replacing : Bool, used : BitVec64, limit : BitVec64) =
+    replacing ∨ bvult(used,limit)
+define wd_prefix(size : BitVec64, capacity : BitVec64, plain : Bool) =
+    plain ∧ size=capacity ∧ bvuge(size,cf_u(2))

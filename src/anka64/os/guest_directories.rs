@@ -32,7 +32,7 @@ enum Resource{Scope(Arc<dr::Capability>),File(dr::FileHandle)}
 struct Slot{pointer:ScopedPointer,resource:Resource,cursor:Option<dr::Cursor>,path:Option<ResolvedPath>,stream:bool,save:Option<fm::View>}
 impl Slot{fn new(pointer:ScopedPointer,resource:Resource)->Self{Self{pointer,resource,cursor:None,path:None,stream:false,save:None}}}
 pub(super) struct Service{
-    owner:AllocationOwner,actor:dr::Actor,binding:Binding,slots:Vec<Slot>,root:ScopedPointer,
+    owner:AllocationOwner,actor:dr::Actor,binding:Binding,slots:Vec<Slot>,root:ScopedPointer,cwd:ScopedPointer,
     buffer:Vec<u8>,storage:HostStorageReservation,reply:Reply,
     staged:Option<(ScopedPointer,dr::Name,u64)>,target:Option<ScopedPointer>,expected:Option<u64>,
     staged_path:Option<(ScopedPointer,ResolvedPath)>,adapter_work:u64,uncertain:Option<u64>,file_uncertain:Option<(u64,u64)>,
@@ -41,6 +41,7 @@ impl Service{
     fn slot(&self,p:ScopedPointer)->Result<usize,Error>{self.slots.iter().position(|s|s.pointer==p).ok_or(Error::Authority)}
     fn cap(&self,i:usize)->Result<&dr::Capability,Error>{match &self.slots[i].resource{Resource::Scope(c)=>Ok(c),_=>Err(Error::Authority)}}
 }
+mod cwd;
 impl Kernel{
     pub(crate) fn bind_guest_directories(&mut self,key:ProcessKey,mut binding:Binding)->Result<(),HeapError>{
         if self.guest_files.is_some() || self.guest_directories.is_some(){return Err(HeapError::Busy)}
@@ -65,7 +66,7 @@ impl Kernel{
         let pointer=match self.fabric.scoped_pointers.issue_opaque(owner){Ok(p)=>p,Err(e)=>{drop(buffer);drop(slots);let _=self.fabric.scoped_pointers.release_host_storage(storage);return Err(HeapError::Pointer(e))}};
         slots.push(Slot::new(pointer,Resource::Scope(Arc::new(root))));
         let adapter_work=binding.adapters.work;
-        self.guest_directories=Some(Service{owner,actor,binding,slots,root:pointer,buffer,storage,reply:Reply::empty(),staged:None,target:None,expected:None,staged_path:None,adapter_work,uncertain:None,file_uncertain:None});Ok(())
+        self.guest_directories=Some(Service{owner,actor,binding,slots,root:pointer,cwd:pointer,buffer,storage,reply:Reply::empty(),staged:None,target:None,expected:None,staged_path:None,adapter_work,uncertain:None,file_uncertain:None});Ok(())
     }
     fn directory_current(&self,idx:usize,s:&Service)->bool{
         self.processes.get(idx).is_some_and(|p|p.core.heap_owner()==Ok(s.owner) && p.generation==s.owner.process.generation && idx==s.owner.process.slot && p.state==ProcessState::Running)
@@ -99,9 +100,18 @@ impl Kernel{
     }
     fn directory_reference(&mut self,s:&mut Service,w:[u64;16],k:[Option<ScopedPointer>;6])->Result<Option<ScopedPointer>,Error>{
         if k[0].is_some() || k[2].is_some() || w[4..6]!=[0;2]{return Err(Error::InvalidRequest)}
+        // TC208. Borrowed until the next successful chdir. REF 0 always
+        // designates the original delegation, including during recovery.
+        if w[1]==40 && k[1].is_none() && w[2..4]==[0,0] {
+            let i=s.slot(s.cwd)?;
+            if self.fabric.scoped_pointers.opaque_owner(s.cwd)!=Some(s.owner){return Err(Error::Authority)}
+            if s.cwd!=s.root {s.refresh_cwd(i)?;}
+            return Ok(Some(s.cwd))
+        }
         if w[1]==0 && k[1].is_none() && w[2..4]==[0;2]{s.slot(s.root)?;if self.fabric.scoped_pointers.opaque_owner(s.root)!=Some(s.owner){return Err(Error::Authority)}return Ok(Some(s.root))}
         let p=k[1].filter(|p|p.words()==[w[2],w[3]] && self.fabric.scoped_pointers.opaque_owner(*p)==Some(s.owner)).ok_or(Error::Authority)?;
         let i=s.slot(p)?;
+        if p==s.cwd && p!=s.root {s.refresh_cwd(i)?;}
         if matches!(w[1],2|12) && s.slots[i].path.as_ref().is_some_and(|p|Some(p.revision)!=s.binding.store.revision().ok()){return Err(Error::Conflict)}
         if w[1]==11{s.cap(i)?;s.target=Some(p);return Ok(Some(p))}
         if !matches!(w[1],2|10|12|20){return Err(Error::InvalidRequest)}
@@ -139,19 +149,23 @@ impl Kernel{
     fn directory_buffer(&mut self,idx:usize,s:&mut Service,w:[u64;16],k:[Option<ScopedPointer>;6],count:usize,write:bool,copy:bool)->Result<(),Error>{
         if count==0{return Ok(())}if count>s.buffer.len(){return Err(Error::Capacity)}
         let p=k[2].filter(|p|p.words()==[w[4],w[5]]).ok_or(Error::Authority)?;let core=&self.processes[idx].core;
-        // TC207. Only metadata path queries use this larger input. Check
+        // TC207/208. For long path transfers, check
         // the whole logical range (including shadow) before staging any
         // bytes. Keep the same borrow and one resolver call across windows.
-        if !write && copy && (32..=39).contains(&w[1])
+        if copy && ((!write && matches!(w[1],20|24|32..=40)) || (write && w[1]==41))
             && count>Fabric::HEAP_APPLICATION_WINDOW && self.fabric.scoped_pointers.is_heap_pointer(p) {
-            core.string_span(&self.fabric,p,count as u64,false).map_err(|_|Error::Authority)?;
+            core.string_span(&self.fabric,p,count as u64,write).map_err(|_|Error::Authority)?;
             let mut offset=0;
             for part in s.buffer[..count].chunks_mut(Fabric::HEAP_APPLICATION_WINDOW) {
                 let at=self.fabric.scoped_pointers.add_heap_pointer(p,s.owner,offset)
                     .map_err(|_|Error::Authority)?;
-                self.fabric.check_heap_file_buffer(s.owner,core.agent,at,part.len() as u64,false)
+                self.fabric.check_heap_file_buffer(s.owner,core.agent,at,part.len() as u64,write)
                     .map_err(|_|Error::Authority)?;
-                self.fabric.read_heap_bytes(s.owner,core.agent,at,part).map_err(|_|Error::Authority)?;
+                if write {
+                    self.fabric.write_heap_bytes(s.owner,core.agent,at,part).map_err(|_|Error::Authority)?;
+                } else {
+                    self.fabric.read_heap_bytes(s.owner,core.agent,at,part).map_err(|_|Error::Authority)?;
+                }
                 offset+=part.len() as i64;
             }
             return Ok(())
@@ -173,6 +187,19 @@ impl Kernel{
         if k[0].is_some() || k[3].is_some() || w[7]!=0{return Err(Error::InvalidRequest)}
         let p=k[1].filter(|p|p.words()==[w[2],w[3]] && self.fabric.scoped_pointers.opaque_owner(*p)==Some(s.owner)).ok_or(Error::Authority)?;
         let i=s.slot(p)?;let count=usize::try_from(w[6]).map_err(|_|Error::Capacity)?;
+        if w[1]==3 && (p==s.root || p==s.cwd) {return Err(Error::Authority)}
+        let cwd_bytes=if p==s.cwd && p!=s.root {s.refresh_cwd(i)?}else{0};
+        if w[1]==41 {
+            if cwd_bytes==0 {return Err(Error::Authority)}
+            if count==0 {
+                if k[2].is_some() || w[4..6]!=[0,0] {return Err(Error::InvalidRequest)}
+            } else {
+                if count!=cwd_bytes {return Err(Error::Conflict)}
+                self.directory_buffer(idx,s,w,k,count,true,true)?;
+            }
+            s.reply.count=cwd_bytes as u64;
+            return Ok(())
+        }
         if matches!(w[1],22|23){
             if k[2].is_some() || w[4..6]!=[0,0]{return Err(Error::InvalidRequest)}
             let Resource::File(h)=&s.slots[i].resource else{return Err(Error::Authority)};
@@ -198,10 +225,9 @@ impl Kernel{
             let result=s.resolve_path(i,&buffer[..count]);s.buffer=buffer;
             let resolved=result?;s.reply.revision=resolved.revision;s.staged_path=Some((p,resolved));return Ok(())
         }
-        // TC203. Only the supplied scope may originate this query. No
-        // persistent staging, guest output buffer, or file handle is needed.
-        if (32..=39).contains(&w[1]) {
-            if p!=s.root { return Err(Error::Authority) }
+        // TC203/208. Both operations validate the original complete path.
+        if (32..=40).contains(&w[1]) {
+            if p!=s.root && p!=s.cwd { return Err(Error::Authority) }
             if s.uncertain.is_some() || s.file_uncertain.is_some() { return Err(Error::CommitUncertain) }
             if count<2 || count>s.binding.adapters.path_bytes { return Err(Error::InvalidRequest) }
             self.directory_buffer(idx,s,w,k,count,false,true)?;
@@ -209,6 +235,9 @@ impl Kernel{
             let resolved=s.resolve_metadata_path(i,&buffer[..count]);
             s.buffer=buffer;
             let Some(path)=resolved? else { s.reply.eof=1; return Ok(()) };
+            if w[1]==40 {
+                return self.install_cwd(s,path)
+            }
             let leaf=path.chain.last().ok_or(Error::Authority)?;
             s.adapter_spend()?;
             s.binding.store.check_access(leaf,w[1]-32,s.binding.file_rights,s.actor,&mut s.binding.evidence)?;

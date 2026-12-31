@@ -309,6 +309,18 @@ impl Store{
     pub(crate) fn read_file(&mut self,h:&FileHandle,a:Actor,out:&mut[u8],requested:usize,e:&mut impl Evidence)->Result<super::ReadOutcome,Error>{
         let i=self.file_index(h.id)?;self.files[i].1.read(&h.inner,a,out,requested,None,&mut FileEvidence(e))
     }
+    /// TC208. Recover one authorized edge by identity, never by a cached
+    /// pathname. An in-parent rename keeps identity. A move across parents
+    /// invalidates the saved ancestry, even if its old spelling now exists.
+    pub(crate) fn cwd_edge(&self,parent:&Capability,child:&Capability,a:Actor,
+                           e:&mut impl Evidence)->Result<Name,Error>{
+        self.check_directory(parent,a,LOOKUP,e)?;
+        self.check_scope(child,a,e)?;
+        self.check_directory(child,a,LOOKUP,e)?;
+        let node=self.state.node(child.id)?;
+        if node.phase!=1 || node.entry.parent!=parent.id {return Err(Error::Conflict)}
+        Ok(node.entry.name)
+    }
     pub(crate) fn check_directory(&self,c:&Capability,a:Actor,rights:u64,e:&mut impl Evidence)->Result<(),Error>{self.access(c,a,rights,Action::Lookup,e)}
     /// Revalidate an already delegated scope without minting authority. Files
     /// still require independent FS129 authorization when opened/read/written.
