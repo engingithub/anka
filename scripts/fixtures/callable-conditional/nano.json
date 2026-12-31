@@ -1,6 +1,6 @@
 {
   "archive": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
-  "config": "cb7fc99dddd4c6770b8d11a849ce26cce396a0119c556e29d70361f1f78c8b1e",
+  "config": "0f8d406a1b10ecff187d0d25aea9a4a57b809bfd347098f27323900671772357",
   "members": {
     "src/browser.c": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b",
     "src/chars.c": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730",

@@ -7,6 +7,11 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC196 diagnostic checkpoint.** The [linked catalog namespace](TC196-nano-catalog.md)
+resolves LOCALEDIR for both machines. The TC195 port reaches the
+flags_cmdline array bound at nano.c line 2208 in both compilers. Dynamic
+catalog loading and interactive acceptance remain open.
+
 **TC195 diagnostic checkpoint.** [Command identity](TC195-command-identity.md)
 clears all six incompatible implant casts in the pinned port. Both compilers
 emit matching prompt.c objects and reach the unresolved LOCALEDIR in nano.c

@@ -14,7 +14,7 @@ const HEADERS: &[(&str, &[u8])] = &[
     ("stddef.h", include_bytes!("../../../userspace/include/stddef.h")),
 ];
 
-fn bundle(source: &[u8]) -> SourceBundle {
+pub(super) fn bundle(source: &[u8]) -> SourceBundle {
     let mut members = vec![SourceBundleMember::new("/main.c", source.to_vec()).unwrap()];
     let mut bindings = Vec::new();
     for &(name, data) in HEADERS {

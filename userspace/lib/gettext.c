@@ -74,8 +74,26 @@ char *anka_message_language(const char *language){
     return gt_error(ENOENT);
 }
 char *libintl_bindtextdomain(const char *domain,const char *directory){
-    /* A linked resource has no corresponding authorized directory. */
-    return gt_error(ENOTSUP);
+    /* TC196. The only root is the immutable linked catalog namespace.
+     * No path normalization, caller pointer retention or filesystem lookup. */
+    int work=anka_locale_value(0,4,0);
+    int i=0;
+    char *root="anka:/locale";
+    if(domain==0||*domain==0)return gt_error(EINVAL);
+    if(!gt_valid(domain,&work))return gt_error(E2BIG);
+    if(directory!=0){
+        if(!gt_valid(directory,&work))return gt_error(E2BIG);
+        if(gt_compare(directory,root,&work)!=0){
+            if(work<0)return gt_error(E2BIG);
+            return gt_error(ENOTSUP);
+        }
+    }
+    while(i<__anka_mo_count()&&work>0){
+        if(gt_compare(domain,__anka_mo_domain(i),&work)==0)return root;
+        i++;
+    }
+    if(work<=0)return gt_error(E2BIG);
+    return gt_error(ENOENT);
 }
 char *libintl_bind_textdomain_codeset(const char *domain,const char *codeset){
     int work=anka_locale_value(0,4,0);int i=0;

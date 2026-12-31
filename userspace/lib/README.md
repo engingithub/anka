@@ -25,6 +25,7 @@ interfaces against Anka64's native protected facilities, not against host libc.
 | [dirent.c](dirent.c) | Directory adapter |
 | [terminal.c](terminal.c) | SM149-provisioned terminal receipt polling, safe-point dispatch and selected scalar read |
 | [stdio.c](stdio.c), [format.c](format.c) | Protected streams, checked formatting and file operations |
+| [gettext.c](gettext.c) | [TC196](../../docs/TC196-nano-catalog.md) linked UTF-8 MO lookup and immutable anka:/locale binding |
 | [nano_command.c](nano_command.c) | [TC195](../../docs/TC195-command-identity.md) shared identity for nano string bindings, aborts on generic invocation |
 | [nano_signals.c](nano_signals.c), [nano_terminal.c](nano_terminal.c) | [TC193](../../docs/TC193-nano-signals.md) scoped Ctrl-C, resize mask and trusted terminal startup |
 | [signal.c](signal.c), [signal_native.c](signal_native.c) | Ordinary user-space signal adapter and native-event bridge |

@@ -71,6 +71,17 @@ wrong_tiny_mode
             self.assertEqual((r.status, r.member), (2, 'definitions.h'))
             self.assertEqual(r.offset, members['definitions.h'].index(b'<config.h>'))
 
+    def test_catalog_namespace(self):
+        self.assertIn(b'#define LOCALEDIR "anka:/locale"\n',header(self.profile))
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'config.json'
+            for bad in (None,'/usr/share/locale','anka:/locale/..',''):
+                profile=copy.deepcopy(self.profile)
+                profile['path_configuration']['LOCALEDIR']=bad
+                path.write_text(json.dumps(profile))
+                with self.assertRaises(ValueError):
+                    load_profile(path)
+
     def test_unknown_config_slots_stay_unresolved(self):
         decisions = configuration_slots('#undef ENABLE_UTF8\n#undef HAVE_STRING_H\n#undef SIZEOF_WCHAR_T\n', self.profile)
         self.assertIn('requested', decisions['ENABLE_UTF8'])

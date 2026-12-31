@@ -1,0 +1,345 @@
+import "anka110_nano_catalog_core.kleis"
+
+example "TC196 nano_catalog bind 0 0 0 0 0" {
+ assert(¬cat196_bind(cf_no(),cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 0 0 0 0 0" {
+ assert(¬cat196_hit(cf_no(),cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 0 0 0 0 1" {
+ assert(¬cat196_bind(cf_no(),cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 0 0 0 0 1" {
+ assert(¬cat196_hit(cf_no(),cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 0 0 0 1 0" {
+ assert(¬cat196_bind(cf_no(),cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 0 0 0 1 0" {
+ assert(¬cat196_hit(cf_no(),cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 0 0 0 1 1" {
+ assert(¬cat196_bind(cf_no(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 0 0 0 1 1" {
+ assert(¬cat196_hit(cf_no(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 0 0 1 0 0" {
+ assert(¬cat196_bind(cf_no(),cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 0 0 1 0 0" {
+ assert(¬cat196_hit(cf_no(),cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 0 0 1 0 1" {
+ assert(¬cat196_bind(cf_no(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 0 0 1 0 1" {
+ assert(¬cat196_hit(cf_no(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 0 0 1 1 0" {
+ assert(¬cat196_bind(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 0 0 1 1 0" {
+ assert(¬cat196_hit(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 0 0 1 1 1" {
+ assert(¬cat196_bind(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 0 0 1 1 1" {
+ assert(¬cat196_hit(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 0 1 0 0 0" {
+ assert(¬cat196_bind(cf_no(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 0 1 0 0 0" {
+ assert(¬cat196_hit(cf_no(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 0 1 0 0 1" {
+ assert(¬cat196_bind(cf_no(),cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 0 1 0 0 1" {
+ assert(¬cat196_hit(cf_no(),cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 0 1 0 1 0" {
+ assert(¬cat196_bind(cf_no(),cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 0 1 0 1 0" {
+ assert(¬cat196_hit(cf_no(),cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 0 1 0 1 1" {
+ assert(¬cat196_bind(cf_no(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 0 1 0 1 1" {
+ assert(¬cat196_hit(cf_no(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 0 1 1 0 0" {
+ assert(¬cat196_bind(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 0 1 1 0 0" {
+ assert(¬cat196_hit(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 0 1 1 0 1" {
+ assert(¬cat196_bind(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 0 1 1 0 1" {
+ assert(¬cat196_hit(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 0 1 1 1 0" {
+ assert(¬cat196_bind(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 0 1 1 1 0" {
+ assert(¬cat196_hit(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 0 1 1 1 1" {
+ assert(¬cat196_bind(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 0 1 1 1 1" {
+ assert(¬cat196_hit(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 1 0 0 0 0" {
+ assert(¬cat196_bind(cf_yes(),cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 1 0 0 0 0" {
+ assert(¬cat196_hit(cf_yes(),cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 1 0 0 0 1" {
+ assert(¬cat196_bind(cf_yes(),cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 1 0 0 0 1" {
+ assert(¬cat196_hit(cf_yes(),cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 1 0 0 1 0" {
+ assert(¬cat196_bind(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 1 0 0 1 0" {
+ assert(¬cat196_hit(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 1 0 0 1 1" {
+ assert(¬cat196_bind(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 1 0 0 1 1" {
+ assert(¬cat196_hit(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 1 0 1 0 0" {
+ assert(¬cat196_bind(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 1 0 1 0 0" {
+ assert(¬cat196_hit(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 1 0 1 0 1" {
+ assert(¬cat196_bind(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 1 0 1 0 1" {
+ assert(¬cat196_hit(cf_yes(),cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 1 0 1 1 0" {
+ assert(¬cat196_bind(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 1 0 1 1 0" {
+ assert(¬cat196_hit(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 1 0 1 1 1" {
+ assert(¬cat196_bind(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 1 0 1 1 1" {
+ assert(¬cat196_hit(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 1 1 0 0 0" {
+ assert(¬cat196_bind(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 1 1 0 0 0" {
+ assert(¬cat196_hit(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 1 1 0 0 1" {
+ assert(¬cat196_bind(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 1 1 0 0 1" {
+ assert(¬cat196_hit(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 1 1 0 1 0" {
+ assert(¬cat196_bind(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 1 1 0 1 0" {
+ assert(¬cat196_hit(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 1 1 0 1 1" {
+ assert(cat196_bind(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 1 1 0 1 1" {
+ assert(¬cat196_hit(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 1 1 1 0 0" {
+ assert(¬cat196_bind(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 1 1 1 0 0" {
+ assert(¬cat196_hit(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 1 1 1 0 1" {
+ assert(cat196_bind(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 1 1 1 0 1" {
+ assert(¬cat196_hit(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog bind 1 1 1 1 0" {
+ assert(¬cat196_bind(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog hit 1 1 1 1 0" {
+ assert(¬cat196_hit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog bind 1 1 1 1 1" {
+ assert(cat196_bind(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog hit 1 1 1 1 1" {
+ assert(cat196_hit(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog borrow 0 0 0 0" {
+ assert(¬cat196_borrow(cf_no(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog borrow 0 0 0 1" {
+ assert(¬cat196_borrow(cf_no(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog borrow 0 0 1 0" {
+ assert(¬cat196_borrow(cf_no(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog borrow 0 0 1 1" {
+ assert(¬cat196_borrow(cf_no(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog borrow 0 1 0 0" {
+ assert(¬cat196_borrow(cf_no(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog borrow 0 1 0 1" {
+ assert(¬cat196_borrow(cf_no(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog borrow 0 1 1 0" {
+ assert(¬cat196_borrow(cf_no(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog borrow 0 1 1 1" {
+ assert(¬cat196_borrow(cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog borrow 1 0 0 0" {
+ assert(¬cat196_borrow(cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog borrow 1 0 0 1" {
+ assert(¬cat196_borrow(cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog borrow 1 0 1 0" {
+ assert(¬cat196_borrow(cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog borrow 1 0 1 1" {
+ assert(¬cat196_borrow(cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog borrow 1 1 0 0" {
+ assert(¬cat196_borrow(cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC196 nano_catalog borrow 1 1 0 1" {
+ assert(¬cat196_borrow(cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC196 nano_catalog borrow 1 1 1 0" {
+ assert(cat196_borrow(cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC196 nano_catalog borrow 1 1 1 1" {
+ assert(¬cat196_borrow(cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC196 nano_catalog form 0" {
+ assert(cat196_form(cf_u(0))=cf_u(1))
+}
+
+example "TC196 nano_catalog form 1" {
+ assert(cat196_form(cf_u(1))=cf_u(0))
+}
+
+example "TC196 nano_catalog form 2" {
+ assert(cat196_form(cf_u(2))=cf_u(1))
+}
+
+example "TC196 nano_catalog form 11" {
+ assert(cat196_form(cf_u(11))=cf_u(1))
+}
+
+example "TC196 nano_catalog form 101" {
+ assert(cat196_form(cf_u(101))=cf_u(1))
+}
+
+example "TC196 nano_catalog form 4294967297" {
+ assert(cat196_form(cf_u(4294967297))=cf_u(1))
+}

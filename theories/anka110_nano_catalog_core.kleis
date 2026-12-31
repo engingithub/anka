@@ -1,0 +1,11 @@
+// TC196. Fixed linked directory, no filesystem lookup or retained caller state.
+import "anka110_compiler_foundations_core.kleis"
+
+define cat196_bind(valid : Bool, budget : Bool, query : Bool, root : Bool, admitted : Bool) =
+ valid ∧ budget ∧ (query ∨ root) ∧ admitted
+define cat196_hit(messages : Bool, domain : Bool, lang : Bool, found : Bool, budget : Bool) =
+ messages ∧ domain ∧ lang ∧ found ∧ budget
+define cat196_borrow(owner : Bool, live : Bool, inBounds : Bool, write : Bool) =
+ owner ∧ live ∧ inBounds ∧ ¬write
+// Turkish two-form rule for the admitted nano catalog. 0 singular, 1 plural.
+define cat196_form(n : BitVec64) = if n=cf_u(1) then cf_u(0) else cf_u(1)

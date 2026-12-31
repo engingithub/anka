@@ -594,6 +594,9 @@ mod case_folding_tests;
 mod gettext_tests;
 
 #[cfg(test)]
+mod nano_catalog_tests;
+
+#[cfg(test)]
 mod regex_execution_tests;
 
 #[cfg(test)]

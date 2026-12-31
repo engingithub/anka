@@ -70,8 +70,8 @@ bounds, permissions and lifetime checks.
 Both byte orders of revision-zero UTF-8 MO files are supported with
 explicit language and plural metadata. The generator accepts five plural
 families covering a single form, Germanic, French, East Slavic and Polish
-rules. Other expressions fail admission. Directory binding returns
-`ENOTSUP`. Codeset selection supports UTF-8 only. Dynamic loading through
+rules. Other expressions fail admission. TC184 originally returned `ENOTSUP` for every directory.
+[TC196](TC196-nano-catalog.md) supports the exact linked root `anka:/locale`. Codeset selection supports UTF-8 only. Dynamic loading through
 authorized directory snapshots, arbitrary locale names and conversion
 remain open. A linked catalog conveys no filesystem authority.
 

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "nano-9.3-full-editor-utf8-anka-audit",
-  "anka_revision": "TC158 C23 Boolean keywords and stdbool.h, TC154 selected uchar/C32 interface, actual GNU replacement decisions, NLS provider and complete dependency builds pending",
+  "anka_revision": "TC158 C23 Boolean keywords and stdbool.h, TC154 selected uchar/C32 interface, actual GNU replacement decisions, TC196 linked message catalogs, complete dependency builds pending",
   "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
   "configuration_status": "diagnostic partial configuration; production configure remains blocked",
   "configure_arguments": [
@@ -118,14 +118,14 @@
   "dependencies": {
     "curses": "TC186 nano subset with protected window pointers and synchronous screen driver. Browser session integration remains open.",
     "libc": "Existing protected malloc/free and byte string library are partial foundations; current signatures are not a complete nano libc ABI.",
-    "gettext": "NLS retained; gettext/ngettext, catalog lookup and target library version unresolved.",
+    "gettext": "TC196 linked UTF-8 catalogs under anka:/locale. No ambient filesystem access.",
     "gnulib": "Use lib/ and m4/ from this pinned nano archive. Replacement-object selection and generated wrappers remain unresolved; do not import host configure results.",
     "external_tools": "Formatter/linter/speller remain requested. Authorized process launch, pipes, completion and tool artifacts remain unresolved.",
     "libmagic": "Explicitly disabled in the agreed baseline."
   },
   "path_configuration": {
     "SYSCONFDIR": null,
-    "LOCALEDIR": null,
+    "LOCALEDIR": "anka:/locale",
     "PKGDATADIR": null,
     "rule": "Select logical guest locations and delegated directory capabilities during runtime integration. No host /usr or HOME substitution."
   },
