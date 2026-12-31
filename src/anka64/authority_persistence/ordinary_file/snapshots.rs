@@ -134,6 +134,20 @@ impl Store {
         Ok(((requested as u64).min(v.length-o.position) as usize,v.revision))
     }
     pub(crate) fn identity(&self)->FileIdentity {let n=self.state.namespace;FileIdentity{anchor:n.anchor,installation:n.installation,object:n.object,generation:if self.state.head==0 {0} else {1}}}
+    // TC203. Query the current snapshot without allocating a handle, pinning
+    // a version or reserving a write. Real operations still authorize afresh.
+    pub(crate) fn check_access(&mut self, rights:u64, a:Actor, e:&mut impl Evidence)->Result<(),Error> {
+        self.live()?;
+        if self.state.name!="data" || rights==0 || rights & !(READ|WRITE)!=0 {
+            return Err(Error::Authority)
+        }
+        let v=self.version(self.state.head)?;
+        self.spend()?;
+        self.authorize(a,Action::Open,LOOKUP|rights,Some(v),0,0,0,e)?;
+        if rights & READ!=0 { self.authorize(a,Action::Read,READ,Some(v),0,0,0,e)?; }
+        if rights & WRITE!=0 { self.authorize(a,Action::Write,WRITE,Some(v),0,0,0,e)?; }
+        Ok(())
+    }
     pub(crate) fn open_file(&mut self,name:&str,rights:u64,a:Actor,e:&mut impl Evidence)->Result<Handle,Error> {
         self.live()?;
         if !component(name) || rights==0 || rights&!(READ|WRITE)!=0 {return Err(Error::InvalidRequest)}

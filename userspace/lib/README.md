@@ -8,6 +8,7 @@ interfaces against Anka64's native protected facilities, not against host libc.
 
 | Source | Scope |
 | --- | --- |
+| [fd.c](fd.c) | [TC203 protected access checks](../../docs/TC203-access.md) |
 | [stdio.c](stdio.c) | [TC202 protected getline and caller-owned buffers](../../docs/TC202-getline.md) |
 | [strtol.c](strtol.c) | [TC201 protected integer conversions](../../docs/TC201-strtol.md) |
 | [getenv.c](getenv.c) | [TC192 protected process environment and literal putenv](../../docs/TC192-getenv.md) |

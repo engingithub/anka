@@ -623,6 +623,8 @@ mod strtol_tests;
 
 #[cfg(test)]
 mod getline_tests;
+#[cfg(test)]
+mod access_tests;
 
 #[cfg(test)]
 mod getenv_tests;

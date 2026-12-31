@@ -7,6 +7,11 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC203 native checkpoint.** [Protected access](TC203-access.md) resolves
+the two imports from files.c and rcfile.c on the shared build path.
+The 73-module projection has 14 references to 12 missing symbols and no
+ABI conflicts. Both consumers still require diagnostic overlays.
+
 **TC202 native checkpoint.** [Protected getline](TC202-getline.md)
 brings history.c into the direct build for both machines. Nine of sixteen
 editor units compile directly. The projected graph has 16 references to

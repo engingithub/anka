@@ -1,0 +1,353 @@
+import "anka110_access_core.kleis"
+
+example "TC203 access mask file mode 0 grant 0" {
+    assert(ac_allow(cf_u(0),cf_u(0),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 0 grant 1" {
+    assert(ac_allow(cf_u(0),cf_u(1),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 0 grant 2" {
+    assert(ac_allow(cf_u(0),cf_u(2),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 0 grant 3" {
+    assert(ac_allow(cf_u(0),cf_u(3),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 0 grant 0" {
+    assert(¬ac_allow(cf_u(0),cf_u(0),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 0 grant 1" {
+    assert(ac_allow(cf_u(0),cf_u(1),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 0 grant 3" {
+    assert(ac_allow(cf_u(0),cf_u(3),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 0 grant 9" {
+    assert(ac_allow(cf_u(0),cf_u(9),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 0 grant 11" {
+    assert(ac_allow(cf_u(0),cf_u(11),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 1 grant 0" {
+    assert(¬ac_allow(cf_u(1),cf_u(0),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 1 grant 1" {
+    assert(¬ac_allow(cf_u(1),cf_u(1),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 1 grant 2" {
+    assert(¬ac_allow(cf_u(1),cf_u(2),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 1 grant 3" {
+    assert(¬ac_allow(cf_u(1),cf_u(3),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 1 grant 0" {
+    assert(¬ac_allow(cf_u(1),cf_u(0),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 1 grant 1" {
+    assert(ac_allow(cf_u(1),cf_u(1),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 1 grant 3" {
+    assert(ac_allow(cf_u(1),cf_u(3),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 1 grant 9" {
+    assert(ac_allow(cf_u(1),cf_u(9),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 1 grant 11" {
+    assert(ac_allow(cf_u(1),cf_u(11),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 2 grant 0" {
+    assert(¬ac_allow(cf_u(2),cf_u(0),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 2 grant 1" {
+    assert(¬ac_allow(cf_u(2),cf_u(1),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 2 grant 2" {
+    assert(ac_allow(cf_u(2),cf_u(2),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 2 grant 3" {
+    assert(ac_allow(cf_u(2),cf_u(3),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 2 grant 0" {
+    assert(¬ac_allow(cf_u(2),cf_u(0),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 2 grant 1" {
+    assert(¬ac_allow(cf_u(2),cf_u(1),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 2 grant 3" {
+    assert(¬ac_allow(cf_u(2),cf_u(3),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 2 grant 9" {
+    assert(ac_allow(cf_u(2),cf_u(9),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 2 grant 11" {
+    assert(ac_allow(cf_u(2),cf_u(11),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 3 grant 0" {
+    assert(¬ac_allow(cf_u(3),cf_u(0),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 3 grant 1" {
+    assert(¬ac_allow(cf_u(3),cf_u(1),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 3 grant 2" {
+    assert(¬ac_allow(cf_u(3),cf_u(2),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 3 grant 3" {
+    assert(¬ac_allow(cf_u(3),cf_u(3),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 3 grant 0" {
+    assert(¬ac_allow(cf_u(3),cf_u(0),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 3 grant 1" {
+    assert(¬ac_allow(cf_u(3),cf_u(1),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 3 grant 3" {
+    assert(¬ac_allow(cf_u(3),cf_u(3),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 3 grant 9" {
+    assert(ac_allow(cf_u(3),cf_u(9),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 3 grant 11" {
+    assert(ac_allow(cf_u(3),cf_u(11),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 4 grant 0" {
+    assert(¬ac_allow(cf_u(4),cf_u(0),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 4 grant 1" {
+    assert(ac_allow(cf_u(4),cf_u(1),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 4 grant 2" {
+    assert(¬ac_allow(cf_u(4),cf_u(2),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 4 grant 3" {
+    assert(ac_allow(cf_u(4),cf_u(3),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 4 grant 0" {
+    assert(¬ac_allow(cf_u(4),cf_u(0),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 4 grant 1" {
+    assert(¬ac_allow(cf_u(4),cf_u(1),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 4 grant 3" {
+    assert(ac_allow(cf_u(4),cf_u(3),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 4 grant 9" {
+    assert(¬ac_allow(cf_u(4),cf_u(9),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 4 grant 11" {
+    assert(ac_allow(cf_u(4),cf_u(11),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 5 grant 0" {
+    assert(¬ac_allow(cf_u(5),cf_u(0),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 5 grant 1" {
+    assert(¬ac_allow(cf_u(5),cf_u(1),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 5 grant 2" {
+    assert(¬ac_allow(cf_u(5),cf_u(2),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 5 grant 3" {
+    assert(¬ac_allow(cf_u(5),cf_u(3),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 5 grant 0" {
+    assert(¬ac_allow(cf_u(5),cf_u(0),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 5 grant 1" {
+    assert(¬ac_allow(cf_u(5),cf_u(1),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 5 grant 3" {
+    assert(ac_allow(cf_u(5),cf_u(3),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 5 grant 9" {
+    assert(¬ac_allow(cf_u(5),cf_u(9),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 5 grant 11" {
+    assert(ac_allow(cf_u(5),cf_u(11),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 6 grant 0" {
+    assert(¬ac_allow(cf_u(6),cf_u(0),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 6 grant 1" {
+    assert(¬ac_allow(cf_u(6),cf_u(1),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 6 grant 2" {
+    assert(¬ac_allow(cf_u(6),cf_u(2),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 6 grant 3" {
+    assert(ac_allow(cf_u(6),cf_u(3),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 6 grant 0" {
+    assert(¬ac_allow(cf_u(6),cf_u(0),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 6 grant 1" {
+    assert(¬ac_allow(cf_u(6),cf_u(1),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 6 grant 3" {
+    assert(¬ac_allow(cf_u(6),cf_u(3),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 6 grant 9" {
+    assert(¬ac_allow(cf_u(6),cf_u(9),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 6 grant 11" {
+    assert(ac_allow(cf_u(6),cf_u(11),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 7 grant 0" {
+    assert(¬ac_allow(cf_u(7),cf_u(0),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 7 grant 1" {
+    assert(¬ac_allow(cf_u(7),cf_u(1),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 7 grant 2" {
+    assert(¬ac_allow(cf_u(7),cf_u(2),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 7 grant 3" {
+    assert(¬ac_allow(cf_u(7),cf_u(3),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 7 grant 0" {
+    assert(¬ac_allow(cf_u(7),cf_u(0),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 7 grant 1" {
+    assert(¬ac_allow(cf_u(7),cf_u(1),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 7 grant 3" {
+    assert(¬ac_allow(cf_u(7),cf_u(3),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 7 grant 9" {
+    assert(¬ac_allow(cf_u(7),cf_u(9),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 7 grant 11" {
+    assert(ac_allow(cf_u(7),cf_u(11),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 8 grant 63" {
+    assert(¬ac_allow(cf_u(8),cf_u(63),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask file mode 18446744073709551615 grant 63" {
+    assert(¬ac_allow(cf_u(18446744073709551615),cf_u(63),cf_no(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access missing file mode 0 grant 63" {
+    assert(¬ac_allow(cf_u(0),cf_u(63),cf_no(), cf_no(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access missing file mode 6 grant 63" {
+    assert(¬ac_allow(cf_u(6),cf_u(63),cf_no(), cf_no(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access stale file mode 0 grant 63" {
+    assert(¬ac_allow(cf_u(0),cf_u(63),cf_no(), cf_yes(), cf_no(), cf_yes()))
+}
+
+example "TC203 access stale file mode 6 grant 63" {
+    assert(¬ac_allow(cf_u(6),cf_u(63),cf_no(), cf_yes(), cf_no(), cf_yes()))
+}
+
+example "TC203 access denied file mode 0 grant 63" {
+    assert(¬ac_allow(cf_u(0),cf_u(63),cf_no(), cf_yes(), cf_yes(), cf_no()))
+}
+
+example "TC203 access denied file mode 6 grant 63" {
+    assert(¬ac_allow(cf_u(6),cf_u(63),cf_no(), cf_yes(), cf_yes(), cf_no()))
+}
+
+example "TC203 access mask directory mode 8 grant 63" {
+    assert(¬ac_allow(cf_u(8),cf_u(63),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access mask directory mode 18446744073709551615 grant 63" {
+    assert(¬ac_allow(cf_u(18446744073709551615),cf_u(63),cf_yes(), cf_yes(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access missing directory mode 0 grant 63" {
+    assert(¬ac_allow(cf_u(0),cf_u(63),cf_yes(), cf_no(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access missing directory mode 6 grant 63" {
+    assert(¬ac_allow(cf_u(6),cf_u(63),cf_yes(), cf_no(), cf_yes(), cf_yes()))
+}
+
+example "TC203 access stale directory mode 0 grant 63" {
+    assert(¬ac_allow(cf_u(0),cf_u(63),cf_yes(), cf_yes(), cf_no(), cf_yes()))
+}
+
+example "TC203 access stale directory mode 6 grant 63" {
+    assert(¬ac_allow(cf_u(6),cf_u(63),cf_yes(), cf_yes(), cf_no(), cf_yes()))
+}
+
+example "TC203 access denied directory mode 0 grant 63" {
+    assert(¬ac_allow(cf_u(0),cf_u(63),cf_yes(), cf_yes(), cf_yes(), cf_no()))
+}
+
+example "TC203 access denied directory mode 6 grant 63" {
+    assert(¬ac_allow(cf_u(6),cf_u(63),cf_yes(), cf_yes(), cf_yes(), cf_no()))
+}

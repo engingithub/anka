@@ -7,7 +7,6 @@ int wctomb(char *,wchar_t);
 extern WINDOW *curscr;
 char *dirname(char *);
 char *basename(char *);
-int access(const char *,int);
 int chdir(const char *);
 time_t time(time_t *);
 typedef struct {size_t gl_pathc;char **gl_pathv;} glob_t;

@@ -9,10 +9,12 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def run():
+def run(*, access=False):
+    probe='access_probe.c' if access else 'fd_probe.c'
+    tag='TC203' if access else 'TC187'
     cc=shlex.split(os.getenv('CC','cc'))
     unit=''.join((ROOT/'userspace'/path).read_text() for path in
-                 ('lib/stdio.c','bin/fd_probe.c','lib/fd.c'))
+                 ('lib/stdio.c','bin/'+probe,'lib/fd.c'))
     code=subprocess.check_output(cc+['-E','-P','-nostdinc','-Iuserspace/include','-x','c','-'],
                                  text=True,input=unit,cwd=ROOT)
     # Match TC145's host adapter. Keep application symbols off the host ABI.
@@ -31,6 +33,10 @@ def run():
     # checks algorithms only. The guest runner checks real pointer spans.
     suffix=suffix.replace('if(op==9||op==12)', 'if(op==9 && p)return 0;if(op==9||op==12)')
     transport=(ROOT/'scripts/fixtures/fd/transport.c').read_text()
+    if access:
+        hook=(ROOT/'scripts/fixtures/access/receipts.c').read_text()
+        transport=hook+transport.replace('if(p==&root){',
+            'if(p==&root){if(op>=32 && op<=39)return access_receipt(op,b,n);')
     with tempfile.TemporaryDirectory() as tmp:
         path=Path(tmp)/'host.c'
         path.write_text('\n'.join([prefix,code,suffix,transport]))
@@ -38,8 +44,8 @@ def run():
                            str(path),'-o',str(path.with_suffix(''))],check=True)
         proc=subprocess.run([str(path.with_suffix(''))],timeout=20)
         if proc.returncode!=42:
-            raise SystemExit(f'TC187 host exit {proc.returncode}, see fd_probe.c')
-        print('TC187 host exit 42, no retained streams, leases or allocations')
+            raise SystemExit(f'{tag} host exit {proc.returncode}, see {probe}')
+        print(f'{tag} host exit 42, no retained streams, leases or allocations')
 
 
 if __name__=='__main__':

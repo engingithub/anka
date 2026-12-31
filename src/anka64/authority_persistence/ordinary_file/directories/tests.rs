@@ -139,3 +139,51 @@ impl Evidence for Revoke{fn authorize(&mut self,s:Scope<'_>)->Verdict{if s.actio
     let t=Temp::new();let mut p=profile();p.work=1;p.capabilities=1;let mut s=Store::provision(&t.0,namespace(),p).unwrap();let root=s.root(ALL,actor(1),&mut Lab).unwrap();assert!(s.attenuate(&root,LOOKUP,actor(1)).is_err());
     assert!(s.lookup(&root,b"missing",actor(1),&mut Lab).unwrap().is_none());assert_eq!(s.lookup(&root,b"missing",actor(1),&mut Lab),Err(Error::Capacity));
 }
+
+#[test]
+fn tc203_access_masks_preserve_delegation_and_revision() {
+    let (_t,mut s,root)=fixture();
+    let f=make(&mut s,&root,b"note",Kind::File);
+    let rev=s.revision().unwrap();
+    let a=actor(1);
+    let r=super::super::READ;
+    let w=super::super::WRITE;
+    for grant in [0,r,w,r|w] {
+        for mode in 0..8 {
+            let allowed=mode & 1==0 && (mode & 2==0 || grant & w!=0)
+                && (mode & 4==0 || grant & r!=0);
+            assert_eq!(s.check_access(&f,mode,grant,a,&mut Lab).is_ok(),allowed);
+        }
+    }
+    for grant in [LOOKUP,LOOKUP|CREATE,LOOKUP|ENUM,ALL] {
+        let dir=s.attenuate(&root,grant,a).unwrap();
+        for mode in 0..8 {
+            let allowed=(mode & 2==0 || grant & CREATE!=0) && (mode & 4==0 || grant & ENUM!=0);
+            assert_eq!(s.check_access(&dir,mode,0,a,&mut Lab).is_ok(),allowed);
+        }
+    }
+    assert!(matches!(s.check_access(&f,8,r|w,a,&mut Lab),Err(Error::InvalidRequest)));
+    assert!(matches!(s.check_access(&f,0,r|w,actor(2),&mut Lab),Err(Error::Authority)));
+    assert_eq!(s.revision().unwrap(),rev);
+}
+
+#[test]
+fn tc203_access_rechecks_file_evidence_without_opening() {
+    struct DenyWrite;
+    impl Evidence for DenyWrite {
+        fn authorize(&mut self,s:Scope<'_>)->Verdict { Lab.authorize(s) }
+        fn file(&mut self,s:fs129::Scope<'_>)->Verdict {
+            if s.action==fs129::Action::Write { Verdict::Unknown } else { Lab.file(s) }
+        }
+    }
+    let (_t,mut s,root)=fixture();
+    let f=make(&mut s,&root,b"note",Kind::File);
+    let a=actor(1);
+    let rw=super::super::READ|super::super::WRITE;
+    let handles:Vec<_>=(0..s.profile().file.handles).map(|_|s.open_file(&f,rw,a,&mut Lab).unwrap()).collect();
+    assert!(matches!(s.open_file(&f,rw,a,&mut Lab),Err(Error::Capacity)));
+    s.check_access(&f,6,rw,a,&mut Lab).unwrap();
+    assert!(matches!(s.check_access(&f,6,rw,a,&mut DenyWrite),Err(Error::Authority)));
+    s.check_access(&f,4,rw,a,&mut DenyWrite).unwrap();
+    for h in &handles { s.close_file(h,a).unwrap(); }
+}

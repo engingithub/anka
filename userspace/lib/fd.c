@@ -249,3 +249,35 @@ int mkstemps(char *path,int suffix){
     return si_fail(EAGAIN);
 }
 int mkstemp(char *path){return mkstemps(path,0);}
+
+/* TC203. File I/O operations 32..39 carry the three access bits. Copy
+ * literals and caller bytes into a bounded, plain guest transfer buffer. */
+int access(const char *path,int mode){
+    void *root;
+    int limit;
+    int n=0;
+    int i=0;
+    int result;
+    char *copy;
+    if(!path || mode<0 || mode>(R_OK|W_OK|X_OK))return si_fail(EINVAL);
+    root=anka_file_ref(0,0);
+    if(!root)return si_fail(EACCES);
+    limit=anka_path_limit(root);
+    if(limit<1)return file_error();
+    while(n<limit){
+        if(si_span(path+n,1,0)<0)return -1;
+        if(!path[n])break;
+        n++;
+    }
+    if(!n)return si_fail(ENOENT);
+    if(n==limit)return si_fail(EINVAL);
+    copy=malloc(n+1);
+    if(!copy)return si_fail(ENOMEM);
+    while(i<=n){copy[i]=path[i];i++;}
+    result=anka_file_io(32+mode,root,copy,n+1);
+    if(result<0)result=file_error();
+    else if(syscall(28,3,0,0))result=si_fail(ENOENT);
+    else if(result!=0)result=si_fail(EIO);
+    free(copy);
+    return result;
+}

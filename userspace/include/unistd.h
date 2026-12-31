@@ -13,6 +13,7 @@ int close(int fd);
 ssize_t read(int fd,void *dest,size_t bytes);
 int isatty(int fd);
 int dup2(int fd,int target);
+int access(const char *path,int mode);
 int unlink(const char *path);
 struct timespec;
 int futimens(int fd,const struct timespec *times);

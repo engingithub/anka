@@ -277,6 +277,30 @@ impl Store{
     pub(crate) fn next_request(&self)->Result<u64,Error>{self.live()?;self.state.serial.checked_add(1).ok_or(Error::Exhausted)}
     fn file_namespace(&self,id:u64)->Namespace{Namespace{object:id,..self.state.namespace}}
     fn file_index(&self,id:u64)->Result<usize,Error>{self.files.iter().position(|x|x.0==id).ok_or(Error::Authority)}
+    // TC203. X is directory search only. Directory W asks whether the
+    // caller can create a child, not whether it can remove arbitrary names.
+    pub(crate) fn check_access(&mut self, c:&Capability, mode:u64, file_rights:u64,
+                               a:Actor, e:&mut impl Evidence)->Result<(),Error> {
+        const X:u64=1;
+        const W:u64=2;
+        const R:u64=4;
+        if mode & !(R|W|X)!=0 { return Err(Error::InvalidRequest) }
+        self.check_scope(c,a,e)?;
+        if self.state.directory(c.id) {
+            self.access(c,a,LOOKUP,Action::Lookup,e)?;
+            if mode & R!=0 { self.access(c,a,ENUM,Action::Enumerate,e)?; }
+            if mode & W!=0 { self.access(c,a,CREATE,Action::Create,e)?; }
+            return Ok(())
+        }
+        if mode & X!=0 { return Err(Error::Authority) }
+        if mode==0 { return Ok(()) }
+        let mut rights=0;
+        if mode & R!=0 { rights|=super::READ; }
+        if mode & W!=0 { rights|=super::WRITE; }
+        if rights & !file_rights!=0 { return Err(Error::Authority) }
+        let i=self.file_index(c.id)?;
+        self.files[i].1.check_access(rights,a,&mut FileEvidence(e))
+    }
     pub(crate) fn open_file(&mut self,c:&Capability,rights:u64,a:Actor,e:&mut impl Evidence)->Result<FileHandle,Error>{
         self.live()?;self.owned(c,a)?;if c.rights&LOOKUP==0{return Err(Error::Authority)}
         let n=self.state.node(c.id)?;if n.phase!=1 || n.entry.kind!=Kind::File{return Err(Error::Authority)}

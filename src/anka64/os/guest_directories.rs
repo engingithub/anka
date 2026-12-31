@@ -181,6 +181,28 @@ impl Kernel{
             let result=s.resolve_path(i,&buffer[..count]);s.buffer=buffer;
             let resolved=result?;s.reply.revision=resolved.revision;s.staged_path=Some((p,resolved));return Ok(())
         }
+        // TC203. Only the supplied scope may originate this query. No
+        // persistent staging, guest output buffer, or file handle is needed.
+        if (32..=39).contains(&w[1]) {
+            if p!=s.root { return Err(Error::Authority) }
+            if s.uncertain.is_some() || s.file_uncertain.is_some() { return Err(Error::CommitUncertain) }
+            if count<2 || count>s.binding.adapters.path_bytes { return Err(Error::InvalidRequest) }
+            self.directory_buffer(idx,s,w,k,count,false,true)?;
+            let buffer=std::mem::take(&mut s.buffer);
+            let resolved=s.resolve_metadata_path(i,&buffer[..count]);
+            s.buffer=buffer;
+            let Some(path)=resolved? else { s.reply.eof=1; return Ok(()) };
+            let leaf=path.chain.last().ok_or(Error::Authority)?;
+            s.adapter_spend()?;
+            s.binding.store.check_access(leaf,w[1]-32,s.binding.file_rights,s.actor,&mut s.binding.evidence)?;
+            for c in &path.chain {
+                s.adapter_spend()?;
+                s.binding.store.check_scope(c,s.actor,&mut s.binding.evidence)?;
+            }
+            if s.binding.store.revision()?!=path.revision { return Err(Error::Conflict) }
+            s.reply.revision=path.revision;
+            return Ok(())
+        }
         // FM150 native observation, not a POSIX stat syscall. For a path,
         // the same plain-byte buffer carries NUL-terminated input and exact
         // output. Preflight both spans before traversal or disclosure.

@@ -1,0 +1,16 @@
+// TC203. Live traversal and current evidence are supplied by DR132/FS129.
+import "anka110_compiler_foundations_core.kleis"
+
+define ac_has(mask : BitVec64, bits : BitVec64) = bvand(mask,bits)=bits
+define ac_dir(mode : BitVec64, rights : BitVec64) =
+ ac_has(rights,cf_u(1)) ∧
+ (¬ac_has(mode,cf_u(2)) ∨ ac_has(rights,cf_u(8))) ∧
+ (¬ac_has(mode,cf_u(4)) ∨ ac_has(rights,cf_u(2)))
+define ac_file(mode : BitVec64, rights : BitVec64) =
+ ¬ac_has(mode,cf_u(1)) ∧
+ (¬ac_has(mode,cf_u(2)) ∨ ac_has(rights,cf_u(2))) ∧
+ (¬ac_has(mode,cf_u(4)) ∨ ac_has(rights,cf_u(1)))
+define ac_allow(mode : BitVec64, rights : BitVec64, directory : Bool,
+                resolved : Bool, current : Bool, evidence : Bool) =
+ bvule(mode,cf_u(7)) ∧ resolved ∧ current ∧ evidence ∧
+ (if directory then ac_dir(mode,rights) else ac_file(mode,rights))

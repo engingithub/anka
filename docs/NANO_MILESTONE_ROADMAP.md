@@ -16,6 +16,10 @@ brings the direct editor build to eight of sixteen translation units.
 as the ninth direct editor unit. The projected link still needs 13 providers
 by symbol name.
 
+[TC203](TC203-access.md) resolves the access checks for configuration files,
+locking and writable paths. Nine units compile directly. Twelve provider
+symbols remain missing from the projection.
+
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.
 Keep the external baseline outside the nano acceptance criteria. Prioritize
