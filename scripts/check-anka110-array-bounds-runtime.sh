@@ -77,7 +77,7 @@ if [[ $mode == --probe || $mode == --all ]]; then
         name=tc197_guest_fixed_point_and_both_compilers
         rust_case "userspace_rebuild::array_bounds_tests::$name"
         grep -Fq 'TC197 exact fixed point AOM=' "$out/$name.log"
-        grep -Fq 'TC197 both paths complete cases=16 ' "$out/$name.log"
+        grep -Fq 'TC197 both paths complete cases=25 ' "$out/$name.log"
     fi
     (cd "$TC197_INPUTS" && shasum -a 256 -c inputs.sha256)
 fi

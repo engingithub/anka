@@ -93,6 +93,8 @@ wrong_tiny_mode
     def test_changed_scope_or_unverified_header_is_rejected(self):
         for group, name, value in [('regex_defines','NANO_REG_EXTENDED','REG_EXTENDED | REG_ENHANCED'),
                                    ('identity_defines','NANO_REG_EXTENDED','1'),
+                                   ('regex_defines','_GNU_SOURCE','0'),
+                                   ('regex_defines','_REGEX_LARGE_OFFSETS','0'),
                                    ('feature_defines', 'ENABLE_UTF8', '0'),
                                    ('available_header_defines', 'HAVE_NCURSES_H', 'userspace/include/ncurses.h')]:
             p = copy.deepcopy(self.profile)
@@ -102,6 +104,12 @@ wrong_tiny_mode
                 file.write_text(json.dumps(p))
                 with self.assertRaises(ValueError):
                     load_profile(file)
+
+    def test_editor_and_provider_regex_abi(self):
+        from anka_regex_audit import diagnostic_config
+        for data in (header(self.profile), diagnostic_config()):
+            for flag in (b'_GNU_SOURCE', b'_REGEX_LARGE_OFFSETS'):
+                self.assertEqual(data.splitlines().count(b'#define '+flag+b' 1'), 1)
 
     def test_profile_header_is_deterministic_and_newline_terminated(self):
         a = header(self.profile)

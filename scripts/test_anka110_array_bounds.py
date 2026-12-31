@@ -13,7 +13,7 @@ from test_anka110_main_entry import EntryChecks
 def cases():
     src = (ROOT/'src/anka64/userspace_rebuild/array_bounds_tests.rs').read_text()
     rows = re.findall(r'\("([^"]+)", (\w+), &\[(.*?)\]\),',src)
-    require(len(rows)==len(set(r[0] for r in rows))==16,'TC197 inventory')
+    require(len(rows)==len(set(r[0] for r in rows))==25,'TC197/TC200 inventory')
     for label,outcome,items in rows:
         if label=='nano':
             require(items=='include_bytes!("../../../scripts/fixtures/array-bounds/probe.c")',items)
@@ -32,13 +32,16 @@ def native(out,pp,cc,ld):
             r=pp.run(members.pop('main.c'),members.items(),root='main.c',bindings=edges)
             require(not r.status,(label,r.status))
             if outcome=='CompileReject':
-                reject(cc,r.output,label,{'incomplete':{33},'missing':{9},'runtime':{33},'division':{33},'zero':{13},'scalar index':{9},'bitfield':{9}}[label])
+                reject(cc,r.output,label,{'incomplete':{33},'missing':{9},'runtime':{33},'division':{33},'zero':{13},'scalar index':{9},'bitfield':{9},
+                        'bad width':{13},'bad division':{33},'duplicate':{10},
+                        'tag definition':{10},'named operand':{10}}[label])
                 break
             image,_=compile_pair(cc,r.output,label)
             # A literal bound must produce identical code, frame and relocation data.
             size={'nano':4,'local':7,'unevaluated':4,'matrix':3,'global':5,
-                  'shadow':3,'single':1,'literal':16,'outside':4}[label]
-            literal,n=re.subn(rb'\[sizeof[^;]+?\](?=;)',f'[{size}]'.encode(),r.output)
+                  'shadow':3,'single':1,'literal':16,'outside':4,
+                  'anonymous':16,'verify':8,'nested':16,'rollback':9}[label]
+            literal,n=re.subn(rb'\[sizeof.+?\](?=;)',f'[{size}]'.encode(),r.output)
             require(n==(2 if label=='nano' else 1),(label,n))
             reference,_=compile_pair(cc,literal,label+' literal')
             require(image==reference,label+' changed artifact')

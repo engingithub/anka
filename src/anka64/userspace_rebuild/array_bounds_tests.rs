@@ -20,6 +20,15 @@ const CASES: &[Case] = &[
     ("zero", CompileReject, &[b"int main(){char a[5];int b[sizeof(a)-5];return 42;}\n"]),
     ("scalar index", CompileReject, &[b"int main(){int a;int b[sizeof(a[0])];return 42;}\n"]),
     ("bitfield", CompileReject, &[b"struct S{unsigned v:3;};int main(){struct S s;int b[sizeof(s.v)];return 42;}\n"]),
+    ("anonymous", Exit, &[b"int main(){char a[sizeof(struct {int x; char y;})];return sizeof(a)+26;}\n"]),
+    ("verify", Exit, &[b"int main(){char a[sizeof(struct {unsigned int ok:(2>1)?1:-1;})];return sizeof(a)+34;}\n"]),
+    ("nested", Exit, &[b"int main(){char a[sizeof(struct {struct {char y;} a; int z;})];return sizeof(a)+26;}\n"]),
+    ("rollback", Exit, &[b"int main(){char a[sizeof(struct {int x;})+sizeof(struct {char y;})];return sizeof(a)+33;}\n"]),
+    ("bad width", CompileReject, &[b"int main(){char a[sizeof(struct {unsigned int v:-1;})];return 42;}\n"]),
+    ("bad division", CompileReject, &[b"int main(){char a[sizeof(struct {unsigned int v:1/0;})];return 42;}\n"]),
+    ("duplicate", CompileReject, &[b"int main(){char a[sizeof(struct {int x;int x;})];return 42;}\n"]),
+    ("tag definition", CompileReject, &[b"int main(){char a[sizeof(struct A {int x;})];return 42;}\n"]),
+    ("named operand", CompileReject, &[b"int main(){char a[sizeof(struct {int x;} a)];return 42;}\n"]),
 ];
 
 #[test]

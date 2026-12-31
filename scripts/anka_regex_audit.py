@@ -161,6 +161,14 @@ def includes(data):
         yield (m[1][0], m[2].decode(), clean[:m.start()].count(b'\n') + 1)
 
 
+# TC200. Use the same field names and offset types on both sides of regex.h.
+REGEX_ABI = {'_GNU_SOURCE':'1', '_REGEX_LARGE_OFFSETS':'1'}
+
+
+def regex_abi_header():
+    return ''.join('#define '+k+' '+v+'\n' for k,v in REGEX_ABI.items())
+
+
 def diagnostic_config():
     # Known selections only. No host sizeof, feature-test cache or fake libc ABI.
     from anka_target_headers import generate
@@ -171,9 +179,7 @@ def diagnostic_config():
 #endif
 #define _GL_CONFIG_H_INCLUDED 1
 #define ENABLE_NLS 1
-#define _GNU_SOURCE 1
-#define _REGEX_INCLUDE_LIMITS_H 1
-#define _REGEX_LARGE_OFFSETS 1
+''' + regex_abi_header().encode() + b'''#define _REGEX_INCLUDE_LIMITS_H 1
 #define HAVE_STDLIB_H 1
 #define HAVE_STRING_H 1
 #define HAVE_STRINGS_H 1

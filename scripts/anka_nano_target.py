@@ -1,4 +1,5 @@
 """Reviewed nano configuration for diagnostics, never a host configure cache."""
+from anka_regex_audit import REGEX_ABI, regex_abi_header
 import json
 import re
 from pathlib import Path
@@ -22,9 +23,9 @@ def load_profile(path):
         raise ValueError('unexpected nano message catalog binding')
     if any('LOCALEDIR' in p[k] for k in ('identity_defines','feature_undefines')):
         raise ValueError('conflicting LOCALEDIR decision')
-    if p.get('regex_defines') != {'NANO_REG_EXTENDED':'REG_EXTENDED'} or any(
-            'NANO_REG_EXTENDED' in p[k] for k in ('identity_defines','feature_undefines')):
-        raise ValueError('bundled GNU regex requires REG_EXTENDED alone')
+    if p.get('regex_defines') != {'NANO_REG_EXTENDED':'REG_EXTENDED', **REGEX_ABI} or any(
+            set(p['regex_defines']).intersection(p[k]) for k in ('identity_defines','feature_undefines')):
+        raise ValueError('inconsistent GNU regex ABI or flags')
     allowed = {'HAVE_GETOPT_H':'userspace/include/getopt.h',
                'HAVE_FCNTL_H':'userspace/include/fcntl.h','HAVE_UNISTD_H':'userspace/include/unistd.h',
                'HAVE_CURSES_H':'userspace/include/curses.h','HAVE_STDBOOL_H':'userspace/include/stdbool.h','HAVE_UCHAR_H':'userspace/include/uchar.h','HAVE_LIBINTL_H':'userspace/include/libintl.h','HAVE_STDINT_H':'userspace/include/stdint.h','HAVE_STDIO_H':'userspace/include/stdio.h','HAVE_STDARG_H':'userspace/include/stdarg.h',
@@ -70,6 +71,7 @@ def header(profile):
     for group in ('feature_defines', 'identity_defines'):
         for name, value in sorted(profile[group].items()):
             lines.append('#define ' + name + ' ' + value)
+    lines.extend(regex_abi_header().splitlines())
     lines.append('#define NANO_REG_EXTENDED ' + profile['regex_defines']['NANO_REG_EXTENDED'])
     lines.append('#define LOCALEDIR "' + profile['path_configuration']['LOCALEDIR'] + '"')
     for name in sorted(profile['available_header_defines']):
@@ -110,6 +112,7 @@ def configuration_slots(template, profile):
     """Every config.h.in slot stays visible; unresolved never means false."""
     groups = {'NANO_REG_EXTENDED':'TC198 bundled GNU regex flags',
               'LOCALEDIR':'TC196 linked message catalog namespace'}
+    groups.update(dict.fromkeys(REGEX_ABI,'TC200 shared GNU regex ABI'))
     for name in profile['feature_defines']:
         groups[name] = 'requested feature; dependencies still open'
     for name in profile['identity_defines']:

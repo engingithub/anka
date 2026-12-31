@@ -63,11 +63,11 @@ def build(pp, cc, report, folding, native_gettext=False, *, regex_sources=protec
         report['modules'][name] = record
         if name == 'localeinfo':
             image, rows = compile_pair(cc, data, path, regex=True)
-            require(image is None and all((r['status'], r['cursor']) == (7, 18462)
+            require(image is None and all((r['status'], r['cursor']) == (7, 18716)
                     for r in rows.values()), rows)
-            require(b'mbszero' in data[18462-16:18462], 'full localeinfo frontier')
-            print('Full localeinfo reached mbszero, status 7 cursor 18462')
-            record.update(status=7, cursor=18462)
+            require(b'mbszero' in data[18716-16:18716], 'full localeinfo frontier')
+            print('Full localeinfo reached mbszero, status 7 cursor 18716')
+            record.update(status=7, cursor=18716)
             return
         image, _ = compile_pair(cc, data, path)
         record.update(aom_sha256=sha(image), size=len(image))
@@ -124,8 +124,8 @@ def build(pp, cc, report, folding, native_gettext=False, *, regex_sources=protec
         raw = (ROOT/path).read_bytes()
         add('gettext', path, raw, gettext_preprocess(pp, raw))
     expected_regex = {
-        'protected-index': '14cc620d2fc5c299724324b18beaf10df5bde96d36853054756664d457243eac',
-        'protected-index-initialized-token': 'b151e4dfd88c76ff7605b60fba75aea427372bc48c104b81cbf268b2d752c0d0',
+        'protected-index': 'eec6d14ffca4dec3855d29ea59c623d098a9d939a3e44c6ad25421ee7da4c70d',
+        'protected-index-initialized-token': 'aa778f999d70e521d5c546e3faed2f69a8cbbda33e1848ad518e5303b0f68ca3',
     }
     require(sha(images['regex']) == expected_regex.get(receipt['variant']),
             ('review regex import contract', receipt['variant']))

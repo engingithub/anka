@@ -970,7 +970,7 @@ while(copy<*(sb+24)){field=0;while(field<40){*(qsdir(20)+(target+copy)*40+field)
 
 while((base!=0)&(*49176==0)){field=qtalloc(16);if(field==0){return 0;}ns=0;nl=0;d=base;if(*49184!=89){d=qadecl(base,0,field);ns=*field;nl=*(field+8);}e=1;qarehome(sb);
 if(nl!=0){named=named+1;}
-if(*49184==89){q14();width=qtice(1);if(*49176!=0){return 0;}qbflayout(ns,nl,d,width);}else{if(nl==0){q3(10);return 0;}q27(ns,nl,d,e);}
+if(*49184==89){q14();int wu=*49424;int wi=*49488;if(*49576==2){*49424=0;*49488=0;}width=qtice(1);*49424=wu;*49488=wi;if(*49176!=0){return 0;}qbflayout(ns,nl,d,width);}else{if(nl==0){q3(10);return 0;}q27(ns,nl,d,e);}
 if(*49184==9){q14();base=0;}else{if(*49184!=10){q3(10);return 0;}q14();}
 }
 }
@@ -3100,7 +3100,7 @@ int ac33=*69856;
 int ac34=*69864;
 int ac35=*69872;
 int ac36=*49576;
-*49424=*49424+1;*49576=*49576+1;*69752=0;*49488=0;
+*49424=*49424+1;*49576=1+measure;*69752=0;*49488=0;
 q14();if(*49184!=5){q3(12);}
 q14();
 if(qtstart()==1){
@@ -3193,7 +3193,7 @@ else{if((j==1)|(j==19)|(j==18)|(j==61)){if((plain!=0)|(d!=0)){q3(10);return 0;}p
 else{if((j==15)|(j==17)|(j==97)){
 if((seen!=0)|(d!=0)){q3(10);return 0;}q14();ns=*49200;nl=*49208;tag=0-1;
 if(*49184==3){q14();tag=qtlookup(ns,nl,1);}else{ns=*49152;nl=0;}
-if((*49576!=0)&((*49184==7)|(tag<=0))){q3(10);return 0;}
+if((*49576!=0)&((*49184==7)|(tag<=0))&((*49576!=2)|(nl!=0)|(j!=15)|(*49184!=7))){q3(10);return 0;}
 if((j==15)|(j==97)){
 if(*49184==7){tag=q28(ns,nl,j==97);d=100+tag;}
 else{if(tag==0){tag=q23(ns,nl,j==97);d=100+tag;}

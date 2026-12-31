@@ -1,5 +1,8 @@
 # TC199 — GNU nano 9.3 translation units and providers
 
+This records the original TC199 baseline. [TC200](TC200-regex-abi.md)
+supersedes the regex experiment and folding workaround.
+
 **TC198 was a major self-hosting milestone.** On the reported laptop run,
 both protected guest compiler paths produced the same 1,349,016-byte
 object for the complete ported nano.c. The test took 10,689.91 seconds.

@@ -136,25 +136,15 @@ def providers(pp, cc, recipe, files, images, records):
             continue
         require(sha(files[name])==item['sha256'],name)
         add(name,expand(pp,regex if name=='lib/regex.c' else files,name,recipe,pre=PRE))
-    row = records[MEMBER] = dict(kind='provider',mode='diagnostic')
+    # TC200. Keep GNU's two original verify expressions in the TC183 selection.
     raw = expand(pp,folding,MEMBER,recipe,pre=PRE)
-    require(not raw.status and attempt(cc,raw.output,MEMBER,row) is None and
-            row['runs']['stage3']['status']==10, row)
-    # Preserve both compile-time predicates for the diagnostic projection.
-    changed = re.sub(rb'^verify \((.*)\);$',
-        lambda m: b'struct tc199_check_'+str(m.start()).encode()+
-        b' { unsigned int valid : ('+m[1]+b') ? 1 : -1; };',folding[MEMBER],flags=re.M)
-    require(changed.count(b'struct tc199_check_')==2,MEMBER)
-    def check(data):
-        r = expand(pp,{**folding,MEMBER:data},MEMBER,recipe,pre=PRE)
-        require(not r.status,MEMBER)
-        return r.output
-    row['overlay'] = {}
-    images[MEMBER] = attempt(cc,check(changed),MEMBER+' diagnostic',row['overlay'])
-    require(images[MEMBER],row)
+    require(raw.output.count(b'_gl_verify_function')==2,MEMBER)
+    add(MEMBER,raw)
     for predicate in (b'MB_LEN_MAX <=',b'<= CASE_FOLDED_BUFSIZE'):
-        bad = check(changed.replace(predicate,predicate.replace(b'<=',b'>')))
-        require(all(r['status']==13 and not r['emitted'] for r in cc.compile(bad).values()),predicate)
+        bad = folding[MEMBER].replace(predicate,predicate.replace(b'<=',b'>'))
+        r = expand(pp,{**folding,MEMBER:bad},MEMBER,recipe,pre=PRE)
+        require(not r.status and all(v['status']==13 and not v['emitted']
+                                    for v in cc.compile(r.output).values()),predicate)
     add('po/tr.gmo',pp.run(pack(['tr'])[0]))
 
 
@@ -191,8 +181,6 @@ def graph(images,records,expected):
         require(lib.anka_link_pprofile()>0, 'protected profile refused')
         print('link status',status,'remaining work',lib.get(131200),'imports',len(imports))
         require(status==expected and not binary, ('review link result', status))
-        if status==9:
-            require(lib.anka_link_tpairs()==0 and lib.get(131200)>0, 'expected type-pair refusal')
         check = lib.anka_link_checkgroup
         check.argtypes = [ctypes.c_int64,ctypes.c_int64]
         check.restype = ctypes.c_int64
@@ -218,30 +206,22 @@ def inventory(out):
     ready = sorted(Path(k).stem for k,v in editors.items() if v['mode']=='target')
     require(ready=='color cut help move nano prompt'.split(),ready)
     require(editors['src/nano.c']['runs']['stage3']['artifact_sha256']==
-            '8cce8922c65e08c668e4142bd9199c5e2048daca26cd04780915a556d63fd330','TC198 changed')
-    strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,9)
-    edges = graph(images,records,9)
+            'a89f74f31f80169ae3b32c5e74e7c2522de78c91982dda3e9e4f3932e4b3ce2b','TC200 nano main changed')
+    strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
+    edges = graph(images,records,4)
     dump(out/'inventory.json',dict(modules=records,edges=edges,target_only=strict))
-    # Repeat with exactly the two ABI selections used by the regex provider.
-    # Only modify the in-memory header used for this counterfactual run.
-    other = {k:v for k,v in records.items() if k not in editors}
-    _, files = sources()
-    prefix = b'#define _GNU_SOURCE 1\n#define _REGEX_LARGE_OFFSETS 1\n'
-    files['lib/regex.h'] = prefix+files['lib/regex.h']
-    with closing(Engine()) as pp, closing(Compilers(limits())) as cc:
-        editor(pp,cc,files,images,other)
-    aligned = graph(images,other,4)
-    require([dict(e,group_status=0) if e['group_status']==5 else e for e in edges]==aligned,
-            'regex experiment changed the dependency graph')
-    dump(out/'regex-experiment.json',dict(prefix=prefix.decode(),link_status=4,
-         modules={k:other[k] for k in editors},edges=aligned))
+    regex = [e for e in edges if e['provider']=='lib/regex.c']
+    require(len(regex)==12 and all(e['group_status']==0 for e in regex),regex)
+    require(all(e['group_status'] in (0,4) for e in strict+edges),'ABI mismatch')
+    dump(out/'regex-abi.json',dict(edges=regex,folding=records[MEMBER],
+         nano=editors['src/nano.c'],provider=records['lib/regex.c']))
     with (out/'imports.csv').open('w',newline='') as f:
         writer = csv.writer(f)
-        writer.writerow(['owner','symbol','provider','owner_mode','provider_mode','ankald_group','aligned_group'])
-        for e,a in zip(edges,aligned):
+        writer.writerow(['owner','symbol','provider','owner_mode','provider_mode','ankald_group'])
+        for e in edges:
             owner,dest = e['owner'],e['provider']
             writer.writerow([owner,e['symbol'],dest,records[owner]['mode'],
-                             records[dest]['mode'] if dest else 'absent',e['group_status'],a['group_status']])
+                             records[dest]['mode'] if dest else 'absent',e['group_status']])
     summary = dict(target_editors=ready, modules=len(records), target_only_edges=len(strict),
                    target_only_groups=dict(Counter(e['group_status'] for e in strict)),
                    edges=len(edges), groups=dict(Counter(e['group_status'] for e in edges)),
@@ -249,9 +229,9 @@ def inventory(out):
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='e6b5115a4911edf4c128a43c6eb757cb1adc24616b01cf07ef75b62a218f7881',
+    require(summary['digest']=='4da110eec5947579eea153b299753205e6df99e4fc497c14cc969602afbacd3a',
             'review changed TC199 edges in inventory.json')
-    results = ['inventory.json','regex-experiment.json','imports.csv','summary.json']
+    results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))
 
 

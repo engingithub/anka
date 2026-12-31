@@ -7,6 +7,10 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC200 native checkpoint.** The [shared regex ABI](TC200-regex-abi.md)
+clears all 12 conflicts. Both compilers accept the original GNU folding
+checks. The projected graph still has 21 references to 16 absent symbols.
+
 **TC199 inventory.** The [editor and provider graph](TC199-nano-inventory.md)
 records six directly compiled units, ten blocked units and the regex ABI
 experiment. All these build gaps affect both machines.
