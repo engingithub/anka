@@ -7,6 +7,10 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC210 native checkpoint.** [Protected sscanf](TC210-sscanf.md)
+resolves the color parser call. The direct rcfile.c build now reaches
+SYSCONFDIR. Both machines still need providers for curscr and time.
+
 **TC209 native checkpoint.** [Protected glob and globfree](TC209-glob.md)
 resolve both include expansion imports. The direct rcfile.c build now
 reaches sscanf. Missing providers on both machines are curscr, sscanf

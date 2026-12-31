@@ -1,0 +1,81 @@
+import "anka110_sscanf_core.kleis"
+
+example "TC210 sscanf zero" {
+    assert(sc_hex(cf_u(48))=cf_u(0))
+}
+
+example "TC210 sscanf nine" {
+    assert(sc_hex(cf_u(57))=cf_u(9))
+}
+
+example "TC210 sscanf upper A" {
+    assert(sc_hex(cf_u(65))=cf_u(10))
+}
+
+example "TC210 sscanf upper F" {
+    assert(sc_hex(cf_u(70))=cf_u(15))
+}
+
+example "TC210 sscanf lower a" {
+    assert(sc_hex(cf_u(97))=cf_u(10))
+}
+
+example "TC210 sscanf lower f" {
+    assert(sc_hex(cf_u(102))=cf_u(15))
+}
+
+example "TC210 sscanf letter G" {
+    assert(sc_hex(cf_u(71))=cf_u(16))
+}
+
+example "TC210 sscanf separator" {
+    assert(sc_hex(cf_u(58))=cf_u(16))
+}
+
+example "TC210 sscanf valid short" {
+    assert(sc_result(cf_u(41),cf_u(70),sc_hex_store(cf_u(265),cf_u(2),cf_yes(),cf_u(1),cf_u(70)))=cf_u(15))
+}
+
+example "TC210 sscanf signed short" {
+    assert(sc_result(cf_u(41),cf_u(70),sc_hex_store(cf_u(264),cf_u(2),cf_yes(),cf_u(1),cf_u(70)))=cf_u(41))
+}
+
+example "TC210 sscanf const short" {
+    assert(sc_result(cf_u(41),cf_u(70),sc_hex_store(cf_u(1289),cf_u(2),cf_yes(),cf_u(1),cf_u(70)))=cf_u(41))
+}
+
+example "TC210 sscanf short span" {
+    assert(sc_result(cf_u(41),cf_u(70),sc_hex_store(cf_u(265),cf_u(1),cf_yes(),cf_u(1),cf_u(70)))=cf_u(41))
+}
+
+example "TC210 sscanf read only" {
+    assert(sc_result(cf_u(41),cf_u(70),sc_hex_store(cf_u(265),cf_u(2),cf_no(),cf_u(1),cf_u(70)))=cf_u(41))
+}
+
+example "TC210 sscanf width spent" {
+    assert(sc_result(cf_u(41),cf_u(70),sc_hex_store(cf_u(265),cf_u(2),cf_yes(),cf_u(0),cf_u(70)))=cf_u(41))
+}
+
+example "TC210 sscanf invalid input" {
+    assert(sc_result(cf_u(41),cf_u(71),sc_hex_store(cf_u(265),cf_u(2),cf_yes(),cf_u(1),cf_u(71)))=cf_u(41))
+}
+
+example "TC210 sscanf third assignment" {
+    assert(sc_count(cf_u(2),cf_yes(),cf_no())=cf_u(3))
+}
+
+example "TC210 sscanf partial match" {
+    assert(sc_count(cf_u(2),cf_no(),cf_no())=cf_u(2))
+}
+
+example "TC210 sscanf suppression" {
+    assert(sc_count(cf_u(1),cf_yes(),cf_yes())=cf_u(1))
+}
+
+example "TC210 sscanf ushort maximum" {
+    assert(sc_next(cf_u(6553),cf_u(5),cf_u(6553),cf_u(5)))
+}
+
+example "TC210 sscanf ushort overflow" {
+    assert(¬sc_next(cf_u(6553),cf_u(6),cf_u(6553),cf_u(5)))
+}

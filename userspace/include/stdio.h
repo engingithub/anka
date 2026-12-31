@@ -56,6 +56,7 @@ void setbuf(FILE *stream,char *buffer);
 void flockfile(FILE *stream);
 int ftrylockfile(FILE *stream);
 void funlockfile(FILE *stream);
+int sscanf(const char *input,const char *format,...);
 int snprintf(char *out,size_t size,const char *format,...);
 int sprintf(char *out,const char *format,...);
 int printf(const char *format,...);

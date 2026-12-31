@@ -19,7 +19,7 @@ LIBRARIES=('stdio.c','format.c','dirent.c','errno.c','locale.c')
 
 def preprocess(engine,source):
     # Only explicit repository headers; never host includes for AnkaCC.
-    names=set(HEADERS)|{'dirent.h','locale.h','langinfo.h','anka/file.h','anka/directory.h'}
+    names=set(HEADERS)|{'limits.h','dirent.h','locale.h','langinfo.h','anka/file.h','anka/directory.h'}
     members=[(n,(ROOT/'userspace/include'/n).read_bytes()) for n in sorted(names)]
     bindings=[]
     for name,data in [('/main.c',source)]+members:
@@ -36,13 +36,14 @@ class Arg(ctypes.Structure):
     _fields_=[('kind',ctypes.c_uint64),('value',ctypes.c_uint64),('pointer',ctypes.c_void_p)]
 
 class Native:
-    def __init__(self, *, termination=False):
+    def __init__(self, *, termination=False, scanning=False):
         self.temp=tempfile.TemporaryDirectory(prefix='anka-tc145-')
         # Header guards apply to the single diagnostic TU. Remove duplicate
         # declarations, keeping struct/typedef definitions once.
         engine=Engine()
         try:
             units=('stdio.c','format.c','exit.c') if termination else ('stdio.c','format.c')
+            if scanning: units+=('sscanf.c',)
             source=preprocess(engine,b'\n'.join((ROOT/'userspace/lib'/n).read_bytes()
                               for n in units)).decode()
         finally:engine.close()
@@ -60,6 +61,13 @@ class Native:
         source=re.sub(r'\bint\b','int64_t',source)
         prefix=(ROOT/'scripts/stdio-native-prefix.c').read_text()
         suffix=(ROOT/'scripts/stdio-native-suffix.c').read_text()
+        if scanning:
+            suffix+='''
+int64_t native_scan(const char *s,const char *fmt,struct native_arg *args,uint64_t count){
+    struct native_args ap={args,count};
+    return tc_scan_run(s,fmt,&ap);
+}
+'''
         if termination:
             prefix += (ROOT/'scripts/fixtures/exit/trap.c').read_text()
             suffix=suffix.replace('return op==28', 'if(op==0)return terminal_trap(field,a,b);return op==28')

@@ -205,10 +205,13 @@ def inventory(out):
     ready = sorted(Path(k).stem for k,v in editors.items() if v['mode']=='target')
     require(ready=='browser color cut global help history move nano prompt utils'.split(),ready)
     require(editors['src/nano.c']['runs']['stage3']['artifact_sha256']==
-            '9ad26d9d54492d0dd3798ad0945b418959f0b0f8612e3a1860becfbf9a7d053e','TC207 nano main changed')
+            '222a26eef4548a2fee0e107506dfbea76941a29799c8fc57a70368092881bea2','TC210 nano main changed')
     strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
     edges = graph(images,records,4)
     dump(out/'inventory.json',dict(modules=records,edges=edges,target_only=strict))
+    scans = [(e["owner"],e["provider"],e["group_status"],e["diagnostic"])
+             for e in edges if e["symbol"]=="sscanf"]
+    require(scans==[("src/rcfile.c","userspace/lib/sscanf.c",0,True)],scans)
     matches = sorted((e['owner'],e['symbol'],e['provider'],e['group_status'],e['diagnostic'])
                      for e in edges if e['symbol'] in ('glob','globfree'))
     require(matches==[('src/rcfile.c',s,'userspace/lib/glob.c',0,True)
@@ -268,7 +271,7 @@ def inventory(out):
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='e9b19ce98112dd9290392abf2dd8c6e9ae70a2157fd4589bc7288e4a31de0097',
+    require(summary['digest']=='092d9c8ea2a8e723b412c35ee82373ec4dc2e4e83d21c315c95a9331f8f0629b',
             'review changed TC199 edges in inventory.json')
     results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))

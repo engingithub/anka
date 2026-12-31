@@ -46,6 +46,10 @@ imports. Ten of sixteen editor units build directly.
 cleanup. The native projection resolves 1,713 of 1,716 imports with zero
 ABI conflicts. Ten of sixteen editor units build directly.
 
+[TC210](TC210-sscanf.md) adds protected integer and byte scanning for
+nano's color parser. The native projection resolves 1,718 of 1,720 imports
+with zero ABI conflicts. Ten of sixteen editor units compile directly.
+
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.
 Keep the external baseline outside the nano acceptance criteria. Prioritize

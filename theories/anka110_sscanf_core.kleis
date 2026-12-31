@@ -1,0 +1,19 @@
+// TC210 local scanner decisions. The authenticated argument kind includes
+// the variadic pointer tag and qualifiers supplied by TC145.
+import "anka110_compiler_foundations_core.kleis"
+
+define sc_hex(c : BitVec64) =
+    if bvuge(c,cf_u(48)) ∧ bvule(c,cf_u(57)) then bvsub(c,cf_u(48))
+    else if bvuge(c,cf_u(65)) ∧ bvule(c,cf_u(70)) then bvsub(c,cf_u(55))
+    else if bvuge(c,cf_u(97)) ∧ bvule(c,cf_u(102)) then bvsub(c,cf_u(87))
+    else cf_u(16)
+define sc_hex_store(kind : BitVec64, bytes : BitVec64, writable : Bool,
+                    width : BitVec64, ch : BitVec64) =
+    kind=cf_u(265) ∧ bvuge(bytes,cf_u(2)) ∧ writable ∧
+    width≠cf_u(0) ∧ bvult(sc_hex(ch),cf_u(16))
+define sc_result(old : BitVec64, ch : BitVec64, allowed : Bool) =
+    if allowed then sc_hex(ch) else old
+define sc_count(previous : BitVec64, matched : Bool, suppressed : Bool) =
+    if matched ∧ ¬suppressed then bvadd(previous,cf_u(1)) else previous
+define sc_next(value : BitVec64, digit : BitVec64, cutoff : BitVec64, last : BitVec64) =
+    bvult(value,cutoff) ∨ (value=cutoff ∧ bvule(digit,last))

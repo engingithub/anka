@@ -632,6 +632,8 @@ mod chdir_tests;
 #[cfg(test)]
 mod glob_tests;
 #[cfg(test)]
+mod sscanf_tests;
+#[cfg(test)]
 mod libgen_tests;
 #[cfg(test)]
 mod mbconv_tests;
