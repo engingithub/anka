@@ -48,7 +48,7 @@ def native(out,pp,cc,ld):
                 name=label.split()[0]
                 (out/(name+'.aom')).write_bytes(images[0])
                 (out/(name+'.bin')).write_bytes(ld.link(images,3)[3])
-    # Compile the actual imported FILE signatures even when files.c stops at libgen.h.
+    # Compile the actual imported FILE signatures even when files.c lacks other headers.
     source=b'#include <stdio.h>\nint finish(int close_out,FILE *s){int (*conclude)(FILE *) = (close_out) ? fclose : fflush;return conclude(s);}\nint main(){return 42;}\n'
     members,edges,_=make_bundle({'main.c':source},'main.c',dict(include_directories=[],package='tc194'))
     r=pp.run(members.pop('main.c'),members.items(),root='main.c',bindings=edges)

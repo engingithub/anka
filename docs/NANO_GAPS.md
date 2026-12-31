@@ -7,6 +7,10 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC204 native checkpoint.** [Protected pathname components](TC204-libgen.md)
+resolve basename and dirname on both targets. The next missing files.c
+header is sys/wait.h. Twelve projected references to ten symbols remain.
+
 **TC203 native checkpoint.** [Protected access](TC203-access.md) resolves
 the two imports from files.c and rcfile.c on the shared build path.
 The 73-module projection has 14 references to 12 missing symbols and no

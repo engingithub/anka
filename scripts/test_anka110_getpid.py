@@ -79,7 +79,7 @@ def build(out, pp, cc, linker):
         return image
 
     # Check the two active file-scope declarations even though files.c
-    # still stops at libgen.h. Check the public arity with the same headers.
+    # still lacks other headers. Check the public arity with the same headers.
     name = 'pid_types.c'
     body = (b'#include <sys/types.h>\n#include <unistd.h>\n'
             b'static pid_t pid_of_command = -1;\nstatic pid_t pid_of_sender = -1;\n'

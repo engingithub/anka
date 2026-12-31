@@ -625,6 +625,8 @@ mod strtol_tests;
 mod getline_tests;
 #[cfg(test)]
 mod access_tests;
+#[cfg(test)]
+mod libgen_tests;
 
 #[cfg(test)]
 mod getenv_tests;

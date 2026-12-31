@@ -22,7 +22,7 @@ from test_anka110_regex_providers import PRE
 
 FIX = ROOT/'scripts/fixtures/nano-inventory'
 GAPS = {
-    'files': ['libgen.h', 'sys/wait.h'],
+    'files': ['sys/wait.h'],
     'rcfile': ['glob.h'],
     'search': ['time.h'],
     'text': ['time.h', 'sys/wait.h'],
@@ -210,6 +210,10 @@ def inventory(out):
     strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
     edges = graph(images,records,4)
     dump(out/'inventory.json',dict(modules=records,edges=edges,target_only=strict))
+    parts = [e for e in edges if e['symbol'] in ('basename','dirname')]
+    require(sorted(e['symbol'] for e in parts)==['basename','dirname'] and
+            all(e['owner']=='src/files.c' and e['provider']=='userspace/lib/libgen.c'
+                and e['group_status']==0 for e in parts),parts)
     access = [e for e in edges if e['symbol']=='access']
     require(sorted(e['owner'] for e in access)==['src/files.c','src/rcfile.c'] and
             all(e['provider']=='userspace/lib/fd.c' and e['group_status']==0
@@ -239,7 +243,7 @@ def inventory(out):
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='199d866d7d432fde9e3141fdcd0f57aa0ea882a9fc002b28cc34fcd8aa620bc1',
+    require(summary['digest']=='ddae420d5fdbb581f68aaa357b2da0b095513ce41b80aa639a19f8bf4cb94d62',
             'review changed TC199 edges in inventory.json')
     results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))

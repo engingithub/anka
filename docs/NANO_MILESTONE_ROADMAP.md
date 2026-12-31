@@ -20,6 +20,11 @@ by symbol name.
 locking and writable paths. Nine units compile directly. Twelve provider
 symbols remain missing from the projection.
 
+[TC204](TC204-libgen.md) provides basename and dirname. The projected
+graph resolves 1,694 of 1,706 imports. Nine editor units compile directly.
+Track the remaining headers and source overlays separately from the count
+of ten missing symbols.
+
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.
 Keep the external baseline outside the nano acceptance criteria. Prioritize

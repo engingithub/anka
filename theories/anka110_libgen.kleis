@@ -1,0 +1,281 @@
+import "anka110_libgen_core.kleis"
+
+example "TC204 libgen trim 0 slash False" {
+    assert(lg_trim(cf_u(0),cf_no())=cf_u(0))
+}
+
+example "TC204 libgen scan 0 slash False" {
+    assert(lg_back(cf_u(0),cf_no())=cf_u(0))
+}
+
+example "TC204 libgen trim 0 slash True" {
+    assert(lg_trim(cf_u(0),cf_yes())=cf_u(0))
+}
+
+example "TC204 libgen scan 0 slash True" {
+    assert(lg_back(cf_u(0),cf_yes())=cf_u(0))
+}
+
+example "TC204 libgen trim 1 slash False" {
+    assert(lg_trim(cf_u(1),cf_no())=cf_u(1))
+}
+
+example "TC204 libgen scan 1 slash False" {
+    assert(lg_back(cf_u(1),cf_no())=cf_u(0))
+}
+
+example "TC204 libgen trim 1 slash True" {
+    assert(lg_trim(cf_u(1),cf_yes())=cf_u(1))
+}
+
+example "TC204 libgen scan 1 slash True" {
+    assert(lg_back(cf_u(1),cf_yes())=cf_u(1))
+}
+
+example "TC204 libgen trim 2 slash False" {
+    assert(lg_trim(cf_u(2),cf_no())=cf_u(2))
+}
+
+example "TC204 libgen scan 2 slash False" {
+    assert(lg_back(cf_u(2),cf_no())=cf_u(1))
+}
+
+example "TC204 libgen trim 2 slash True" {
+    assert(lg_trim(cf_u(2),cf_yes())=cf_u(1))
+}
+
+example "TC204 libgen scan 2 slash True" {
+    assert(lg_back(cf_u(2),cf_yes())=cf_u(2))
+}
+
+example "TC204 libgen trim 7 slash False" {
+    assert(lg_trim(cf_u(7),cf_no())=cf_u(7))
+}
+
+example "TC204 libgen scan 7 slash False" {
+    assert(lg_back(cf_u(7),cf_no())=cf_u(6))
+}
+
+example "TC204 libgen trim 7 slash True" {
+    assert(lg_trim(cf_u(7),cf_yes())=cf_u(6))
+}
+
+example "TC204 libgen scan 7 slash True" {
+    assert(lg_back(cf_u(7),cf_yes())=cf_u(7))
+}
+
+example "TC204 libgen trim 18446744073709551615 slash False" {
+    assert(lg_trim(cf_u(18446744073709551615),cf_no())=cf_u(18446744073709551615))
+}
+
+example "TC204 libgen scan 18446744073709551615 slash False" {
+    assert(lg_back(cf_u(18446744073709551615),cf_no())=cf_u(18446744073709551614))
+}
+
+example "TC204 libgen trim 18446744073709551615 slash True" {
+    assert(lg_trim(cf_u(18446744073709551615),cf_yes())=cf_u(18446744073709551614))
+}
+
+example "TC204 libgen scan 18446744073709551615 slash True" {
+    assert(lg_back(cf_u(18446744073709551615),cf_yes())=cf_u(18446744073709551615))
+}
+
+example "TC204 libgen base 0" {
+    assert(lg_base(cf_u(0),cf_u(0))=cf_u(0))
+}
+
+example "TC204 libgen dot 0 parent True" {
+    assert(lg_dot(cf_u(0),cf_u(0),cf_yes()))
+}
+
+example "TC204 libgen dot 0 parent False" {
+    assert(lg_dot(cf_u(0),cf_u(0),cf_no()))
+}
+
+example "TC204 libgen base 1" {
+    assert(lg_base(cf_u(1),cf_u(1))=cf_u(0))
+}
+
+example "TC204 libgen dot 1 parent True" {
+    assert(¬lg_dot(cf_u(1),cf_u(1),cf_yes()))
+}
+
+example "TC204 libgen dot 1 parent False" {
+    assert(¬lg_dot(cf_u(1),cf_u(1),cf_no()))
+}
+
+example "TC204 libgen base 2" {
+    assert(lg_base(cf_u(1),cf_u(1))=cf_u(0))
+}
+
+example "TC204 libgen dot 2 parent True" {
+    assert(¬lg_dot(cf_u(4),cf_u(1),cf_yes()))
+}
+
+example "TC204 libgen dot 2 parent False" {
+    assert(¬lg_dot(cf_u(4),cf_u(1),cf_no()))
+}
+
+example "TC204 libgen base 3" {
+    assert(lg_base(cf_u(0),cf_u(4))=cf_u(0))
+}
+
+example "TC204 libgen dot 3 parent True" {
+    assert(lg_dot(cf_u(4),cf_u(0),cf_yes()))
+}
+
+example "TC204 libgen dot 3 parent False" {
+    assert(¬lg_dot(cf_u(4),cf_u(0),cf_no()))
+}
+
+example "TC204 libgen base 4" {
+    assert(lg_base(cf_u(3),cf_u(6))=cf_u(3))
+}
+
+example "TC204 libgen dot 4 parent True" {
+    assert(¬lg_dot(cf_u(8),cf_u(3),cf_yes()))
+}
+
+example "TC204 libgen dot 4 parent False" {
+    assert(¬lg_dot(cf_u(8),cf_u(3),cf_no()))
+}
+
+example "TC204 libgen base 5" {
+    assert(lg_base(cf_u(4),cf_u(11))=cf_u(4))
+}
+
+example "TC204 libgen dot 5 parent True" {
+    assert(¬lg_dot(cf_u(11),cf_u(4),cf_yes()))
+}
+
+example "TC204 libgen dot 5 parent False" {
+    assert(¬lg_dot(cf_u(11),cf_u(4),cf_no()))
+}
+
+example "TC204 libgen slice 0 live False write False" {
+    assert(¬lg_slice(cf_u(0),cf_u(1),cf_u(1),cf_no(),cf_no()))
+}
+
+example "TC204 libgen slice 0 live False write True" {
+    assert(¬lg_slice(cf_u(0),cf_u(1),cf_u(1),cf_no(),cf_yes()))
+}
+
+example "TC204 libgen slice 0 live True write False" {
+    assert(lg_slice(cf_u(0),cf_u(1),cf_u(1),cf_yes(),cf_no()))
+}
+
+example "TC204 libgen slice 0 live True write True" {
+    assert(lg_slice(cf_u(0),cf_u(1),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "TC204 libgen slice 1 live False write False" {
+    assert(¬lg_slice(cf_u(0),cf_u(1),cf_u(4),cf_no(),cf_no()))
+}
+
+example "TC204 libgen slice 1 live False write True" {
+    assert(¬lg_slice(cf_u(0),cf_u(1),cf_u(4),cf_no(),cf_yes()))
+}
+
+example "TC204 libgen slice 1 live True write False" {
+    assert(¬lg_slice(cf_u(0),cf_u(1),cf_u(4),cf_yes(),cf_no()))
+}
+
+example "TC204 libgen slice 1 live True write True" {
+    assert(lg_slice(cf_u(0),cf_u(1),cf_u(4),cf_yes(),cf_yes()))
+}
+
+example "TC204 libgen slice 2 live False write False" {
+    assert(¬lg_slice(cf_u(3),cf_u(5),cf_u(6),cf_no(),cf_no()))
+}
+
+example "TC204 libgen slice 2 live False write True" {
+    assert(¬lg_slice(cf_u(3),cf_u(5),cf_u(6),cf_no(),cf_yes()))
+}
+
+example "TC204 libgen slice 2 live True write False" {
+    assert(¬lg_slice(cf_u(3),cf_u(5),cf_u(6),cf_yes(),cf_no()))
+}
+
+example "TC204 libgen slice 2 live True write True" {
+    assert(lg_slice(cf_u(3),cf_u(5),cf_u(6),cf_yes(),cf_yes()))
+}
+
+example "TC204 libgen slice 3 live False write False" {
+    assert(¬lg_slice(cf_u(3),cf_u(5),cf_u(5),cf_no(),cf_no()))
+}
+
+example "TC204 libgen slice 3 live False write True" {
+    assert(¬lg_slice(cf_u(3),cf_u(5),cf_u(5),cf_no(),cf_yes()))
+}
+
+example "TC204 libgen slice 3 live True write False" {
+    assert(lg_slice(cf_u(3),cf_u(5),cf_u(5),cf_yes(),cf_no()))
+}
+
+example "TC204 libgen slice 3 live True write True" {
+    assert(lg_slice(cf_u(3),cf_u(5),cf_u(5),cf_yes(),cf_yes()))
+}
+
+example "TC204 libgen slice 4 live False write False" {
+    assert(¬lg_slice(cf_u(2),cf_u(2),cf_u(4),cf_no(),cf_no()))
+}
+
+example "TC204 libgen slice 4 live False write True" {
+    assert(¬lg_slice(cf_u(2),cf_u(2),cf_u(4),cf_no(),cf_yes()))
+}
+
+example "TC204 libgen slice 4 live True write False" {
+    assert(¬lg_slice(cf_u(2),cf_u(2),cf_u(4),cf_yes(),cf_no()))
+}
+
+example "TC204 libgen slice 4 live True write True" {
+    assert(¬lg_slice(cf_u(2),cf_u(2),cf_u(4),cf_yes(),cf_yes()))
+}
+
+example "TC204 libgen slice 5 live False write False" {
+    assert(¬lg_slice(cf_u(4),cf_u(1),cf_u(5),cf_no(),cf_no()))
+}
+
+example "TC204 libgen slice 5 live False write True" {
+    assert(¬lg_slice(cf_u(4),cf_u(1),cf_u(5),cf_no(),cf_yes()))
+}
+
+example "TC204 libgen slice 5 live True write False" {
+    assert(¬lg_slice(cf_u(4),cf_u(1),cf_u(5),cf_yes(),cf_no()))
+}
+
+example "TC204 libgen slice 5 live True write True" {
+    assert(¬lg_slice(cf_u(4),cf_u(1),cf_u(5),cf_yes(),cf_yes()))
+}
+
+example "TC204 libgen slice 6 live False write False" {
+    assert(¬lg_slice(cf_u(0),cf_u(5),cf_u(4),cf_no(),cf_no()))
+}
+
+example "TC204 libgen slice 6 live False write True" {
+    assert(¬lg_slice(cf_u(0),cf_u(5),cf_u(4),cf_no(),cf_yes()))
+}
+
+example "TC204 libgen slice 6 live True write False" {
+    assert(¬lg_slice(cf_u(0),cf_u(5),cf_u(4),cf_yes(),cf_no()))
+}
+
+example "TC204 libgen slice 6 live True write True" {
+    assert(¬lg_slice(cf_u(0),cf_u(5),cf_u(4),cf_yes(),cf_yes()))
+}
+
+example "TC204 libgen slice 7 live False write False" {
+    assert(¬lg_slice(cf_u(0),cf_u(18446744073709551615),cf_u(1),cf_no(),cf_no()))
+}
+
+example "TC204 libgen slice 7 live False write True" {
+    assert(¬lg_slice(cf_u(0),cf_u(18446744073709551615),cf_u(1),cf_no(),cf_yes()))
+}
+
+example "TC204 libgen slice 7 live True write False" {
+    assert(¬lg_slice(cf_u(0),cf_u(18446744073709551615),cf_u(1),cf_yes(),cf_no()))
+}
+
+example "TC204 libgen slice 7 live True write True" {
+    assert(¬lg_slice(cf_u(0),cf_u(18446744073709551615),cf_u(1),cf_yes(),cf_yes()))
+}

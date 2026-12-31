@@ -1,0 +1,15 @@
+// TC204. Offsets are relative to the caller's path, excluding its NUL.
+// The scanner supplies the delimiter observations and object bounds.
+import "anka110_compiler_foundations_core.kleis"
+
+define lg_trim(endpos : BitVec64, slash : Bool) =
+ if slash ∧ bvult(cf_u(1),endpos) then bvsub(endpos,cf_u(1)) else endpos
+define lg_back(pos : BitVec64, slash : Bool) =
+ if ¬slash ∧ bvult(cf_u(0),pos) then bvsub(pos,cf_u(1)) else pos
+define lg_base(start : BitVec64, endpos : BitVec64) =
+ if start=endpos then cf_u(0) else start
+define lg_dot(length : BitVec64, start : BitVec64, parent : Bool) =
+ length=cf_u(0) ∨ (parent ∧ start=cf_u(0))
+define lg_slice(start : BitVec64, endpos : BitVec64, length : BitVec64,
+                live : Bool, writable : Bool) =
+ live ∧ bvult(start,endpos) ∧ bvule(endpos,length) ∧ (endpos=length ∨ writable)
