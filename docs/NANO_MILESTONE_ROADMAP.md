@@ -338,7 +338,7 @@ reason and retain the complete target rather than silently reducing its scope.
 | 2. Preprocessing and required declarations | Implement the macros, conditional compilation and authorized header lookup required by that build. Audit actual uses of typedefs, enums, qualifiers, declarators, conversions, operators and block declarations. | Real nano headers/source advance through the guest path; extracted positive and hostile cases cover expansion, declaration semantics and resource refusal. Existing include support, `sizeof` and initializer forms are reused. |
 | 3. Globals and static storage | Add per-instance objects, initialization, linkage and lifetime. Reuse TC135 layouts, typed initialization and protected pointer cells. | Nano-derived global/static declarations work across modules. Separate instances remain isolated; initialization failure publishes no usable partial instance; retired-instance pointers remain invalid. |
 | 4. Callbacks and variadic calls | TC144 protected function pointers, indirect calls, extended fixed arguments and typed variadic transport are accepted. TC145 checked formatting is accepted through both guest paths and full regression. | [Accepted](CALLS_ACCEPTANCE.md): exact fixed point, Stage-3/ABI-2 fresh execution, invalid/stale target checks and full regression. [TC145 acceptance](STDIO_FORMATTING_ACCEPTANCE.md) covers real guest formatting calls, bounded output and fresh file-backed launches. Preserve these checks as dependency probes advance. |
-| 5. Runtime and interactive integration | Complete required allocation, library, file and terminal adapters; connect nano to the browser/HTTP terminal and its selected curses interface. | Guest-built nano performs the complete interactive open/edit/save/reopen workflow with exact retained contents, plus the protection and failure checks below. |
+| 5. Runtime and interactive integration | Complete required allocation, library, file and terminal adapters; connect nano to the [xterm.js web terminal](WEB_TERMINAL.md) through TC186 curses and SM149 Session Authority. | Guest-built nano performs the complete interactive open/edit/save/reopen workflow with exact retained contents, plus the protection and failure checks below. |
 
 The configured baseline, PP136 and the delivered TC137 scope have acceptance
 evidence. TC138 control flow, TC139 arrays/adapters and now
@@ -423,9 +423,11 @@ Reuse upstream nano helpers where their operations are supported. In particular:
   byte counts are not terminal column counts.
 - Choose the required curses/terminal integration from nano's configured call
   inventory. Supply key input, output, screen updates and resize behavior through
-  an authorized browser session. The existing HTTP application is a foundation,
-  not an already implemented terminal. Frontend and transport choices remain
-  part of that design; session references must not expose protected pointers.
+  the [xterm.js web terminal](WEB_TERMINAL.md). Admit the application and
+  browser participants as SM149 members. Authorize viewing and control
+  separately and reject stale input after reattachment. The persistent
+  gateway and terminal driver remain integration work. Browser-visible
+  references must never expose protected pointers.
 
 Monitor modes, scan rates and GPU rendering are not prerequisites for this
 browser-terminal milestone. GPU use remains a separate architectural direction.

@@ -5,7 +5,11 @@ userspace. Give a separate display gateway access to the composed output and
 a virtual input endpoint. A browser can then display an Anka64 desktop
 without owning the windows or deciding which application receives a key.
 
-The first end-to-end demonstration would run GNU nano in a graphical
+For interactive nano development, start with the [xterm.js web terminal](WEB_TERMINAL.md).
+It sends terminal bytes directly to the browser and shares the SM149
+membership model below. Wayland adds graphical composition and pixel delivery.
+
+The first Wayland demonstration would run GNU nano in a graphical
 terminal, disconnect the browser during an edit, and resume the same edit
 from a newly authorized viewer. This is an independent experiment. The
 [nano milestone](NANO_MILESTONE_ROADMAP.md) retains its existing acceptance
