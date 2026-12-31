@@ -1,0 +1,81 @@
+import "anka110_glob_core.kleis"
+
+example "TC209 glob hide dot" {
+    assert(¬gl_visible(cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC209 glob explicit dot" {
+    assert(gl_visible(cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC209 glob period flag" {
+    assert(gl_visible(cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC209 glob ordinary file" {
+    assert(gl_candidate(cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC209 glob file before slash" {
+    assert(¬gl_candidate(cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC209 glob directory before slash" {
+    assert(gl_candidate(cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC209 glob strict error" {
+    assert(gl_abort(cf_yes(),cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC209 glob callback stop" {
+    assert(gl_abort(cf_yes(),cf_no(),cf_no(),cf_yes()))
+}
+
+example "TC209 glob fatal scan" {
+    assert(gl_abort(cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC209 glob ignored open" {
+    assert(¬gl_abort(cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+example "TC209 glob copy pattern" {
+    assert(gl_fallback(cf_no(),cf_u(0),cf_yes()))
+}
+
+example "TC209 glob no fallback after error" {
+    assert(¬gl_fallback(cf_yes(),cf_u(0),cf_yes()))
+}
+
+example "TC209 glob match takes priority" {
+    assert(¬gl_fallback(cf_no(),cf_u(1),cf_yes()))
+}
+
+example "TC209 glob terminator fits" {
+    assert(gl_space(cf_u(3),cf_u(2),cf_u(1),cf_u(7)))
+}
+
+example "TC209 glob no terminator" {
+    assert(¬gl_space(cf_u(3),cf_u(2),cf_u(1),cf_u(6)))
+}
+
+example "TC209 glob wrapped length" {
+    assert(¬gl_space(cf_max(),cf_u(2),cf_u(0),cf_u(8)))
+}
+
+example "TC209 glob sentinel slot" {
+    assert(gl_publish(cf_yes(),cf_yes(),cf_yes(),cf_u(2),cf_u(3)))
+}
+
+example "TC209 glob no sentinel slot" {
+    assert(¬gl_publish(cf_yes(),cf_yes(),cf_yes(),cf_u(2),cf_u(2)))
+}
+
+example "TC209 glob borrowed names" {
+    assert(¬gl_publish(cf_yes(),cf_no(),cf_yes(),cf_u(2),cf_u(3)))
+}
+
+example "TC209 glob partial failure" {
+    assert(¬gl_publish(cf_no(),cf_yes(),cf_yes(),cf_u(2),cf_u(3)))
+}

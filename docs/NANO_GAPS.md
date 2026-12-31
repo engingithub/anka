@@ -7,6 +7,11 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC209 native checkpoint.** [Protected glob and globfree](TC209-glob.md)
+resolve both include expansion imports. The direct rcfile.c build now
+reaches sscanf. Missing providers on both machines are curscr, sscanf
+and time.
+
 **TC208 native checkpoint.** [Protected chdir](TC208-chdir.md) resolves
 the operating directory call in files.c. The five remaining symbols are
 curscr, glob, globfree, sscanf and time. Files.c still needs sys/wait.h.

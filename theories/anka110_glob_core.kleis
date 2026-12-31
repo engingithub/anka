@@ -1,0 +1,17 @@
+// TC209. Local decisions for a component, a result vector and a failed scan.
+import "anka110_compiler_foundations_core.kleis"
+
+define gl_visible(hidden : Bool, explicitDot : Bool, period : Bool) =
+    ¬hidden ∨ explicitDot ∨ period
+define gl_candidate(visible : Bool, matched : Bool, more : Bool, folder : Bool) =
+    visible ∧ matched ∧ (¬more ∨ folder)
+define gl_abort(problem : Bool, fatal : Bool, strict : Bool, stopped : Bool) =
+    problem ∧ (fatal ∨ strict ∨ stopped)
+define gl_fallback(failed : Bool, count : BitVec64, nocheck : Bool) =
+    ¬failed ∧ count=cf_u(0) ∧ nocheck
+define gl_space(base : BitVec64, name : BitVec64, suffix : BitVec64, limit : BitVec64) =
+    bvult(base,limit) ∧ bvult(name,bvsub(limit,base)) ∧
+    bvult(suffix,bvsub(bvsub(limit,base),name))
+define gl_publish(done : Bool, owned : Bool, terminated : Bool,
+                  count : BitVec64, slots : BitVec64) =
+    done ∧ owned ∧ terminated ∧ count≠cf_u(0) ∧ bvult(count,slots)

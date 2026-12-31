@@ -8,6 +8,7 @@ interfaces against Anka64's native protected facilities, not against host libc.
 
 | Source | Scope |
 | --- | --- |
+| [glob.c](glob.c) | [TC209 protected glob and globfree](../../docs/TC209-glob.md) |
 | [fd.c](fd.c) | [TC208 protected working directory](../../docs/TC208-chdir.md) |
 | [fd.c](fd.c) | [TC207 delegated realpath](../../docs/TC207-realpath.md) |
 | [qsort.c](qsort.c) | [TC206 protected sorting](../../docs/TC206-qsort.md) |

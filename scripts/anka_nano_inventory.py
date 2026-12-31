@@ -23,7 +23,6 @@ from test_anka110_regex_providers import PRE
 FIX = ROOT/'scripts/fixtures/nano-inventory'
 GAPS = {
     'files': ['sys/wait.h'],
-    'rcfile': ['glob.h'],
     'search': ['time.h'],
     'text': ['time.h', 'sys/wait.h'],
 }
@@ -210,6 +209,10 @@ def inventory(out):
     strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
     edges = graph(images,records,4)
     dump(out/'inventory.json',dict(modules=records,edges=edges,target_only=strict))
+    matches = sorted((e['owner'],e['symbol'],e['provider'],e['group_status'],e['diagnostic'])
+                     for e in edges if e['symbol'] in ('glob','globfree'))
+    require(matches==[('src/rcfile.c',s,'userspace/lib/glob.c',0,True)
+                      for s in ('glob','globfree')],matches)
     cwd = [(e['owner'],e['provider'],e['group_status'],e['diagnostic'])
            for e in edges if e['symbol']=='chdir']
     require(cwd==[('src/files.c','userspace/lib/fd.c',0,True)],cwd)
@@ -220,7 +223,7 @@ def inventory(out):
     sorts = sorted((e['owner'], e['provider'], e['group_status'])
                    for e in edges if e['symbol']=='qsort')
     require(sorts==[(owner,'userspace/lib/qsort.c',0)
-                    for owner in ('src/browser.c','src/files.c')],sorts)
+                    for owner in ('src/browser.c','src/files.c','userspace/lib/glob.c')],sorts)
     conversion = 'userspace/lib/mbconv.c'
     codec = 'userspace/lib/multibyte.c'
     related = sorted((e['owner'],e['symbol'],e['provider'],e['group_status'])
@@ -237,7 +240,7 @@ def inventory(out):
             all(e['owner']=='src/files.c' and e['provider']=='userspace/lib/libgen.c'
                 and e['group_status']==0 for e in parts),parts)
     access = [e for e in edges if e['symbol']=='access']
-    require(sorted(e['owner'] for e in access)==['src/files.c','src/rcfile.c'] and
+    require(sorted(e['owner'] for e in access)==['src/files.c','src/rcfile.c','userspace/lib/glob.c'] and
             all(e['provider']=='userspace/lib/fd.c' and e['group_status']==0
                 for e in access),access)
     lines = {e['owner'] for e in edges if e['symbol']=='getline' and
@@ -265,7 +268,7 @@ def inventory(out):
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='128a3b50ae727dbe7060918a822d8e8ebb675d37fd0d76aec58fb1b926d51115',
+    require(summary['digest']=='e9b19ce98112dd9290392abf2dd8c6e9ae70a2157fd4589bc7288e4a31de0097',
             'review changed TC199 edges in inventory.json')
     results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))

@@ -38,6 +38,9 @@ def port(files, attempts):
     for row in inventory['direct_calls']:
         path,n = row['site'].split(':')
         require(result[path].splitlines()[int(n)-1]==files[path].splitlines()[int(n)-1],row)
+    # TC209. AnkaCC distinguishes the void pointer NULL from a null callback.
+    call = b'glob(expanded, GLOB_ERR|GLOB_NOCHECK, NULL, &files)'
+    replace('src/rcfile.c:984',call,call.replace(b'NULL',b'0'))
     result['src/revision.h'] = b''
     result['src/anka_nano_command.c'] = PROVIDER.read_bytes()
     return result
