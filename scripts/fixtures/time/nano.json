@@ -1,0 +1,131 @@
+{
+  "archive": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+  "calls": {
+    "time": [
+      "src/search.c:188",
+      "src/search.c:273",
+      "src/search.c:276"
+    ]
+  },
+  "checked": [
+    "clock",
+    "clock_t",
+    "time",
+    "time_t"
+  ],
+  "config": "c28696523e236f0e965ee703de65e0a21c6b3f2a4536482c84bebaeab055fecb",
+  "data": {
+    "time_t": [
+      "src/history.c:41",
+      "src/search.c:188"
+    ]
+  },
+  "expressions": {
+    "src/search.c:188": "time_t lastkbcheck = time(NULL);",
+    "src/search.c:273": "if (time(NULL) - lastkbcheck > 0) {",
+    "src/search.c:276": "lastkbcheck = time(NULL);"
+  },
+  "guards": {
+    "src/chars.c:31": "#ifdef ENABLE_SPELLER",
+    "src/chars.c:649": "#if defined(ENABLE_SPELLER) || defined(ENABLE_COLOR)",
+    "src/global.c:1108": "#ifdef ENABLE_SPELLER",
+    "src/global.c:1153": "#ifdef ENABLE_SPELLER",
+    "src/global.c:1308": "#ifdef ENABLE_SPELLER",
+    "src/global.c:1316": "#ifdef ENABLE_SPELLER",
+    "src/global.c:1609": "#ifdef ENABLE_SPELLER",
+    "src/global.c:213": "#ifdef ENABLE_SPELLER",
+    "src/global.c:612": "#ifdef ENABLE_SPELLER",
+    "src/help.c:151": "#ifdef ENABLE_SPELLER",
+    "src/nano.c:1021": "#if !defined(NANO_TINY) || defined(ENABLE_SPELLER) || defined(ENABLE_COLOR)",
+    "src/nano.c:1411": "#ifdef ENABLE_SPELLER",
+    "src/nano.c:1791": "#ifdef ENABLE_SPELLER",
+    "src/nano.c:2085": "#ifdef ENABLE_SPELLER",
+    "src/nano.c:2203": "#ifdef ENABLE_SPELLER",
+    "src/nano.c:2222": "#ifdef ENABLE_SPELLER",
+    "src/nano.c:2259": "#ifdef ENABLE_SPELLER",
+    "src/nano.c:2362": "#ifdef ENABLE_SPELLER",
+    "src/nano.c:617": "#ifdef ENABLE_SPELLER",
+    "src/nano.c:709": "#ifdef ENABLE_SPELLER",
+    "src/nano.c:764": "#ifndef ENABLE_SPELLER",
+    "src/prototypes.h:147": "#ifdef ENABLE_SPELLER",
+    "src/prototypes.h:247": "#if defined(ENABLE_SPELLER) || defined(ENABLE_COLOR)",
+    "src/prototypes.h:432": "#if !defined(NANO_TINY) || defined(ENABLE_SPELLER) || defined(ENABLE_COLOR)",
+    "src/prototypes.h:491": "#if !defined(NANO_TINY) || defined(ENABLE_SPELLER) || defined (ENABLE_LINTER) || defined (ENABLE_FORMATTER)",
+    "src/prototypes.h:541": "#ifdef ENABLE_SPELLER",
+    "src/prototypes.h:570": "#ifdef ENABLE_SPELLER",
+    "src/prototypes.h:596": "#if !defined(NANO_TINY) || defined(ENABLE_SPELLER) || defined (ENABLE_LINTER) || defined (ENABLE_FORMATTER)",
+    "src/rcfile.c:1655": "#ifdef ENABLE_SPELLER",
+    "src/rcfile.c:265": "#ifdef ENABLE_SPELLER",
+    "src/rcfile.c:91": "#ifdef ENABLE_SPELLER",
+    "src/search.c:216": "#ifdef ENABLE_SPELLER",
+    "src/search.c:428": "#ifdef TIMEIT",
+    "src/search.c:445": "#ifdef TIMEIT",
+    "src/search.c:746": "#if !defined(NANO_TINY) || defined(ENABLE_SPELLER) || defined (ENABLE_LINTER) || defined (ENABLE_FORMATTER)",
+    "src/text.c:2042": "#if defined(ENABLE_SPELLER) || defined (ENABLE_LINTER) || defined (ENABLE_FORMATTER)",
+    "src/text.c:2061": "#if defined(ENABLE_SPELLER) || defined (ENABLE_FORMATTER)",
+    "src/text.c:2245": "#ifdef ENABLE_SPELLER",
+    "src/utils.c:199": "#ifdef ENABLE_SPELLER",
+    "src/utils.c:501": "#if !defined(NANO_TINY) || defined(ENABLE_SPELLER) || defined (ENABLE_LINTER) || defined (ENABLE_FORMATTER)"
+  },
+  "inactive": {
+    "clock": [
+      "src/color.c:301",
+      "src/color.c:372",
+      "src/search.c:430",
+      "src/search.c:446",
+      "src/winio.c:3405",
+      "src/winio.c:3425"
+    ],
+    "clock_t": [
+      "src/color.c:301",
+      "src/search.c:430",
+      "src/winio.c:3405"
+    ],
+    "time": [
+      "src/text.c:2918",
+      "src/text.c:2922",
+      "src/text.c:2928",
+      "src/text.c:2932"
+    ],
+    "time_t": [
+      "src/text.c:2619"
+    ]
+  },
+  "members": {
+    "src/browser.c": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b",
+    "src/chars.c": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730",
+    "src/color.c": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a",
+    "src/cut.c": "995700e56931087015afc65c533b24037cc422808a035c2e5118a3fb3e200c13",
+    "src/definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+    "src/files.c": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd",
+    "src/global.c": "198bd507cbc8bc4374be4219d39cb1261c881cfee7652872981311bc40b12b74",
+    "src/help.c": "08e21020bc2bf876cf4caad08af69c948700de0f1c57f0f09649a0b782cbfe67",
+    "src/history.c": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5",
+    "src/move.c": "8a884cd3449a05d51b4b30df4c3ebff154c8d3075cf3ff5ec9cb17791048cd6a",
+    "src/nano.c": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783",
+    "src/prompt.c": "734674c4706a2047f66d92084748b3ca8e0613eaf08d1682bbaac86cad90f26d",
+    "src/prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+    "src/rcfile.c": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18",
+    "src/search.c": "30df8520afea9c4a084904fe8cd76031a74f3e7c281ab4873f169b6b58d00535",
+    "src/text.c": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38",
+    "src/utils.c": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55",
+    "src/winio.c": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8"
+  },
+  "switches": {
+    "ANKA_NANO_CONFIGURATION_AUDIT": "1",
+    "A_ITALIC": "1024",
+    "HAVE_CONFIG_H": "1",
+    "KEY_EOL": "269",
+    "KEY_RESIZE": "276",
+    "KEY_SDOWN": "281",
+    "KEY_SEND": "282",
+    "KEY_SF": "283",
+    "KEY_SHOME": "284",
+    "KEY_SNEXT": "287",
+    "KEY_SPREVIOUS": "288",
+    "KEY_SR": "289",
+    "KEY_SUP": "292",
+    "NCURSES_MOUSE_VERSION": "2",
+    "SIGWINCH": "2"
+  }
+}

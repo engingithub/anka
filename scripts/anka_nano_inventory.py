@@ -23,8 +23,7 @@ from test_anka110_regex_providers import PRE
 FIX = ROOT/'scripts/fixtures/nano-inventory'
 GAPS = {
     'files': ['sys/wait.h'],
-    'search': ['time.h'],
-    'text': ['time.h', 'sys/wait.h'],
+    'text': ['sys/wait.h'],
 }
 LOOPS = {'chars': b'pointer = head + step_left(head, pointer - head);',
          'text': b'text++;', 'winio': b'current_chunk++;'}
@@ -203,12 +202,15 @@ def inventory(out):
     images, records = build()
     editors = {k:v for k,v in records.items() if v['kind']=='editor'}
     ready = sorted(Path(k).stem for k,v in editors.items() if v['mode']=='target')
-    require(ready=='browser color cut global help history move nano prompt utils'.split(),ready)
+    require(ready=='browser color cut global help history move nano prompt search utils'.split(),ready)
     require(editors['src/nano.c']['runs']['stage3']['artifact_sha256']==
             '222a26eef4548a2fee0e107506dfbea76941a29799c8fc57a70368092881bea2','TC210 nano main changed')
     strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
     edges = graph(images,records,4)
     dump(out/'inventory.json',dict(modules=records,edges=edges,target_only=strict))
+    times = [(e['owner'],e['provider'],e['group_status'],e['diagnostic'])
+             for e in edges if e['symbol']=='time']
+    require(times==[('src/search.c','userspace/lib/time.c',0,False)],times)
     scans = [(e["owner"],e["provider"],e["group_status"],e["diagnostic"])
              for e in edges if e["symbol"]=="sscanf"]
     require(scans==[("src/rcfile.c","userspace/lib/sscanf.c",0,True)],scans)
@@ -271,7 +273,7 @@ def inventory(out):
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='092d9c8ea2a8e723b412c35ee82373ec4dc2e4e83d21c315c95a9331f8f0629b',
+    require(summary['digest']=='5683f03a0810996c584d4442232f88d61acfb213f8d8be3d7791410c94df349b',
             'review changed TC199 edges in inventory.json')
     results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))

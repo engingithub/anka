@@ -18,6 +18,19 @@ pub(crate) fn run_callable_stepped(
     resume: Resume,
     console: Option<ConsoleInput<'_>>,
 ) -> Result<DevelopmentRunReport, DevelopmentRunError> {
+    run_callable_clocked(registry, authority, fabric, placement, config, resume, console, None)
+}
+
+fn run_callable_clocked(
+    registry: &DevelopmentArtifactRegistry,
+    authority: &DeveloperExecutionAuthority,
+    fabric: &mut Fabric,
+    placement: &mut PhysicalPlacementManager,
+    config: DevelopmentRunConfig,
+    resume: Resume,
+    console: Option<ConsoleInput<'_>>,
+    clock: Option<ClockAuthority>,
+) -> Result<DevelopmentRunReport, DevelopmentRunError> {
     let input = match console {
         Some(ConsoleInput::Image(_, bytes)) => {
             if bytes.len() > super::super::os::application_run::INPUT_BYTES {
@@ -35,6 +48,7 @@ pub(crate) fn run_callable_stepped(
         "rebuilt-application",
         config,
     )?;
+    prepared.clock = clock;
     prepared.dispatch = Some(
         Driver::new(prepared.artifact.key, prepared.artifact.code_size, resume)
             .callable(prepared.artifact.entry),
@@ -89,6 +103,22 @@ pub fn run_development_console_stepped(
     console: ConsoleInput<'_>,
     resume: impl FnMut(Instruction) -> Completion + Send + 'static,
 ) -> Result<DevelopmentRunReport, String> {
+    run_development_console_clocked_stepped(
+        _ingress, execution, linker, modules, config, console, None, resume,
+    )
+}
+
+/// TC211. Existing callers receive no clock. Only the launcher selects a source.
+pub fn run_development_console_clocked_stepped(
+    _ingress: &DeveloperIngressAuthority,
+    execution: &DeveloperExecutionAuthority,
+    linker: &[u8],
+    modules: &[&[u8]],
+    config: DevelopmentRunConfig,
+    console: ConsoleInput<'_>,
+    clock: Option<ClockAuthority>,
+    resume: impl FnMut(Instruction) -> Completion + Send + 'static,
+) -> Result<DevelopmentRunReport, String> {
     if matches!(console,ConsoleInput::Image(_, bytes) if bytes.len() > super::super::os::application_run::INPUT_BYTES)
     {
         return Err("input exceeds application limit".into());
@@ -116,7 +146,7 @@ pub fn run_development_console_stepped(
         registry
             .register_linked_application(&fabric, &artifact)
             .map_err(|e| format!("registration {e:?}"))?;
-        run_callable_stepped(
+        run_callable_clocked(
             &registry,
             execution,
             &mut fabric,
@@ -124,6 +154,7 @@ pub fn run_development_console_stepped(
             config,
             Box::new(resume),
             Some(console),
+            clock,
         )
         .map_err(|e| format!("execution {e:?}"))
     })();

@@ -1,0 +1,85 @@
+import "anka110_time_core.kleis"
+
+example "TC211 time current owner" {
+    assert(tm_live(cf_yes(),cf_yes(),cf_u(1),cf_u(1),cf_u(3),cf_u(3)))
+}
+
+example "TC211 time absent" {
+    assert(¬tm_live(cf_no(),cf_yes(),cf_u(1),cf_u(1),cf_u(3),cf_u(3)))
+}
+
+example "TC211 time retired" {
+    assert(¬tm_live(cf_yes(),cf_no(),cf_u(1),cf_u(1),cf_u(3),cf_u(3)))
+}
+
+example "TC211 time wrong slot" {
+    assert(¬tm_live(cf_yes(),cf_yes(),cf_u(1),cf_u(2),cf_u(3),cf_u(3)))
+}
+
+example "TC211 time reused slot" {
+    assert(¬tm_live(cf_yes(),cf_yes(),cf_u(1),cf_u(1),cf_u(3),cf_u(4)))
+}
+
+example "TC211 time scalar" {
+    assert(tm_query(cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC211 time missing image" {
+    assert(¬tm_query(cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC211 time unexpected argument" {
+    assert(¬tm_query(cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC211 time tagged request" {
+    assert(¬tm_query(cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC211 time one tick" {
+    assert(tm_left(cf_u(2),cf_u(4),cf_yes())=cf_u(1))
+}
+
+example "TC211 time reload" {
+    assert(tm_left(cf_u(1),cf_u(4),cf_yes())=cf_u(4))
+}
+
+example "TC211 time fault preserves ticks" {
+    assert(tm_left(cf_u(1),cf_u(4),cf_no())=cf_u(1))
+}
+
+example "TC211 time fault preserves epoch" {
+    assert(tm_value(cf_u(7),cf_u(1),cf_no())=cf_u(7))
+}
+
+example "TC211 time second boundary" {
+    assert(tm_value(cf_u(7),cf_u(1),cf_yes())=cf_u(8))
+}
+
+example "TC211 time partial second" {
+    assert(tm_value(cf_u(7),cf_u(2),cf_yes())=cf_u(7))
+}
+
+example "TC211 time last second" {
+    assert(tm_value(tm_maximum(),cf_u(2),cf_yes())=tm_maximum())
+}
+
+example "TC211 time overflow refuses" {
+    assert(tm_value(tm_maximum(),cf_u(1),cf_yes())=cf_max())
+}
+
+example "TC211 time epoch zero" {
+    assert(tm_store(cf_u(9),cf_u(0),cf_yes(),cf_yes(),cf_yes())=cf_u(0))
+}
+
+example "TC211 time denied output unchanged" {
+    assert(tm_store(cf_u(9),cf_u(1),cf_no(),cf_yes(),cf_yes())=cf_u(9))
+}
+
+example "TC211 time invalid sample unchanged" {
+    assert(tm_store(cf_u(9),cf_u(1),cf_yes(),cf_yes(),cf_no())=cf_u(9))
+}
+
+example "TC211 time readonly unchanged" {
+    assert(tm_store(cf_u(9),cf_u(1),cf_yes(),cf_no(),cf_yes())=cf_u(9))
+}

@@ -50,6 +50,10 @@ ABI conflicts. Ten of sixteen editor units build directly.
 nano's color parser. The native projection resolves 1,718 of 1,720 imports
 with zero ABI conflicts. Ten of sixteen editor units compile directly.
 
+[TC211](TC211-time.md) adds per-process clock authority and protected
+time(). Eleven of sixteen editor units compile directly. The native
+projection resolves 1,720 of 1,721 imports with zero ABI conflicts.
+
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.
 Keep the external baseline outside the nano acceptance criteria. Prioritize

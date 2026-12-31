@@ -3,5 +3,4 @@ int strncasecmp(const char *,const char *,size_t);
 char *strcasestr(const char *,const char *);
 int wctomb(char *,wchar_t);
 extern WINDOW *curscr;
-time_t time(time_t *);
 size_t mbstowcs(wchar_t *,const char *,size_t);

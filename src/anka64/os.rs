@@ -21,6 +21,7 @@ use super::state::*;
 
 pub(crate) mod typed_socket;
 pub(crate) mod guest_files;
+pub mod clock;
 mod strings;
 mod structures;
 pub(crate) mod locales;
@@ -89,6 +90,8 @@ pub const SYS_ALLOC_LAYOUT:u64=40;
 pub const SYS_ABORT: u64 = 41;
 /// Protected query for the issuing process's numeric identity only.
 pub const SYS_GETPID: u64 = 42;
+/// Protected scalar clock query. No guest-selected source.
+pub const SYS_TIME: u64 = 43;
 pub const SYS_MALLOC: u64 = 21;
 pub const SYS_FREE: u64 = 22;
 pub const SYS_READ_BYTES: u64 = 20; // protected R2/R3 destination, R4 capacity
@@ -121,6 +124,7 @@ pub const MAX_MAILBOX_SIZE: usize = 16;
 
 #[derive(Debug, Clone)]
 pub struct Process {
+    clock: Option<clock::Binding>,
     native_paused: bool,
     native_shutdown: bool,
     native_wait: Option<native_events::WaitBinding>,
@@ -232,8 +236,8 @@ pub struct OwnedResources {
 // ───────────────────────────────────────────────────────────────────
 
 // The C syscall builtin supplies R0..R3. R4 and above are caller temporaries.
-fn getpid_request(words: &[u64; 16], kinds: &[Option<super::scoped_pointers::ScopedPointer>; 6]) -> bool {
-    words[0] == SYS_GETPID && words[1..4].iter().all(|&word| word == 0)
+fn scalar_query(id: u64, words: &[u64; 16], kinds: &[Option<super::scoped_pointers::ScopedPointer>; 6]) -> bool {
+    words[0] == id && words[1..4].iter().all(|&word| word == 0)
         && kinds[..2].iter().all(Option::is_none)
 }
 
@@ -1524,7 +1528,7 @@ impl Kernel {
             let reuse_gen = self.processes[slot].generation;
             core.bind_heap_process(ProcessKey {slot, generation:reuse_gen});
             self.processes[slot] = Process {
-                native_paused:false, native_shutdown:false, native_wait:None, native_work:0,
+                clock:None, native_paused:false, native_shutdown:false, native_wait:None, native_work:0,
                 socket_was_bound: false,
                 heap_free_wait: None,
                 pid,
@@ -1551,7 +1555,7 @@ impl Kernel {
         let slot = self.processes.len();
         core.bind_heap_process(ProcessKey {slot, generation:0});
         self.processes.push(Process {
-            native_paused:false, native_shutdown:false, native_wait:None, native_work:0,
+            clock:None, native_paused:false, native_shutdown:false, native_wait:None, native_work:0,
             socket_was_bound: false,
             heap_free_wait: None,
             pid,
@@ -1992,6 +1996,7 @@ impl Kernel {
         // A native operation may still own external custody. Do not recycle
         // either participant until the exact service settles it.
         if !self.native_reap_ready(key){return;}
+        self.processes[slot].clock = None;
         self.native_on_death(key);
         self.close_process_heap(slot);
         self.processes[slot].core.retire_all_pointer_frames(&mut self.fabric);
@@ -2048,6 +2053,7 @@ impl Kernel {
         // Terminal result is immutable; a late completion cannot finish a
         // zombie again or act on a reclaimed process.
         if self.processes[slot].state != ProcessState::Running{return;}
+        self.processes[slot].clock = None;
         #[cfg(test)]
         if result == ProcessResult::ProtectionFault
             && std::env::var_os("ANKA_TC185_TRACE").as_deref() == Some(std::ffi::OsStr::new("1"))
@@ -2732,6 +2738,7 @@ impl Kernel {
     /// The interrupt handler services generic completion/event state before
     /// acknowledging NIC arrival latches.
     fn tick_devices(&mut self, idx: usize) {
+        if let Some(clock) = &mut self.processes[idx].clock { clock.commit(); }
         // --- Timer source ---
         let timer_fired = if let Some(ref mut timer) = self.fabric.timer {
             timer.tick()
@@ -2920,7 +2927,12 @@ impl Kernel {
                 self.finish_process(idx, ProcessResult::ProtectionFault); return;
             };
             match words[R0 as usize] {
-                SYS_GETPID if getpid_request(&words, &kinds) => {
+                SYS_TIME if scalar_query(SYS_TIME, &words, &kinds) => {
+                    let sample = self.clock_result(idx);
+                    self.processes[idx].core.write_syscall_result(R0 as usize, sample);
+                    self.resume_from_trap(idx);
+                }
+                SYS_GETPID if scalar_query(SYS_GETPID, &words, &kinds) => {
                     let pid = self.processes[idx].pid;
                     self.processes[idx].core.write_syscall_result(R0 as usize, pid);
                     self.resume_from_trap(idx);
@@ -5807,6 +5819,52 @@ mod tests {
     use super::*;
 
     #[test]
+    fn tc211_clock_grant_and_retirement() {
+        let (mut kernel, _) = typed_io_fixture(0, 0, SYS_TIME);
+        let key = ProcessKey { slot: 0, generation: kernel.processes[0].generation };
+        let grant = || clock::ClockAuthority::virtual_wall(50, 2).unwrap();
+        assert_eq!(kernel.clock_result(0), u64::MAX);
+        assert!(kernel.bind_clock(ProcessKey { generation: key.generation ^ 1, ..key }, grant()).is_err());
+        kernel.bind_clock(key, grant()).unwrap();
+        assert!(kernel.bind_clock(key, clock::ClockAuthority::host_wall()).is_err());
+        assert_eq!(kernel.clock_result(0), 50);
+        kernel.tick_devices(0);
+        assert_eq!(kernel.clock_result(0), 50);
+        kernel.tick_devices(0);
+        assert_eq!(kernel.clock_result(0), 51);
+        // The fixture has a protected R2 pair. A malformed request faults
+        // even with a valid grant and cannot retain the grant past death.
+        kernel.handle_syscall(0);
+        assert_eq!(kernel.processes[0].result, Some(ProcessResult::ProtectionFault));
+        assert!(kernel.processes[0].clock.is_none());
+        assert!(kernel.bind_clock(key, grant()).is_err());
+        kernel.reclaim_process(0);
+        let (next, _) = typed_io_test_core(&mut kernel.fabric, AgentId(1), 0x40000, 4, 0, 0, SYS_TIME);
+        let fresh = kernel.spawn(next);
+        assert_eq!(key.slot, fresh.slot);
+        assert_ne!(key.generation, fresh.generation);
+        assert!(kernel.bind_clock(key, grant()).is_err());
+        assert_eq!(kernel.clock_result(fresh.slot), u64::MAX);
+        kernel.bind_clock(fresh, grant()).unwrap();
+        assert_eq!(kernel.clock_result(fresh.slot), 50);
+        kernel.finish_process(fresh.slot, ProcessResult::Exited(0));
+        kernel.reclaim_process(fresh.slot);
+    }
+
+    #[test]
+    fn tc211_clock_scalar_request() {
+        let mut words = [0; 16];
+        words[0] = SYS_TIME;
+        words[4] = 123;
+        assert!(scalar_query(SYS_TIME, &words, &[None; 6]));
+        for lane in 0..4 {
+            let mut dirty = words;
+            dirty[lane] ^= 1;
+            assert!(!scalar_query(SYS_TIME, &dirty, &[None; 6]));
+        }
+    }
+
+    #[test]
     fn tc190_getpid_rejects_arguments_and_tags() {
         let (mut kernel, _) = typed_io_fixture(0, 0, SYS_GETPID);
         let (_, tagged) = kernel.processes[0].core.protected_syscall_image().unwrap();
@@ -5814,16 +5872,16 @@ mod tests {
         let mut words = [0; 16];
         words[0] = SYS_GETPID;
         words[4] = 123; // Outside the generic four-word syscall ABI.
-        assert!(getpid_request(&words, &[None; 6]));
+        assert!(scalar_query(SYS_GETPID, &words, &[None; 6]));
         for lane in 0..4 {
             let mut dirty = words;
             dirty[lane] ^= 1;
-            assert!(!getpid_request(&dirty, &[None; 6]));
+            assert!(!scalar_query(SYS_GETPID, &dirty, &[None; 6]));
         }
         for pair in 0..2 {
             let mut kinds = [None; 6];
             kinds[pair] = tagged[1];
-            assert!(!getpid_request(&words, &kinds));
+            assert!(!scalar_query(SYS_GETPID, &words, &kinds));
         }
         kernel.handle_syscall(0);
         assert_eq!(kernel.processes[0].result, Some(ProcessResult::ProtectionFault));

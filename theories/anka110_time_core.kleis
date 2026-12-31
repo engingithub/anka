@@ -1,0 +1,25 @@
+// TC211 local decisions. The host sample is external input.
+// A virtual second advances at a committed instruction boundary.
+import "anka110_compiler_foundations_core.kleis"
+
+define tm_live(granted : Bool, running : Bool, owner : BitVec64, caller : BitVec64,
+               generation : BitVec64, current : BitVec64) =
+    granted ∧ running ∧ owner=caller ∧ generation=current
+
+define tm_query(saved : Bool, zeroArgs : Bool, untagged : Bool) =
+    saved ∧ zeroArgs ∧ untagged
+
+define tm_left(left : BitVec64, rate : BitVec64, commit : Bool) =
+    if commit then (if left=cf_u(1) then rate else bvsub(left,cf_u(1))) else left
+
+define tm_inc(left : BitVec64, commit : Bool) = commit ∧ left=cf_u(1)
+define tm_maximum() = bvlshr(cf_max(),cf_u(1))
+define tm_overflow(sec : BitVec64, left : BitVec64, commit : Bool) =
+    sec=tm_maximum() ∧ tm_inc(left,commit)
+define tm_value(sec : BitVec64, left : BitVec64, commit : Bool) =
+    if tm_overflow(sec,left,commit) then cf_max()
+    else if tm_inc(left,commit) then bvadd(sec,cf_u(1)) else sec
+
+define tm_store(previous : BitVec64, sample : BitVec64, authorized : Bool,
+                writable : Bool, valid : Bool) =
+    if authorized ∧ writable ∧ valid then sample else previous
