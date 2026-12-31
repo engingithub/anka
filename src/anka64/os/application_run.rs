@@ -45,7 +45,7 @@ impl Kernel {
                         || (w[0]==SYS_WRITE && self.application_download_output(idx,w[4]))
                         || (w[0]==SYS_EXIT && self.socket_exit_drained(idx))
                 } else {
-                    matches!(w[0],SYS_ABORT|SYS_GETPID|SYS_TIME|SYS_EXIT|SYS_WRITE|SYS_READ_BYTES|SYS_MALLOC|SYS_FREE|SYS_REALLOC|SYS_ALLOC_LAYOUT|SYS_LITERAL|SYS_BYTE_CHECK|SYS_BYTE_PAIR|SYS_STRING_STATE|SYS_AGGREGATE|SYS_LOCALE_REF|SYS_LOCALE_VALUE|SYS_STDIO_REF|SYS_STDIO_IO)
+                    matches!(w[0],SYS_ABORT|SYS_GETPID|SYS_TIME|SYS_SCREEN|SYS_EXIT|SYS_WRITE|SYS_READ_BYTES|SYS_MALLOC|SYS_FREE|SYS_REALLOC|SYS_ALLOC_LAYOUT|SYS_LITERAL|SYS_BYTE_CHECK|SYS_BYTE_PAIR|SYS_STRING_STATE|SYS_AGGREGATE|SYS_LOCALE_REF|SYS_LOCALE_VALUE|SYS_STDIO_REF|SYS_STDIO_IO)
                         || (matches!(w[0],SYS_FILE_REF|SYS_FILE_IO|SYS_FILE_RESULT)
                             && (self.guest_file_binding_current(idx) || self.guest_directory_binding_current(idx)))
                 });

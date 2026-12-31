@@ -15,6 +15,7 @@
 //! authority therefore remain distinct.
 
 pub use super::os::clock::ClockAuthority;
+pub use super::os::screen::{ScreenAuthority, ScreenReceiver};
 mod socket_stream;
 pub(crate) use socket_stream::{DeveloperSocketAuthority, OrderedStream, StreamProgress};
 use super::dev_shell::{
@@ -162,6 +163,7 @@ const MOVI_MAX: u64 = 0x1_FFFF;
 
 #[derive(Debug)]
 struct PreparedRun {
+    screen: Option<ScreenAuthority>,
     clock: Option<ClockAuthority>,
     #[cfg(feature = "qemu-kernel")]
     dispatch: Option<super::core::dispatch::Driver>,
@@ -338,10 +340,22 @@ pub(crate) fn run_accounted_c_application_with_clock(
     input_authority:Option<&DeveloperInputAuthority>,
     fabric:&mut Fabric,placement:&mut PhysicalPlacementManager,
     config:DevelopmentRunConfig,input:&[u8],clock:Option<ClockAuthority>)->Result<DevelopmentRunReport,DevelopmentRunError> {
+    run_accounted_c_application_with_screen(registry,authority,input_authority,
+        fabric,placement,config,input,clock,None)
+}
+
+/// TC212. A frame sink is independent of clock and input authority.
+pub(crate) fn run_accounted_c_application_with_screen(
+    registry:&DevelopmentArtifactRegistry,authority:&DeveloperExecutionAuthority,
+    input_authority:Option<&DeveloperInputAuthority>,
+    fabric:&mut Fabric,placement:&mut PhysicalPlacementManager,
+    config:DevelopmentRunConfig,input:&[u8],clock:Option<ClockAuthority>,
+    screen:Option<ScreenAuthority>)->Result<DevelopmentRunReport,DevelopmentRunError> {
     input_authority.ok_or(DevelopmentRunError::DeveloperInputAuthorityRequired)?;
     if input.len()>super::os::application_run::INPUT_BYTES {return Err(DevelopmentRunError::InputTooLarge);}
     let mut prepared=prepare_run(registry,authority,fabric,placement,"rebuilt-application",config)?;
     prepared.clock=clock;
+    prepared.screen=screen;
     execute_prepared_run(fabric,placement,prepared,config,Some(input),true,true)
 }
 
@@ -655,6 +669,7 @@ fn prepare_run_geometry(registry:&DevelopmentArtifactRegistry,fabric:&mut Fabric
     };
 
     Ok(PreparedRun {
+        screen: None,
         clock: None,
         #[cfg(feature = "qemu-kernel")]
         dispatch: None,
@@ -727,6 +742,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
         return Err(DevelopmentRunError::SocketProvisionRejected);
     }
     let PreparedRun {
+        screen,
         clock,
         #[cfg(feature = "qemu-kernel")]
         dispatch,
@@ -810,7 +826,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
     }
     let mut input_rounds=0usize;
     let mut bridge=stream.map(socket_stream::Bridge::new);
-    if input.is_some() || bridge.is_some() || outbound || gated || files.is_some() || environment.is_some() || clock.is_some() {
+    if input.is_some() || bridge.is_some() || outbound || gated || files.is_some() || environment.is_some() || clock.is_some() || screen.is_some() {
         // One-instruction rounds until ordinary SYS_SPAWN publishes the child.
         // The scheduler captures its process range before running the parent;
         // a newly created child cannot execute in its birth round.
@@ -863,12 +879,17 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
         } else if gated { true } else {target.is_some_and(|key|match (&mut bridge,input) {
             (Some(b),None)=>b.attach(&mut kernel,key).is_ok(),
             (None,Some(bytes))=>kernel.provision_process_input(key,bytes).is_ok(),
-            (None,None) if clock.is_some()=>true,
+            (None,None) if clock.is_some() || screen.is_some()=>true,
             _=>false,
         })};
         // Clock authority is independent of input and filesystem custody.
         let attached = attached && clock.is_none_or(|grant| target.is_some_and(|key| {
             let ready = kernel.bind_clock(key, grant).is_ok();
+            if !ready { kernel.finish_process(key.slot, ProcessResult::ProtectionFault); }
+            ready
+        }));
+        let attached = attached && screen.is_none_or(|grant| target.is_some_and(|key| {
+            let ready = kernel.bind_screen(key, grant).is_ok();
             if !ready { kernel.finish_process(key.slot, ProcessResult::ProtectionFault); }
             ready
         }));

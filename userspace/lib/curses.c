@@ -18,6 +18,10 @@ struct anka_window {
 static anka_driver backend;
 static WINDOW *windows;
 static WINDOW *root;
+/* Never use the writable public symbol as the authority or a list node. */
+WINDOW *curscr=0;
+static WINDOW *physical;
+static int presenting, force_pending;
 static int *stage;
 static int *palette;
 static int available, stride, pairs, rows, cols;
@@ -124,7 +128,12 @@ WINDOW *initscr(void){
     root=calloc(1,sizeof(WINDOW));
     if(root==0)return 0;
     root->cells=0;root->next=0;
-    if(geometry()!=OK){free(root);root=0;return 0;}
+    physical=calloc(1,sizeof(WINDOW));
+    if(physical==0){free(root);root=0;return 0;}
+    if(geometry()!=OK){
+        free(physical);physical=0;free(root);root=0;return 0;
+    }
+    curscr=physical;
     windows=root;
     return root;
 }
@@ -168,6 +177,9 @@ int anka_screen_close(void){
     WINDOW *p;
     if(busy || backend==0)return ERR;
     if(active() && endwin()!=OK)return ERR;
+    curscr=0;
+    if(physical!=0)free(physical);
+    physical=0;force_pending=0;
     while(windows!=0){
         p=windows;windows=p->next;
         free(p->cells);free(p);
@@ -387,11 +399,26 @@ int wnoutrefresh(WINDOW *w){
     if(!live(w))return ERR;
     return stage_rows(w,0,w->rows);
 }
+int anka_screen_forced(void){
+    if(!busy || !presenting)return ERR;
+    return force_pending;
+}
 int doupdate(void){
+    int result;
     if(!active())return ERR;
-    return control(AS_PRESENT,cy,cx);
+    presenting=1;
+    result=control(AS_PRESENT,cy,cx);
+    presenting=0;
+    if(result==OK)force_pending=0;
+    return result;
 }
 int wrefresh(WINDOW *w){
+    /* Preserve the composed stage and its cursor. A rejected full redraw
+       remains pending until the driver acknowledges a complete frame. */
+    if(active() && w==physical){
+        force_pending=1;
+        return doupdate();
+    }
     if(wnoutrefresh(w)!=OK)return ERR;
     return doupdate();
 }

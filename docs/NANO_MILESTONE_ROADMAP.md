@@ -54,6 +54,11 @@ with zero ABI conflicts. Ten of sixteen editor units compile directly.
 time(). Eleven of sixteen editor units compile directly. The native
 projection resolves 1,720 of 1,721 imports with zero ABI conflicts.
 
+[TC212](TC212-curscr.md) adds forced redraw and an explicit screen grant.
+All 1,726 projected imports resolve with zero ABI conflicts. Eleven of
+sixteen editor units compile directly. Profile 3 rejects nano's two-argument
+main. Interactive acceptance remains open on both machines.
+
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.
 Keep the external baseline outside the nano acceptance criteria. Prioritize

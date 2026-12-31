@@ -4,6 +4,8 @@
 /* TC186 nano subset. Window identities are protected object pointers.
  * Key codes are local to this interface. Bytes occupy 0..255. */
 typedef struct anka_window WINDOW;
+/* TC212. Full redraw identity only. No window mutation or terminal grant. */
+extern WINDOW *curscr;
 typedef unsigned long mmask_t;
 typedef struct anka_mouse { int x; int y; mmask_t bstate; } MEVENT;
 #define TRUE 1

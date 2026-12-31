@@ -1,0 +1,21 @@
+// TC212 local decisions after checked allocation.
+import "anka110_compiler_foundations_core.kleis"
+
+define sc_owner(granted : Bool, live : Bool, owner : BitVec64, caller : BitVec64,
+                generation : BitVec64, current : BitVec64) =
+    granted ∧ live ∧ owner=caller ∧ generation=current
+
+define sc_pending(previous : Bool, requested : Bool, accepted : Bool) =
+    (previous ∨ requested) ∧ ¬accepted
+
+define sc_begin(allowed : Bool, rows : BitVec64, cols : BitVec64,
+                height : BitVec64, width : BitVec64) =
+    allowed ∧ rows=height ∧ cols=width
+
+define sc_append(started : Bool, used : BitVec64, capacity : BitVec64) =
+    started ∧ bvult(used,capacity)
+
+define sc_commit(allowed : Bool, started : Bool, cells : BitVec64, count : BitVec64,
+                 y : BitVec64, x : BitVec64, rows : BitVec64, cols : BitVec64,
+                 sequence : BitVec64) =
+    allowed ∧ started ∧ cells=count ∧ bvult(y,rows) ∧ bvult(x,cols) ∧ bvult(sequence,cf_max())

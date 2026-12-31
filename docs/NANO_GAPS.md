@@ -7,6 +7,12 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC212 native checkpoint.** [Protected curscr](TC212-curscr.md) resolves
+the last missing projected provider. Both machines still need five direct
+editor builds, an admitted argument-bearing entry and a terminal driver
+connected to the display and input devices. The projected link stops at
+entry validation (8) without producing an executable.
+
 **TC211 native checkpoint.** [Protected time](TC211-time.md) brings
 search.c into the direct build. Only curscr lacks a projected provider.
 Search cancellation requires a progressing clock grant on both machines.

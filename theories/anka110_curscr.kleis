@@ -1,0 +1,81 @@
+import "anka110_curscr_core.kleis"
+
+example "TC212 curscr live writer" {
+    assert(sc_owner(cf_yes(),cf_yes(),cf_u(2),cf_u(2),cf_u(4),cf_u(4)))
+}
+
+example "TC212 curscr absent" {
+    assert(¬sc_owner(cf_no(),cf_yes(),cf_u(2),cf_u(2),cf_u(4),cf_u(4)))
+}
+
+example "TC212 curscr revoked" {
+    assert(¬sc_owner(cf_yes(),cf_no(),cf_u(2),cf_u(2),cf_u(4),cf_u(4)))
+}
+
+example "TC212 curscr wrong slot" {
+    assert(¬sc_owner(cf_yes(),cf_yes(),cf_u(2),cf_u(3),cf_u(4),cf_u(4)))
+}
+
+example "TC212 curscr slot reuse" {
+    assert(¬sc_owner(cf_yes(),cf_yes(),cf_u(2),cf_u(2),cf_u(4),cf_u(5)))
+}
+
+example "TC212 curscr request failed" {
+    assert(sc_pending(cf_no(),cf_yes(),cf_no()))
+}
+
+example "TC212 curscr retry failed" {
+    assert(sc_pending(cf_yes(),cf_no(),cf_no()))
+}
+
+example "TC212 curscr retry accepted" {
+    assert(¬sc_pending(cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC212 curscr ordinary failure" {
+    assert(¬sc_pending(cf_no(),cf_no(),cf_no()))
+}
+
+example "TC212 curscr exact geometry" {
+    assert(sc_begin(cf_yes(),cf_u(2),cf_u(5),cf_u(2),cf_u(5)))
+}
+
+example "TC212 curscr wrong height" {
+    assert(¬sc_begin(cf_yes(),cf_u(3),cf_u(5),cf_u(2),cf_u(5)))
+}
+
+example "TC212 curscr wrong width" {
+    assert(¬sc_begin(cf_yes(),cf_u(2),cf_u(4),cf_u(2),cf_u(5)))
+}
+
+example "TC212 curscr last cell" {
+    assert(sc_append(cf_yes(),cf_u(9),cf_u(10)))
+}
+
+example "TC212 curscr mark limit" {
+    assert(¬sc_append(cf_yes(),cf_u(1),cf_u(1)))
+}
+
+example "TC212 curscr closed draft" {
+    assert(¬sc_append(cf_no(),cf_u(0),cf_u(10)))
+}
+
+example "TC212 curscr publish" {
+    assert(sc_commit(cf_yes(),cf_yes(),cf_u(10),cf_u(10),cf_u(1),cf_u(4),cf_u(2),cf_u(5),cf_u(0)))
+}
+
+example "TC212 curscr partial" {
+    assert(¬sc_commit(cf_yes(),cf_yes(),cf_u(9),cf_u(10),cf_u(1),cf_u(4),cf_u(2),cf_u(5),cf_u(0)))
+}
+
+example "TC212 curscr cursor row" {
+    assert(¬sc_commit(cf_yes(),cf_yes(),cf_u(10),cf_u(10),cf_u(2),cf_u(4),cf_u(2),cf_u(5),cf_u(0)))
+}
+
+example "TC212 curscr cursor column" {
+    assert(¬sc_commit(cf_yes(),cf_yes(),cf_u(10),cf_u(10),cf_u(1),cf_u(5),cf_u(2),cf_u(5),cf_u(0)))
+}
+
+example "TC212 curscr sequence exhausted" {
+    assert(¬sc_commit(cf_yes(),cf_yes(),cf_u(10),cf_u(10),cf_u(1),cf_u(4),cf_u(2),cf_u(5),cf_max()))
+}

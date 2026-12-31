@@ -8,6 +8,7 @@ interfaces against Anka64's native protected facilities, not against host libc.
 
 | Source | Scope |
 | --- | --- |
+| [curses.c](curses.c) and [screen_output.c](screen_output.c) | [TC212 protected curscr and terminal screen authority](../../docs/TC212-curscr.md) |
 | [time.c](time.c) | [TC211 protected time and clock authority](../../docs/TC211-time.md) |
 | [sscanf.c](sscanf.c) | [TC210 protected sscanf](../../docs/TC210-sscanf.md) |
 | [glob.c](glob.c) | [TC209 protected glob and globfree](../../docs/TC209-glob.md) |

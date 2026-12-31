@@ -195,7 +195,7 @@ def graph(images,records,expected):
         print('remaining after groups',lib.get(131200))
     finally:
         EntryChecks.doClassCleanups()
-    return edges
+    return edges,status
 
 
 def inventory(out):
@@ -204,9 +204,16 @@ def inventory(out):
     ready = sorted(Path(k).stem for k,v in editors.items() if v['mode']=='target')
     require(ready=='browser color cut global help history move nano prompt search utils'.split(),ready)
     require(editors['src/nano.c']['runs']['stage3']['artifact_sha256']==
-            '222a26eef4548a2fee0e107506dfbea76941a29799c8fc57a70368092881bea2','TC210 nano main changed')
-    strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
-    edges = graph(images,records,4)
+            'd01d6f50c387f741047d448f0b24b8f669c88feb0683b07bd0305f7839a149a6','TC212 nano main changed')
+    strict,_ = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
+    edges,status = graph(images,records,8)
+    entry = images['src/nano.c']
+    at = symbols(entry)['main']
+    require([word(entry,at+i) for i in (72,112,120)]==[1,1,2], 'review nano main signature')
+    screen = [(e['owner'],e['provider'],e['group_status'],e['diagnostic'])
+              for e in edges if e['symbol']=='curscr']
+    require(screen==[('src/winio.c','userspace/lib/curses.c',0,True)],screen)
+    require(all(e['group_status']==0 and e['provider'] for e in edges),'unresolved projection')
     dump(out/'inventory.json',dict(modules=records,edges=edges,target_only=strict))
     times = [(e['owner'],e['provider'],e['group_status'],e['diagnostic'])
              for e in edges if e['symbol']=='time']
@@ -268,12 +275,12 @@ def inventory(out):
                              records[dest]['mode'] if dest else 'absent',e['group_status']])
     summary = dict(target_editors=ready, modules=len(records), target_only_edges=len(strict),
                    target_only_groups=dict(Counter(e['group_status'] for e in strict)),
-                   edges=len(edges), groups=dict(Counter(e['group_status'] for e in edges)),
+                   edges=len(edges), projected_link_status=status, groups=dict(Counter(e['group_status'] for e in edges)),
                    missing=sorted({e['symbol'] for e in edges if not e['provider']}),
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='5683f03a0810996c584d4442232f88d61acfb213f8d8be3d7791410c94df349b',
+    require(summary['digest']=='c856e94714859426d8cb33a7a3fad570aa0ece17bfc0139c8f3ab865b5b9832b',
             'review changed TC199 edges in inventory.json')
     results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))
