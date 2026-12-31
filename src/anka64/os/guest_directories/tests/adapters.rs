@@ -98,3 +98,27 @@ fn two_dirs(k:&mut Kernel,key:ProcessKey,root:ScopedPointer){
     assert_eq!(call(&mut k,key,27,4,Some(reader),Some(b),3),3);
     let c=&k.processes[key.slot].core;let mut out=[0;3];k.fabric.read_heap_bytes(c.heap_owner().unwrap(),c.agent,b,&mut out).unwrap();assert_eq!(&out,b"abc");
 }
+
+#[test]
+fn tc207_realpath_crosses_a_heap_window_without_splitting_resolution() {
+    let (mut k,key,_temp,allowed)=machine();
+    let root=reference(&mut k,key,0,None).unwrap();
+    let window=Fabric::HEAP_APPLICATION_WINDOW;
+    let size=window+2;
+    let s=k.guest_directories.as_mut().unwrap();
+    s.binding.adapters.path_bytes=size;
+    s.buffer.resize(size,0);
+    let p=allocate(&mut k,key,size as u64);
+    let owner=k.processes[key.slot].core.heap_owner().unwrap();
+    let tail=k.fabric.scoped_pointers.add_heap_pointer(p,owner,window as i64).unwrap();
+    seed(&mut k,key,p,&vec![b'/';window]);
+    seed(&mut k,key,tail,b".\0");
+    assert_eq!(call(&mut k,key,27,32,Some(root),Some(p),size as u64),0);
+    assert_eq!(k.guest_directories.as_ref().unwrap().reply.eof,0);
+    seed(&mut k,key,tail,b"x\0");
+    assert_eq!(call(&mut k,key,27,32,Some(root),Some(p),size as u64),0);
+    assert_eq!(k.guest_directories.as_ref().unwrap().reply.eof,1);
+    assert_eq!(call(&mut k,key,27,32,Some(root),Some(p),size as u64+1),u64::MAX);
+    allowed.store(false,Ordering::SeqCst);
+    assert_eq!(call(&mut k,key,27,32,Some(root),Some(p),size as u64),u64::MAX);
+}

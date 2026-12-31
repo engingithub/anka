@@ -250,6 +250,16 @@ int mkstemps(char *path,int suffix){
 }
 int mkstemp(char *path){return mkstemps(path,0);}
 
+/* TC203/207. Query the unmodified path, including each intermediate
+ * component and any trailing slash, under one DR132 revision. */
+static int path_query(void *root,char *copy,int bytes,int mode){
+    int result=anka_file_io(32+mode,root,copy,bytes);
+    if(result<0)return file_error();
+    if(syscall(28,3,0,0))return si_fail(ENOENT);
+    if(result!=0)return si_fail(EIO);
+    return 0;
+}
+
 /* TC203. File I/O operations 32..39 carry the three access bits. Copy
  * literals and caller bytes into a bounded, plain guest transfer buffer. */
 int access(const char *path,int mode){
@@ -274,10 +284,66 @@ int access(const char *path,int mode){
     copy=malloc(n+1);
     if(!copy)return si_fail(ENOMEM);
     while(i<=n){copy[i]=path[i];i++;}
-    result=anka_file_io(32+mode,root,copy,n+1);
-    if(result<0)result=file_error();
-    else if(syscall(28,3,0,0))result=si_fail(ENOENT);
-    else if(result!=0)result=si_fail(EIO);
+    result=path_query(root,copy,n+1,mode);
     free(copy);
     return result;
+}
+
+/* TC207. DR132 has exact component names, no links and a delegated
+ * root as the initial directory. Keep one spare byte for a leading /.
+ * Read and write cursors refer to the same private, authorized snapshot. */
+static int canonical_name(char *buf,int end){
+    int r=1;
+    int w=1;
+    int start;
+    buf[0]='/';
+    while(r<end){
+        if(buf[r]=='/'){r++;continue;}
+        start=r;
+        while(r<end && buf[r]!='/')r++;
+        if(r-start==1 && buf[start]=='.')continue;
+        if(r-start==2 && buf[start]=='.' && buf[start+1]=='.'){
+            while(w>1 && buf[w-1]!='/')w--;
+            if(w>1)w--;
+            continue;
+        }
+        if(w>1){buf[w]='/';w++;}
+        while(start<r){buf[w]=buf[start];w++;start++;}
+    }
+    buf[w]=0;
+    return w;
+}
+
+char *realpath(const char *path,char *resolved){
+    void *root;
+    int limit;
+    int n=0;
+    int i=0;
+    int len;
+    char *buf;
+    if(!path){si_fail(EINVAL);return 0;}
+    root=anka_file_ref(0,0);
+    if(!root){si_fail(EACCES);return 0;}
+    limit=anka_path_limit(root);
+    if(limit<1){file_error();return 0;}
+    while(n<limit){
+        if(si_span(path+n,1,0)<0)return 0;
+        if(!path[n])break;
+        n++;
+    }
+    if(!n){si_fail(ENOENT);return 0;}
+    if(n==limit){si_fail(EINVAL);return 0;}
+    if(n>9223372036854775805){si_fail(EOVERFLOW);return 0;}
+    buf=malloc(n+2);
+    if(!buf){si_fail(ENOMEM);return 0;}
+    while(i<=n){buf[i+1]=path[i];i++;}
+    if(path_query(root,buf+1,n+1,F_OK)<0){free(buf);return 0;}
+    len=canonical_name(buf,n+1);
+    if(len>=limit){free(buf);si_fail(ERANGE);return 0;}
+    if(!resolved)return buf;
+    if(si_span(resolved,len+1,1)<0){free(buf);return 0;}
+    i=0;
+    while(i<=len){resolved[i]=buf[i];i++;}
+    free(buf);
+    return resolved;
 }

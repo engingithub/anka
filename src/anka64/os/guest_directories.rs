@@ -139,6 +139,23 @@ impl Kernel{
     fn directory_buffer(&mut self,idx:usize,s:&mut Service,w:[u64;16],k:[Option<ScopedPointer>;6],count:usize,write:bool,copy:bool)->Result<(),Error>{
         if count==0{return Ok(())}if count>s.buffer.len(){return Err(Error::Capacity)}
         let p=k[2].filter(|p|p.words()==[w[4],w[5]]).ok_or(Error::Authority)?;let core=&self.processes[idx].core;
+        // TC207. Only metadata path queries use this larger input. Check
+        // the whole logical range (including shadow) before staging any
+        // bytes. Keep the same borrow and one resolver call across windows.
+        if !write && copy && (32..=39).contains(&w[1])
+            && count>Fabric::HEAP_APPLICATION_WINDOW && self.fabric.scoped_pointers.is_heap_pointer(p) {
+            core.string_span(&self.fabric,p,count as u64,false).map_err(|_|Error::Authority)?;
+            let mut offset=0;
+            for part in s.buffer[..count].chunks_mut(Fabric::HEAP_APPLICATION_WINDOW) {
+                let at=self.fabric.scoped_pointers.add_heap_pointer(p,s.owner,offset)
+                    .map_err(|_|Error::Authority)?;
+                self.fabric.check_heap_file_buffer(s.owner,core.agent,at,part.len() as u64,false)
+                    .map_err(|_|Error::Authority)?;
+                self.fabric.read_heap_bytes(s.owner,core.agent,at,part).map_err(|_|Error::Authority)?;
+                offset+=part.len() as i64;
+            }
+            return Ok(())
+        }
         let(o,offset)=if write{core.syscall_write_span(&self.fabric,p,count as u64)}else{core.syscall_read_span(&self.fabric,p,count as u64)}.map_err(|_|Error::Authority)?;
         let heap=self.fabric.scoped_pointers.is_heap_pointer(p);
         if if heap{self.fabric.check_heap_file_buffer(s.owner,core.agent,p,count as u64,write).is_err()}else{!self.fabric.file_buffer_has_no_pointer_cells(o,offset,count as u64)}{return Err(Error::Authority)}

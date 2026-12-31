@@ -16,3 +16,4 @@ unsigned long mbstowcs(int *out, const char *src, unsigned long n);
 int wctomb(char *out, int value);
 void qsort(void *base, unsigned long count, unsigned long width,
            int (*compare)(const void *, const void *));
+char *realpath(const char *path, char *resolved);

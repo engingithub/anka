@@ -33,6 +33,11 @@ Nine of sixteen units build directly. Eight symbols remained missing.
 The graph has 1,700 compatible imports out of 1,708 and no ABI conflicts.
 Seven symbols remain missing. Browser now reaches realpath.
 
+[TC207](TC207-realpath.md) resolves both realpath imports and brings
+browser.c into the direct build. Ten of sixteen editor units compile
+directly. The native projection resolves 1,702 of 1,708 imports with
+no ABI conflicts.
+
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.
 Keep the external baseline outside the nano acceptance criteria. Prioritize

@@ -1,0 +1,65 @@
+import "anka110_realpath_core.kleis"
+
+example "TC207 realpath empty" {
+    assert(¬rp_input(cf_u(0),cf_u(8)))
+}
+
+example "TC207 realpath exact input" {
+    assert(rp_input(cf_u(7),cf_u(8)))
+}
+
+example "TC207 realpath unterminated" {
+    assert(¬rp_input(cf_u(8),cf_u(8)))
+}
+
+example "TC207 realpath allocation overflow" {
+    assert(¬rp_input(cf_u(9223372036854775806),cf_max()))
+}
+
+example "TC207 realpath root clamp" {
+    assert(rp_parent(cf_u(0))=cf_u(0))
+}
+
+example "TC207 realpath dot" {
+    assert(rp_step(cf_u(3),cf_yes(),cf_no())=cf_u(3))
+}
+
+example "TC207 realpath parent" {
+    assert(rp_step(cf_u(3),cf_no(),cf_yes())=cf_u(2))
+}
+
+example "TC207 realpath component" {
+    assert(rp_step(cf_u(2),cf_no(),cf_no())=cf_u(3))
+}
+
+example "TC207 realpath missing before parent" {
+    assert(¬rp_accept(cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "TC207 realpath revoked" {
+    assert(¬rp_accept(cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC207 realpath changed revision" {
+    assert(¬rp_accept(cf_yes(),cf_yes(),cf_no(),cf_yes()))
+}
+
+example "TC207 realpath allocation refused" {
+    assert(¬rp_accept(cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC207 realpath allocated" {
+    assert(rp_output(cf_yes(),cf_u(5),cf_u(6),cf_no(),cf_no(),cf_u(0)))
+}
+
+example "TC207 realpath caller exact" {
+    assert(rp_output(cf_yes(),cf_u(5),cf_u(6),cf_yes(),cf_yes(),cf_u(6)))
+}
+
+example "TC207 realpath missing nul room" {
+    assert(¬rp_output(cf_yes(),cf_u(5),cf_u(6),cf_yes(),cf_yes(),cf_u(5)))
+}
+
+example "TC207 realpath absolute too long" {
+    assert(¬rp_output(cf_yes(),cf_u(6),cf_u(6),cf_no(),cf_no(),cf_u(0)))
+}

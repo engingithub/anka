@@ -204,12 +204,16 @@ def inventory(out):
     images, records = build()
     editors = {k:v for k,v in records.items() if v['kind']=='editor'}
     ready = sorted(Path(k).stem for k,v in editors.items() if v['mode']=='target')
-    require(ready=='color cut global help history move nano prompt utils'.split(),ready)
+    require(ready=='browser color cut global help history move nano prompt utils'.split(),ready)
     require(editors['src/nano.c']['runs']['stage3']['artifact_sha256']==
-            'd5f937e7b91953882222b516a7ee3c426a2cec9ecb321ecdbdb150716559a9a3','TC206 nano main changed')
+            '9ad26d9d54492d0dd3798ad0945b418959f0b0f8612e3a1860becfbf9a7d053e','TC207 nano main changed')
     strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
     edges = graph(images,records,4)
     dump(out/'inventory.json',dict(modules=records,edges=edges,target_only=strict))
+    paths = sorted((e['owner'], e['provider'], e['group_status'], e['diagnostic'])
+                   for e in edges if e['symbol']=='realpath')
+    require(paths==[('src/browser.c','userspace/lib/fd.c',0,False),
+                    ('src/files.c','userspace/lib/fd.c',0,True)],paths)
     sorts = sorted((e['owner'], e['provider'], e['group_status'])
                    for e in edges if e['symbol']=='qsort')
     require(sorts==[(owner,'userspace/lib/qsort.c',0)
@@ -258,7 +262,7 @@ def inventory(out):
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='0b96f728aeb721e1ddb2ca8234b0ebe25b4557c0bf3b814dc33d797fdcc642ff',
+    require(summary['digest']=='af09d41cb2b6abe173432061c694785c2b4a4c2e89b8d2643409d6b892178e79',
             'review changed TC199 edges in inventory.json')
     results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))

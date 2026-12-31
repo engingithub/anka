@@ -626,6 +626,8 @@ mod getline_tests;
 #[cfg(test)]
 mod access_tests;
 #[cfg(test)]
+mod realpath_tests;
+#[cfg(test)]
 mod libgen_tests;
 #[cfg(test)]
 mod mbconv_tests;

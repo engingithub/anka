@@ -1,0 +1,15 @@
+// TC207. Model decisions after a DR132 lookup of the entire input.
+// The guest cannot assert the authority, revision or span predicates.
+import "anka110_compiler_foundations_core.kleis"
+
+define rp_input(n : BitVec64, limit : BitVec64) =
+    n≠cf_u(0) ∧ bvult(n,limit) ∧ bvule(n,cf_u(9223372036854775805))
+define rp_parent(depth : BitVec64) =
+    if depth=cf_u(0) then cf_u(0) else bvsub(depth,cf_u(1))
+define rp_step(depth : BitVec64, dot : Bool, parent : Bool) =
+    if dot then depth else if parent then rp_parent(depth) else bvadd(depth,cf_u(1))
+define rp_accept(authorized : Bool, present : Bool, current : Bool, allocated : Bool) =
+    authorized ∧ present ∧ current ∧ allocated
+define rp_output(accepted : Bool, n : BitVec64, limit : BitVec64,
+                 caller : Bool, writable : Bool, room : BitVec64) =
+    accepted ∧ bvult(n,limit) ∧ (¬caller ∨ (writable ∧ bvult(n,room)))

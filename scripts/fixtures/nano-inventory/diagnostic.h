@@ -1,5 +1,4 @@
 /* TC199 diagnostic declarations only. Never include in a target build. */
-char *realpath(const char *,char *);
 int strncasecmp(const char *,const char *,size_t);
 char *strcasestr(const char *,const char *);
 int wctomb(char *,wchar_t);

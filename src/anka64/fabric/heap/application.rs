@@ -15,6 +15,9 @@ fn application_limit(name: &str, default: u64) -> Result<u64, HeapError> {
 }
 
 impl Fabric {
+    /// One checked transfer, independent of the logical path length.
+    pub(crate) const HEAP_APPLICATION_WINDOW: usize = 4096;
+
     /// Snapshot a stopped compiler's reply through its exact live heap tokens.
     /// The caller holds Kernel exclusively and has checked the real exit trap.
     /// Outstanding registered work blocks the snapshot, including terminal but
@@ -170,7 +173,7 @@ impl Fabric {
         }
         let base=live.row.extents.physical.base.checked_add(live.pointer.position()).ok_or(HeapError::Size)?;
         if self.atomic_overlap(base,length) {return Err(HeapError::Busy);}
-        if length > 4096 || length > live.pointer.available() {
+        if length > Self::HEAP_APPLICATION_WINDOW as u64 || length > live.pointer.available() {
             return Err(HeapError::Size);
         }
         Ok(())
@@ -211,7 +214,7 @@ impl Fabric {
         let heap=self.private_heap.as_ref().ok_or(HeapError::Configuration)?;
         let mut done=0;
         while done<length {
-            let n=(length-done).min(4096);
+            let n=(length-done).min(Self::HEAP_APPLICATION_WINDOW as u64);
             let span=self.checked_heap_backing_span(live.row.logical,live.row.extents,position+done,n,false)?;
             if heap.shadow[span.shadow].iter().any(Option::is_some) {
                 return Err(HeapError::Pointer(crate::anka64::scoped_pointers::PointerError::Rights));
