@@ -2,7 +2,8 @@
 # TC199 runs the native PP136, AnkaCC and ankald adapters only.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if (( $# > 1 )) || [[ ${1:---all} != --all ]]; then echo 'Use --all' >&2; exit 2; fi
+mode=${1:---all}
+if (( $# > 1 )) || [[ $mode != --all && $mode != --probe ]]; then echo 'Use --probe or --all' >&2; exit 2; fi
 unset PYTHONOPTIMIZE
 export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 export ANKA_COMPILER_RUN_CONFIG="${ANKA_COMPILER_RUN_CONFIG-$PWD/docs/pp136-workspace/nano-inventory-compiler-run.conf}"
@@ -21,10 +22,11 @@ git rev-parse HEAD
 shasum -a 256 "$ANKA_COMPILER_RUN_CONFIG" "${ANKA_NANO_SIGNALS_CONFIG-config/nano-signals.conf}" \
   "${ANKA_REGEX_AUDIT_CONFIG-config/regex-audit.json}" "${ANKA_STRUCTURES_CONFIG-config/structures.conf}" \
   "${ANKA_PREPROCESSING_CONFIG-config/preprocessing.conf}" config/nano-target.json \
-  scripts/anka_nano_inventory.py scripts/fixtures/nano-inventory/* scripts/check-anka110-nano-inventory.sh \
+  scripts/anka_nano_{editor,inventory,command_port,signal_port,target}.py scripts/anka_arguments.py scripts/check-anka110-nano-inventory.sh \
+  userspace/include/{anka/nano_paths,strings,limits,stdlib,stdio}.h userspace/startup/arguments.c \
   third_party/dependencies.lock.json third_party/gnu-regex/*.json \
   userspace/system/compiler/{ankapp,ankacc2_stage3,ankacc2_abi2,ankald}.c > "$out/sources.sha256"
-python3 scripts/anka_nano_inventory.py "$out"
+python3 scripts/anka_nano_inventory.py "$out" "$mode"
 shasum -a 256 -c "$out/sources.sha256" >/dev/null
 (cd "$out" && shasum -a 256 -c results.sha256)
-echo 'TC199 --all passed (native inventory only)'
+echo "TC199 $mode passed (native inventory only)"

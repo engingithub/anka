@@ -7,6 +7,11 @@ implementation. Clearing a compiler diagnostic advances the build.
 [Interactive acceptance on both machines](NANO_MILESTONE_ROADMAP.md#nano-milestone-acceptance)
 closes the milestone.
 
+**TC214 native checkpoint.** [The direct build](TC214-nano-direct.md)
+compiles all 16 editor units and links all 81 modules without diagnostic
+overlays. Both machines still need protected guest linking, admission,
+launch and interactive terminal and storage acceptance.
+
 **TC213 native checkpoint.** [Argument startup](TC213-arguments.md) clears
 the projected entry rejection. The native diagnostic link succeeds.
 Both machines still require direct builds of chars.c, files.c, rcfile.c,

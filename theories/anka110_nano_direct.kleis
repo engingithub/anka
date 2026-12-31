@@ -1,0 +1,65 @@
+import "anka110_nano_direct_core.kleis"
+
+example "TC214 nano_direct selected copy capacity" {
+    assert(nd_copy(cf_u(65536),cf_yes(),cf_u(65536)))
+}
+
+example "TC214 nano_direct zero capacity" {
+    assert(¬nd_copy(cf_u(0),cf_yes(),cf_u(0)))
+}
+
+example "TC214 nano_direct allocation refused" {
+    assert(¬nd_copy(cf_u(32),cf_no(),cf_u(32)))
+}
+
+example "TC214 nano_direct changed request" {
+    assert(¬nd_copy(cf_u(4096),cf_yes(),cf_u(65536)))
+}
+
+example "TC214 nano_direct negative capacity" {
+    assert(¬nd_copy(cf_max(),cf_yes(),cf_max()))
+}
+
+example "TC214 nano_direct write error retained" {
+    assert(nd_result(cf_u(2),cf_no(),cf_no())=cf_u(2))
+}
+
+example "TC214 nano_direct input close failure" {
+    assert(nd_result(cf_u(2),cf_yes(),cf_no())=bvsub(cf_u(0),cf_u(3)))
+}
+
+example "TC214 nano_direct output close precedence" {
+    assert(nd_result(cf_u(2),cf_yes(),cf_yes())=cf_u(4))
+}
+
+example "TC214 nano_direct paired module" {
+    assert(nd_stage(cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC214 nano_direct overlay rejected" {
+    assert(¬nd_stage(cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "TC214 nano_direct compiler disagreement" {
+    assert(¬nd_stage(cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "TC214 nano_direct valid entry" {
+    assert(nd_link(cf_u(0),cf_u(4),cf_u(4),cf_u(8),cf_u(16)))
+}
+
+example "TC214 nano_direct failed link" {
+    assert(¬nd_link(cf_u(8),cf_u(4),cf_u(4),cf_u(8),cf_u(16)))
+}
+
+example "TC214 nano_direct wrong startup" {
+    assert(¬nd_link(cf_u(0),cf_u(0),cf_u(4),cf_u(8),cf_u(16)))
+}
+
+example "TC214 nano_direct entry at end" {
+    assert(¬nd_link(cf_u(0),cf_u(8),cf_u(8),cf_u(8),cf_u(16)))
+}
+
+example "TC214 nano_direct missing metadata" {
+    assert(¬nd_link(cf_u(0),cf_u(4),cf_u(4),cf_u(8),cf_u(8)))
+}

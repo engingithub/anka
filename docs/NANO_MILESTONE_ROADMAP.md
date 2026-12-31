@@ -64,6 +64,11 @@ argument grant. The native diagnostic link succeeds with all 1,728 imports
 resolved. Eleven of sixteen editor units build directly. Guest editor
 execution and interactive acceptance remain open.
 
+[TC214](TC214-nano-direct.md) builds all 16 editor units directly through
+both native compiler adapters. Profile 3 links 81 modules with all 1,727
+imports resolved. The next comparison is the protected guest link
+against the saved native reference.
+
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.
 Keep the external baseline outside the nano acceptance criteria. Prioritize

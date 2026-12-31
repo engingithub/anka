@@ -1,0 +1,16 @@
+// TC214 local decisions for the direct build and copy path.
+import "anka110_compiler_foundations_core.kleis"
+
+define nd_copy(capacity : BitVec64, allocated : Bool, request : BitVec64) =
+    allocated ∧ capacity≠cf_u(0) ∧ ¬bvult(bvlshr(cf_max(),cf_u(1)),capacity) ∧ request=capacity
+
+define nd_result(previous : BitVec64, inputFailed : Bool, outputFailed : Bool) =
+    if outputFailed then cf_u(4)
+    else if inputFailed then bvsub(cf_u(0),cf_u(3)) else previous
+
+define nd_stage(direct : Bool, stageOK : Bool, abiOK : Bool, sameImage : Bool) =
+    direct ∧ stageOK ∧ abiOK ∧ sameImage
+
+define nd_link(status : BitVec64, actual : BitVec64, startup : BitVec64,
+               code : BitVec64, image : BitVec64) =
+    status=cf_u(0) ∧ actual=startup ∧ bvult(actual,code) ∧ bvult(code,image)

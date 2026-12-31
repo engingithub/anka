@@ -1,5 +1,1 @@
-/* TC199 diagnostic declarations only. Never include in a target build. */
-int strncasecmp(const char *,const char *,size_t);
-char *strcasestr(const char *,const char *);
-int wctomb(char *,wchar_t);
-size_t mbstowcs(wchar_t *,const char *,size_t);
+#error TC214 retired the TC199 declaration overlay. Include the real target headers.

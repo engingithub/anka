@@ -1,5 +1,8 @@
 # TC199 — GNU nano 9.3 translation units and providers
 
+[TC214](TC214-nano-direct.md) replaces the projection with one direct
+build. The current inventory saves all objects and the native reference.
+
 This records the original TC199 baseline. [TC200](TC200-regex-abi.md)
 supersedes the regex experiment and folding workaround.
 
