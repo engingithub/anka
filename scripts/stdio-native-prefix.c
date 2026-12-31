@@ -25,3 +25,23 @@ static int64_t *tc___anka_errno_location(void){return &native_errno;}
 struct __anka_locale_handle;
 static int64_t tc___anka_locale_profile(struct __anka_locale_handle *p){(void)p;return native_utf8;}
 static void *tc_anka_path_open(void *scope,const char *p){(void)p;return scope;}
+
+/* TC202 host-only moving resize. Fail before changing the registered range. */
+static int resize_fail;
+void native_resize_fail(int fail){resize_fail=fail;}
+int64_t native_line_errno(void){return native_errno;}
+void native_release_line(void *p){tc_free(p);}
+static void *tc_realloc(void *p,unsigned long n){
+    if(resize_fail || !n || n>INT64_MAX)return 0;
+    if(!p)return tc_malloc(n);
+    for(struct native_range *r=ranges;r;r=r->next){
+        if(r->allocation && r->p==p){
+            void *q=tc_malloc(n);
+            if(!q)return 0;
+            memcpy(q,p,n<r->n?n:r->n);
+            tc_free(p);
+            return q;
+        }
+    }
+    return 0;
+}

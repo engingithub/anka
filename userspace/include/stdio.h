@@ -4,6 +4,10 @@
 #include <stdarg.h>
 struct __anka_FILE;
 typedef struct __anka_FILE FILE;
+#ifndef ANKA_SSIZE_T_DEFINED
+#define ANKA_SSIZE_T_DEFINED 1
+typedef long ssize_t;
+#endif
 typedef long fpos_t;
 #define EOF (-1)
 #define SEEK_SET 0
@@ -34,6 +38,7 @@ int getchar(void);
 int fputc(int c,FILE *stream);
 int putc(int c,FILE *stream);
 int putchar(int c);
+ssize_t getline(char **lineptr,size_t *capacity,FILE *stream);
 char *fgets(char *out,int n,FILE *stream);
 int fputs(const char *src,FILE *stream);
 int puts(const char *src);

@@ -46,12 +46,12 @@ class Native:
             source=preprocess(engine,b'\n'.join((ROOT/'userspace/lib'/n).read_bytes()
                               for n in units)).decode()
         finally:engine.close()
-        names=set(re.findall(r'\b(?:int|long|size_t|void|FILE|char|struct\s+\w+)\s*\**\s*(\w+)\s*\(',source))
+        names=set(re.findall(r'\b(?:int|long|size_t|ssize_t|void|FILE|char|struct\s+\w+)\s*\**\s*(\w+)\s*\(',source))
         # The native host prefix includes host stdint.h; keep target aliases
         # distinct even where the host happens to have the same representation.
         from anka_integer_header import ROWS, names as integer_names
         names.update(alias for row in ROWS for alias in integer_names(row[0])[:2])
-        names.update(('wchar_t','mbstate_t','stdin','stdout','stderr','malloc','free','syscall','anka_file_io','anka_file_ref',
+        names.update(('ssize_t','wchar_t','mbstate_t','stdin','stdout','stderr','malloc','free','syscall','anka_file_io','anka_file_ref',
                       'anka_stdio_io','anka_stdio_ref','anka_byte_pair','__anka_errno_location','__anka_locale_profile','anka_path_open'))
         source=re.sub(r'\b__anka_va_start\s*\(\s*(\w+)\s*,[^)]*\)',r'\1=0',source)
         source=re.sub(r'\b__anka_va_end\s*\([^)]*\)',r'(void)0',source)

@@ -1,0 +1,19 @@
+// TC202. Scalar transitions for a validated stream and a caller-owned buffer.
+import "anka110_compiler_foundations_core.kleis"
+
+define gl_min(a : BitVec64, b : BitVec64) = if bvult(a,b) then a else b
+define gl_limit(output : BitVec64, work : BitVec64) =
+ gl_min(gl_min(output,work),cf_u(9223372036854775806))
+define gl_room(cap : BitVec64, used : BitVec64) = bvule(bvadd(used,cf_u(2)),cap)
+// Precondition for growth is used < limit and insufficient room.
+define gl_next(cap : BitVec64, used : BitVec64, limit : BitVec64) =
+ if bvult(bvmul(cap,cf_u(2)),bvadd(used,cf_u(2))) then bvadd(used,cf_u(2))
+ else gl_min(bvmul(cap,cf_u(2)),bvadd(limit,cf_u(1)))
+define gl_publish(old : BitVec64, next : BitVec64, success : Bool) =
+ if success then next else old
+define gl_error(cap : BitVec64, used : BitVec64, limit : BitVec64, allocated : Bool) =
+ if bvule(limit,used) then cf_u(6) else
+ (if gl_room(cap,used) ∨ allocated then cf_u(0) else cf_u(5))
+define gl_eof(used : BitVec64, failed : Bool) =
+ if failed ∨ used=cf_u(0) then cf_max() else used
+define gl_done(byte : BitVec64) = byte=cf_u(10)

@@ -124,8 +124,8 @@ def build(pp, cc, report, folding, native_gettext=False, *, regex_sources=protec
         raw = (ROOT/path).read_bytes()
         add('gettext', path, raw, gettext_preprocess(pp, raw))
     expected_regex = {
-        'protected-index': '26e813b5109cbc2e4e14ddccb64aa5ef9fcd134a60424b09d4a3437b75097a58',
-        'protected-index-initialized-token': 'c090ccf3a8813384ebe9628107ec1a8c357a15ed2690de56ecfe808dae2519ee',
+        'protected-index': '05ed2e08600cbd826dbba77b2ab82263571859f4cd70d46294cbf9763581e583',
+        'protected-index-initialized-token': '9fc686b6e5b1a1099e5e91da0721ecd7cbbcf659ab89083b47334ae2f93e0510',
     }
     require(sha(images['regex']) == expected_regex.get(receipt['variant']),
             ('review regex import contract', receipt['variant']))

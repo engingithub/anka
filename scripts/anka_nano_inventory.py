@@ -204,12 +204,15 @@ def inventory(out):
     images, records = build()
     editors = {k:v for k,v in records.items() if v['kind']=='editor'}
     ready = sorted(Path(k).stem for k,v in editors.items() if v['mode']=='target')
-    require(ready=='color cut global help move nano prompt utils'.split(),ready)
+    require(ready=='color cut global help history move nano prompt utils'.split(),ready)
     require(editors['src/nano.c']['runs']['stage3']['artifact_sha256']==
-            '7a06aea8027de5144aee577e0fd2eaecb7bba8b451aa6a6dd75390f37d312d96','TC201 nano main changed')
+            'f0aff9bec0036ebd9a7d6c873f3a87fa0ed67bbd01e250b0bbeb1f94f1351f4d','TC202 nano main changed')
     strict = graph({k:v for k,v in images.items() if records[k]['mode']=='target'},records,4)
     edges = graph(images,records,4)
     dump(out/'inventory.json',dict(modules=records,edges=edges,target_only=strict))
+    lines = {e['owner'] for e in edges if e['symbol']=='getline' and
+             e['provider']=='userspace/lib/stdio.c' and e['group_status']==0}
+    require(lines=={'src/history.c','src/rcfile.c'},lines)
     numeric = {(e['owner'],e['symbol']) for e in edges
                if e['provider']=='userspace/lib/strtol.c' and e['group_status']==0}
     require(numeric=={('src/global.c','atoi'),('src/history.c','atoi'),('src/utils.c','strtol')},numeric)
@@ -232,7 +235,7 @@ def inventory(out):
                    digest=sha(json.dumps(edges,sort_keys=True).encode()))
     dump(out/'summary.json',summary)
     print(summary)
-    require(summary['digest']=='3887f58269e1d9b03467a32ac71ae7cc842adf6bcf6463b3c5aff588cdfb9df7',
+    require(summary['digest']=='be678340cac563238299198c62f008e2686f2ce574eca44d438afd4f7ea3a04d',
             'review changed TC199 edges in inventory.json')
     results = ['inventory.json','regex-abi.json','imports.csv','summary.json']
     (out/'results.sha256').write_text(''.join(sha((out/p).read_bytes())+'  '+p+'\n' for p in results))

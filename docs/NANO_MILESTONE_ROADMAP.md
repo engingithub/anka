@@ -12,6 +12,10 @@ tracks the remaining units and missing providers. [TC200](TC200-regex-abi.md)
 clears all 12 regex ABI conflicts in the native graph. [TC201](TC201-strtol.md)
 brings the direct editor build to eight of sixteen translation units.
 
+[TC202](TC202-getline.md) resolves both getline imports and adds history.c
+as the ninth direct editor unit. The projected link still needs 13 providers
+by symbol name.
+
 **Parallel work — [AnkaCC C23 conformance audit](C23_CONFORMANCE_AUDIT.md).**
 Use independent C tests to identify gaps and compare both compiler paths.
 Keep the external baseline outside the nano acceptance criteria. Prioritize

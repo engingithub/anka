@@ -54,7 +54,7 @@ void native_reset(const uint64_t *selected){
     while(ranges){struct native_range *r=ranges;ranges=r->next;if(r->allocation)free(r->p);free(r);}
     while(refs){struct native_ref *r=refs;refs=r->next;free(r);}
     free(file_bytes);file_bytes=0;file_length=0;file_position=0;file_revision=1;file_request=0;file_open=1;file_pending=0;file_window=4;write_fault=0;close_fault=0;
-    memcpy(limits,selected,sizeof(limits));used=0;stream_count=0;lease_count=0;native_errno=0;native_utf8=0;
+    memcpy(limits,selected,sizeof(limits));used=0;stream_count=0;lease_count=0;resize_fail=0;native_errno=0;native_utf8=0;
     si_streams=0;tc_stdin=0;tc_stdout=0;tc_stderr=0;
 }
 void native_limit(int i,uint64_t n){if(i>=0&&i<13)limits[i]=n;}

@@ -208,6 +208,62 @@ int fgetc(FILE *stream){char b[1];if(fread(b,1,1,stream)!=1)return EOF;return (u
 int getc(FILE *stream){return fgetc(stream);}int getchar(void){return fgetc(stdin);}
 int fputc(int c,FILE *stream){char b[1];b[0]=c;if(fwrite(b,1,1,stream)!=1)return EOF;if(ferror(stream))return EOF;return (unsigned char)b[0];}
 int putc(int c,FILE *stream){return fputc(c,stream);}int putchar(int c){return fputc(c,stdout);}
+/* TC202. The caller owns each published allocation. Never save a stream
+ * alias to it. A failed growth leaves the previous pointer and size live. */
+ssize_t getline(char **lineptr,size_t *capacity,FILE *stream){
+    struct si_stream *s=si_lookup(stream);
+    char *line=0;
+    char *grown=0;
+    size_t cap=0;
+    size_t used=0;
+    size_t next=0;
+    size_t limit=si_limit(SI_OUTPUT);
+    size_t work=si_limit(SI_WORK);
+    int c=0;
+    if(s==0)return -1;
+    if(!lineptr || !capacity || !s->read || s->phase==2 || s->request!=0)
+        return si_error(s,EINVAL);
+    if(s->error || s->eof)return -1;
+    line=*lineptr;
+    if(line!=0){
+        cap=*capacity;
+        if(cap>SI_MAX || (cap!=0 && si_span(line,cap,1)<0))return si_error(s,EINVAL);
+    }
+    if(work<limit)limit=work;
+    if(limit>=SI_MAX)limit=SI_MAX-1;
+    while(1){
+        c=fgetc(stream);
+        if(c==EOF){
+            if(s->error || used==0)return -1;
+            return (ssize_t)used;
+        }
+        /* fgetc has freed at least one pushback slot. Keep the first byte
+         * that cannot be returned available after clearerr and retry. */
+        if(used>=limit){
+            ungetc(c,stream);
+            return si_error(s,E2BIG);
+        }
+        if(cap<used+2){
+            next=limit+1;
+            if(cap<=next/2)next=cap*2;
+            if(next<used+2)next=used+2;
+            grown=realloc(line,next);
+            if(!grown){
+                ungetc(c,stream);
+                return si_error(s,ENOMEM);
+            }
+            line=grown;
+            cap=next;
+            *lineptr=line;
+            *capacity=cap;
+        }
+        line[used]=c;
+        used++;
+        line[used]=0;
+        if(c==10)return (ssize_t)used;
+    }
+    return -1;
+}
 char *fgets(char *out,int n,FILE *stream){
     struct si_stream *s=si_lookup(stream);int i=0;int c=0;if(s==0)return 0;
     if((n<1)||(n>si_limit(SI_OUTPUT))||(n>si_limit(SI_WORK))||(si_span(out,n,1)<0)){si_error(s,EINVAL);return 0;}

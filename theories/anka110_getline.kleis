@@ -1,0 +1,209 @@
+import "anka110_getline_core.kleis"
+
+example "TC202 getline budget 0" {
+    assert(gl_limit(cf_u(0),cf_u(1))=cf_u(0))
+}
+
+example "TC202 getline budget 1" {
+    assert(gl_limit(cf_u(8),cf_u(4))=cf_u(4))
+}
+
+example "TC202 getline budget 2" {
+    assert(gl_limit(cf_u(3),cf_u(5))=cf_u(3))
+}
+
+example "TC202 getline budget 3" {
+    assert(gl_limit(cf_max(),cf_max())=cf_u(9223372036854775806))
+}
+
+example "TC202 getline grow 0 limit 8" {
+    assert(gl_next(cf_u(0),cf_u(0),cf_u(8))=cf_u(2))
+}
+
+example "TC202 getline terminator 0 limit 8" {
+    assert(gl_room(cf_u(2),cf_u(0)))
+}
+
+example "TC202 getline failure 0 limit 8" {
+    assert(gl_publish(cf_u(0),cf_u(2),cf_no())=cf_u(0))
+}
+
+example "TC202 getline success 0 limit 8" {
+    assert(gl_publish(cf_u(0),cf_u(2),cf_yes())=cf_u(2))
+}
+
+example "TC202 getline grow 1 limit 8" {
+    assert(gl_next(cf_u(1),cf_u(0),cf_u(8))=cf_u(2))
+}
+
+example "TC202 getline terminator 1 limit 8" {
+    assert(gl_room(cf_u(2),cf_u(0)))
+}
+
+example "TC202 getline failure 1 limit 8" {
+    assert(gl_publish(cf_u(1),cf_u(2),cf_no())=cf_u(1))
+}
+
+example "TC202 getline success 1 limit 8" {
+    assert(gl_publish(cf_u(1),cf_u(2),cf_yes())=cf_u(2))
+}
+
+example "TC202 getline grow 2 limit 8" {
+    assert(gl_next(cf_u(2),cf_u(1),cf_u(8))=cf_u(4))
+}
+
+example "TC202 getline terminator 2 limit 8" {
+    assert(gl_room(cf_u(4),cf_u(1)))
+}
+
+example "TC202 getline failure 2 limit 8" {
+    assert(gl_publish(cf_u(2),cf_u(4),cf_no())=cf_u(2))
+}
+
+example "TC202 getline success 2 limit 8" {
+    assert(gl_publish(cf_u(2),cf_u(4),cf_yes())=cf_u(4))
+}
+
+example "TC202 getline grow 4 limit 4" {
+    assert(gl_next(cf_u(4),cf_u(3),cf_u(4))=cf_u(5))
+}
+
+example "TC202 getline terminator 4 limit 4" {
+    assert(gl_room(cf_u(5),cf_u(3)))
+}
+
+example "TC202 getline failure 4 limit 4" {
+    assert(gl_publish(cf_u(4),cf_u(5),cf_no())=cf_u(4))
+}
+
+example "TC202 getline success 4 limit 4" {
+    assert(gl_publish(cf_u(4),cf_u(5),cf_yes())=cf_u(5))
+}
+
+example "TC202 getline grow 8 limit 15" {
+    assert(gl_next(cf_u(8),cf_u(7),cf_u(15))=cf_u(16))
+}
+
+example "TC202 getline terminator 8 limit 15" {
+    assert(gl_room(cf_u(16),cf_u(7)))
+}
+
+example "TC202 getline failure 8 limit 15" {
+    assert(gl_publish(cf_u(8),cf_u(16),cf_no())=cf_u(8))
+}
+
+example "TC202 getline success 8 limit 15" {
+    assert(gl_publish(cf_u(8),cf_u(16),cf_yes())=cf_u(16))
+}
+
+example "TC202 getline grow 0 limit 1" {
+    assert(gl_next(cf_u(0),cf_u(0),cf_u(1))=cf_u(2))
+}
+
+example "TC202 getline terminator 0 limit 1" {
+    assert(gl_room(cf_u(2),cf_u(0)))
+}
+
+example "TC202 getline failure 0 limit 1" {
+    assert(gl_publish(cf_u(0),cf_u(2),cf_no())=cf_u(0))
+}
+
+example "TC202 getline success 0 limit 1" {
+    assert(gl_publish(cf_u(0),cf_u(2),cf_yes())=cf_u(2))
+}
+
+example "TC202 getline grow 4611686018427387904 limit 9223372036854775806" {
+    assert(gl_next(cf_u(4611686018427387904),cf_u(4611686018427387903),cf_u(9223372036854775806))=cf_u(9223372036854775807))
+}
+
+example "TC202 getline terminator 4611686018427387904 limit 9223372036854775806" {
+    assert(gl_room(cf_u(9223372036854775807),cf_u(4611686018427387903)))
+}
+
+example "TC202 getline failure 4611686018427387904 limit 9223372036854775806" {
+    assert(gl_publish(cf_u(4611686018427387904),cf_u(9223372036854775807),cf_no())=cf_u(4611686018427387904))
+}
+
+example "TC202 getline success 4611686018427387904 limit 9223372036854775806" {
+    assert(gl_publish(cf_u(4611686018427387904),cf_u(9223372036854775807),cf_yes())=cf_u(9223372036854775807))
+}
+
+example "TC202 getline end 0 error False" {
+    assert(gl_eof(cf_u(0),cf_no())=cf_max())
+}
+
+example "TC202 getline end 0 error True" {
+    assert(gl_eof(cf_u(0),cf_yes())=cf_max())
+}
+
+example "TC202 getline end 1 error False" {
+    assert(gl_eof(cf_u(1),cf_no())=cf_u(1))
+}
+
+example "TC202 getline end 1 error True" {
+    assert(gl_eof(cf_u(1),cf_yes())=cf_max())
+}
+
+example "TC202 getline end 100 error False" {
+    assert(gl_eof(cf_u(100),cf_no())=cf_u(100))
+}
+
+example "TC202 getline end 100 error True" {
+    assert(gl_eof(cf_u(100),cf_yes())=cf_max())
+}
+
+example "TC202 getline end 9223372036854775806 error False" {
+    assert(gl_eof(cf_u(9223372036854775806),cf_no())=cf_u(9223372036854775806))
+}
+
+example "TC202 getline end 9223372036854775806 error True" {
+    assert(gl_eof(cf_u(9223372036854775806),cf_yes())=cf_max())
+}
+
+example "TC202 getline byte 0" {
+    assert(¬gl_done(cf_u(0)))
+}
+
+example "TC202 getline byte 10" {
+    assert(gl_done(cf_u(10)))
+}
+
+example "TC202 getline byte 13" {
+    assert(¬gl_done(cf_u(13)))
+}
+
+example "TC202 getline byte 255" {
+    assert(¬gl_done(cf_u(255)))
+}
+
+example "TC202 getline append 2 used 1 allocation True" {
+    assert(gl_error(cf_u(2),cf_u(1),cf_u(2),cf_yes())=cf_u(0))
+}
+
+example "TC202 getline append 2 used 1 allocation False" {
+    assert(gl_error(cf_u(2),cf_u(1),cf_u(2),cf_no())=cf_u(5))
+}
+
+example "TC202 getline append 2 used 2 allocation True" {
+    assert(gl_error(cf_u(2),cf_u(2),cf_u(2),cf_yes())=cf_u(6))
+}
+
+example "TC202 getline append 2 used 2 allocation False" {
+    assert(gl_error(cf_u(2),cf_u(2),cf_u(2),cf_no())=cf_u(6))
+}
+
+example "TC202 getline append 8 used 1 allocation True" {
+    assert(gl_error(cf_u(8),cf_u(1),cf_u(2),cf_yes())=cf_u(0))
+}
+
+example "TC202 getline append 8 used 1 allocation False" {
+    assert(gl_error(cf_u(8),cf_u(1),cf_u(2),cf_no())=cf_u(0))
+}
+
+example "TC202 getline append 8 used 2 allocation True" {
+    assert(gl_error(cf_u(8),cf_u(2),cf_u(2),cf_yes())=cf_u(6))
+}
+
+example "TC202 getline append 8 used 2 allocation False" {
+    assert(gl_error(cf_u(8),cf_u(2),cf_u(2),cf_no())=cf_u(6))
+}
